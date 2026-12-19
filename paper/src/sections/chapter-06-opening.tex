@@ -1,0 +1,52 @@
+One and the same pattern may enter into the composition of many patterns
+of higher order. It would seem that it suffices to recognize it
+once and then to use the result obtained in all
+these cases. Under what conditions does such an organization of computation
+arise in a transformer?
+
+Repeated use has an important consequence for the training process
+itself. If the result of one computation serves as an argument of
+several subsequent operations, then the prediction errors in all these
+uses contribute to the training of the common recognition mechanism.
+The theorem on gradient contributions and their balance will allow us to isolate
+the part of the training signal that depends on the value of a semantic
+unit, and to determine when the individual contributions reinforce one another
+and when they cancel one another.
+
+It is here that the possibility of saving the limited resources of
+the transformer arises. One and the same correction of the weights may improve the prediction
+in many contexts at once. In turn, to acquire a new
+use of a semantic unit it is sometimes enough to learn to read
+the existing record of its value. We compare the acquisition cost of such
+reading with the acquisition cost of the whole computation anew. In both
+cases the cost is measured by the magnitude of the required change of the weights.
+
+We investigate how new directions arise in the space of internal
+representations in the course of accommodation. Then, having fixed the
+parameters of the transformer, we trace the formation of a semantic unit
+during text processing. We establish at which step of the computation a distinction essential
+for the language first becomes accessible to linear reading.
+
+How can one determine whether the next operation has made use of it?\footnote{A closely related question
+of whether correct decoding suffices for the next step
+is studied for transformers with a repeated block
+in~\cite[Sect.~1 and Appendix~E.3]{c5-wang}.}
+Deleting the record alone is not sufficient to answer this question.
+The very execution of the operation may depend on its presence, although the value
+is in this case computed anew from the initial data. We replace the record of one
+value by the record of another, keeping the remaining data, and trace
+how the result changes. This will make it possible to assess the contribution of each of the two
+ways of computing and, under certain conditions, to identify the act of reading itself.
+
+Along with the acquisition cost, we consider the cost of execution.
+The closer the price of reading is to its theoretical lower bound, the
+smaller the upper bound we have obtained for the contribution of repeated recognition.
+We determine under what conditions the saving of resources forces the transformer
+to use a previously formed value.
+
+Prediction accuracy alone is not sufficient for such a conclusion.
+We show that even when the predictions coincide completely, the deletion of
+one and the same record may in one case weaken the semantic
+distinction at the output and in another~--- strengthen it. Finally, we establish
+under what conditions an operation, once acquired, is preserved
+in the course of further training.

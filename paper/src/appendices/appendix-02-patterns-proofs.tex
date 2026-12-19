@@ -1,0 +1,210 @@
+\section{Grammar of the Verbal Class and Long Proofs of the Language Section}
+\label{app:p01}
+The appendix contains the complete list of grammar rules of the verbal class, the proof of canonical expressibility, the proofs of Theorem~\ref{p01:t35} and Lemma~\ref{p01:t42}, and the lemma on the unique readability of postfix notation, on which the language of the full signature relies.
+
+\subsection{The Complete List of Rules}
+\label{app:p01:grammar}
+We use the notation of Subsections~\ref{p01:b01}--\ref{p01:b02}. Square brackets denote an attribute of a nonterminal, and not input text. Each scheme means all and only the instances in the finite declared domains. Words in quotation marks are terminal sequences. A condition attached to a rule is a condition for the presence of the production. For readability we denote nonterminals by capital letters.
+
+\begin{description}
+\item[NAME.]
+$\mathrm{NAME}[(a,\varepsilon)]\to n_a\mid n'_a$ for all $a\in U$; additionally $\mathrm{NAME}[(A,\varepsilon)]\to n_*$ and $\mathrm{NAME}[(D,\varepsilon)]\to n_*$. There are no other NAME rules.
+\item[BASE, UNKNOWN.]
+$\mathrm{BASE}[b]\to l_b$ for $b\in B$;
+$\mathrm{UNKNOWN}[r]\to l_r$.
+\item[NP.]
+$\mathrm{NP}[t]\to\mathrm{NAME}[t]$.
+For $|w|<J$:
+\[
+ \mathrm{NP}[(a,w(b,+))]\to
+ \text{``successors by'' }\mathrm{BASE}[b]\ \text{``of'' }\mathrm{NP}[(a,w)].
+\]
+\[
+ \mathrm{NP}[(a,w(b,-))]\to
+ \text{``predecessors by'' }\mathrm{BASE}[b]\ \text{``of'' }\mathrm{NP}[(a,w)].
+\]
+\item[WORD.]
+$\mathrm{WORD}[(b)]\to\mathrm{BASE}[b]$;
+for $1\le|w|<K$:
+\[
+ \mathrm{WORD}[bw]\to\mathrm{BASE}[b]\ \text{``then'' }\mathrm{WORD}[w].
+\]
+\item[REL.]
+$\mathrm{REL}[b]\to\mathrm{BASE}[b]$;
+$\mathrm{REL}[r]\to\mathrm{UNKNOWN}[r]$;
+for $1\le|w|\le K$:
+\[
+ \mathrm{REL}[\operatorname{rel}(w)]\to
+ \text{``path by'' }\mathrm{WORD}[w]\ \text{``to''}.
+\]
+\item[PROP.]
+The direct and inverse long forms:
+\[
+ \begin{aligned}
+ \mathrm{PROP}[(t,\rho,t')]&\to
+ \text{``some of'' }\mathrm{NP}[t]\\
+ &\quad\text{``connected by'' }\mathrm{REL}[\rho]\
+ \text{``with some of'' }\mathrm{NP}[t'],\\
+ \mathrm{PROP}[(t',\rho,t)]&\to
+ \text{``some of'' }\mathrm{NP}[t]\\
+ &\quad\text{``connected back by'' }\mathrm{REL}[\rho]\
+ \text{``with some of'' }\mathrm{NP}[t'].
+ \end{aligned}
+\]
+For named objects $a,b$ (an abbreviated notation for the attributes $(a,\varepsilon)$, $(b,\varepsilon)$ of the nonterminal NAME) there are short paraphrases:
+\[
+ \begin{aligned}
+ \mathrm{PROP}[(a,E,b)]&\to\mathrm{NAME}[a]\
+ \text{``immediately precedes'' }\mathrm{NAME}[b],\\
+ \mathrm{PROP}[(b,E,a)]&\to\mathrm{NAME}[a]\
+ \text{``follows immediately after'' }\mathrm{NAME}[b].
+ \end{aligned}
+\]
+\item[CONJ.]
+$\mathrm{CONJ}[\{p\}]\to\mathrm{PROP}[p]$.
+For $|A\cup A'|\le D$:
+\[
+ \mathrm{CONJ}[A\cup A']\to
+ \mathrm{CONJ}[A]\ \text{``and'' }\mathrm{CONJ}[A'] .
+\]
+\item[LAW.]
+For $2\le|w|\le K$:
+\[
+ \mathrm{LAW}[(r,w)]\to
+ \mathrm{UNKNOWN}[r]\ \text{``means path by'' }\mathrm{WORD}[w].
+\]
+\end{description}
+The types NAME and NP are $T$ (NAME contains only names); BASE is $B$; UNKNOWN is $\{r\}$; WORD is $B^{1..K}$; REL, PROP, CONJ, LAW are $R,P,C,L$. A repetition of a member of CONJ is allowed, since the content is a set, and not a sequence. There are no productions with an empty right-hand side. The graph of unary rules between nonterminals is given by the transitions NP$\to$NAME, WORD$\to$BASE, REL$\to$BASE, REL$\to$UNKNOWN, CONJ$\to$PROP and is acyclic. The service ending ``to'' is a word of the language, and not an index of a ready-made boundary of an internal constituent. All formulations of the long PROP mean the existence of a pair, and not universal quantification.
+
+\subsection{Canonical Form and Uniqueness of the Content}
+\label{app:p01:canonical}
+We prove Theorem~\ref{p01:t11}. The canonical expression of a name is $n_a$. For NP each successive operator adds the prefix ``successors by'' or ``predecessors by'', the lexeme $l_b$, the word ``of'', and the canonical form of the preceding description. For REL a basic lexeme, $l_r$, or the phrase ``path by'' with the lexemes of the word $w$ separated by ``then'' and the ending ``to'' is chosen. PROP uses the complete direct form with canonical NP and REL. CONJ joins the canonical forms of the distinct members by the word ``and'' in a previously fixed linear order on the finite $P$. LAW uses $l_r$, the phrase ``means path by'', and the canonical WORD.
+
+The existence of a tree follows from the corresponding rules by induction on the number of NP operators, the length of WORD, and the number of members of CONJ. No canonical form uses the ambiguous lexeme $n_*$. We establish the uniqueness of the content relative to the expected type of a complete segment.
+
+For NP the first word is either an unambiguous name, at which the expression ends, or one of two distinguishable operators. Then follow ``by'', the unique BASE lexeme, ``of'', and again NP. Induction on the number of operators determines the end of NP and the attribute; a name cannot absorb the subsequent words.
+
+WORD begins with a BASE lexeme. After each ``then'' one more BASE is required; no BASE lexeme equals ``then'' or ``to''. In REL the word is bounded by the ending ``to'', in LAW by the end of the segment. Therefore the attribute of WORD is unambiguous. REL begins with one of the disjoint variants BASE, UNKNOWN, or ``path'', and its kind, length, and attribute are determined uniquely.
+
+The canonical PROP begins with ``some of'', and not with NAME; the short rules are excluded. The first NP has an unambiguous end, after which ``connected by'' and ``connected back by'' are distinguished. The canonical form is direct. REL has an unambiguous end; then follow ``with some of'' and the second NP. The triple is determined uniquely. For short forms with unambiguous names the content is also unambiguous, but for $n_*$ the ambiguity remains.
+
+No PROP rule contains the terminal ``and''. Therefore the cuts of CONJ between PROPs are determined uniquely. All possible binary bracketings form the union of the same one-element sets; by the associativity of union the root attribute is unique. The number of distinct members in each subtree does not exceed $D$, and at least one tree exists. LAW begins with UNKNOWN and the distinguished phrase ``means path by'', after which WORD is unambiguous up to the end of the segment. The truth of a law does not affect its attribute.
+
+Thus the set of contents of the canonical form in the expected type is a singleton. We estimate the length:
+\begin{align*}
+ |\operatorname{verb}_{\rm NP}|&\le1+4J,\\
+ |\operatorname{verb}_{\rm WORD}|&\le 2K-1,\\
+ |\operatorname{verb}_{\rm REL}|&\le2+(2K-1)+1=2K+2,\\
+ |\operatorname{verb}_{\rm PROP}|&\le2+(1+4J)+2+(2K+2)+3+(1+4J)\\
+ & =11+8J+2K,\\
+ |\operatorname{verb}_{\rm CONJ}|&\le D(11+8J+2K)+(D-1),\\
+ |\operatorname{verb}_{\rm LAW}|&\le1+3+(2K-1)=2K+3.
+\end{align*}
+The summands correspond to the numbers of words of fixed phrases, lexemes, and separators. For the chosen $N$ the forms are admissible, which completes the proof.
+
+For $J=K=D=3$ and $B=\{E\}$ the estimate 125 is exact for the complete coverage of the class B2. We choose three distinct propositions with both NPs of depth 3 and a formal relation word of length 3. Such propositions exist: it suffices to distinguish the initial names of the left NPs. By the rules of the grammar any NP of this attribute contains 13 words, and the corresponding REL contains 8. The short forms of PROP are not applicable; the direct long form contains $2+13+2+8+3+13=41$ words, and the inverse form 42. In a CONJ tree with three distinct members at least three PROP leaves and two connectors ``and'' are necessary. Therefore every expression of the given content has at least $3\cdot41+2=125$ words. The canonical form attains this length. A repetition of members does not decrease the necessary number of words.
+
+\subsection{Identification of the Fragment Operator}
+\label{app:p01:t35}
+We prove Theorem~\ref{p01:t35}. Denote by $k=K\mathbf 1$ and $l=L\mathbf 1$ the columns of row sums; by hypothesis $k_s>0$ and $l_s>0$ for all $s$.
+
+\emph{Item~2.} For a distribution $\pi$ the numbers $\pi k$ and $\pi l$ are positive, so the equality $\Phi_K(\pi)=\Phi_L(\pi)$ is equivalent to the equalities
+\[
+ f_t(\pi)=(\pi K)_t\,(\pi l)-(\pi L)_t\,(\pi k)=0,\qquad t\in T .
+\]
+Each $f_t$ is a product of linear forms minus a product of linear forms, that is, a quadratic form on $\mathbb R^S$. Denote by $B_t$ the symmetric bilinear form for which $f_t(x)=B_t(x,x)$. The vectors $\pi_1,\ldots,\pi_n$ form a basis of $\mathbb R^S$: the matrix with rows $\pi_i$ equals $(1-\eta)I+\eta\,\mathbf 1u$, and its eigenvalues $1-\eta$ of multiplicity $n-1$ and $1$ are positive. From $f_t(\pi_i)=0$ and
+\[
+ f_t\Bigl(\frac{\pi_i+\pi_j}{2}\Bigr)=\frac14\bigl(f_t(\pi_i)+f_t(\pi_j)+2B_t(\pi_i,\pi_j)\bigr)=0
+\]
+it follows that $B_t(\pi_i,\pi_j)=0$ for all $i,j$. A bilinear form that is zero on pairs of basis vectors is zero, so $f_t\equiv0$ on $\mathbb R^S$ for each $t$, and $\Phi_K(\pi)=\Phi_L(\pi)$ for all distributions $\pi$.
+
+\emph{Item~1.} If $K=\lambda L$, the equality of the operators is given by item~2 of Proposition~\ref{p01:t31}. If all normalized rows of both kernels equal $r$, then $\pi K=(\pi k)\,r$ and $\pi L=(\pi l)\,r$, and both operators are identically equal to $r$.
+
+Conversely, let $\Phi_K=\Phi_L$ on all distributions. The point distribution $\delta_s$ gives the equality of the normalized rows:
+\[
+ r_s=\frac{K(s,\cdot)}{k_s}=\frac{L(s,\cdot)}{l_s}.
+\]
+Therefore both operators are mixtures of the same rows:
+\[
+ \Phi_K(\pi)=\frac{\sum_s\pi_sk_s\,r_s}{\sum_s\pi_sk_s},\qquad
+ \Phi_L(\pi)=\frac{\sum_s\pi_sl_s\,r_s}{\sum_s\pi_sl_s}.
+\]
+Let $r_s\ne r_{s'}$ and $\pi=(\delta_s+\delta_{s'})/2$. The points of the segment between the distinct points $r_s$ and $r_{s'}$ correspond one-to-one to their barycentric coordinates, so the equality of the mixtures implies
+\[
+ \frac{k_s}{k_s+k_{s'}}=\frac{l_s}{l_s+l_{s'}},\quad\text{that is,}\quad\frac{k_s}{l_s}=\frac{k_{s'}}{l_{s'}} .
+\]
+Consider the graph on $S$ in which the vertices $s$ and $s'$ are adjacent if $r_s\ne r_{s'}$. If not all rows are equal, the classes of equal rows form at least two parts, and the graph is complete multipartite: vertices of different parts are adjacent, and two vertices of one part are adjacent to any vertex of another part. Such a graph is connected, so the ratio $\lambda=k_s/l_s$ is the same for all $s$, and
+\[
+ K=\operatorname{diag}(k)\,R=\lambda\operatorname{diag}(l)\,R=\lambda L,
+\]
+where $R$ is the matrix with rows $r_s$. If, however, all rows are equal, the second alternative of item~1 holds, and the row sums may be arbitrary positive numbers.
+
+\emph{Item~3.} First we compare the answers on the $n$ basis distributions $\pi_i$ of item~2. If at least one answer differs, the operators are not equal. Otherwise we denote the common answers by $r_i$, and the masses of the rows in this basis by
+\[
+ a_i=\pi_i K\mathbf 1,\qquad b_i=\pi_i L\mathbf 1.
+\]
+Both masses are positive. If all $r_i$ coincide with one $r$, then $\pi_iK=a_i r$ and $\pi_i L=b_i r$. Since the $\pi_i$ form a basis, all rows of $K$ and $L$ are proportional to $r$, and both normalized operators are constant.
+
+Otherwise the graph joining the indices with distinct answers $r_i\ne r_j$ is connected by the same argument as in item~1. We choose a spanning tree of this graph. For each of its $n-1$ edges we compare the answers on the distribution $(\pi_i+\pi_j)/2$. The equality of the answers means the equality of the barycentric coordinates with respect to the distinct $r_i,r_j$:
+\[
+ \frac{a_i}{a_i+a_j}=\frac{b_i}{b_i+b_j}.
+\]
+Consequently $a_i/b_i=a_j/b_j$ on each edge of the spanning tree. By connectedness this ratio is constant, that is, $\pi_iK=\lambda\pi_iL$ for all $i$. The basis property gives $K=\lambda L$. In total at most $n+(n-1)=2n-1$ probes were used; for $n=1$ one suffices.
+
+\subsection{Late Contrast}
+\label{app:p01:t42}
+We prove Lemma~\ref{p01:t42}. We construct a pair of random strings $(X,X')$ of length $H$ successively by the steps $j=1,\ldots,H$. As long as the prefixes coincide, $X_{<j}=X'_{<j}=u$, the pair of next symbols $(X_j,X'_j)$ is chosen according to a maximal coupling of the laws $q(\cdot\mid u)$ and $q'(\cdot\mid u)$, that is, according to a joint law with these marginals for which
+\[
+ P\bigl(X_j\ne X'_j\bigm|X_{<j}=X'_{<j}=u\bigr)=D_j(u);
+\]
+such a coupling exists for any two laws on a finite set \cite{p01-lindvall1992}. After the first divergence the strings continue independently, each according to its own one-step laws. At each step $X_j$ is chosen according to the law $q(\cdot\mid X_{<j})$, and $X'_j$ according to the law $q'(\cdot\mid X'_{<j})$, so $X$ has the law $Q$ and $X'$ has the law $Q'$. A coinciding prefix $u$ has positive probability under both laws, since it is a prefix of both the string $X$ and the string $X'$.
+
+For any set of strings $Z$
+\[
+ |Q(Z)-Q'(Z)|=|P(X\in Z)-P(X'\in Z)|\le P(X\ne X'),
+\]
+so $\operatorname{TV}(Q,Q')\le P(X\ne X')$. To estimate the probability of divergence we denote by $E_j$ the event of coincidence of the first $j$ symbols, and by $d_j$ the maximal conditional divergence defined in the lemma. Then
+\[
+ P(E_j)=\mathbb E\bigl[\mathbf 1_{E_{j-1}}\bigl(1-D_j(X_{<j})\bigr)\bigr]
+ \ge (1-d_j)P(E_{j-1}),
+\]
+where the integrand is taken to be zero outside $E_{j-1}$. If there is no common attainable history, then $P(E_{j-1})=0$ and the inequality also holds. Since $P(E_0)=1$, successive application of the estimate gives
+\[
+ P(X\ne X')\le 1-\prod_{j=1}^H(1-d_j).
+\]
+The subsequent inequalities of the lemma follow from $1-\prod_j(1-d_j)\le\sum_j d_j$. If for all $j$ we have $d_j<1-(1-d)^{1/H}$ with $d>0$, then the product is greater than $1-d$, which contradicts $\operatorname{TV}(Q,Q')\ge d$. A nonzero maximum is attained on a common history. The linear estimate follows from Bernoulli's inequality. If the first laws coincide, then $d_1=0$, and $H-1$ essential factors remain in the product.
+
+\subsection{Unique Readability of Postfix Notation}
+\label{app:p01:postfix}
+\begin{lemma}[Unique readability of postfix notation]\label{p01:t52}
+Let each symbol $\sigma$ of a finite alphabet be assigned an arity $\operatorname{ar}(\sigma)\ge0$, and let terms be defined inductively: if $t_1,\ldots,t_m$ are terms and $\operatorname{ar}(\sigma)=m$, then $t_1\cdots t_m\sigma$ is a term. We set
+\[
+ \omega(\sigma)=1-\operatorname{ar}(\sigma),\qquad W(z)=\sum_{i=1}^{\ell}\omega(z_i)
+\]
+for a string $z=z_1\cdots z_\ell$. Then
+\begin{enumerate}
+\item $W(t)=1$ for each term $t$, and $W(z)\ge1$ for each nonempty prefix $z$ of a term;
+\item no term is a proper suffix of another term;
+\item each term is written uniquely in the form $t_1\cdots t_m\sigma$ with terms $t_1,\ldots,t_m$, and therefore has a unique parse tree.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Item~1 is by induction on the construction. For a term $t=t_1\cdots t_m\sigma$ we have $W(t)=m+(1-m)=1$. A nonempty prefix of $t$ either equals $t$ or has the form $t_1\cdots t_{i-1}z'$, where $z'$ is a nonempty prefix of the term $t_i$; its weight equals $(i-1)+W(z')\ge1$ by the induction hypothesis.
+
+Item~2: if $t=zt'$ with a nonempty $z$ and terms $t,t'$, then $W(z)=W(t)-W(t')=0$, whereas $z$ is a nonempty prefix of the term $t$, which contradicts item~1.
+
+Item~3: the last symbol $\sigma$ of a term and the number of arguments $m=\operatorname{ar}(\sigma)$ are determined by the string itself. Let $t_1\cdots t_m=t'_1\cdots t'_m$ for terms $t_i,t'_i$. The terms $t_m$ and $t'_m$ are suffixes of one string, so one of them is a suffix of the other, and by item~2 they are equal. Discarding them and repeating the argument, we obtain $t_i=t'_i$ for all $i$. The uniqueness of the parse tree follows by induction on the length of the term.
+\end{proof}
+The typed terms of the language of the full signature (Subsection~\ref{p01:b07}) are a particular case: the type of each subterm is determined by its last symbol, and the correctness of the types is a property of the unique parse tree. The conditions of item~1 together characterize terms; this is the classical fact about the unique readability of Polish notation \cite{p01-enderton2001}, and here only their necessity is used.
+
+
+\subsection{Narrowing of Variants by Text and by Hierarchy}
+\label{app:p01:ladder}
+We prove Lemma~\ref{p01:ya5}.
+\begin{proof}
+Item~1: for $P(xy)>0$ we have $\Omega_{xy}\subseteq\Omega_x$. If $\mu(E_k=\tau,\Omega_x)=0$, then $\mu(E_k=\tau,\Omega_{xy})=0$; hence the inclusion of the carriers. The formula of conditional refinement is obtained from Theorem~\ref{p01:t39} with the accumulated type $E_k$. For fixed $k$ the inclusion of cylinders gives the narrowing of the carrier under the continuation of the text.
+
+Item~2: by Definition~\ref{p01:ya3} the event $E_{k+1}=(\tau,t)$ is the intersection of the events $E_k=\tau$ and $T_{k+1}=t$. For a positive conditional mass of $E_k=\tau$ the product rule for conditional probabilities on $\Omega_x$ gives the formula of the lemma; for zero mass all refinements have zero mass. Summation over $t$ gives the addition law over embedding (Lemma~\ref{p01:ya4}) in the conditional language.
+
+Item~3: if the unit $E_k=\tau$ is recognized exactly, then $r^k_x(\tau)=1$, and by item~2 each element of $\Pi_{k+1}(x)$ has the form $(\tau,t)$. Each positive refinement has a positive unconditional mass, $m_{k+1}(\tau,t)>0$, so the number of such refinements is not greater than $K_k(\tau)$. These conclusions do not require monotonicity of the number of types of different levels.
+\end{proof}

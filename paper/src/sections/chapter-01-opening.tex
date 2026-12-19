@@ -1,0 +1,28 @@
+To investigate the internal organization of a transformer, we must first
+learn to describe mathematically the computations that take place in it.
+Such a description should be general enough to cover the various
+architectural realizations of transformers, and at the same time detailed
+enough to allow us to study the operation of individual computational
+mechanisms and their interaction.
+
+Suppose that we have stopped a transformer in the middle of a computation.
+What must be stored in order to resume the computation later
+from the same place? The answer to this seemingly simple question leads
+us to the notion of the complete state of the evaluator.
+
+The symmetries of the computational mechanisms of a transformer admit
+transformations of intermediate representations that preserve the result
+of the computation. We study these symmetries and the conditions for their compatibility.
+The results obtained will serve as the basis for the study of the invariant
+structure of the internal representations of a transformer in the third chapter.
+
+Finally, we can modify one of the intermediate results
+and trace how this modification affects the further course
+of the computation. In this way we obtain the possibility of studying
+the actual role of individual internal representations in the operation of
+a transformer.
+
+In this chapter we construct a mathematical model of a transformer
+and develop the tools necessary for such a study.
+In the next chapter we turn to the mathematical description of the very
+subject of its training~--- language.

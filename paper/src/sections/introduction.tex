@@ -1,0 +1,189 @@
+\section*{Introduction}
+
+Trained on texts, a transformer acquires information about the external world in the
+form that language gives it. It is natural to suppose that the semantic structure
+of the language itself is also reflected in the internal organization of the model. In what
+does this similarity consist, and how can it be detected?
+
+The proof of a theorem may occupy several pages. To use
+it in another proof, a single reference is sometimes enough. What was
+the outcome of a long argument now serves as a premise of a new one.
+
+Suppose that a transformer continues such a text. Will it use
+the result already obtained, or will it derive it anew from the initial data?
+In both cases the continuation may turn out to be the same. Even if we
+know all the weights of the network and every intermediate result is available, it remains
+to determine where and in what form the content of the premise is represented and how it
+participates in the derivation.
+
+In experiments with a BERT-based model, it has already been possible to trace how the network
+performs individual steps of logical inference~\cite{c5-geiger}. In a large
+language model, a two-step inference has also been traced. In answering the question about the capital of the
+state in which Dallas is located, the model first forms an internal
+representation of the intermediate conclusion ``Texas'' and then uses it as a
+premise of the second step. If this representation is replaced by the representation of
+California, the model names Sacramento~\cite{pci-lindsey2025biology}.
+We are also interested in how this ability itself arises. Under what conditions does a transformer,
+trained to predict the next token, acquire operations on meanings?
+
+In Ulf Grenander's theory of patterns, a complex configuration may itself
+become an element of a construction of higher order~\cite[Sec.~7.3]{grenander2007}.
+Relying on this principle, we describe the hierarchy of semantic patterns of a language.
+
+One and the same statement can be formulated in different ways. We judge the equivalence
+of two formulations by whether one can be replaced by the other in subsequent
+arguments. The notion of a \emph{semantic unit} is based on this idea of
+interchangeability. Two contents of the same type represent one
+semantic unit if, in each of the contexts considered, replacing
+one by the other preserves both the admissibility of the operation and its result.
+
+The converse situation is also possible. One and the same phrase admits different
+interpretations. How we understand it also determines how we read
+the next phrase. It also happens that only by the end of a story does the
+meaning of its first lines become clear.
+Therefore it is important for us to know which interpretations of individual fragments are compatible
+with one another and how their probabilities change as the text unfolds.
+To describe these dependencies, we consider ensembles of interrelated
+semantic patterns and construct an algebra of operations on them.
+
+The first of the two homomorphisms that we study in this work
+maps linguistic expressions to semantic units. Each admissible
+parse of an expression corresponds to a semantic unit, and a rule for constructing
+an expression from parts corresponds to an operation on their meanings. The result of this operation
+is the meaning of the whole. This is what the preservation of composition consists in.
+
+The algebra of semantic units and its operations are given by the structure of the language.
+The map itself is carried out by the transformer: while processing a text, it
+forms semantic units and reuses them in subsequent operations. How, then,
+are the relations between meanings reproduced inside a transformer?
+
+The architecture determines the range of computations available to a transformer. In the course of
+training, the network adapts to the regularities of the language. Under the influence of
+prediction errors its weights change, and with them the ways of processing
+text. We call such a restructuring of the internal mechanisms of a transformer
+\emph{accommodation}.
+The term is borrowed from Jean Piaget, who used it to denote the change of
+established schemes of action under the influence of experience~\cite[pp.~6--7]{ltint-piaget1952}.
+
+Why is it advantageous for the network, in the course of this restructuring, to use what it has
+already learned? One and the same semantic relation enters into the composition of many
+more complex patterns. Suppose the network can already recognize it.
+To learn to use the ready result in a new context, it
+may require a smaller change of weights than if it were learning
+the entire computation anew. And by improving a general method of recognition,
+the network can improve the prediction
+in many contexts at once. We show how prediction errors in different
+contexts jointly affect the same weights and under what conditions
+training gives an advantage to the more economical way of computing.
+
+To establish by what means the network performs semantic operations,
+we needed to develop a mathematical theory of the causal transformer.
+Several parts of the network may take part in a single operation at once. The same
+parts in a different combination may perform an entirely different function. By tracing
+how they interact, where they obtain their data, and where they pass the result,
+we single out \emph{functional ensembles} and describe the algebra of their
+joint actions.
+
+The intermediate states of the network may differ substantially even
+for equivalent formulations of one and the same theorem. We establish
+under what conditions a \emph{semantic invariant} can be singled out in these states,
+a quantity whose value is preserved under all equivalent
+formulations and changes together with the meaning of the statement.
+
+A functional ensemble can serve as the physical carrier of this value.
+When the formulation changes, all the signals it transmits may change,
+while the relation among them, from which the meaning
+of the theorem is recovered, remains the same.
+
+To establish whether the network uses this value in subsequent derivation,
+we apply the substitution method. The representation of the premise
+formed in the network is replaced by the representation of another admissible premise, keeping
+all the data independent of it. The conclusion obtained by the network is compared
+with the one that the same rule of inference gives under such a replacement.
+In this work, consistent substitutions are specified as mathematical
+tests. The study is theoretical and does not include an empirical
+verification on a specific trained model.
+
+The second homomorphism relates the semantic units to the internal
+invariants of the transformer. Here the preservation of composition means that
+the network, performing an operation on the internal representations of the parts, obtains
+the representation of the whole. It can use this result at the
+next step.
+
+How accurately does the network preserve composition? Let us compare two results.
+In one case, we determine the meaning of the whole by the rules of the language and find
+its representation in the network. In the other, we take the internal representations of
+the parts and trace what result the network itself obtains by performing
+the corresponding operation on them.
+
+After a finite number of training steps, these two results may
+differ. The size of the discrepancy between them shows with what
+accuracy the network reproduces the semantic operation. In this sense we
+speak of an \emph{approximate homomorphism}. If the network has mastered only
+part of the semantic relations, then the correspondence itself remains partial.
+
+What happens to this discrepancy in the course of training? We prove
+that, under the conditions formulated in this work, it tends to zero
+for each of the operations considered. One of the essential conditions
+is that the reuse of results already obtained
+retains a cost advantage in the course of gradient training.
+This advantage may decrease, but its sum over the training steps must
+be infinite.
+
+In the limit, the semantic relations themselves must also be preserved.
+The network must distinguish meanings, take into account which combinations of them are admissible,
+and preserve the semantic roles shared by different operations. If, by the meaning
+of the subsequent argument, the result of the preceding step is required, the network
+must actually use it. A correspondence
+in which composition is preserved exactly in the limit we call an
+\emph{asymptotic homomorphism}.
+
+Let us return to our example. While the transformer is learning, the meaning of the proven
+theorem and the rules for its application remain the same. Both the internal representation of the theorem
+and the ways of using it may change. The relation
+that we see in the text can be traced in the computation itself.
+Just as a proven statement becomes a premise of a new argument,
+so its internal representation becomes an argument of the next
+operation.
+
+Thus we return to the notion of accommodation borrowed from Piaget.
+As the transformer masters the language, under the influence of training
+the very mechanisms by which it recognizes
+and combines meanings are restructured. It is in the course of this restructuring that the
+asymptotic homomorphism between the semantic structures of the language
+and the internal invariants of the transformer is formed. Therefore we call it an
+\emph{accommodative homomorphism}.
+
+\paragraph*{Structure of the paper.}
+In Chapter~\ref{ltint:p00:section} we describe the computational mechanisms
+of the causal transformer and their symmetries, and in Chapter~\ref{sec:p01}~--- the hierarchy
+of linguistic patterns and operations on semantic units. We then determine which
+properties of intermediate representations are preserved under admissible
+transformations (Chapter~\ref{p03a:chapter}) and which of these properties are available
+to subsequent operations of the network (Chapter~\ref{p03b:chapter}).
+
+In Chapter~\ref{c4:chapter} we investigate what can be learned about the internal
+computations of the transformer from the results of its training. In
+Chapter~\ref{c5:chapter} we trace how the representation of
+a semantic unit is formed in the network and under what conditions it is more economical to reuse it
+than to compute the same value anew.
+
+In Chapter~\ref{sec:ltint-semantic-invariants} we single out the invariants
+that satisfy the requirements on the representation and transmission of meaning. In
+Chapter~\ref{sec:ltint-homomorphism} we prove the main theorem on the
+accommodative homomorphism. The links between the chapters are shown in
+Fig.~\ref{fig:map}.
+
+In the conclusion we discuss how the study of internal invariants may help
+to understand the organization of knowledge in neural models. Detailed proofs
+are placed in the appendices.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig-01-map.pdf}
+\caption{Structure of the paper. The number in a circle is the chapter number;
+arrows show which chapters each chapter builds on. Red labels name
+the criterion by which invariants are classified in Chapters~3, 4 and~7 and the
+chain of maps established in Chapter~8.}
+\label{fig:map}
+\end{figure}

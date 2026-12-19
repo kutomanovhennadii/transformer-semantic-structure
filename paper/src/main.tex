@@ -1,0 +1,113 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[numbers]{natbib}
+\input{preamble.tex}
+\input{sections/front-matter.tex}
+\hypersetup{pdftitle={How Transformers Learn the Semantic Structure of Language: Compositionality and Invariants of Internal Representations},pdfauthor={Hennadii Kutomanov}}
+\counterwithout{theorem}{section}
+\setcounter{secnumdepth}{4}
+\setcounter{tocdepth}{1}
+\hypersetup{bookmarksdepth=2}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{capt-of}
+\renewenvironment{abstract}
+  {\footnotesize\begin{center}\bfseries\abstractname\end{center}\quotation}
+  {\endquotation}
+\theoremstyle{plain}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\emergencystretch=1em
+\begin{document}
+\NewCommandCopy{\LTIntCite}{\cite}
+\ExplSyntaxOn
+\clist_new:N \l_ltint_keys_clist
+\cs_new_protected:Npn \ltint_cite:nn #1#2
+  { \IfNoValueTF{#2}{\LTIntCite{#1}}{\LTIntCite[#2]{#1}} }
+\RenewDocumentCommand{\cite}{o m}
+  {
+    \group_begin:
+    \clist_clear:N \l_ltint_keys_clist
+    \clist_map_inline:nn {#2}
+      {
+        \str_case:nnF {##1}
+          {
+            {p03-geiger2023}  {\clist_put_right:Nn \l_ltint_keys_clist {p03b-geiger2025}}
+            {p03-rosario2026} {\clist_put_right:Nn \l_ltint_keys_clist {p03b-freytes2026v4}}
+            {p01-cover2006}   {\clist_put_right:Nn \l_ltint_keys_clist {p00-cover2006elements}}
+            {c5-kadu}         {\clist_put_right:Nn \l_ltint_keys_clist {p03b-kadu2026}}
+          }
+          {\clist_put_right:Nn \l_ltint_keys_clist {##1}}
+      }
+    \exp_args:NV \ltint_cite:nn \l_ltint_keys_clist {#1}
+    \group_end:
+  }
+\ExplSyntaxOff
+\LTIntPrintTitle
+\phantomsection
+\addcontentsline{toc}{section}{\abstractname}
+\input{sections/abstract.tex}
+\LTIntPrintKeywords
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{Abbreviations}
+\input{sections/abbreviations.tex}
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{Introduction}
+\input{sections/introduction.tex}
+
+\clearpage
+\begingroup
+\pdfbookmark[1]{\contentsname}{ltint.contents}
+\small
+\tableofcontents
+\endgroup
+\clearpage
+
+\phantomsection
+\addcontentsline{toc}{section}{Main results}
+\input{sections/main-results.tex}
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{Theoretical background and prior work}
+\input{sections/background.tex}
+
+\input{sections/chapter-01-abstract-transformer.tex}
+\input{sections/chapter-02-patterns.tex}
+\input{sections/chapter-03-invariants.tex}
+\newcommand{\LTIntSuffixFile}{sections/chapter-04-operational-continued.tex}
+\input{sections/chapter-04-operational.tex}
+\input{sections/chapter-05-trained.tex}
+\input{sections/chapter-06-formation.tex}
+\input{sections/chapter-07-semantic-invariants.tex}
+\input{sections/chapter-08-homomorphism.tex}
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{Conclusion}
+\input{sections/conclusion.tex}
+
+\phantomsection
+\addcontentsline{toc}{section}{Acknowledgments}
+\input{sections/acknowledgments.tex}
+\input{sections/declarations.tex}
+\clearpage
+\appendix
+\input{appendices/appendix-01-abstract-transformer-proofs.tex}
+\input{appendices/appendix-02-patterns-proofs.tex}
+\input{appendices/appendix-03-invariants-proofs.tex}
+\input{appendices/appendix-04-operational-proofs.tex}
+\input{appendices/appendix-05-trained-proofs.tex}
+\input{appendices/appendix-06-formation-proofs.tex}
+\input{appendices/appendix-07-semantic-invariants-proofs.tex}
+\input{appendices/appendix-08-homomorphism-proofs.tex}
+\bibliographystyle{unsrtnat}
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{\refname}
+\begingroup
+\raggedright
+\bibliography{references}
+\endgroup
+\end{document}

@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "How Transformers Learn the Semantic Structure of Language: Compositionality and Invariants of Internal Representations"
+type: software
+authors:
+  - given-names: Hennadii
+    family-names: Kutomanov
+    affiliation: "Independent researcher"
+version: 1.0.0
+date-released: "2026-12-19"
+license: MIT
+repository-code: "https://github.com/kutomanovhennadii/transformer-semantic-structure"
+preferred-citation:
+  type: article
+  title: "How Transformers Learn the Semantic Structure of Language: Compositionality and Invariants of Internal Representations"
+  authors:
+    - given-names: Hennadii
+      family-names: Kutomanov
+      affiliation: "Independent researcher"
+  journal: "arXiv preprint (identifier to be added)"
+  year: 2026

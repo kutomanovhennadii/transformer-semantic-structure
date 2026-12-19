@@ -1,0 +1,171 @@
+\subsection{Training and the trained transformer}
+\label{p04:training}
+
+Causality and prefix consistency are given by Definition~\ref{ltint:p00:causality}; the output interface and the finite generation law by Definition~\ref{ltint:p00:f13} and Theorem~\ref{ltint:p00:f14}. On this basis we fix the expected risk, without assuming trainedness.
+
+In the preceding sections the structure of the language and the actual computational operations of the causal transformer were specified. Here we define the risk of predicting the next symbol in the given language, the training procedure, and the state of the trained transformer. The probability of a prefix determines the weight of the corresponding summand of the risk.
+
+We fix a finite language (Definitions~\ref{p01:d17}--\ref{p01:d18}) with alphabet $\Sigma$, the symbol $\mathrm{EOS}$, and maximal length $N$, one finite causal profile, and an open domain of independent parameters $\Theta\subseteq\mathbb R^P$. Denote by $\Xi$ the set of prefixes of positive language mass without $\mathrm{EOS}$, including the empty one. For each unfinished prefix $x$ of length less than $N$ the actual prediction $q_\theta(x)$ is a positive distribution on $\Sigma$, continuously differentiable in $\theta$. Causality and consistency over lengths mean that the prediction after $x$ does not depend on the unknown future.
+
+\begin{definition}[Expected risk and excess risk]\label{p04:o1}
+For a natural text $y=y_1\ldots y_n$ we define
+\begin{align*}
+ \ell(\theta;y)&=\sum_{t=1}^{n}-\ln q_\theta(y_1\ldots y_{t-1})(y_t),\\
+ R(\theta)&=\sum_y P(y)\ell(\theta;y),\\
+ p_x(a)&=\frac{P(xa)}{P(x)},\\
+ R_B&=\sum_{x\in\Xi}P(x)H(p_x),\\
+ \Delta_{\mathrm{lang}}(\theta)&=R(\theta)-R_B,\\
+ \Delta_x(\theta)&=\sum_{\substack{x'\in\Xi\\x\preceq x'}}
+ P(x')\operatorname{KL}(p_{x'}\Vert q_\theta(x')).
+\end{align*}
+Here
+\begin{itemize}
+\item $\ell$ --- the total logarithmic loss on the text;
+\item $R$ --- the expected risk per text;
+\item $p_x$ --- the law of the language for the next symbol after $x$;
+\item $H$ --- the entropy, and $R_B$ --- the Bayes lower bound of the risk;
+\item $\Delta_{\mathrm{lang}}$ --- the excess over the Bayes risk (excess risk) with respect to the law of the language;
+\item $\Delta_x$ --- the excess risk over the prefix $x$, taking into account all its continuations.
+\end{itemize}
+\end{definition}
+The logarithmic loss function, the entropy, and the relative entropy are related by a standard identity \cite[Example~3]{ltint-training-gneiting2007}.
+
+\begin{lemma}[Decomposition of the risk over prefixes]\label{p04:risk-prefix}
+For each configuration $\theta\in\Theta$
+\begin{align*}
+ R(\theta)&=\sum_{x\in\Xi}P(x)\sum_{a\in\Sigma}
+ p_x(a)(-\ln q_\theta(x)(a)),\\
+ \Delta_{\mathrm{lang}}(\theta)&=\sum_{x\in\Xi}P(x)
+ \operatorname{KL}(p_x\Vert q_\theta(x)),\\
+ \sum_{x\in\Xi}P(x)&=\mathbb E_P|y|.
+\end{align*}
+\end{lemma}
+\begin{proof}
+Upon regrouping the sum over texts and positions, the coefficient of the loss on the pair $(x,a)$ equals $P(xa)$. By Lemma~\ref{p01:ya2} we obtain the first equality, and by the identity between cross-entropy, entropy, and KL the second. Each text of length $n$ contains exactly $n$ prefixes preceding the predictions, including the prefix before $\mathrm{EOS}$; summing their masses gives the third equality.
+\end{proof}
+The weights $P(x)$ do not form a normalized distribution over all prefixes. For the risk per symbol both quantities $R$ and $\Delta_{\mathrm{lang}}$ are divided by $\mathbb E_P|y|$. The lower bound $R_B$ need not be attainable by the given profile. The risk on the natural language differs from the normalized diagnostic risks in the coverage measure.
+
+\begin{definition}[Training]\label{p04:o2}
+In the mathematical model under consideration, \emph{training} means full gradient descent on the expected risk:
+\[
+ \theta_{t+1}=\theta_t-\eta\nabla R(\theta_t),\qquad \eta>0.
+\]
+The iterates remain in the admissible domain $\Theta$.
+\end{definition}
+
+\begin{lemma}[Gradient as a sum over repetitions]\label{p04:o3}
+For each configuration $\theta\in\Theta$
+\begin{align*}
+ \nabla R(\theta)&=\sum_y P(y)\nabla_\theta\ell(\theta;y)\\
+ &=\sum_{x\in\Xi}P(x)\sum_{a\in\Sigma}p_x(a)
+ \nabla_\theta[-\ln q_\theta(x)(a)].
+\end{align*}
+For a corpus of $M$ independent texts with distribution $P$ the gradient averaged over texts, at a fixed $\theta$, has expectation $\nabla R(\theta)$; the prefix $x$ occurs on average $MP(x)$ times.
+\end{lemma}
+\begin{proof}
+We differentiate the finite sum in the definition of the risk and in Lemma~\ref{p04:risk-prefix}. For the corpus we apply the linearity of expectation and Definition~\ref{p01:ya1}.
+\end{proof}
+Each repetition of a prefix contributes a summand of the training signal. Unbiasedness here refers to a fixed parameter, and not to a parameter that already depends on the given corpus.
+
+\begin{lemma}[Decrease of the risk under gradient descent]\label{p04:o4}
+Let $\nabla R$ be Lipschitz with constant $\Lambda>0$ on a convex set containing the segments of the steps, and let the step be constant with $0<\eta\le1/\Lambda$. Then
+\[
+ R(\theta_{t+1})\le R(\theta_t)-\frac{\eta}{2}
+ \|\nabla R(\theta_t)\|^2.
+\]
+Moreover,
+\[
+ \sum_{t\ge0}\|\nabla R(\theta_t)\|^2
+ \le\frac{2(R(\theta_0)-R_B)}{\eta}.
+\]
+The gradient tends to zero, and every limit point inside $\Theta$ is stationary.
+\end{lemma}
+\begin{proof}
+The standard descent lemma \cite[Sec.~2, Eq.~(4)]{ltint-training-karimi2016} gives, for $g=\nabla R(\theta)$,
+\[
+ R(\theta-\eta g)\le R(\theta)-\eta\|g\|^2+
+ \frac{\Lambda\eta^2}{2}\|g\|^2.
+\]
+Substituting the constraint on the step, we obtain the first inequality. Summation and $R\ge R_B$ give the second. From the convergence of the series it follows that its nonnegative summands tend to zero; the continuity of the gradient gives the stationarity of the limit point.
+\end{proof}
+The existence of a limit, the local minimality of a limit point, and the monotonicity of each separate error do not follow from this lemma. The Polyak--\L{}ojasiewicz condition is not required for the stated estimate.
+
+\begin{definition}[Trained transformer]\label{p04:o5}
+A \emph{trained transformer} is a configuration $\theta_*$ of a fixed profile on the given language at which gradient descent has stopped (including in the limit) and which is a local minimum of the expected risk:
+\[
+ R(\theta)\ge R(\theta_*)\qquad
+ \text{in some neighborhood of $\theta_*$ in $\Theta$.}
+\]
+\end{definition}
+Since $\Theta$ is open, $\nabla R(\theta_*)=0$. Local minimality is part of the definition; the stopping of the descent by itself does not prove it. Small error and global optimality are not assumed. Results on the avoidance of strict saddle points under additional conditions \cite{ltint-training-lee2016} and on local minima and plateaus of multilayer perceptrons \cite{ltint-training-fukumizu2000} do not imply universal convergence of an arbitrary transformer to a minimum. A perfectly trained transformer under a resource deficit will be considered separately.
+
+\subsection{Recognition of the hierarchy of nested semantic patterns}
+\label{p04:ladder}
+We now compare the natural law of the language and the distribution of the trainable model. The general hierarchy of semantic units and its interpretation are given in Subsection~\ref{p01:ladder} independently of the parameters of the model.
+
+\begin{definition}[Model distribution and its variants]\label{p04:o6}
+For $x\in\Xi$ we consider a finite autoregressive process that stops at the first $\mathrm{EOS}$ or upon reaching the total length $N$. The model distribution on complete continuations equals
+\[
+ Q_\theta^x(w)=\prod_{t=1}^{|w|}
+ q_\theta(xw_1\ldots w_{t-1})(w_t).
+\]
+The variants of the model at level $k$ are determined by the same interpretation kernel as the variants of the language (Definition~\ref{p01:ladder-interpretation}):
+\[
+ r_x^{\theta,k}(\tau)=\sum_w Q_\theta^x(w)
+ \kappa_k(\tau\mid xw).
+\]
+\end{definition}
+The product of conditional probabilities corresponds to the usual autoregressive law \cite[Definition~2.1]{ltint-training-du2023}. For a finite horizon, a string of length $N$ without $\mathrm{EOS}$ is a separate terminal outcome outside the support of the language; the last prediction is not replaced by a forced $\mathrm{EOS}$ and is not renormalized.
+
+\begin{lemma}[Refinement of the model distribution]\label{p04:o6-refine}
+The model distribution $Q_\theta^x$ is normalized. For an unfinished string $xa$ of positive language mass
+\[
+ Q_\theta^{xa}(w)=\frac{Q_\theta^x(aw)}{Q_\theta^x(a)},
+\]
+where the denominator is the mass of the cylinder. The variants of the model are refined upon continuation of the text by the rule of conditional restriction with normalization, and are consistent with respect to truncation of the hierarchy, including $\bot$. At each level
+\[
+ q_\theta(x)(a)=\sum_\tau r_x^{\theta,k}(\tau)
+ \rho_x^{\theta,k}(a\mid\tau),
+\]
+where $\rho$ is the conditional distribution of the next symbol in the joint law of generation and interpretation; summands of zero mass are omitted.
+\end{lemma}
+\begin{proof}
+The mass of each unfinished node equals the sum of the masses of its children; the terminal leaves of the finite tree exhaust the probability. The refinement formula follows from the product of conditional probabilities and the consistency over lengths, as in Proposition~\ref{p01:t28}. For the joint law of generation and interpretation we apply Lemmas~\ref{p01:ya5} and~\ref{p01:ya6}; the consistency of the kernel with truncation is given in Definition~\ref{p01:ladder-interpretation}.
+\end{proof}
+The interpretation of the variants of the model here does not postulate an internal reader.
+
+\begin{theorem}[Recognition hierarchy]\label{p04:ladder-L}
+For any admissible configuration $\theta$, in particular for the trained transformer $\theta_*$, and any $x\in\Xi$ the following equality and estimates hold:
+\begin{align}
+ \operatorname{KL}(P_x\Vert Q_\theta^x)&=\frac{\Delta_x(\theta)}{P(x)},\label{p04:ladder-kl}\\
+ \operatorname{TV}(P_x,Q_\theta^x)&\le
+ \sqrt{\frac{\Delta_x(\theta)}{2P(x)}},\label{p04:ladder-tv}\\
+ \operatorname{TV}(r_x^{\theta,k},r_x^k)&\le
+ \sqrt{\frac{\Delta_x(\theta)}{2P(x)}}\quad\text{for each $k$}.\label{p04:ladder-sem}
+\end{align}
+Here $P_x$ is the natural distribution of the complete continuation, extended by zero masses on unnatural terminal strings, and $\operatorname{TV}(p,q)=\tfrac12\sum|p-q|$.
+
+If $r_x^k(\tau)\ge1-\varepsilon$, then
+\[
+ r_x^{\theta,k}(\tau)\ge1-\varepsilon-
+ \sqrt{\frac{\Delta_x(\theta)}{2P(x)}}.
+\]
+If at least at one level $k$ the distance $\operatorname{TV}(r_x^{\theta,k},r_x^k)$ is not less than $\tau_0$, then
+\[
+ \Delta_x(\theta)\ge 2P(x)\tau_0^2.
+\]
+On a chain of prefixes $x_1\preceq\ldots\preceq x_L$ corresponding to the completion of nested occurrences and belonging to $\Xi$,
+\[
+ P(x_1)\ge\cdots\ge P(x_L),\qquad
+ \Delta_{x_1}(\theta)\ge\cdots\ge\Delta_{x_L}(\theta).
+\]
+At each prefix the stated estimates hold; the variants of the model are refined by Lemma~\ref{p04:o6-refine}. Several nested occurrences may end at one prefix.
+\end{theorem}
+The proof is given in Appendix~\ref{app:p04:ladder-L}. It uses the chain rule for relative entropy \cite[Sec.~2.4, Eq.~(4)]{ltint-training-hutter2003}, Pinsker's inequality \cite{ltint-training-fedotov2003,ltint-training-garling2007}, and the contraction of the total variation by a common stochastic kernel. No novelty is claimed for these general information-theoretic results.
+
+The upper bound in~\eqref{p04:ladder-tv} and~\eqref{p04:ladder-sem}
+is less than one exactly when $\Delta_x(\theta)<2P(x)$.
+For a rare prefix even a small contribution to the total risk may turn out
+to be too large for these estimates to give a meaningful bound.
+For a given divergence of the probabilistic variants the lower bound
+on the contribution to the risk grows in proportion to the probability of the prefix. For a small excess risk on the whole tree of continuations the model distribution closely reproduces the probabilistic recognition of all declared levels. The ratio $\Delta_x/P(x)$ need not decrease as the text continues; a small error in a single position and the very fact of a local minimum do not guarantee a small excess risk over a prefix. In the next chapter this result is connected with the direction of the training signal and the reuse of formed semantic units.

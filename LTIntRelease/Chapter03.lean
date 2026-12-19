@@ -1,0 +1,21 @@
+/- Invariants and the geometry of representations. See the README for exact paper-number references. -/
+import LTIntRelease.Chapter03.Core.Attention
+import LTIntRelease.Chapter03.Core.Geometry
+import LTIntRelease.Chapter03.Core.Interface
+import LTIntRelease.Chapter04.Core.CausalCoefficientCompletion
+import LTIntRelease.Chapter04.Core.Core
+import LTIntRelease.Chapter04.Core.Flag
+import LTIntRelease.Chapter04.Core.FlagCompletion
+import LTIntRelease.Chapter04.Core.FunctionalCompletion
+import LTIntRelease.Chapter04.Core.JointExtension
+import LTIntRelease.Chapter04.Core.MarkedFlagCompletion
+import LTIntRelease.Chapter04.Core.Operator
+import LTIntRelease.Chapter04.Core.RegularityCompletion
+import LTIntRelease.Chapter04.Core.RelativeCompletion
+import LTIntRelease.Chapter04.Core.Saturation
+import LTIntRelease.Chapter04.Core.Supplement
+import LTIntRelease.Chapter04.Core.Velocity
+import LTIntRelease.Chapter04.Core.Witness
+import LTIntRelease.Chapter04.Revised.Contrast
+import LTIntRelease.Chapter04.Revised.Shear
+import LTIntRelease.Chapter04.Revised.Stabilizer

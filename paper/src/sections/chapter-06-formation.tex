@@ -1,0 +1,2205 @@
+\section[Formation and Reuse of Semantic Units]{Formation and Reuse\\of Semantic Units}
+\label{c5:chapter}
+
+\input{sections/chapter-06-opening.tex}
+
+\subsection{From Text Continuation to the State of the Prefix}
+\label{c5:signal}
+
+In the theorem on the hierarchy of recognition
+\ifcsname r@p04:ladder-L\endcsname
+(\ref{p04:ladder-L})%
+\else
+of Chapter~\ref{c4:chapter}%
+\fi
+\ the closeness of continuation laws makes it possible to compare
+the probabilities of upper units. Here we are interested in how errors at different
+levels are transmitted to one and the same lower computation.
+
+\begin{definition}[Risk and the final state]\label{c5:s4-1-2}
+We fix a finite causally ordered graph of a causal transformer
+of profile $\Pi$, its masks, connections and the length limit. The independent parameters
+$\theta$ range over an open set $\Theta\subset\mathbb R^P$.
+Denote by $\Xi$ the set of unfinished prefixes of positive mass,
+including the empty prefix. Only prefixes shorter than the length limit belong to $\Xi$. The prediction is made before the next symbol appears.
+For each $\xi\in\Xi$ we put
+\begin{align*}
+ q_\theta(\xi)&=\operatorname{Out}_\theta(h_\theta(\xi)),\\
+ \ell_\xi(q)&=-\sum_{v\in\Sigma}p_\xi(v)\ln q(v),\\
+ R(\theta)&=\sum_{\xi\in\Xi}P(\xi)\ell_\xi(q_\theta(\xi)),\\
+ R_\Pi^*&=\inf_{\theta\in\Theta} R(\theta).
+\end{align*}
+Here
+\begin{itemize}
+\item $\Sigma$ --- the alphabet with an end-of-text marker,
+\item $P(\xi)$ --- the mass of texts with prefix $\xi$,
+\item $p_\xi$ --- the conditional law of the next symbol in the language,
+\item $h_\theta(\xi)\in\mathbb R^d$ --- the \emph{final state}
+at the last position, sufficient for the current prediction,
+\item $\operatorname{Out}_\theta$ --- a continuously differentiable
+readout with positive probabilities.
+\end{itemize}
+\end{definition}
+
+The risk is written per text. Indeed, when the terms of the logarithmic loss
+are grouped by prefixes, the coefficient of $-\ln q_\theta(\xi)(v)$
+equals $P(\xi v)=P(\xi)p_\xi(v)$. Therefore $\sum_\xi P(\xi)$ equals the expected
+length of a text. The end marker is counted if it is generated before stopping.
+After the length limit is reached there is no further prediction.
+We do not assume that the infimum is attained.
+
+For the computation of the derivative it is essential to include in the state all paths
+along which information can reach the continuation.
+
+Completeness of the boundary is given by Definition~\ref{ltint:p00:f01}, and its derivative with respect to the preceding states and the independent parameters is computed by Theorem~\ref{ltint:p00:f08}. Next, the weights of the natural continuations and the semantic grouping of the training signal are taken into account.
+
+\begin{definition}[Sensitivity of the complete boundary]\label{c5:s4-3-4}
+Let $\zeta$ be a complete computational boundary. Its table contains
+all live arguments of the subsequent operations, including the arguments of bypass
+connections. Given consistency of the computations across lengths, we can write
+\[
+ h_\theta(\xi)=
+ \Phi_{\zeta,\xi}\big((y_\zeta(\xi';\theta))_{\xi'\preceq\xi}\big).
+\]
+Here $y_\zeta(\xi';\theta)\in\mathbb R^{d_\zeta}$ --- the state at the position
+of the prefix $\xi'$, the relation $\xi'\preceq\xi$ means inclusion as a
+prefix, and $\Phi_{\zeta,\xi}$ --- the actual continuation of the computation.
+For fixed parameters of the continuation and the readout we replace the table of
+states by an independent variable $y$. We denote the resulting risk by $R_\zeta(y;\theta)$.
+At points of differentiability we put
+\begin{align*}
+ \delta_\zeta(\xi';\theta)
+ &=\left.\nabla_{y(\xi')}R_\zeta(y;\theta)\right|_{y=y_\zeta(\cdot;\theta)},\\
+ g(\xi;\theta)
+ &=P(\xi)\left.\nabla_h\ell_\xi(\operatorname{Out}_\theta(h))
+                 \right|_{h=h_\theta(\xi)}.
+\end{align*}
+The first vector is called the \emph{risk sensitivity}, the second ---
+the \emph{excess-risk vector of the prefix}. A prefix exhibits excess risk if
+$g(\xi;\theta)\ne0$. The predictive class of the language exhibits excess risk if it
+has such a manifestation.
+\end{definition}
+
+The equality $g=0$ means that there is no first-order improvement under
+a change of the final state. It is compatible with a positive prediction
+error if the readout is not sensitive to the corresponding difference.
+
+\begin{lemma}[Summation over continuations]\label{c5:propagation}
+Let each $\Phi_{\zeta,\xi}$ be continuously differentiable with respect to the table
+in a neighborhood of the point under consideration. Then
+\begin{equation}\label{c5:chain}
+ \delta_\zeta(\xi';\theta)=
+ \sum_{\xi\succeq\xi'}
+ \big(D_{y(\xi')}\Phi_{\zeta,\xi}\big)^\top g(\xi;\theta).
+\end{equation}
+\end{lemma}
+\begin{proof}
+By the chain rule, each term of the risk gives
+the product of the adjoint derivative of the continuation and the derivative of the loss.
+By causality, $y(\xi')$ enters only the terms with $\xi\succeq\xi'$.
+\end{proof}
+
+In~\eqref{c5:chain} the ordinary backpropagation of error is at work
+\cite[pp.~533--534]{c5-rumelhart}. The terms with $\xi\succ\xi'$ carry
+the errors of later positions to the early state. For transformers
+with shared weights, such off-diagonal terms of the gradient are considered
+in~\cite[Sect.~3.2]{c5-wu-precaching}. A decomposition of the gradient into a direct,
+a precached and a shared part is given
+in~\cite[Proposition~3.1]{c5-rofin}. To see the origin of the summed
+vectors, we decompose them by the manifestations of a pattern in the language.
+
+\begin{lemma}[Contribution of repetitions]\label{c5:t-4-6}
+Let $\Omega_\xi$ be the set of realizations of the language passing through the prefix
+$\xi$, let $\mu_\Omega$ be their original masses, and let $v(\omega,\xi)$ be the next
+symbol in the realization $\omega$. The derivatives below are taken at $h=h_\theta(\xi)$.
+Then
+\[
+ g(\xi;\theta)=
+ \sum_{\omega\in\Omega_\xi}\mu_\Omega(\omega)
+ \nabla_h\big[-\ln\operatorname{Out}_\theta(h)(v(\omega,\xi))\big].
+\]
+For each level $k$ of the hierarchy of nested patterns, the decomposition by the values
+$\tau$ of the accumulated unit $E_k$ has the form
+\begin{equation}\label{c5:t-4-7}
+\begin{aligned}
+ g(\xi;\theta)&=\sum_{\tau:m_\xi(\tau)>0}g^\tau(\xi;\theta),\\
+ g^\tau(\xi;\theta)&=m_\xi(\tau)\nabla_h
+    \Big[-\sum_v p^\tau_\xi(v)\ln\operatorname{Out}_\theta(h)(v)\Big].
+\end{aligned}
+\end{equation}
+Here $m_\xi(\tau)$ is the mass of $\Omega_\xi\cap\{E_k=\tau\}$,
+and $p^\tau_\xi$ is the law of the next symbol on this event.
+\end{lemma}
+\begin{proof}
+In the first sum the mass at the symbol $v$ equals $P(\xi v)$. The partition of the same
+sum by $\tau$ gives the coefficient $m_\xi(\tau)p^\tau_\xi(v)$
+at the pair $(\tau,v)$. All sums are finite.
+\end{proof}
+
+\begin{corollary}[Linear logits]\label{c5:t-softmax}
+For $\operatorname{Out}_\theta(h)=\operatorname{softmax}(Wh+b)$
+\begin{align*}
+ g(\xi;\theta)&=P(\xi)W^\top(q_\theta(\xi)-p_\xi),\\
+ g^\tau(\xi;\theta)&=m_\xi(\tau)W^\top(q_\theta(\xi)-p^\tau_\xi).
+\end{align*}
+\end{corollary}
+\begin{proof}
+The derivative of the logarithm of a sum of exponentials with respect to the logits equals the vector of
+normalized exponentials. We apply this identity to the two losses.
+\end{proof}
+
+The mass of repetitions multiplies the error vector. The contributions of two frequent continuations
+may cancel one another. The decompositions by different levels refer to one
+and the same sum, and therefore they cannot be added once more.
+
+The limitedness of the resource, competition for it and the opportunity cost
+refer to one actual graph, and not to separate hypothetical
+recognizers. The saving obtained by reusing an already formed
+value may free the possibility of acquiring another value.
+We distinguish the execution cost, defined below through the sensitivity of
+reading, and the acquisition cost, measured by the admissible change of the parameters.
+Neither of them is added as a penalty to the expected risk.
+
+\begin{proposition}[Joint resource of functional actions]\label{c5:alg-C7}
+Let $E=\ker DH_{\rm old}$ be the space of changes of the independent
+parameters that preserve to first order the declared actual
+functions $H_{\rm old}$. For joint responses $Q_a$ we put
+$J_a=DQ_a|_E$, $J=(J_a)_a$, $E_a=\operatorname{im}J_a^*$. All derivatives are taken with respect to the common independent parameters, taking into account all actual uses, including the formation of representations and the work of readers.
+Then
+\begin{equation}\label{c5:alg-rank}
+ \operatorname{rank}J=\dim\sum_a E_a\leq\dim E.
+\end{equation}
+For two actions the dimension of the intersection is subtracted; for an arbitrary
+family the usual inclusion--exclusion formula for sets
+is not applicable. For $v\in\operatorname{im}J$ the minimal quadratic
+cost of a joint correction equals
+\begin{equation}\label{c5:alg-C8}
+ \min_{Jd=v,\ d\in E}\|d\|^2
+ =\langle v,(JJ^*)^+v\rangle,\qquad
+ d_{\min}=J^*(JJ^*)^+v .
+\end{equation}
+If the requirement is unattainable, the cost is infinite.
+\end{proposition}
+The proof is given in Appendix~\ref{c5:alg-resource-proof}.
+If $J_a=L_aJ_0$ and the stacked map $L=(L_a)_a$ is injective on $\operatorname{im}J_0$,
+the consistent requirements $v_a=L_av_0$ are equivalent to the single requirement $J_0d=v_0$.
+Their rank and price equal the rank and price of one common correction, whereas
+$k$ independent copies of the same requirement with the same metric and the same $J_0$ require a $k$-fold larger quadratic price.
+This is a statement about compatible requirements, and not about every repetition.
+For orthogonal projectors $P_a$ onto $E_a$ the quantity
+$\operatorname{tr}(P_aP_b)=\|P_aP_b\|_F^2$ characterizes the geometric
+commonality, but not the sign of usefulness. An actual release of the resource
+requires preservation of the functions along an admissible path; the tangent kernel
+at a single point does not guarantee it.
+
+\begin{proposition}[Enlargement of the available resource]\label{c5:rr-A}
+For a fixed Jacobian $A$ of the remaining problem and nested
+admissible spaces $E_0\subseteq E_1$ with projectors $P_i$ we have
+$AP_1A^*-AP_0A^*=A(P_1-P_0)A^*\succeq0$.
+The cost of a correction attainable before does not increase. For a residual $z$
+the square of the maximal linear decrease on the unit ball increases
+by $\|(P_1-P_0)A^*z\|^2$.
+\end{proposition}
+Proof: the inclusion of the admissible sets and the orthogonal
+decomposition $P_1=P_0+(P_1-P_0)$.
+A strict advantage arises only given an accessible nonzero signal
+of another problem, and not from the nominal number of released parameters.
+
+\begin{proposition}[Competition in natural training]\label{c5:alg-C9}
+We decompose the same NLL as $R=\sum_a R_a$ over fixed strata
+without double counting. For $g_a=\nabla R_a$, $g=\sum_a g_a$ and
+$\theta^+=\theta-\eta g$, if $\nabla R_a$ has a Lipschitz
+constant $M_a$ on the segment of the step, then
+\begin{equation}
+ |R_a(\theta^+)-R_a(\theta)+\eta\sum_b\langle g_a,g_b\rangle|
+ \leq \tfrac12 M_a\eta^2\|g\|^2 .
+\end{equation}
+In the flow the derivative equals $-\sum_b\langle g_a,g_b\rangle$.
+\end{proposition}
+This is Taylor's formula along the actual full step. For weighted
+natural logits $g_a=J_a^*z_a$ (here the Jacobians are full)
+the interaction equals $\langle z_a,J_aJ_b^*z_b\rangle$.
+The off-diagonal entries of the Gram matrix may have either sign. This current tangent structure is related to the NTK~\cite[Sect.~4]{ltint-alg-jacot2018}; neither the infinite-width limit nor constancy of the kernel is assumed here. A negative scalar product of gradients is known as task conflict~\cite[Sect.~1]{ltint-alg-yu2020}. In contrast to gradient-modification methods, what is studied here is the ordinary step of a single natural NLL.
+For identical gradients a common correction fulfills identical
+requirements at the price of one copy; for opposite gradients
+a joint strict decrease may be impossible. At a stationary
+point individual nonzero gradients may compensate one another.
+This is not a criterion of local minimality and not a requirement to eliminate
+alternative implementations at every local minimum.
+
+\subsection{What Part of the Signal Is Available to an Element}
+\label{c5:element}
+
+The derivative of a multilayer computation is given by Theorem~\ref{ltint:p00:f08}, and for parameters shared by several heads and positions Theorem~\ref{ltint:p00:src:a04:thm:sharing} is applied, with the full differential of attention from Theorem~\ref{ltint:p00:f10}. Here we establish the conditions for the formation and use of a semantic unit, which do not follow by themselves from the general rule of differentiation.
+
+
+The gradient with respect to the state is defined for each position. An element with shared
+parameters has one gradient for all positions. We show which terms it
+must sum even before a specific feature is chosen.
+
+\begin{definition}[Element at the boundary]\label{c5:s4-5-6}
+We call an \emph{element} $e$ a mechanism with independent parameters
+$(A_e,\omega_e)$ for which
+\begin{align*}
+ \Theta&=\Theta_{-e}\times\mathbb R^{d_\zeta\times k_e}\times\Omega_e,\\
+ y_\zeta(\xi;\theta)&=b_\zeta(\xi;\vartheta)
+        +A_e a_e(\omega_e;u_e(\xi;\vartheta)).
+\end{align*}
+Here
+\begin{itemize}
+\item $\vartheta$ --- all the remaining parameters,
+\item $b_\zeta$ --- the contribution of the remaining paths,
+\item $u_e$ --- the input of the element,
+\item $a_e\in\mathbb R^{k_e}$ --- its feature,
+\item $A_e$ --- the output matrix,
+\item $\omega_e$ --- a setting from the open set $\Omega_e$.
+\end{itemize}
+The input, $b_\zeta$, the continuation and the readout depend only
+on $\vartheta$. The feature is continuously differentiable with respect to the setting.
+The element is \emph{switched off} if $A_e=0$, and \emph{unused} if
+switching it off preserves the predictions on $\Xi$. A group is \emph{redundant}
+for the given predictions if in the same profile they are realized with the group
+switched off, possibly with other values of the remaining parameters.
+\end{definition}
+
+In this way one can treat a channel of a fully connected layer or an attention head
+with a free output matrix. When parameters are tied, all their uses
+must be taken into account. Below $\dot a_e$ denotes the matrix of the derivative
+with respect to $\omega_e$. We abbreviate the arguments of the feature in the current configuration to $\xi$.
+
+\begin{lemma}[Gradient with respect to an element]\label{c5:gradient}
+Let $U_e$ be the set of attained inputs. Denote
+\[
+ G_e(u)=\sum_{\xi:u_e(\xi)=u}\delta_\zeta(\xi).
+\]
+Then
+\begin{align}
+ \nabla_{A_e}R
+ &=\sum_\xi\delta_\zeta(\xi)a_e(\xi)^\top
+   =\sum_{u\in U_e}G_e(u)a_e(\omega_e;u)^\top,\label{c5:g-4-4}\\
+ \nabla_{\omega_e}R
+ &=\sum_\xi\dot a_e(\xi)^\top A_e^\top\delta_\zeta(\xi)
+   =\sum_{u\in U_e}\dot a_e(\omega_e;u)^\top A_e^\top G_e(u).
+ \label{c5:g-4-5}
+\end{align}
+\end{lemma}
+\begin{proof}
+For fixed $\vartheta$ the variation of the state equals
+$dA_e\,a_e+A_e\dot a_e\,d\omega_e$. We substitute it into
+$dR=\sum_\xi\langle\delta_\zeta(\xi),dy_\zeta(\xi)\rangle$.
+Extracting the coefficients and grouping by $u$ give both equalities.
+\end{proof}
+
+For $A_e=0$ one can change $\omega_e$ without changing the state.
+We denote the gradient with respect to the output matrix under such a change by
+\[
+ M_e(\omega)=\sum_\xi\delta_\zeta(\xi)a_e(\omega;u_e(\xi))^\top .
+\]
+We say that the element \emph{sees excess risk} if this
+matrix is nonzero for at least one setting.
+
+\begin{lemma}[First variation of a switched-off element]\label{c5:a}
+Let $M=M_e(\omega)\ne0$. For the path with setting $\omega$ and
+$A_e(t)=-tM/\|M\|_F$ the derivative of the risk at zero equals $-\|M\|_F$.
+If the derivative along the path is $\Lambda$-Lipschitz on $[0,t]$, then
+\[
+ R(\theta_t)\le R(\theta_0)-t\|M\|_F+\Lambda t^2/2.
+\]
+\end{lemma}
+\begin{proof}
+When the element is switched off, a change of the setting preserves both the table and its
+sensitivities. The scalar product of the gradient matrix with the direction of the
+path equals $-\|M\|_F$. We integrate the upper bound on the derivative.
+\end{proof}
+
+\begin{corollary}[Switching on in one step]\label{c5:g-cor}
+If $M_e(\omega_e)\ne0$ already at the current setting of the switched-off element,
+one step of gradient descent with step size $\eta>0$ sends its matrix
+to $-\eta M_e(\omega_e)$. If on the segment of the step the gradient of the risk is
+$L$-Lipschitz and $\eta L\le1$, the risk decreases by at least
+$\eta\|M_e(\omega_e)\|_F^2/2$.
+\end{corollary}
+\begin{proof}
+We use~\eqref{c5:g-4-4}. Integration of the derivative along the full
+step gives a gain of at least $\eta(1-\eta L/2)\|\nabla R\|^2$.
+The squared norm of the gradient includes the squared norm of the indicated matrix.
+\end{proof}
+
+The existence of a suitable setting and a nonzero gradient at the current
+setting have different consequences. For the first question three conditions are needed.
+
+\begin{definition}[Trainability]\label{c5:working}
+An element is \emph{trainable} when switched off in a given configuration
+if the following conditions hold.
+\begin{enumerate}
+\item The tables of individual coordinates $a_{e,l}(\omega;u)$ over $u\in U_e$
+for all $\omega,l$ linearly span $\mathbb R^{U_e}$.
+\item Distinct prefixes from $\Xi$ give distinct inputs $u_e$.
+\item For each $\xi$ with $g(\xi)\ne0$ we have
+$(D_{y(\xi)}\Phi_{\zeta,\xi})^\top g(\xi)\ne0$.
+\end{enumerate}
+If the conditions hold at every switching off with risk not above $\bar R$,
+we call the element \emph{stably trainable} at this level.
+\end{definition}
+
+The first condition admits different settings for different tables.
+At the last boundary the third condition holds, since the continuation
+to the final state is the identity.
+
+\begin{lemma}[Visibility criterion]\label{c5:b-a}
+Under the first condition of trainability, $M_e\equiv0$ is equivalent to
+$G_e(u)=0$ for all $u\in U_e$.
+\begin{enumerate}
+\item\label{c5:b-b} Under the second condition the equalities $G_e=0$ and
+$\delta_\zeta=0$ are equivalent.
+\item\label{c5:b-c} Under the third condition the equalities $\delta_\zeta=0$
+and $g=0$ are equivalent.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In~\eqref{c5:g-4-4} each coordinate of $G_e$ is orthogonal to all
+spanning tables if and only if it is identically zero.
+For an injective input each sum $G_e$ consists of a single vector.
+Finally, if $g$ is nonzero somewhere, we choose such a prefix
+of maximal length. In~\eqref{c5:chain} only its own
+contribution remains for it, which is nonzero by the third condition. The converse implication
+follows from the same formula.
+\end{proof}
+
+\begin{definition}[Unattainable optimum at the risk level]\label{c5:s4-7}
+For $\bar R\ge R_\Pi^*$ the \emph{unattainable-optimum} condition means that every
+configuration with $R(\theta)\le\bar R$ has at least one prefix with excess risk.
+\end{definition}
+
+\begin{corollary}[Redundant group]\label{c5:n1}
+When the optimum is unattainable in the indicated region, a switched-off trainable element
+admits a decrease of the risk by changing only its parameters.
+\begin{enumerate}
+\item\label{c5:n2} If the minimum is global and the group is redundant for its predictions, then in the realization with the group switched off none of its elements
+possesses trainability.
+\item\label{c5:n3} If for some setting of the switched-off element
+$\|M_e(\omega)\|_F\ge c_M>0$, and the derivative along the path of
+Lemma~\ref{c5:a} is $\Lambda$-Lipschitz up to $c_M/\Lambda$,
+where $\Lambda>0$, then $R(\theta)-R_\Pi^*\ge c_M^2/(2\Lambda)$.
+This bound does not require the unattainable-optimum condition.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+By Lemma~\ref{c5:b-a} there exists a setting with a nonzero matrix.
+We apply Lemma~\ref{c5:a}. For a realization of the same predictions the gain
+would contradict global minimality. The numerical bound is obtained
+at $t=c_M/\Lambda$.
+\end{proof}
+
+For a local minimum it is necessary that an improvement occur arbitrarily
+close to the initial parameters. The relation of inactive neurons to flat
+directions under network embedding is studied in~\cite[Sect.~3]{c5-fukumizu}.
+Here analyticity is sufficient for passing to nearby settings.
+
+\begin{corollary}[Local minimum]\label{c5:n4}
+Let $\theta_*$ be a local minimum, and let the unattainable-optimum condition hold for
+$\bar R\ge R(\theta_*)$. If $\Omega_e$ is connected and the feature is real
+analytic in the setting on each attained input, then at this point
+there is no switched-off trainable element $e$.
+\end{corollary}
+\begin{proof}
+Suppose the contrary. By Lemma~\ref{c5:b-a}, $M_e$ has a coordinate
+that is not identically zero. The set of its zeros has empty interior
+\cite[Proposition~0]{c5-mityagin}. We choose $\omega_n\to\omega_e$ with
+$M_e(\omega_n)\ne0$. When the element is switched off, the risk remains the same. For each
+setting Lemma~\ref{c5:a} gives an improving step of length less than $1/n$.
+The resulting parameters tend to $\theta_*$, which contradicts local
+minimality.
+\end{proof}
+
+\subsection{Gradient Contribution and the Value of the Lower Unit}
+\label{c5:force}
+
+We fix the content independently of the model. This will allow us to isolate
+in the gradient the part that changes together with the value of the unit.
+
+\begin{definition}[The lower unit and its uses]\label{c5:target}
+Let $X\subset\Xi$ consist of prefixes ending with a manifestation
+of the lower pattern. None of them serves as a proper prefix of another.
+For each of $K\ge1$ upper patterns, a finite set
+of admissible continuations $C_i$ and an observation $F_{*,i}(x,c)$ of the law of the language
+after $xc$ are given. It is required that $xc\in\Xi$ for all $x\in X$ and $c\in C_i$.
+We introduce the \emph{value of the lower unit} $S(x)$ by the rule
+\[
+ S(x)=S(x')\quad\Longleftrightarrow\quad
+ F_{*,i}(x,c)=F_{*,i}(x',c)
+ \quad\text{for all }i,\ c\in C_i .
+\]
+Then $F_{*,i}(x,c)=f_i(S(x),c)$ on the attained pairs. We denote
+\begin{align*}
+ \mu(x)&=P(x)\Big/\sum_{x'\in X}P(x'),\\
+ S_0&=S(X),\qquad \pi_s=\mu\{x:S(x)=s\}.
+\end{align*}
+\end{definition}
+
+For a fixed type, the value $S(x)$ is given by that part of the contextual
+signature from Chapter~\ref{sec:p01}%
+\ifcsname r@p01:d16\endcsname
+\ (Definition~\ref{p01:d16})%
+\fi
+which corresponds to the chosen upper uses.
+If these observations distinguish all classes of content, then $S(x)$ uniquely
+determines the value of the semantic unit, and otherwise several classes may correspond to one
+value $S(x)$.
+
+For example, the whole law of the next symbol serves as the observation. Under incomplete
+observation, two different hidden parses may have the same value.
+If the continuations depend on joint roles, their joint law is preserved
+in the observation. The number $K$ characterizes the diversity of the upper uses.
+At two levels of the hierarchy, when all upper refinements of positive mass
+are enumerated, it coincides with the embedding multiplicity of the lower unit.
+
+\begin{definition}[Labeled sample and reader]\label{c5:zone}
+A \emph{labeled sample} consists of a nonempty set $Z\subseteq\Xi$ and a map
+$\sigma$ onto a finite set of values. For example, on $X$ we take $\sigma=S$,
+and on the prefixes $xc$ of one family one may take $S(x)$ or the pair $(S(x),c)$.
+We put
+\begin{align*}
+ P_Z(s)&=\sum_{\xi\in Z:\,\sigma(\xi)=s}P(\xi),\\
+ P(Z)&=\sum_s P_Z(s),\qquad \pi_Z(s)=P_Z(s)/P(Z),\\
+ d(\xi)&=\delta_\zeta(\xi)/P(\xi),\\
+ D(s)&=\mathbb E_Z[d\mid\sigma=s],\qquad \bar D=\mathbb E_Z d,\\
+ G_\sigma(s)&=\sum_{\xi\in Z:\,\sigma(\xi)=s}\delta_\zeta(\xi)=P_Z(s)D(s).
+\end{align*}
+Here $\mathbb E_Z$ is the average with weights $P(\xi)/P(Z)$, and $d$ is
+the sensitivity per repetition. We call $D(\sigma)-\bar D$
+the \emph{part of the signal depending on the value}.
+
+An element \emph{reads the unit} on $Z$ if
+$a_e(\xi)=\alpha_e(\sigma(\xi))$ on $Z$. A value is \emph{formed} in this
+sense at the boundary if the joint features of its readers distinguish all
+values. The contributions of the labeled sample to the gradients with respect to the output matrix and the setting are
+\begin{align*}
+ F_Z^A(e)&=\sum_{\xi\in Z}\delta_\zeta(\xi)a_e(\xi)^\top,\\
+ F_Z^\omega(e)&=\sum_{\xi\in Z}\dot a_e(\xi)^\top A_e^\top\delta_\zeta(\xi).
+\end{align*}
+\end{definition}
+
+The contribution to the descent step is obtained by multiplying the gradient contribution by $-\eta$. To obtain
+the full step, one must add the contribution of $\Xi\setminus Z$. A feature may depend
+only on the value at the given point of parameters, although its derivative depends
+also on the form of the expression.
+
+\begin{theorem}[S. Gradient Contributions and Their Balance]\label{c5:force-thm}
+For an element on the complete boundary and a labeled sample with value $\sigma$ the
+following statements hold.
+
+\begin{enumerate}
+\item \emph{Reading a ready-made value.} In any configuration, for a reader
+and each level $k$ we have
+\begin{equation}\label{c5:s1-5-1-2}
+\begin{aligned}
+ F_Z^A(e)&=\sum_s G_\sigma(s)\alpha_e(s)^\top,\\
+ G_\sigma(s)&=\sum_\tau
+ \sum_{\substack{\xi\in Z\\\sigma(\xi)=s}}\ \sum_{\xi'\succeq\xi}
+ (D_{y(\xi)}\Phi_{\zeta,\xi'})^\top g^\tau(\xi').
+\end{aligned}
+\end{equation}
+Within each value the residual $d-D(\sigma)$ gives zero contribution.
+If also $\dot a_e(\xi)=\dot\alpha_e(\sigma(\xi))$, then
+\begin{equation}\label{c5:s1-settings}
+ F_Z^\omega(e)=\sum_s\dot\alpha_e(s)^\top A_e^\top G_\sigma(s).
+\end{equation}
+
+\item \emph{Decomposition of the gradient contribution.} For an arbitrary element we denote
+$\bar a(s)=\mathbb E_Z[a_e\mid\sigma=s]$, $\bar a=\mathbb E_Z a_e$.
+Then
+\begin{equation}\label{c5:s2-5-3}
+\begin{aligned}
+ \frac{F_Z^A(e)}{P(Z)}
+  &=\bar D\bar a^\top\\
+  &\quad+\sum_s\pi_Z(s)(D(s)-\bar D)(\bar a(s)-\bar a)^\top\\
+  &\quad+\mathbb E_Z[(d-D(\sigma))(a_e-\bar a(\sigma))^\top].
+\end{aligned}
+\end{equation}
+For a coordinate of the setting with index $j$ the same decomposition holds
+for the scalar product of $d$ with $A_e\partial_{\omega_j}a_e$.
+In particular,
+\begin{enumerate}
+\renewcommand{\labelenumii}{\alph{enumii})}
+\renewcommand{\theenumii}{\alph{enumii}}
+\item\label{c5:s2-a} if $\bar a(s)$ is constant, then the second term
+equals zero. For $A_e=0$ the entire gradient contribution to the setting is zero,
+\item\label{c5:s2-b} for a reader the third term equals zero,
+\item\label{c5:s2-v} let on $X$ with $\sigma=S$ the value be
+\emph{correlation immune} with respect to the role groups $u,v$, that is, for any function
+$\varphi$
+\[
+ \mathbb E_\mu[\varphi(S)\mid u]=
+ \mathbb E_\mu[\varphi(S)\mid v]=\mathbb E_\mu\varphi(S).
+\]
+If the input of the element depends only on one of these groups, the part of the signal
+$D(S)-\bar D$ gives zero contribution to both derivatives at any setting.
+The same holds for a sum of such contributions.
+\end{enumerate}
+
+\item \emph{Balance.} At a local minimum $\theta_*$ on an open region
+of parameters
+\begin{equation}\label{c5:s3-5-4}
+ F_\Xi^A(e)=0,\qquad F_\Xi^\omega(e)=0 .
+\end{equation}
+If for each $s$ the class indicator on the labeled sample is representable by the features
+of elements of one boundary, then
+\begin{equation}\label{c5:s3-5-5}
+ \sum_j \langle c_j,a_{e_j}(\xi)\rangle
+ ={\bf1}_{\{\xi\in Z,\,\sigma(\xi)=s\}}\quad(\xi\in\Xi)
+ \quad\Longrightarrow\quad G_\sigma(s)=0 .
+\end{equation}
+Here $c_j$ are constant vectors, which may depend on $s$.
+
+\item\label{c5:s4} \emph{Trainability.}
+If the optimum is unattainable at level $\bar R\ge R(\theta_*)$ and the features are analytic
+on connected regions of settings, no trainable element is switched off.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For the first part we take $\alpha_e(s)$ out of the sum over the prefixes
+with a given value. Inserting~\eqref{c5:chain} and~\eqref{c5:t-4-7},
+we obtain~\eqref{c5:s1-5-1-2}. If the derivative of the feature is constant within
+each class, \eqref{c5:g-4-5} admits the same grouping.
+
+For the second part, in the average $\mathbb E_Z[d a_e^\top]$ we decompose both
+factors into the conditional average and the deviation from it. The mixed terms
+vanish after conditional averaging. We decompose the conditional averages
+once more, now relative to $\bar D$ and $\bar a$. This is the law of total
+covariance applied coordinatewise. For the settings we apply the same computation
+to each pair of corresponding coordinates and add the results.
+
+In the first special case $\bar a(s)-\bar a=0$, in the second
+$a_e-\bar a(\sigma)=0$. In the third the conditional average $D(S)-\bar D$
+for a given $u$ equals zero. The feature and the derivative with respect to the setting are
+functions of $u$, so after multiplying by them and averaging, both sums
+vanish. For $v$ the argument is identical. Without the condition of correlation immunity,
+for a given $u$ there remains $\mathbb E_\mu[D(S)\mid u]-\bar D$.
+
+The third part follows from stationarity with respect to the independent parameters.
+We multiply the equality $F_\Xi^A(e_j)=0$ on the right by $c_j$ and add over $j$.
+On the left there remains the sum of sensitivities over the required class. For this
+the representation of the indicator must hold also outside the labeled sample, where it equals zero.
+The last part is a consequence of Corollary~\ref{c5:n4}.
+\end{proof}
+
+We specify when the balance implies coincidence of the mean predictions. Here
+the same moment equalities arise as in the estimation of
+maximum-entropy models \cite[Sect.~3.2]{c5-berger}.
+
+\begin{corollary}[Mean prediction by value]\label{c5:s5-4}
+At the last boundary with linear logits
+\[
+ G_\sigma(s)=P_Z(s)W^\top\big(\bar q_\theta(s)-\bar p(s)\big),
+\]
+where the bar denotes the average over the prefixes of the class with weights $P(\xi)/P_Z(s)$.
+If $W,b$ are free and not tied to other parameters, and the class indicator
+on the whole of $\Xi$ is affinely expressible through $h_{\theta_*}(\xi)$, then at a local
+minimum $\bar q_{\theta_*}(s)=\bar p(s)$.
+\end{corollary}
+\begin{proof}
+The first formula follows from Corollary~\ref{c5:t-softmax}.
+We multiply the equality $\nabla_W R=0$ by the vector of the linear part of the indicator
+and add $\nabla_b R=0$ multiplied by its constant term. We obtain
+$P_Z(s)(\bar q_{\theta_*}(s)-\bar p(s))=0$. The mass of the class is positive.
+\end{proof}
+
+\begin{remark}[Nested patterns]\label{c5:s5-5}
+If the whole law of the next symbol is observed, and on the upper labeled sample the class
+$(S(x),c)$ is chosen, then under the conditions of the corollary the mean prediction equals
+$f_i(S(x),c)$. The zero of $G_\sigma(s)$ alone guarantees the coincidence
+after $W^\top$ is applied. Formula~\eqref{c5:s1-5-1-2} explains
+why a ready-made value may take part in training on many
+upper patterns at once. An increase of their number adds terms and does not guarantee
+growth of the norm of the sum. The possibility of recognizing the value anew from its parts
+is preserved also at the point of balance.
+\end{remark}
+
+\begin{remark}[Why balance is not sufficient]\label{c5:saddle}
+We take equiprobable prefixes $x=\pm1$, put
+$p(1\mid x)=1/2+x/4$ and set the logits $(wh+b,0)$ with $h=d+A\omega x$.
+At the point $w=1$, $d=A=\omega=b=0$ the mean prediction is correct and all five
+derivatives are zero. For one class the indicator is given by a constant.
+However, for $A=\omega=t$ and the same remaining parameters the change of the risk equals
+\[
+ \ln\frac{1+\exp(t^2)}{2}-\frac34t^2=-\frac14t^2+O(t^4).
+\]
+Consequently, there are points of smaller risk arbitrarily close.
+\end{remark}
+
+\paragraph{Cost of connection and formation.}
+For an actual independently adjustable two-factor interface
+$T=OVX$ of rank $k$ with a fixed table of inputs $X$ and width $m$,
+the same table of all preserved readings is realized with $k$ coordinates:
+the thin singular value decomposition gives factors with $m-k$ zero
+generating and reading coordinates. Fewer than $k$ coordinates
+are not sufficient. This statement applies only if the factorization
+is realizable in the same profile and preserves all actual readings.
+If on a free coordinate a correction $t ab^*$ is allowed, where
+$\|a\|=\|b\|=1$, $b$ annihilates the preserved inputs, and
+$\langle \nabla_T R,ab^*\rangle<0$, then a small $t>0$ strictly improves the risk.
+Under a distant rearrangement this excludes global, but not local,
+minimality of the original configuration.
+
+\begin{proposition}[Acquisition saving for a ready-made representation]\label{c5:rr-C}
+Let $t>0$, $\|a\|=\|b\|=1$. In the presence of an already formed
+value $s b^*x$, $s>0$, the connection of
+an actually independent zero reader for the change
+$t ab^*$ has quadratic cost $t^2/s^2$.
+For two initially zero factors $C,B$ and the requirement
+$CB=t ab^*$ the minimal sum of squared norms of the changes equals $2t$.
+\end{proposition}
+The first is obtained by multiplying the new reader by the ready-made producer,
+the second follows from $\|CB\|_F\leq\|C\|_F\|B\|_F$ and is attained by
+two factors of scale $\sqrt t$. This is a special case of the known
+variational formula for the nuclear norm~\cite[Lemma~1]{ltint-alg-srebro2004}.
+Here it is applied to the acquisition cost for an already existing feature;
+feature-reuse regimes are studied in~\cite{p07-lippl2024}.
+For $t<2s^2$ the first acquisition is cheaper in the given metric.
+For $G=\nabla_T R$ the gradients with respect to the factors equal $GB^*$ and $C^*G$;
+on the ready-made feature the first signal equals $sGb$, and for both zero
+factors both signals are zero. For an independent update of the first
+factor with step $\eta$ the first-order decrease of the risk for the ready-made
+feature equals $\eta s^2\|Gb\|^2$; this is a local estimate of the step.
+Shared parameters and other uses
+may change this comparison. The small local
+price of a correction should not be confused with the integral cost of the whole trajectory.
+
+In the scalar case one can compare both ways given a nonzero
+initial bypass. Let the initial contribution of the bypass equal
+$\varepsilon^2$, let both multipliers equal $\varepsilon>0$, and let it be required
+to add $t>0$ to this contribution. When the ready-made value is connected,
+the bypass is preserved, and the cost of the correction remains $t^2/s^2$.
+When the bypass is changed, the new multipliers $x,y$ must satisfy
+$xy=\varepsilon^2+t$. The minimum of the sum
+$(x-\varepsilon)^2+(y-\varepsilon)^2$ is attained at
+$x=y=\sqrt{\varepsilon^2+t}$. Indeed, for positive
+multipliers the sum of squares increases as a function of $x+y$ on the
+admissible ray $x+y\geq2\sqrt{\varepsilon^2+t}$. Replacing both
+negative multipliers by positive ones decreases the cost.
+Thus, the ready-made reading is cheaper for
+$\sqrt{\varepsilon^2+t}+\varepsilon<\sqrt2\,s$. The comparison refers
+to one initial function and to the given metric of the independent parameters.
+
+\paragraph{Quantitative strengthening of Theorem C.}
+Let the full gradient of an independent reading matrix have the form
+$G=\sum_x w_x d_x a_x^*$, including all its uses. For independently
+given sufficient classes $s$ we denote the averages $a_s,d_s$,
+$D=(\sqrt{w_s}d_s)_s$, $H=(\sqrt{w_s}a_s)_s$ and the within-class
+variances $v_a,v_d$. Then
+\begin{equation}\label{c5:rr-F}
+ G=DH^*+E,\quad \|E\|_F\leq\sqrt{v_av_d},\quad
+ \sigma\|D\|_F\leq\|G\|_F+\sqrt{v_av_d}
+\end{equation}
+for $\sigma_{\min}(H)\geq\sigma>0$ and full column rank.
+In the case of non-full rank, the visible part
+$DP_{\operatorname{im}H^*}$ with $\sigma_{\min}^+(H)$ is estimated.
+The equality follows from conditional averaging of the product and
+the Cauchy--Schwarz inequality for the residual. Under uniform $\sigma$,
+square summability of the full gradient and $\sum_t v_{a,t}v_{d,t}<\infty$
+the mean class signal is also square summable.
+A zero mean signal does not mean that each answer is correct.
+
+\begin{theorem}[Accessible acquisition of a natural labeled sample]\label{c5:rr-H}
+Let $\mathcal L_Z$ be the excess of the natural NLL on a fixed
+labeled sample, with positive target probabilities. We denote by $A$
+the full Jacobian of the weighted centered logits and by $d$ the correction
+to the target logits on the labeled sample, zero outside it. Under a lower bound
+$\mu>0$ of the Hessian of logsumexp we have
+$\|d\|^2\leq2\mathcal L_Z/\mu$, $\langle z,d\rangle\leq-\mathcal L_Z$,
+where $z$ is the full weighted probabilistic residual.
+If $Au=d$ is attainable with $\|u\|\leq\sqrt{K\mathcal L_Z}$, then
+\[
+ DR[u]\leq-\mathcal L_Z,\qquad
+ \|\nabla R\|^2\geq\mathcal L_Z/K .
+\]
+It suffices that $\sigma_{\min}^+(A)\geq\sigma>0$ on the attainable
+direction; then $K=2/(\mu\sigma^2)$.
+For an approximate preimage $\|Au-d\|\leq\epsilon\sqrt{\mathcal L_Z}$
+we obtain
+\[
+ \mathcal L_Z\leq2K\|\nabla R\|^2+2\epsilon^2\|z\|^2 .
+\]
+\end{theorem}
+Under sufficient descent of ordinary GD with constant step $\eta>0$
+and uniform $K$, in the exact case
+$\sum_t\mathcal L_{Z,t}\leq 2K(R_0-R_{\inf})/\eta$.
+In the approximate case summability of
+$\epsilon_t^2\|z_t\|^2$ is also sufficient. The proof and the criterion of accessibility
+are given in Appendix~\ref{c5:alg-learning-proof}.
+For a nonzero attainable residual risk, the earlier
+Theorem~\ref{ltint:p07:asym-60} is applied under its own conditions on the
+stationary support, the curvature and the accessible correction.
+
+In the alternative contract of the sample, what is required is not an independent
+correction but a lower bound $\|A_Z^*v\|\geq\sigma\|v\|$ on the
+residual space of the labeled sample. Then $\|g_Z\|^2\geq\sigma^2\mu\mathcal L_Z$.
+If for the remaining labeled samples
+$\langle g_Z,g_B\rangle\geq-\rho\|g_Z\|^2-b_t\|g_Z\|$,
+$0\leq\rho<1$, then
+\begin{equation}\label{c5:rr-N}
+ \mathcal L_{Z,t+1}\leq
+ (1-\eta(1-\rho)\sigma^2\mu/2)\mathcal L_{Z,t}
+ +\frac{\eta b_t^2}{2(1-\rho)}+\frac{M_Z\eta^2}{2}\|g_t\|^2 .
+\end{equation}
+For summable remainders and sufficient descent the labeled sample is acquired even
+when the optimum is globally unattainable. It suffices, for example, that
+$\|A_ZA_B^*z_B\|\leq\sigma b_t$ for $\rho=0$.
+Zero interaction of the labeled samples is not required.
+
+\begin{proposition}[Elimination of accessible functional variability]\label{c5:alg-E5}
+Let $\ell_x$ be the natural centered logits, let $\bar\ell_s$ be
+their weighted average in a class with a common target law $p_s$,
+let $v_x=\ell_x-\bar\ell_s$ on the labeled sample and zero outside the labeled sample,
+$V_\ell=\sum_xw_x\|v_x\|^2$, $\mathbf v=(\sqrt{w_x}v_x)_x$.
+Then
+\begin{align}
+ L_Z&=\sum_s w_sD_{\rm KL}(p_s\|q_s^g)
+       +\sum_x w_xD_{\rm KL}(q_{s(x)}^g\|q_x),
+       \quad q_s^g=\operatorname{softmax}(\bar\ell_s),\label{c5:rr-G}\\
+ \langle z,\mathbf v\rangle&\geq\mu V_\ell,\qquad
+ V_N\leq V_\ell,\label{c5:alg-E4}
+\end{align}
+under a lower bound $\mu>0$ of the Hessian between the average and the actual
+logits. If $\|u\|\leq K\sqrt{V_\ell}$,
+$\|Au+\mathbf v\|\leq\epsilon\sqrt{V_\ell}$, then
+\[
+ \sqrt{V_\ell}\leq(K\|g\|+\epsilon\|z\|)/\mu .
+\]
+\end{proposition}
+The proof is in Appendix~\ref{c5:alg-learning-proof}.
+Under exact accessibility and stationarity, $V_\ell=0$ irrespective of the
+systematic error of the class; under uniform constants and
+summable squares of the remainder, $\sum_t V_{\ell,t}<\infty$.
+This is the action of the ordinary NLL, and not of a new regularizer.
+
+\begin{theorem}[Forced remainder under preservation of readings]\label{c5:alg-E8}
+Let $\ell_x=Wa_x+b$ be an actual independently variable
+affine reader with fixed full inputs. We include all
+preserved means and other uses in the subspace $M$,
+and the columns $X=(\sqrt{w_x}(a_x-\bar a_{s(x)}))_x$ in the table
+of within-class differences. We put $P=P_{M^\perp}$,
+$K=PX$, $P_K=K^+K$, $X_f=X(I-P_K)$, $\rho=\|WX_f\|_F$.
+Then
+\[
+ \min_{\Delta W|_M=0}\|(W+\Delta W)X\|_F^2=\rho^2,\qquad
+ \Delta W_*=-WXK^+P .
+\]
+Under a lower curvature $\mu$ on the natural segments, an upper one
+not exceeding one, and admissibility of this competitor,
+\begin{equation}\label{c5:alg-E9}
+ \sqrt{V_\ell}\leq
+ 2\|g_W\|_F\|K^+\|_{\rm op}/\mu+\rho/\sqrt\mu .
+\end{equation}
+At a local minimum of a free reader,
+$\rho^2\leq V_\ell\leq\rho^2/\mu$. In particular, for $\rho=0$ the removable variability vanishes even in the presence of a nonzero systematic error of the class.
+\end{theorem}
+The proof is in Appendix~\ref{c5:alg-learning-proof}.
+The remainder is determined by the already preserved functions and the geometry of the inputs.
+The condition $\operatorname{im}X\cap M=\{0\}$ is sufficient for $\rho=0$,
+but not necessary. Under uniform constants and
+$\sum_t\rho_t^2<\infty$ the variance is summable along the ordinary trajectory.
+This is not a lower bound over all possible rearrangements of the network.
+For the same actual reader, the same natural table $X$
+and the independently verified mixed contrasts of Chapter~\ref{c4:alg-E11},
+substituting \eqref{c5:alg-E9} into \eqref{c4:alg-E11-eq} gives
+\[
+ \sqrt{B_{\rm act}}\leq\|X^+D\|_{\rm op}
+ \left(2\|g_W\|_F\|K^+\|_{\rm op}/\mu+\rho/\sqrt\mu\right)
+ +\|W(I-XX^+)D\|_F .
+\]
+Thus the quantitative estimate of the mixed response is preserved
+also in the presence of a nonzero systematic error, but it does not eliminate the uncovered
+remainder without a separate condition.
+
+\subsection{Where a New Distinction Arises}
+\label{c5:birth}
+
+From now on $\theta$ is fixed. We choose one of the uses of Definition~\ref{c5:target}
+and drop the index $i$. Let $n=|S_0|\ge2$. In training, the frequencies of continuations
+were determined by the language. To compare the classes, we present to every class the same
+admissible contexts $c\in C$ with the same positive weights
+$\nu(c)$ of sum one. All subsequent norms of tables, unless stated otherwise,
+are root-mean-square with respect to $\mu\otimes\nu$. Vector coordinates are combined
+by the rule of the Euclidean norm. For a language with restricted compatibility
+a separate check of the carrier is needed.
+
+\begin{definition}[Two differences]\label{c5:contrasts}
+We introduce the spaces and orthogonal projectors
+\begin{align*}
+ U&=\{u(S(x)):\mathbb E_\mu u=0\},&
+ P_U Z&=\mathbb E[Z\mid S]-\mathbb E Z,\\
+ P_C^0 h&=h-\mathbb E_\nu h,& Q&=P_U\otimes P_C^0.
+\end{align*}
+$P_U$ singles out the difference of the means over the values of the lower unit.
+$P_C^0$ singles out the change under a change of context.
+$Q$ retains the part of the first difference that changes together
+with the context. For an external target $F_*(x,c)=f(S(x),c)$ and the observation of the model
+of the same name $Y(x,c)$ we put
+\[
+ a_*=\|QF_*\|,\qquad \varepsilon=\|Y-F_*\|,\qquad a=\|QY\|.
+\]
+\end{definition}
+
+\begin{proposition}[First formation]\label{c5:t154}
+Let the initial ports have zero projection onto the chosen space
+of differences. If the projection at the output is nonzero, then there exists a first
+event, in a fixed topological order, with nonzero projection.
+For this event, on the region under consideration the output is not an affine
+function of the inputs. For $Q$ the condition $\varepsilon<a_*$ is sufficient for an
+affine final reading and a separate feeding of the prefix and the context.
+\end{proposition}
+\begin{proof}
+We supplement the initial coordinates by a constant. After each event we adjoin
+its output coordinates to their linear span. As long as the projection of all
+generators is zero, it is zero on the whole span. The first nonzero
+output adds a new direction even relative to all the preceding
+coordinates. In the last case $a\ge a_*-\varepsilon>0$ by contractivity of the
+projector. The separate inputs depend only on $x$ or only on $c$.
+\end{proof}
+
+For example, for two independent equiprobable symbols $u,v$ the difference
+$S=uv$ is orthogonal to every function of one symbol. A port with the coordinate $uv$
+expresses this difference linearly for the first time. If such a port is already fed to the input,
+the statement about the first internal formation loses its basis. Conversely,
+the added direction acquires linguistic meaning only through the given
+observation and its reading. For a single lower contrast it suffices to apply
+the argument to a subspace $H\subset U$ orthogonal to the initial
+coordinates. Everywhere below, the projection onto $U$ is needed precisely for conclusions
+about all classes.
+
+\begin{definition}[Early boundary and substitution]\label{c5:s6-1}
+We consider a complete live cut $\zeta_A$ immediately after the first formation
+of a nonzero $U$-component in the subgraph of the prefix, before the context arrives.
+We require that it be located only on the output group of the event $A$.
+All further uses of the same record are marked consistently.
+We also include in the cut the arguments through which the computation can bypass $A$.
+We put
+\begin{align*}
+ z_0&=\mathbb E Z_A,& j(s)&=\mathbb E[Z_A\mid S=s]-z_0,\\
+ R(x)&=Z_A(x)-z_0-j(S(x)),& \mathbb E[R\mid S]&=0,\\
+ T&=S_0\cup\{\varnothing\},& j(\varnothing)&=0,\\
+ Z^t(x)&=z_0+j(t)+R(x),& t&\in T .
+\end{align*}
+Here $Z_A$ is the full state of the cut, $j(s)$ is the recorded value
+of the class, and $R$ is the receiver residual. For $t=S(x)$ we have the natural
+row, for $t=\varnothing$ we delete the record, and for $t=s$ we substitute
+the record of the class $s$. All variants must belong to the domain of definition
+of the same operators at the same parameters.
+\end{definition}
+
+The notations $S(x)$ and $j(S(x))$ answer different questions. The first
+is defined by the language. The second is extracted from the working network and may still
+coincide for different $S$. A comparison with a replacement of the internal value
+is used in studies of causal abstraction~\cite{c5-geiger,p03b-geiger2025}.
+A distributed interchange intervention in a rotated subspace is
+defined in~\cite[Definitions~2 and~3]{c5-geiger-das}. There the value
+is taken from a single donor. In Definition~\ref{c5:s6-1} the conditional
+mean of the class is substituted, and the receiver residual is kept.
+The difference between removing information about the input and replacing it with information
+characteristic of another input is analyzed for ablations
+in~\cite[Sects.~2.1 and~2.3]{c5-li-janson}. It is also shown there that the constant
+value minimizing the expected loss gives the smallest increase of
+loss among full ablations. For $t=\varnothing$ the substitution zeroes out
+the whole record $j(S(x))$. If $R(x)$ depends on the input, then for the full state
+$Z_A(x)$ this is a partial ablation, since the residual is kept.
+An intervention on a subspace by itself admits a false
+identification of the mechanism: a successful substitution may activate a direction that did not take part in the natural answer~\cite[Sect.~3, Appendix~A.3]{c5-makelov}, \cite[Theorem~1]{p03b-sutter2026}. Therefore below both the receiver and the whole set of live arguments are fixed. The experimental detection and connection of operations through verifiable read and write interfaces is considered by Chen et al.~\cite[Sects.~3.2--3.4, 6--7]{g10-chen2026assembly}. At the same time, an external assembly of verified calls does not establish their regular connection within a single natural computation.
+
+\paragraph{Formation and redistribution of available directions.}
+Let $H$ be a weighted table of actual representations,
+$E=\operatorname{row}H$, $L=\operatorname{im}H$, $k=\operatorname{rank}H$.
+For an independently given semantic subspace $S$
+in the row space we define
+$a_S=\operatorname{tr}(P_EP_S)=\|P_EP_S\|_F^2$.
+We have $0\leq a_S\leq\min(k,\dim S)$, and the equality $a_S=\dim S$
+is equivalent to $S\subseteq E$. For orthogonal requirements
+$\sum_i a_{S_i}\leq k$; for a full orthogonal decomposition
+this is an equality. Intersecting requirements may use a common resource.
+If $k$ independent uses each require $r$ independent directions,
+their direct sum has size $kr$, whereas a consistent diagonal
+requirement has size $r$; the rank saving $r(k-1)$ is not a saving in FLOPs.
+
+\begin{proposition}[Emergence of a new direction]\label{c5:rr-K}
+Let $H_\delta=H+\delta B+o(\delta)$, $Q_L=I-P_L$,
+$Q_E=I-P_E$ and $N=Q_LBQ_E$.
+If $s_j>0$ are the nonzero singular values of $N$, then
+$\sigma_{k+j}(H_\delta)=\delta s_j+o(\delta)$ as $\delta\downarrow0$.
+For ordinary GD, $B=-DH\,A^*z$. Decomposing the residual into a class
+and a remainder part $z=z_S+z_R$, we obtain $N=N_S+N_R$;
+if $\sigma_r(N_S)>\|N_R\|_{\rm op}$, at least $r$
+new directions arise. If $Q_EK_0\subseteq\operatorname{row}N_S$,
+$\sigma_{\min}^+(N_S)\geq s>0$, $\|N_R\|\leq b$, then
+\[
+ \sup_{\|v\|=1,\ v\in K_0}
+ \operatorname{dist}(v,\operatorname{row}H_\delta)\leq b/s+o(1).
+\]
+\end{proposition}
+For full row rank $m$ no new independent coordinates
+arise, but
+\begin{equation}\label{c5:rr-L}
+ \left.\frac{dP_{E(\delta)}}{d\delta}\right|_0=
+ H^+BQ_E+Q_EB^*(H^+)^* .
+\end{equation}
+Therefore the leading increment of $a_S$ equals
+$2\delta\operatorname{tr}(P_SH^+BQ_E)$.
+It is positive if the class contribution exceeds in absolute value the
+remainder one; at unchanged rank the availability for the orthogonal
+complement decreases by the same amount. The proofs
+are given in Appendix~\ref{c5:alg-birth-proof}.
+
+In a completely zero independent reader the first upstream signal
+may be of second order. For $\tau=n\eta$, a locally Lipschitz
+Hessian and a constant step,
+\begin{equation}\label{c5:rr-M}
+ \theta_n=\theta_0-\tau g_0+\binom n2\eta^2Dg_0[g_0]+O(\tau^3).
+\end{equation}
+For an independent $W$ and inputs $H(\psi)$, $W_0=0$,
+$J=D_\psi H$, the leading upstream correction to $H$ equals
+$\binom n2\eta^2 JJ^*(H_0z_0^*z_0)$.
+A nonzero normal block of this correction satisfies
+Proposition~\ref{c5:rr-K}. If $JJ^*$ preserves the space
+of class tables and $z_0$ belongs to it, the leading term is of class type.
+Zero signals and higher orders are not excluded.
+The acquisition cost of a new singular direction with a correction
+of scale $\varepsilon$ equals
+$\varepsilon^2/(\delta^2s_j^2)(1+o(1))$ for an actual free
+reading. This is a comparison of scales, and not a promise of monotonicity of training.
+
+\subsection{What Is Read from the Record and What Is Recognized Anew}
+\label{c5:measurement}
+
+The substitution is understood as an actual intervention in the sense of Definition~\ref{ltint:p00:f11}; when two encodings are compared, the domains and the other live arguments are preserved according to Definition~\ref{ltint:p00:f12}. By itself this does not prove a natural causal use of the representation.
+
+The record $j(t)$ is given at the early boundary. We now separate two parts
+of the response of the continuation: the part that follows the record, and the part that
+the continuation obtains anew from the receiver residual. First we define
+the tables of responses and the measure of repeated recognition. Then we prove the lemma
+on the sign of participation and the lemma on the bypass. Theorem~\ref{c5:sk1} unites these
+estimates and gives the test by substitution.
+
+\begin{definition}[Repeated recognition]\label{c5:rho}
+Let $O$ be a group of ports, a complete cut or the output. The actual composition
+from $\zeta_A$ to $O$ is denoted by $G_{O,c}$. We introduce the tables
+\begin{align*}
+ W_O(t,x,c)&=G_{O,c}(Z^t(x)),\\
+ m_O(t,s',c)&=\mathbb E[W_O(t,x,c)\mid S(x)=s'],\\
+ \mathcal V_O(t,c)&=\mathbb E_x W_O(t,x,c),\qquad
+ \widetilde{\mathcal V}_O(x,c)=\mathcal V_O(S(x),c).
+\end{align*}
+The first table gives the response for an individual receiver, the second averages
+over the class of receivers, the third over all receivers irrespective of the donor.
+The natural table is the diagonal $O(x,c)=W_O(S(x),x,c)$.
+For an unchanged record $j(t)$ there remains the difference
+\begin{align*}
+ \rho_O(t)^2&=\|QW_O(t,\cdot,\cdot)\|^2\\
+ &=\sum_{s'}\pi_{s'}\|P_C^0[m_O(t,s',\cdot)-\mathcal V_O(t,\cdot)]\|_\nu^2.
+\end{align*}
+This is precisely the repeated recognition in the chosen observation. We put
+\begin{align*}
+ \bar\rho_O^2&=\sum_s\pi_s\rho_O(s)^2,&
+ \widehat\rho_O^2&=\sum_s(1-\pi_s)\rho_O(s)^2,\\
+ \rho_O^{\max}&=\max_{t\in T}\rho_O(t),&
+ a_O^{\rm val}&=\|Q\widetilde{\mathcal V}_O\|.
+\end{align*}
+Here
+\begin{itemize}
+\item $\bar\rho_O$ --- the repeated recognition averaged over the classes
+of the donor with their masses,
+\item $\widehat\rho_O$ --- the same with weights $1-\pi_s$, which enter
+the estimates of Theorem~\ref{c5:sk1},
+\item $\rho_O^{\max}$ --- the largest repeated recognition over all
+$t\in T$, including deletion,
+\item $a_O^{\rm val}$ --- the norm of the projection of the response onto the record.
+\end{itemize}
+If $\rho^{\max}_{Y_i}\le\kappa_i$
+we say that the unit $i$ is formed from the value of the lower one with accuracy
+$\kappa_i$ by the given criterion.
+\end{definition}
+
+The recovery of a response after ablation of a component by means of other components
+was observed in language models and called self-repair
+\cite[Sect.~2]{c5-mcgrath}, \cite[Sect.~2.1]{c5-rushing}. The quantity
+$\rho_O(\varnothing)$ measures the part of the difference of classes that remains
+in the observation $O$ after deletion of the record and is therefore obtained from the receiver
+residual.
+In~\cite[formula~(2)]{p03b-willoughby2026} the effects of interventions
+on a selected part of the messages and on the whole group are compared. For our
+problem the sign of the change in the direction of the natural difference is important.
+
+\begin{lemma}[Sign of participation]\label{c5:r0}
+Let $a_O=\|QO\|>0$ and $d_O=QO/a_O$. In contrast to the vector $j(s)$,
+the following two numbers refer to the response of the continuation
+\begin{align*}
+ j_O&=\langle d_O,QO-QW_O(\varnothing)\rangle,\\
+ j_O^{\rm val}&=\langle d_O,Q\widetilde{\mathcal V}_O\rangle .
+\end{align*}
+The first measures the loss in the natural direction when the record is deleted,
+the second measures the projection of the response that follows its value.
+Then $j_O\ge a_O-\rho_O(\varnothing)$. In particular, at the output, if
+$\varepsilon+\rho_Y(\varnothing)<a_*$ the participation is positive. If
+$\varepsilon+2\rho_Y(\varnothing)<a_*$ we have $j_Y>a/2$.
+\end{lemma}
+\begin{proof}
+The subtracted scalar product does not exceed $\rho_O(\varnothing)$
+by the Cauchy--Schwarz inequality. At the output $a\ge a_*-\varepsilon$.
+\end{proof}
+
+When it is necessary to indicate whose record is deleted, we write $j_{A\to O}=j_O$.
+For the deletion of the whole $Q$-component at a later cut $k$
+in Theorem~\ref{c5:sk3} the analogous quantity is denoted $j_{k\to Y}$.
+
+\begin{lemma}[Bypass]\label{c5:sk0}
+If there is no path from the output group $A$ to a port $P$, then
+$\rho_P(t)=\|QP\|$ for all $t$, and $Q\widetilde{\mathcal V}_P=0$.
+On a complete cut $\zeta_k$ the sum of $\|QP\|^2$ over such ports does not exceed
+$\rho_k(t)^2$.
+\end{lemma}
+\begin{proof}
+On the cut only the marked group changes. By induction along the graph,
+every event without a path from it keeps all its arguments. Hence
+$W_P(t,x,c)=P(x,c)$, and averaging over $x$ destroys the dependence on the class.
+For the cut we add the squared norms of disjoint coordinates.
+\end{proof}
+
+\begin{theorem}[SK. Decomposition and Test by Substitution]\label{c5:sk1}
+For each group $O$ and the regular output $Y$ the following statements hold.
+\begin{enumerate}
+\item\label{c5:sk1-1} The difference between the natural table and the response to the record
+satisfies the estimate
+\[
+ \|QO-Q\widetilde{\mathcal V}_O\|\le\widehat\rho_O .
+\]
+\item\label{c5:sk1-2} For $a_O>0$ we have
+\[
+ j_O\ge a_O-\rho_O(\varnothing),\qquad
+ a_O^{\rm val}\ge j_O^{\rm val}\ge a_O-\widehat\rho_O .
+\]
+\item\label{c5:sk1-3} The response to the record reproduces the change of the language
+table with the error estimate
+\[
+ \left(\sum_s\pi_s\|P_C^0[\mathcal V_Y(s,\cdot)-f(s,\cdot)]\|_\nu^2
+ \right)^{1/2}\le\widehat\rho_Y+\varepsilon .
+\]
+\item\label{c5:sk1-4} For independent classes of the donor $s$ and of the receiver
+$s'$ the substitution error at the level of means satisfies
+\begin{align*}
+ (\varepsilon^{\rm swap})^2
+ &=\sum_{s,s'}\pi_s\pi_{s'}\|P_C^0[m_Y(s,s',\cdot)-f(s,\cdot)]\|_\nu^2,\\
+ \bar\rho_Y&\le\varepsilon^{\rm swap}
+ \le\sqrt{\bar\rho_Y^2+(\widehat\rho_Y+\varepsilon)^2}.
+\end{align*}
+\item\label{c5:sk1-5} We put
+\[
+ \delta_s=\sqrt{\frac{1-\pi_s}{\pi_s}}\,\rho_Y(s)
+       +\|P_C^0[m_Y(s,s,\cdot)-f(s,\cdot)]\|_\nu .
+\]
+If $\|P_C^0[f(s,\cdot)-f(s',\cdot)]\|_\nu>\delta_s+\delta_{s'}$,
+then the responses $\mathcal V_Y(s,\cdot)$ and $\mathcal V_Y(s',\cdot)$ are distinct
+and $j(s)\ne j(s')$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For fixed $s$ we introduce
+$\beta_s=P_C^0[m_O(s,s,\cdot)-\mathcal V_O(s,\cdot)]$ and
+$\chi_s=\mathbf 1_{\{S=s\}}-\pi_s$. Since $\chi_s\in U$, we have
+\[
+ \pi_s\beta_s=\mathbb E_x[\chi_s(x)QW_O(s,x,\cdot)],\qquad
+ \|\beta_s\|_\nu\le
+ \sqrt{\frac{1-\pi_s}{\pi_s}}\,\rho_O(s).
+\]
+Here we used the self-adjointness of $P_U$ and the equality
+$\|\chi_s\|^2=\pi_s(1-\pi_s)$. The difference in the first item is
+$P_U\beta_{S(x)}$. Squaring the estimate and averaging over $\pi$,
+we obtain the first item. The projection onto the unit direction and
+Lemma~\ref{c5:r0} give the second.
+
+For $Y$ we add to the error of the passage from $\mathcal V_Y(s)$ to $m_Y(s,s)$
+the error of the natural diagonal. The norm of the latter with respect to $\pi$ does not exceed
+$\varepsilon$, since the conditional average and $P_C^0$ are contractions.
+This is the third item. For the fourth, for fixed $s$ we center
+$P_C^0m_Y(s,s')$ over $s'$. The squared error equals the sum of the variance
+and the squared bias of the mean relative to $P_C^0f(s)$. The first part
+after averaging is $\bar\rho_Y^2$, and for the second we apply the third item.
+Finally, the pointwise-in-$s$ estimate of the error of the mean is bounded from above by
+$\delta_s$. With identical records we would obtain identical responses,
+which contradicts the strict separation by the triangle inequality.
+\end{proof}
+
+The factor at $\rho_Y(s)$ shows that a rare class requires a more
+precise test. Moreover, in item~\ref{c5:sk1-4} the averaging within a
+class precedes the squaring. The errors of two receivers of the same
+class may cancel each other. We return to the estimate for individual receivers
+in Subsection~\ref{c5:budgets}.
+
+\subsection{How to Find the Act in Which the Value Is Read}
+\label{c5:local}
+
+The passage from a result at the output to the place of its formation requires two
+different observations. First we examine the ports of the event itself. Then we suppose
+that only a whole boundary between it and the output is available to us.
+
+\begin{theorem}[Reading in a natural act]\label{c5:sk2}
+Let, on natural data, all inputs of the event $B$ after $\zeta_A$
+have zero $Q$-projection, and for its output $O_B$ let
+\[
+ a_B=\|QO_B\|>0,\qquad
+ \rho_B(\varnothing)<a_B,\qquad \widehat\rho_B<a_B .
+\]
+Then $B$ is nonaffine in its inputs on the natural region and is a
+descendant of $A$. At least one of its inputs, for a fixed receiver
+and context, changes with the substituted record. For the same $B$ we have
+\begin{align*}
+ j_{A\to B}=j_B&\ge a_B-\rho_B(\varnothing)>0,\\
+ \|QO_B-Q\widetilde{\mathcal V}_B\|&\le\widehat\rho_B,\qquad
+ j_B^{\rm val}\ge a_B-\widehat\rho_B>0 .
+\end{align*}
+\end{theorem}
+\begin{proof}
+An affine combination of the inputs would preserve the zero projection. The absence of a
+path from $A$ would contradict Lemma~\ref{c5:sk0} already for the deletion.
+The estimates follow from Theorem~\ref{c5:sk1}. If all input tables
+for all receivers and contexts were constant in $t$, then
+$\mathcal V_B$ would also be constant in $t$, whence $j_B^{\rm val}=0$.
+\end{proof}
+
+\begin{proposition}[Test by two boundaries]\label{c5:ou}
+On a complete cut immediately after $B$ we write $V=(O_B,W)$,
+where $QW=0$. The inputs of $B$ have zero projection. Let $Y=K(V)$, where
+all live arguments of $K$ are included in $V$. We choose an affine approximation
+$b+LV$ and independent bounds
+\[
+ \beta_B\ge\rho_B(\varnothing),\qquad
+ D_B\ge\|Q[K(V)-b-LV]\|,\qquad
+ \ell_B=\|L|_{E_B}\|,
+\]
+where $E_B$ is the space of outputs of $B$. If
+$a_*-\varepsilon>D_B+\ell_B\beta_B$, then
+\begin{align*}
+ a_B&\ge (a_*-\varepsilon-D_B)/\ell_B>\beta_B,\\
+ j_{A\to B}&\ge(a_*-\varepsilon-D_B)/\ell_B-\beta_B>0,\\
+ \|(L|_{E_B})QO_B-QF_*\|&\le\varepsilon+D_B .
+\end{align*}
+If the term $\ell_B\beta_B$ in the condition is doubled, we obtain $j_{A\to B}>a_B/2$.
+\end{proposition}
+\begin{proof}
+After the projection there remain $(L|_{E_B})QO_B$ and an error of norm at most
+$D_B$. Therefore $a_*-\varepsilon\le\ell_B a_B+D_B$, which excludes
+$\ell_B=0$. Division and Lemma~\ref{c5:r0} give the result. In particular,
+for $h(v)=K(v)-b-Lv$ one can take
+$D_B=\operatorname{Lip}(h)(\mathbb E\|V-\mathbb EV\|^2)^{1/2}$.
+Indeed, $Q$ annihilates a constant, and the variance equals half the
+mean square of the difference of two independent copies.
+\end{proof}
+
+\begin{theorem}[Use on a complete cut]\label{c5:sk3}
+Let $V_k$ be the state of a later complete cut,
+$Y=K_k(V_k)$. We now delete on this cut the whole component $QV_k$.
+Admissibility of this operation is also required. We put
+\begin{align*}
+ \gamma_k&=\|QK_k(V_k-QV_k)\|,\\
+ \Delta_k&=Q[K_k(V_k)-K_k(V_k-QV_k)],\\
+ \lambda_k&=\|\Delta_k\|/\|QV_k\|\quad\text{for }QV_k\ne0 .
+\end{align*}
+For $QV_k=0$ we put $\lambda_k=0$. If
+$\lambda_k>0$ and $\lambda_k\widehat\rho_k+\gamma_k<a_*-\varepsilon$, then
+\begin{align*}
+ \|QV_k\|&\ge (a_*-\varepsilon-\gamma_k)/\lambda_k,\\
+ a_k^{\rm val}&\ge (a_*-\varepsilon-\gamma_k)/\lambda_k-\widehat\rho_k>0,\\
+ \|QV_k-Q\widetilde{\mathcal V}_k\|&\le\widehat\rho_k,\\
+ j_{k\to Y}=\langle QY/a,\Delta_k\rangle&\ge a_*-\varepsilon-\gamma_k,\qquad
+ \|\Delta_k-QF_*\|\le\varepsilon+\gamma_k .
+\end{align*}
+The total norm of the projections of the bypass ports in the direct sum does not exceed
+$\min_t\rho_k(t)$. For $j_{A\to k}>0$ it suffices additionally that
+$\lambda_k\rho_k(\varnothing)+\gamma_k<a_*-\varepsilon$.
+\end{theorem}
+\begin{proof}
+We decompose $QY=\Delta_k+QK_k(V_k-QV_k)$. The norm of the first term
+equals $\lambda_k\|QV_k\|$, and that of the second equals $\gamma_k$.
+Hence the first estimate, both estimates for the output and the equality $a=\gamma_k$
+for a zero secant. The rest is given by Theorem~\ref{c5:sk1} and
+Lemmas~\ref{c5:sk0}, \ref{c5:r0}. For $\beta_k\ge\rho_k(\varnothing)$
+the condition $2\lambda_k\beta_k+\gamma_k<a_*-\varepsilon$ gives
+$j_{A\to k}>\|QV_k\|/2$.
+\end{proof}
+
+For the last cut before the affine reading $\gamma_N=0$ because of
+$Q^2=Q$. If $\lambda_N\beta_N<a_*-\varepsilon$, there exists a first
+cut where the test $\lambda_k\beta_k+\gamma_k<a_*-\varepsilon$ holds.
+It indicates where participation could first be certified. Earlier, other nonzero
+projections may already have arisen, including on a bypass path.
+The effect of a joint intervention may include an interaction
+with the bypass~\cite[Proposition~3.1]{p03b-vaidyanathan2026}.
+
+\begin{corollary}[First connection of the record with the context]\label{c5:sk3-prime}
+If $a_O^{\rm val}>0$, then up to and including the group $O$ there is a first
+event $E$ with $Q\widetilde{\mathcal V}_E\ne0$. It is a descendant of
+$A$ and is nonaffine on the region of mixed states.
+\end{corollary}
+\begin{proof}
+When averaging over the receiver at the initial boundary, no port depends
+simultaneously on the donor and on the context. An affine operator with constant
+coefficients preserves this absence of a joint component.
+The existence of a path follows from Lemma~\ref{c5:sk0}.
+\end{proof}
+
+\begin{corollary}[Formation from the value]\label{c5:sk6}
+Let $\rho_{Y_i}^{\max}\le\kappa_i$ and $c_n=\sqrt{n-1}$.
+For this use, dropping the index $i$, we obtain
+\begin{align*}
+ \|QY-Q\widetilde{\mathcal V}_Y\|&\le c_n\kappa,&
+ a_Y^{\rm val}&\ge a_*-\varepsilon-c_n\kappa,\\
+ j_Y&\ge a_*-\varepsilon-\kappa,&
+ \varepsilon^{\rm swap}&\le\sqrt{\kappa^2+(c_n\kappa+\varepsilon)^2}.
+\end{align*}
+The estimate of the error of the mean in item~\ref{c5:sk1-3} is bounded from above by
+$c_n\kappa+\varepsilon$. The separation from item~\ref{c5:sk1-5}
+implies distinguishability of the records. For $a_*>\varepsilon+c_n\kappa$
+the act from Corollary~\ref{c5:sk3-prime} exists. To attribute the properties
+of reading to a chosen natural act $B$, it suffices to verify
+both local conditions of Theorem~\ref{c5:sk2}.
+\end{corollary}
+\begin{proof}
+We have $\bar\rho_Y\le\kappa$, $\rho_Y(\varnothing)\le\kappa$ and
+$\widehat\rho_Y^2\le\sum_s(1-\pi_s)\kappa^2=(n-1)\kappa^2$.
+We substitute them into Theorem~\ref{c5:sk1} and apply both indicated results.
+For an undefined direction $a=0$ the estimate for $j_Y$ is omitted.
+\end{proof}
+
+\begin{remark}[Reading the sign]\label{c5:square}
+Let $u,v,c$ be independent and equal to $\pm1$ with equal probabilities.
+For $S=uv$ we keep on the boundary $(h,u,v)$, where $h=S$, and then compute
+$h^2uvc$. On natural data the output equals $Sc$, when $h$ is deleted
+it equals zero, and $j_Y=1$. However, replacing $h=1$ by $h=-1$ changes nothing.
+Here $\mathcal V_Y(s,c)=0$ and $\rho_Y(s)=1$ for both signs.
+The record permits the computation, but the sign of the relation is computed anew.
+\end{remark}
+
+\paragraph{Resource saturation and forced invariance.}
+Let a complete actual shared affine interface
+$\ell_{xc}=b_c+O_c a_x$ cover all declared contexts.
+The pairs $(x,c)$ belong to a common finite natural catalog,
+$w_{xc}>0$, $w_{\min}=\min_{xc}w_{xc}$, $p_{\min}=\min_{x,c,k}p_{xc,k}>0$.
+The other live arguments are fixed for $c$ or are included in the full interface.
+In an auxiliary unweighted geometry we put
+$Q=I-\mathbf1\mathbf1^*/|X|$, $H=[a_x]_x Q$, $T=FQ=OH$,
+where $F$ is the table of logits centered over the vocabulary for all $c$,
+$O$ is the vertical stacking of the $O_c$, $T_*=F_*Q$ is the independent
+language table, $r=\operatorname{rank}T_*>0$, and $m$ is the physical width.
+The natural weights of the risk are not changed.
+For $m<r$, from the Eckart--Young estimate~\cite{c4-ey}
+and control of the logits by the expected risk we obtain a strict lower bound
+\begin{equation}\label{c5:rr-T1}
+ L_Z\geq\frac{w_{\min}p_{\min}^2}{8}
+ \min\{1,\sum_{j>m}\sigma_j(T_*)^2\}>0 .
+\end{equation}
+For $T=T_*$ and $\operatorname{rank}H=k\leq m$
+\[
+ S_*=\operatorname{row}T_*\subseteq\operatorname{row}H,\qquad
+ \operatorname{rank}(H(I-P_{S_*}))=k-r .
+\]
+Consequently, for $k=r$ an identical target signature implies an
+identical actual representation, and a different one implies a different one.
+For $\varepsilon=\|T-T_*\|_F<\sigma_*=\sigma_r(T_*)$, $k\leq r$
+\begin{equation}\label{c5:rr-T3}
+ \sigma_{\min}(O|_{\operatorname{im}H})\geq
+ \frac{\sigma_*-\varepsilon}{\|H\|_{\rm op}},\qquad
+ \|H(I-P_{S_*})\|_F\leq\frac{\|H\|_{\rm op}\varepsilon}{\sigma_*-\varepsilon}.
+\end{equation}
+For bounded scales and vanishing natural error
+this implies completeness of the invariant on the given slice, and not
+identity of the encodings of all layers. For independent roles
+$S_*=\bigoplus_iS_i$ in a fully compatible product
+the $L_i=H(S_i)$ form a direct sum; the projector onto $L_i$ along
+the others equals $(H|_{S_*})P_{S_i}(H|_{S_*})^{-1}$.
+The physical admissibility of such a substitution does not follow from the formula. In particular, even in the exact saturated case the code may be distributed: the coordinates $(s+t,s-t)$ with actual readers $(a_1+a_2)/2$ and $(a_1-a_2)/2$ separate two roles without separating the coordinates by roles. The rank limit does not carry over to an arbitrary nonlinear reading.
+Details and the quantitative form are given in Appendix~\ref{c5:alg-tight-proof}.
+
+For $m=r$ and a sufficiently small natural error, the accessibility
+of a tangent correction to the current rank may be sufficient
+even without a previously acquired row space. For
+$d=F_*-F$, with $Q_L,Q_E$ the complements to the column and row
+spaces of $T$, the normal component
+$N=Q_L(T_*-T)Q_E$ (the normal projection to the manifold of matrices of fixed rank, see~\cite[Proposition~2.1, formulas~(2.2)--(2.5)]{ltint-alg-vandereycken2013}) satisfies $\|N\|_F\leq\|d\|_F^2/\sigma_*$.
+If $d-N$ has an actual preimage of norm at most $\|d-N\|/s$,
+and $\|d\|\leq\mu\sigma_*/(4M)$, where $\mu,M$ are the lower and upper
+curvatures of the risk, then $\|g_Z\|^2\geq\mu s^2 L_Z/8$.
+Substitution into~\eqref{c5:rr-N} gives the decay coefficient
+$\eta(1-\rho)\mu s^2/16$. This is a local result in the declared
+region, and not a proof of entering it from an arbitrary start.
+
+\begin{proposition}[Saturation under an accessible signal]\label{c5:rr-V}
+In an actual independently adjustable two-factor interface
+$T=OA$, if $\langle G,ab^*\rangle=-\gamma<0$ is accessible,
+$G=\nabla_T R$, and for each unit zero direction
+the joint small paths indicated below are accessible with an arbitrary
+fixed $c>0$ in the actual independent parameters
+with preservation of the other functions, then at a local minimum
+$\operatorname{rank}O=\operatorname{rank}A=m$.
+\end{proposition}
+Indeed, for $Oe=0$ with unit $e$ we take
+$O_t=O+tae^*$, $A_t=A+cteb^*$.
+At stationarity the second term of the change of the risk equals
+$t^2(-c\gamma+D^2R[ae^*A,ae^*A]/2)$, which is negative for sufficiently
+large fixed $c$. For $e^*A=0$ the scales are changed symmetrically.
+An actual realization of a second-order path is needed; the
+derivative alone is insufficient. In an affine interface, when the
+target residual is accessible over the rows of the producer, a positive error
+gives such a signal by convexity of the NLL. Strict saddle points
+are excluded for almost all starts only under the standard conditions
+of the strict saddle avoidance theorem~\cite[Theorems~2--3]{ltint-alg-panageas2017}
+(smoothness, a bound on the Hessian in the corresponding invariant region,
+a sufficiently small step, absolutely continuous initialization and
+convergence); convergence itself and the absence of bad minima
+do not follow from this.
+
+\begin{proposition}[Invariance when the optimum is unattainable]\label{c5:rr-W}
+Let the weights of actual uses of one class factorize as
+$w_{xc}=w_xv_{s,c}$, let $\bar a_s$ be the weighted average, $v_x=a_x-\bar a_s$.
+For a shared affine reader we put
+$V=\sum_{xc} w_{xc}\|O_cv_x\|^2$.
+If the correction $\delta a_x=-v_x$ is accessible with preservation of the remaining
+functions, then $DR[u]\leq-\mu V$ for a lower curvature $\mu>0$.
+At a local minimum $V=0$; for an injective aggregate reader
+on the variations, $v_x=0$. If $\|u\|\leq C\sqrt V$ and with sufficient
+descent, $\sum_t V_t<\infty$ for uniform constants.
+\end{proposition}
+The factorization of the weights follows from the equality of the required conditional laws
+of the intermediate prefixes, and not from the equality of the final prediction alone.
+For unbalanced weights $\widehat w=w_xv_{s,c}$ we put
+$\beta^2=\sum_{xc}(w_{xc}-\widehat w_{xc})^2
+\|q_{xc}-p_{sc}\|^2/\widehat w_{xc}$.
+Then $\|g\|\geq(\mu\sqrt{\widehat V}-\beta)_+/C$.
+A nonzero imbalance may preserve variability.
+
+For a general nonlinear actual reader $\ell_c(a)$
+with the same balanced weights, let $\sigma$ be the lower
+bound of the weighted differential, $\mu$ the lower curvature of the softmax,
+$B_s^2=\sum_cv_{s,c}\|q_c-p_{sc}\|^2$,
+$M_s^2=\sum_cv_{s,c}\|D^2\ell_c\|^2$.
+If on admissible segments
+$\gamma=\mu\sigma^2-B_sM_s>0$, then
+$DR[u]\leq-\gamma\sum_xw_x\|v_x\|^2$
+for the same accessible correction. This is a consequence of the exact
+Hessian of the NLL, and not an assumption of global affinity.
+The conditions and proofs are given in Appendix~\ref{c5:alg-tight-proof}.
+Invariance does not automatically yield distinguishability of different classes;
+the working excess risk of Definition~\ref{c5:s4-3-4} must not be
+replaced by a single positive Bayesian gap.
+
+\subsection{What Can Be Estimated before the Substitution}
+\label{c5:budgets}
+
+The condition $\mathbb E[R\mid S]=0$ equalizes the means but leaves
+open the possibility of distinguishing classes by spread. The difference between the elimination
+of linear predictability and independence is essential also for methods of
+feature erasure~\cite[Theorems~3.1 and~3.4]{p03b-belrose2023},
+\cite[Corollary~2]{p03b-simai2026}. Here it is required to estimate what part of
+the remaining difference will pass through a specific continuation.
+
+For an admissible segment between physical states we apply the exact transfer from Theorem~\ref{ltint:p00:f09}. For a nonlinear continuation, an estimate for the actual reader on the region under consideration is required, and not affinity of this reader.
+
+\begin{definition}[Two quantities for estimating the remainder]\label{c5:omega}
+We allow singling out only a subspace $H\subseteq U$. We put
+$R_H=(I-P_H)(Z_A-z_0)$, $Q_H=P_H\otimes P_C^0$.
+Let $P_s$ and $P$ denote the law of $R_H$ for $S=s$ and the unconditional law.
+For $p=1,2$ we introduce
+\begin{align*}
+ W_p(P_s,P)&=\min_{(r,r')}\big(\mathbb E\|r-r'\|^p\big)^{1/p},\\
+ \overline W_p^2&=\sum_s\pi_s W_p(P_s,P)^2,\\
+ \omega_D(G)&=\inf_{A_c,b}\left(\mathbb E_\nu
+       \operatorname{Lip}_D(G_c-A_c-b)^2\right)^{1/2}.
+\end{align*}
+The minimum is taken over joint laws with given marginals.
+This is how the Wasserstein distances are defined~\cite{p03b-panaretos2019}.
+In the infimum, $A_c$ is affine and may depend on the context, while the function
+$b$ is the same in all contexts. The convex region $D$ contains
+$z_0+\operatorname{supp}P$, and the continuations are defined on it.
+\end{definition}
+
+\begin{theorem}[Repeated recognition after deletion]\label{c5:r-1-5}
+For the actual continuation $G_c$ we have
+\[
+ \rho_H^-:=\|Q_H G_c(z_0+R_H)\|\le\omega_D(G)\overline W_1 .
+\]
+If the conditional laws are identical, the left-hand side equals zero for all
+measurable continuations. If $G_c=A_c+b$, it equals zero for any
+residuals of the indicated kind.
+\end{theorem}
+\begin{proof}
+$P_H$ annihilates the affine part, since $P_H R_H=0$.
+The part $b$ is annihilated by $P_C^0$. For the remainder $g_c=G_c-A_c-b$
+the norm of the projection onto $H$ does not exceed that of the projection onto $U$.
+For any coupling the difference of the conditional and the overall means equals
+$\mathbb E[g_c(z_0+r)-g_c(z_0+r')]$. Its norm does not exceed
+$\operatorname{Lip}_D(g_c)\mathbb E\|r-r'\|$. We minimize over couplings,
+square, average over $s,c$ and take the infimum.
+For identical laws the means coincide directly.
+\end{proof}
+
+Substitution of the right-hand side into Lemma~\ref{c5:r0} gives both thresholds of participation
+with the corresponding projection. The choice $A_c=b=0$ returns the estimate via
+the full sensitivity. If on a region of radius $r_D$ around
+$z_0$ the norm of the second derivative is at most $K_c$, subtraction of the tangent
+gives $\omega_D\le r_D\|K\|_\nu$ by integration of the derivative.
+
+\begin{proposition}[Uniform estimate for all values]\label{c5:sk5}
+Let $H=U$ and let all states $Z^t(x)$ lie in an open convex region where
+$G_c$ is twice continuously differentiable,
+$\|D^2G_c(z)[v,v]\|\le K_c\|v\|^2$. Then
+\[
+ \rho_Y(t)\le\tfrac12\|K\|_\nu(\mathbb E\|R\|^4)^{1/2}
+ \quad(t\in T).
+\]
+\end{proposition}
+\begin{proof}
+The mean $z_0+j(t)$ lies in the region by convexity.
+We expand $G_c$ around it in the increment $R$. The projection annihilates the constant
+and the linear term. The integral remainder has norm at most
+$K_c\|R\|^2/2$. We take the root-mean-square norm.
+\end{proof}
+
+\begin{proposition}[Which moments are preserved]\label{c5:m}
+If on the segments from $z_0$ to $z_0+R_H(x)$ there exist continuous
+derivatives up to the third order with $\|D^3G_c\|\le K_{3,c}$, then for
+$\Delta_2=P_H(R_H\otimes R_H)$ we have
+\begin{align*}
+ Q_H G_c(z_0+R_H)&=\tfrac12 P_C^0\big(D^2G_c(z_0)[\Delta_2]\big)+Q_H r_3,\\
+ \|r_3(x,c)\|&\le K_{3,c}\|R_H(x)\|^3/6 .
+\end{align*}
+\end{proposition}
+\begin{proof}
+We apply the one-dimensional Taylor formula along each segment. The two lowest-order
+terms vanish after $P_H$. The bilinear form at the point $z_0$ is the same
+for all $x$, so $P_H$ can be brought under it.
+\end{proof}
+
+\begin{theorem}[When No Continuation Distinguishes the Classes]\label{c5:kh}
+Given two contexts of positive mass, for $H=U$ the equality
+$\rho_U^-=0$ for all measurable families is equivalent to independence of
+$R$ and $S$. For all polynomial families of degree at most $m$
+it is equivalent to $P_U(R^{\otimes k})=0$ for $2\le k\le m$.
+For an arbitrary $H$ the condition for all measurable families is
+\[
+ \eta_u(r):=\mathbb E[u(x)\mathbf 1_{\{R_H(x)=r\}}]=0
+ \quad\text{for all }u\in H,\ r\in\operatorname{supp}P .
+\]
+\end{theorem}
+\begin{proof}
+We choose a centered function $t(c)$ of norm one. We test the family
+$t(c)\mathbf 1_{\{z-z_0=r\}}$. Its coefficient along $u$ equals
+$t(c)\eta_u(r)$. On a finite support the indicators generate all functions.
+For the full $U$ their conditional means are constant precisely under independence.
+For polynomials, the coordinates of tensor powers are taken instead of indicators.
+The orders zero and one vanish by the definition of the remainder.
+\end{proof}
+
+\begin{proposition}[Estimate by directions]\label{c5:r-n}
+Let $u_i$ form an orthonormal basis of $H$,
+and let $d_i$ be the minimal cost of transporting the positive part
+of $\eta_{u_i}$ to the negative one with the price $\|r-r'\|$. Then
+\[
+ \rho_H^-\le\omega_D(G)\left(\sum_i d_i^2\right)^{1/2}.
+\]
+In dimension one the supremum over all Lipschitz families
+with $\omega_D\le w$ equals $w d_1$ for $w\ge0$ and a nontrivial context.
+For two classes and $H=U$ we have $d_1=\overline W_1$.
+\end{proposition}
+\begin{proof}
+The mass and the first moment of $\eta_{u_i}$ equal zero. After subtracting the same
+$A_c,b$, each coefficient is bounded by the product of the Lipschitz constant
+and the transport cost. We add the squares over the basis. In dimension one
+the Kantorovich--Rubinstein duality~\cite[formula~(1.11)]{c5-kr} gives an attaining
+potential $\phi$ with constant one. It can be extended by the formula
+$\inf_r(\phi(r)+\|z-r\|)$. The family $w t(c)\phi(z-z_0)$ attains
+the bound. For masses $p,1-p$ the signed measure equals, up to sign,
+$\sqrt{p(1-p)}(P_+-P_-)$. Substitution of the mixture $P=pP_++(1-p)P_-$
+into the dual formula gives the same factor at $\overline W_1$.
+Attainment here refers to a class of functions. Installing such a function
+in a network requires a separate justification.
+\end{proof}
+
+\begin{corollary}[Shift of the reference point]\label{c5:sk4-g}
+For the full $U$ and $D_t\supset z_0+j(t)+\operatorname{supp}P$
+under the same conditions on the region we have
+$\rho_O(t)\le\omega_{D_t}(G_O)\overline W_1$.
+\end{corollary}
+\begin{proof}
+We replace $z_0$ by $z_0+j(t)$ in the proof of
+Theorem~\ref{c5:r-1-5}. The laws of the remainder and the directional costs
+remain the same. The projection can be restricted to the ancestors of the observation
+when both traces factor through one and the same set of ports.
+\end{proof}
+
+We pass from means over the class to individual receivers. For independent
+$x,y$ with law $\mu$ we define
+\[
+ E_{\rm ind}=\|G_c(z_0+j(S(y))+R(x))-f(S(y),c)\|_{L^2(\mu\otimes\mu\otimes\nu)}.
+\]
+Here the error is computed before any averaging over the class.
+
+\begin{lemma}[Common affine approximation]\label{c5:p05-1-2}
+Let $A_c(z)=b_c+L_c(z-z_0)$ be one and the same on both tables.
+Let $N,M$ bound the norms of $G_c-A_c$ on the natural
+and on the mixed tables, respectively. Then $E_{\rm ind}\le\varepsilon+N+M$.
+\end{lemma}
+\begin{proof}
+For an affine approximation the error equals the sum
+of $b_c+L_cj(S(x))-f(S(x),c)$ and $L_cR(x)$. These terms are orthogonal
+with respect to the conditional mean. Replacing $x$ by an independent $y$ in the first
+term preserves orthogonality and both norms. The natural error of
+the approximation is at most $\varepsilon+N$. The return to $G_c$ costs at most $M$.
+
+In particular, let $A_c$ be the tangent, and let $K_{ij}(c)$ bound
+the blocks of the second derivative on all necessary segments. We put
+$S_i^2=\mathbb E\|Z_{A,i}-z_{0,i}\|^2$, $\mu_0=\min_x\mu(x)$ and
+\[
+ B_0=\frac{1}{2\sqrt{\mu_0}}\left\|\sum_{i,j}K_{ij}(c)S_iS_j\right\|_\nu .
+\]
+The quadratic remainder on the increment $v$ does not exceed
+$\sum_{ij}K_{ij}(c)\|v_i\|\|v_j\|/2$. The root-mean-square norm of $v_i$
+in both cases equals $S_i$ by orthogonality. The maxima do not exceed
+$S_i/\sqrt{\mu_0}$ and $2S_i/\sqrt{\mu_0}$, respectively, since
+each term of the decomposition has norm at most $S_i$. Hence the following are admissible:
+$N=B_0$, $M=2B_0$. For a sequence of complete operators with bounds
+on the derivatives $l_k,h_k$ the chain rule gives bounds for the composition
+$L_k=l_kL_{k-1}$, $K_k=h_kL_{k-1}^2+l_kK_{k-1}$ with $L_0=1$, $K_0=0$.
+The bounds are needed also on mixed arguments.
+\end{proof}
+
+\begin{theorem}[Substitution for an individual receiver]\label{c5:p}
+Let $H=U$. We denote $g_c=G_c-A_c$,
+$L(h)=\|\operatorname{Lip}(h_c)\|_\nu$ on the union of the regions
+$z_0+j(s)+\operatorname{conv}\operatorname{supp}P$. Then
+\[
+ E_{\rm ind}\le\varepsilon+
+ \min\{L(G)\overline W_2,\ 2N+L(g)\overline W_2,\ N+M\}.
+\]
+Each term of the minimum is used when its premises hold.
+Under independence of $R$ and $S$, $E_{\rm ind}=\varepsilon$ holds.
+If at least two classes are attained and the upper bound for $E_{\rm ind}$ is strictly less than
+\[
+ \min_{s\ne t}\sqrt{\frac{\pi_s\pi_t}{\pi_s+\pi_t}}\,
+               \|f(s,\cdot)-f(t,\cdot)\|_\nu,
+\]
+then $s\mapsto j(s)$ is injective. In particular, for a minimal distance $d>0$ between signatures the simpler estimate $E_{\rm ind}<d\sqrt{\min_s\pi_s/2}$ suffices. For a single class injectivity holds without an additional condition. Finally, if on the segments from
+$z_0+R(x)$ to $Z^s(x)$ in the directions $j(s)$ the second derivative
+is bounded in norm by $K_J(c)$, then
+\[
+ \rho_Y(\varnothing)\le E_{\rm ind}
+       +\tfrac12\|K_J\|_\nu\,\mathbb E\|j(S)\|^2 .
+\]
+\end{theorem}
+\begin{proof}
+For $\psi_c(s,r)=\|G_c(z_0+j(s)+r)-f(s,c)\|^2$ both squared errors
+are obtained by averaging over $c,s,r$. Under substitution the law of $r$ equals
+$P$, in the natural row it equals $P_s$. This gives the equality
+under independence. We optimally couple these laws for each $s$.
+The triangle inequality in $L^2$ gives the first bound. For $g$ it
+gives $M=\|g_c(Z^{S(y)}(x))\|\le N+L(g)\overline W_2$ when the
+actual norm is chosen. We apply Lemma~\ref{c5:p05-1-2} in two ways.
+
+If the records of two different classes $s,t$ coincide, then for each receiver their substituted responses coincide with one profile $g$. The weighted sum of squared distances to the signatures satisfies the identity
+\[
+\begin{aligned}
+ &\pi_s\|g-f(s,\cdot)\|_\nu^2+\pi_t\|g-f(t,\cdot)\|_\nu^2\\
+ &=(\pi_s+\pi_t)
+ \left\|g-\frac{\pi_s f(s,\cdot)+\pi_t f(t,\cdot)}{\pi_s+\pi_t}\right\|_\nu^2\\
+ &\quad+\frac{\pi_s\pi_t}{\pi_s+\pi_t}
+      \|f(s,\cdot)-f(t,\cdot)\|_\nu^2.
+\end{aligned}
+\]
+Averaging over receivers and nonnegativity of the remaining contributions give a lower bound for $E_{\rm ind}^2$ that contradicts the condition. Since $\pi_s\pi_t/(\pi_s+\pi_t)\geq\min(\pi_s,\pi_t)/2$, the earlier sufficient threshold is also preserved. For the last estimate we average the expansion in $j(s)$ over the donor.
+The linear term vanishes, since $\mathbb E j(S)=0$. The mean target of the donor
+after $Q$ equals zero, and the mean error has norm at most $E_{\rm ind}$.
+There remains the indicated Taylor remainder.
+\end{proof}
+
+If $\operatorname{supp}P_s=\operatorname{supp}P$ for all $s$, every
+mixture can be found among the natural rows of the same class. This gives
+admissibility of the mixture, but for deletion with $j(\varnothing)=0$ a check
+may still be required. Even when two nonzero root-mean-square
+errors are equal, individual responses may differ.
+
+\subsection{The Price of Reading and the Possibility of Exchange}
+\label{c5:exchange}
+
+One and the same response may require different sensitivity to the record and
+to the remainder. We measure them on a common region where each argument can be
+varied independently. This price depends on the partition into arguments,
+on the norms and on the region. The number of operations or attention heads does not determine it.
+
+\begin{definition}[Price on a complete cut]\label{c5:price}
+For $H\subseteq U$ we decompose each port $e$ into the sum
+$z_{0,e}+J_e+R_e$, where $J_e=P_H Z_e$ and $R_e$ is centered and
+orthogonal to $H$. Let $L_e^J,L_e^R$ bound the sensitivity
+of the reader in the norm $L^2(\nu)$ to the replacement of one argument with all the
+others fixed. We count by an unchanged rule
+\[
+ b=\sum_e L_e^J\|J_e\|_\mu,\qquad
+ B=\sum_e L_e^R\|R_e\|_\mu,\qquad \mathcal C=b+B .
+\]
+A physical repetition of a message is counted through a previously declared
+group of consistent arguments. For this subsection $Q=Q_H$,
+$a=\|QY\|>0$, and $Y^-$ is the response when all $J_e=0$.
+\end{definition}
+
+\begin{theorem}[Price of the residual path]\label{c5:t164}
+Let $h=(h_1,\ldots,h_r)$ be an orthonormal basis of $H$, written
+as a column of values. We put
+\[
+ k(x,x')=h(x)^\top h(x'),\quad
+ M=\max\{0,\max_{x\ne x'} k(x,x')\},\quad
+ \alpha=\sqrt{M/(1+M)} .
+\]
+Here $k$ is the kernel of the orthogonal projector onto $H$ with respect to $\mu$,
+$M$ is the nonnegative part of the largest value of this kernel off
+the diagonal,
+and $\alpha$ is the coefficient with which the price of the remainder enters the estimate
+of the response after deletion of the record. Then $0\le\alpha<1$ and
+\begin{align*}
+ \|QY^-\|&\le\alpha B,& a&\le b+\alpha B,\\
+ \mathcal C&\ge a+(1-\alpha)B,&
+ j_Y&\ge\frac{a-\alpha\mathcal C}{1-\alpha}.
+\end{align*}
+For the full $U$ the kernel equals
+$\mathbf 1_{\{S(x)=S(x')\}}/\pi_{S(x)}-1$.
+The minimal mass in the formula $\alpha=\sqrt{1-\pi_{\min}}$
+is taken only over classes with two or more rows. If there are none,
+$\alpha=0$.
+\end{theorem}
+\begin{proof}
+Consider $g(x)=Y^-(x,\cdot)$. For $B=0$ the function $g$ is constant
+in $x$. Otherwise, for $b_e=L_e^R\|R_e\|_\mu>0$ we form in the direct sum
+$D_e(x)=L_e^R\sqrt{B/b_e}\,R_e(x)$. Zero terms do not affect
+the differences. Then $P_HD=0$ and $\mathbb E\|D\|^2=B^2$.
+Replacing the arguments successively and applying the weighted Cauchy--Schwarz
+inequality, we obtain
+\[
+ s(x,x')=\|D(x)-D(x')\|^2-\|g(x)-g(x')\|^2\ge0 .
+\]
+We multiply by the kernel and average over independent rows. The terms with the square
+of one row vanish by centeredness of $h_i$, and $s(x,x)=0$. Hence
+\[
+ 2\|P_H g\|^2=\mathbb E[ks]\le M\mathbb E s
+   =2M(B^2-\operatorname{Var}g)\le2M(B^2-\|P_Hg\|^2).
+\]
+After projection over the contexts we obtain the first estimate. The return of the records
+costs at most $b$ by the triangle inequality. It remains to substitute
+$B\le(\mathcal C-a)/(1-\alpha)$ into $j_Y\ge a-\alpha B$.
+The formula for the full kernel follows from conditional averaging.
+\end{proof}
+
+\begin{corollary}[Two independent roles]\label{c5:t163}
+Let the remainder decompose into functions of two independent roles with prices
+$b_1,b_2$, let each function of one role be orthogonal to $H$, and let
+zeroing out each group be admissible. Then
+$\mathcal C\ge a+\max(b_1,b_2)$ and $j_Y\ge2a-\mathcal C$.
+Sufficient strict thresholds for $j_Y>0$ and $j_Y>a/2$ are
+$2a$ and $3a/2$, respectively.
+\end{corollary}
+\begin{proof}
+After deletion of the record and of any one role there remains a table of zero
+projection. Therefore $\|QY^-\|\le\min(b_1,b_2)$.
+We use $a\le b+\min(b_1,b_2)$ and Lemma~\ref{c5:r0}.
+\end{proof}
+
+\begin{proposition}[Simultaneous payment for two ways of reading]\label{c5:double}
+Let $H=U$. For one and the same continuation the following estimates hold.
+\begin{enumerate}
+\item\label{c5:sk4-a} Under independence of $R$ from $S$, for each $t$
+and each observable group $O$ we have $\rho_O(t)=0$.
+\item\label{c5:sk4-b} For any $t$ we have $\rho_Y(t)\le\alpha B$ and
+$\|QY-Q\widetilde{\mathcal V}_Y\|\le\sigma B$, where
+$\sigma=\min(2,\alpha\sqrt{n-1})$.
+\item\label{c5:sk4-cd} We have $a_Y^{\rm val}\le b$ and, for $\alpha>0$,
+\[
+ \mathcal C\ge\max(a_Y^{\rm val},a-\rho_Y(\varnothing))
+              +\rho_Y^{\max}/\alpha .
+\]
+\item\label{c5:sk4-ef} For $D=(\mathcal C-a)/(1-\alpha)$ we have
+$B\le D$, $\rho_Y^{\max}\le\alpha D$, $a_Y^{\rm val}\ge a-\sigma D$.
+For $\mathcal C=a$ all quantities of repeated recognition at the output are zero.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For the first item we average under one and the same law of the remainder.
+For the second we repeat the proof of Theorem~\ref{c5:t164} for
+fixed $j(t)$. We obtain $\widehat\rho_Y\le\alpha\sqrt{n-1}B$.
+The other bound follows from comparing a receiver of the class $s$ with an independent
+receiver for the same record. The norm of the difference after averaging over the class
+does not exceed the sum of the norms of two remainder contributions, each at most $B$.
+For the third we compare $\mathcal V_Y(s)$ and $\mathcal V_Y(s')$ for common
+receivers. The variance identity for independent $s,s'$ gives
+$\sqrt{\operatorname{Var}_s\mathcal V_Y}\le\sum_eL_e^J\|J_e\|_\mu=b$.
+Moreover, $b\ge\|Y-Y^-\|\ge a-\rho_Y(\varnothing)$.
+We add the lower bounds for $b,B$. The last item follows from
+Theorem~\ref{c5:t164} and the second item.
+\end{proof}
+
+\begin{lemma}[Comparison with a natural donor]\label{p07:t06a}
+We transfer all $J_e(y)$ of the donor row $y$ with the receiver's remainders $x$.
+Let $E_{xy}$ be the norm over contexts of the difference between the obtained response and the
+natural one $Y(y,\cdot)$. For a compatible pair and for independent rows
+of the full admissible product, respectively,
+\begin{align*}
+ E_{xy}&\le\sum_eL_e^R\|R_e(x)-R_e(y)\|
+        \le\sqrt{\mu(x)^{-1}+\mu(y)^{-1}}\,B,\\
+ \|E_{xy}\|_{\mu\otimes\mu}&\le\sqrt2 B
+        \le\sqrt2(\mathcal C-a)/(1-\alpha).
+\end{align*}
+\end{lemma}
+\begin{proof}
+Only the remainders differ. For the first estimate we use replacement one argument at a time. If $x\ne y$, the weighted Cauchy--Schwarz inequality for two terms gives
+\[
+ \|R_e(x)-R_e(y)\|\leq
+ \sqrt{\mu(x)^{-1}+\mu(y)^{-1}}\,\|R_e\|_\mu.
+\]
+Here the sum of two weighted squared norms does not exceed the full sum over rows. We add over ports with weights $L_e^R$. For $x=y$ the deviation equals zero. For the second,
+the squared norm of the difference of two independent centered copies on average
+equals twice the variance. We add the norms and apply
+Theorem~\ref{c5:t164}.
+\end{proof}
+
+Until now the responses of a single network were compared. To conclude which price
+is obligatory at an optimum, one must establish the existence of another admissible
+network with the same acquired functions.
+
+\begin{definition}[Cost minimum]\label{c5:t161}
+We fix a class of admissible configurations, a set of exactly preserved functions,
+a price rule and the remaining resources. We say that a configuration attains the cost minimum if, within this class, while preserving the functions and without
+increasing the remaining resources, its price cannot be strictly reduced.
+The price includes the connection to a ready-made record and the necessary changes
+of the computation. Equality of prices admits both solutions.
+\end{definition}
+
+\begin{lemma}[Comparison of complete ways of computing]\label{c5:t162}
+Let each requirement $i$ have weight $w_i\ge0$. If for each
+paid alternative $e$ the sum of the weights of the requirements it covers
+does not exceed its price, then any complete cover costs at least $\sum_i w_i$.
+\end{lemma}
+\begin{proof}
+We add the inequalities over the alternatives used. Each requirement
+is counted at least once. A common path serving several requirements
+must be in the list as one of the alternatives. Otherwise the estimate does not cover
+all competing computations.
+\end{proof}
+
+\begin{proposition}[Linear accessibility of the record]\label{c5:t165}
+Let a port transmit $Dh+R$, where the variable remainder lies in $U_R$.
+We denote by $\pi$ the quotient map by $U_R$. A linear reader
+returning $Ah$ on the whole product of arguments exists exactly
+when $\ker(\pi D)\subseteq\ker A$. For reading all $r$ directions
+it is required that $\operatorname{rank}(\pi D)=r$.
+\end{proposition}
+\begin{proof}
+The reader sends $U_R$ to zero. The rule $\pi Dh\mapsto Ah$ on the quotient
+is well defined exactly under the indicated inclusion and extends by a basis.
+Even a nonlinear reader will not separate coinciding inputs if the corresponding
+small shifts along the kernel and compensating remainders are admissible.
+For simultaneous linear recovery of both arguments the dimension
+is at least $r+\dim U_R$. For a separate record $(R,Kh)$ with injective $K$
+the former state is recovered by the formula $z_0+R+DK^\dagger Kh$,
+where $K^\dagger$ is a left inverse. Zero in place of $Kh$ recovers
+the deleted trace. When a copy $\lambda Kh$ is added to the old record
+$Dh$, the square of the scale of the combined signal equals
+$\|D\|_{\rm HS}^2+\lambda^2\|K\|_{\rm HS}^2$. Division at reading by
+$\lambda>0$ leaves the term $\|D\|_{\rm HS}^2/\lambda^2$.
+A single copying does not prove a reduction of cost.
+\end{proof}
+
+Function-preserving transformations of a network are introduced
+in~\cite[Sects.~2.2 and~2.3]{c5-chen-net2net}. Function-preserving
+widenings of transformer channels are studied
+in~\cite[Theorems~3.2 and~3.3]{c5-gesmundo}. In the following proposition
+the channel size is fixed.
+
+\begin{proposition}[Free coordinates of an actual channel]\label{c5:t166}
+We assemble into a single matrix $O$ all old linear outputs and direct readings
+of the group of attention values. Let $\dim\ker O\ge r$ and let $P$ project
+onto this kernel. Then one can write $Kh$ while preserving these readings
+by means of $v'=(I-P)v+EKh$, where the columns of $E$ are orthonormal in $\ker O$.
+\end{proposition}
+\begin{proof}
+We have $Ov'=Ov$ and $E^\top v'=Kh$. With unchanged queries, keys,
+mask and other arguments, linear summation with the same weights
+preserves the old attention contributions. For the realization of a table $T$ by a linear
+map of the table of input columns $X$ it is necessary and sufficient that
+$\ker X\subseteq\ker T$, by the same argument about factorization.
+Under joint normalization the earlier regions,
+sensitivities and values of all remaining readings are additionally verified.
+\end{proof}
+
+\begin{theorem}[Sufficient reserve for positive participation]\label{c5:t167}
+Let it be required to preserve exactly the table $T_0(c)+A_ch(x)$, where
+$\mathbb E_\nu A_c=0$. We assemble the matrix $A$ from the rows of the blocks
+$\sqrt{\nu(c)}A_c$ and for $\tau>0$ put
+\[
+ K=(A^\top A+\tau^2I)^{1/2},\qquad D=AK^{-1}.
+\]
+Let the coefficient $\alpha$ of Theorem~\ref{c5:t164} be positive and let, for at least
+one $\tau>0$ with $\tau^2r<a^2(\alpha^{-2}-1)$, the profile permit
+installing an injective record $Kh$ and a contracting reader $D$ with $DK=A$,
+preserving the former functions and the remaining resources at a new price not above
+$\|Kh\|_\mu$. Then for a cost-minimizing configuration, $j_Y>0$.
+For $\alpha=0$ the same conclusion holds without the assumption of installation.
+\end{theorem}
+\begin{proof}
+By orthonormality, $\|A\|_{\rm HS}^2=a^2$.
+We have $D^\top D\preceq I$, $DK=A$ and $\|Kh\|_\mu^2=a^2+\tau^2r$.
+For the chosen $\tau$ the admissible price is therefore strictly less than $a/\alpha$.
+For $j_Y\le0$, Theorem~\ref{c5:t164} would require of the original
+configuration $\mathcal C\ge a/\alpha$, contradicting the cost minimum.
+One such competitor is sufficient for the sign. For $\alpha=0$
+we obtain $j_Y=a$ immediately, without installation.
+\end{proof}
+
+\begin{corollary}[Exact substitution at the cost minimum]\label{p07:t06b}
+Let a configuration minimize cost and let, for each $\eta>0$, in the same
+class an exact competitor of the same kind as in
+Theorem~\ref{c5:t167} be admissible: it preserves the former functions and the remaining resources
+and has price not above $a+\eta$. Then $\mathcal C=a$, $B=0$ and for each
+compatible substitution exactly the natural response of the donor is obtained.
+\end{corollary}
+\begin{proof}
+For $\mathcal C>a$ we take $\eta=(\mathcal C-a)/2$. The competitor for this
+tolerance gives a strict improvement, contradicting the cost minimum. The converse estimate and $B=0$ are given by Theorem~\ref{c5:t164},
+and the equality of the responses by Lemma~\ref{p07:t06a}. In the preceding construction
+it suffices that an arbitrarily small $\tau>0$ can be taken.
+\end{proof}
+
+For a strict inequality of prices it is sometimes sufficient to approximate a chain of
+operators together with the derivatives. The conditions of such a transfer are proved
+in Appendix~\ref{c5:chain-appendix}. Even equality of derivatives admits a small
+constant shift of the outputs. Therefore the preservation of functions in the last two
+statements requires its own verification.
+
+\paragraph{Price of the joint response.}
+We consider a complete actual state $Z=z_0+J+R$ on a
+finite natural catalog with normalized measure $\mu(x)>0$, $z_0=\mathbb E_\mu Z$,
+$J=P_HZ$, $\mathbb E_\mu R=0$, $P_HR=0$ for the centered
+semantic contrasts $H$, the subspace of centered functions of an independently given joint meaning $S$. Hence $J(x)=j(S(x))$. This is a projection of the table, not a hypothesis
+about an invariant physical representation. Let $G(j,r)$ be the complete
+response to an admissible input $z_0+j+r$, $Y=G(J,R)$.
+If the neutral $Y^-=G(0,R)$ is admissible and pairwise bounds
+of the whole response have been proved,
+\[
+ \|Y(x)-Y^-(x)\|\leq L_J\|J(x)\|,\qquad
+ \|G(j,r)-G(j,r')\|\leq L_R\|r-r'\|
+\]
+on all necessary comparisons, including all pairs of neutral responses $G(0,R(x)),G(0,R(y))$, we define by the former rule
+$b=L_J\|J\|_\mu$, $B=L_R\|R\|_\mu$, $\mathcal C=b+B$, $a=\|QY\|$,
+where $Q$ is the semantic and contextual orthogonal projection.
+A full rectangle of all physical combinations is not required.
+The grouping and the metric are fixed when prices are compared.
+
+\begin{theorem}[Joint economic gap]\label{c5:alg-I4}
+For an orthonormal basis $h_j$ of the space $H$ we put
+$k(x,y)=\sum_jh_j(x)h_j(y)$,
+$M=\max(0,\max_{x\ne y}k(x,y))$ (in the absence of pairs $M=0$),
+$\alpha=\sqrt{M/(1+M)}$. Then
+\[
+ \|QY^-\|\leq\alpha B,\qquad
+ \mathcal C\geq a+(1-\alpha)B,\qquad
+ B\leq\frac{\mathcal C-a}{1-\alpha}.
+\]
+\end{theorem}
+This is the joint form of the earlier price estimate; the proof is
+in Appendix~\ref{c5:alg-price-proof}.
+If neutral deletion is unavailable, but for all necessary
+$J=j(t)$ and $R(x)$ joint natural comparisons are available with
+pairwise bounds $\|G(j(x),R(x))-G(j(t),R(x))\|\leq L_J\|j(x)-j(t)\|$
+and $\|G(j(t),R(x))-G(j(t),R(x'))\|\leq L_R\|R(x)-R(x')\|$,
+the analytical mean $g(x)=\mathbb E_tG(j(t),R(x))$
+under a natural independent statistical choice of $t$ satisfies
+$\|Qg\|\leq\alpha B$ and $\|Y-g\|\leq\sqrt2 b$.
+In this case
+$B\leq(\sqrt2 b+B-a)/(1-\alpha)$.
+This is an auxiliary comparison budget, and not a new definition of price.
+
+\begin{proposition}[Spectral budget of dependent donors]\label{c5:alg-I11}
+For a previously fixed nonnegative measure of pairs $\lambda_{xy}$ on the same finite catalog we define $D_\mu=\operatorname{diag}(\mu(x))$ and
+\[
+ L_\lambda=\operatorname{diag}(\lambda\mathbf1+\lambda^*\mathbf1)
+             -(\lambda+\lambda^*),\qquad
+ \widetilde L_\lambda=D_\mu^{-1/2}L_\lambda D_\mu^{-1/2}.
+\]
+Let $P_\perp$ project the weighted rows onto the complement
+of the constant and the semantic space $H$,
+$\kappa=\|P_\perp\widetilde L_\lambda P_\perp\|_{\rm op}$.
+Then
+\[
+ \sum_{xy}\lambda_{xy}\|R(x)-R(y)\|^2\leq\kappa\|R\|_\mu^2 .
+\]
+For the actual comparisons $G(J(y),R(x))$ and $G(J(y),R(y))$
+it follows that
+\begin{equation}\label{c5:alg-I11-eq}
+ B_{\rm act}\leq\kappa B^2\leq
+ \kappa\left(\frac{\mathcal C-a}{1-\alpha}\right)^2 .
+\end{equation}
+\end{proposition}
+The first equality of the quadratic form is obtained by expanding the square.
+The constant is exact on the residual linear space,
+and is not necessarily attainable by a network. For independent natural
+pairs $\kappa=2$ on a nonzero residual space.
+
+If in a physical assembly of several donors from once-counted
+coordinate blocks $e$ the joint coherent value is consistent,
+$Z_e^h=z_{0,e}+J_e(y(h))+R_e(x_e(h))$, then for the direct sum of metrics
+and pairwise sensitivity of the whole reader the same estimate holds with
+$\kappa=\max_e\kappa_\perp(\lambda^e)$,
+$\lambda^e_{xy}=\sum_{h:x_e(h)=x,y(h)=y}\mu_h$.
+For an arbitrary admissible assembly and an admissible intermediate
+agreement we denote
+$M_h=\|G(J^h,R^h)-G(J(y(h)),R^h)\|$. Then
+\begin{equation}\label{c5:alg-I16}
+ \sqrt{B_{\rm act}}\leq
+ (\sum_h\mu_hM_h^2)^{1/2}+\sqrt\kappa B .
+\end{equation}
+In the absence of an intermediate admissible input, a direct
+bound on the full response is needed, and not a fictitious substitution. Common addresses
+receive one consistent value; the dependence of the donors is not
+discarded. Neither the gap $\mathcal C-a$ nor its smallness follows
+from the stopping of ordinary GD. Only the previously established conditions
+of actual exchange yield a conclusion about the cost minimum.
+
+\subsection{What Remains Unknown under an Exact Prediction}
+\label{c5:limits}
+
+A reader may distinguish two classes on all natural texts
+and respond to the deletion of the record in the manner opposite to the expected one.
+We describe the conditions under which this ambiguity persists even
+when all weights are trained.
+
+\begin{theorem}[Two Signs for One Law]\label{c5:t153}
+Let a finite table of natural prefixes with positive
+weights, a positive law of the next symbol and an embedding of the observed
+upper rows into this table be fixed. Let $H$ be orthogonal to the initial functions
+of individual positions, $r=\dim H$, and let the lower prefixes on the reading paths have
+one length and a single marked position. The following conditions are required.
+\begin{enumerate}
+\item In one causal profile the following are available: a separating code of prefixes, a record
+of $r$ coordinates of the value, interpolation on a finite union of natural
+and modified nodes, and a free linear output head with a reserve for
+the indicators of all natural rows. The exact construction and the requirements
+on the nodes are given in Appendix~\ref{c5:witness}.
+\item In the notation of Theorem~\ref{c5:t164}, let $T$ be the table
+of natural logits, $Y_*$ its linear observation on the upper rows,
+$a_*=\|Q_HY_*\|>0$. There exists a consistent correction of the logits
+with observed projection $Q_HY_*$, zero on the coinciding nodes,
+in particular where $h(x)=0$.
+\end{enumerate}
+Then in one profile there exist two configurations with the same lower
+weights, one natural law and full rank $r$ of the map
+$u\mapsto\mathbb E[u Z_A]$ on $H$. On the common marked boundary
+$j_+=a_*$ and $j_-=-a_*$. Both configurations are global minima
+of the cross-entropy. Near each of them there is an open region of starts
+from which the gradient flow and descent with a sufficiently small constant
+positive step converge to exact solutions of the corresponding sign.
+\end{theorem}
+\begin{proof}
+We prove the construction and the convergence in Appendix~\ref{c5:witness}.
+The essence of the difference is already visible from the projections. We assign at the modified nodes
+the natural logits with the correction subtracted or added, respectively. Then
+$Q_HY_+^-=0$, $Q_HY_-^-=2Q_HY_*$. Substitution into the definition of $j$
+gives both signs. On the natural nodes $T=\log p_*$ is given up to
+a row constant, and therefore the excess risk is a sum of zero
+Kullback--Leibler divergences.
+\end{proof}
+
+Positivity of the target law is needed for the exact assignment of finite
+logits. Smoothing a law with zeros gives an approximation to the infimum.
+Under approximate realization of interventions the strict signs are preserved
+by continuity, while equalities with $\pm a_*$ require exact realization.
+It does not follow from the theorem that every profile possesses such a reserve.
+
+The general principle by which observationally equivalent causal models
+may respond differently to an intervention is formulated
+in~\cite[Theorem~1 and Proposition~5]{c5-khanzadeh}. Theorem~\ref{c5:t153}
+gives such an example for a transformer: both configurations are
+global minima of the cross-entropy, and for each sign there is an
+open region of starts from which gradient descent converges
+to exact solutions of this sign. Components that in the original model
+counteract the signal and weaken this counteraction after its
+deletion are experimentally
+described in~\cite[Sect.~4 and Appendix~O]{c5-ahmad}. In our example
+the negative sign $j_-$ means that deletion increases the projection
+of the response in the natural direction.
+
+Which hypotheses about the mechanism a family of interventions distinguishes
+is determined by the set of states reachable by it. In~\cite[Definition~1
+and Sect.~2]{p03b-kadu2026} indistinguishable hypotheses are described by the kernel of the restriction
+of the class of hypotheses to this set. The following proposition finds
+the reachable sets of three families of interventions for a single row.
+
+\begin{proposition}[Detection of dependence]\label{c5:t155}
+Let $D$ be the space of initial functions with the constant, and let $B$ be
+the linear span of the projections of the coordinates of the state $Z$ onto $D^\perp$.
+We fix a row $x$. We denote by $e_x=\mathbf 1_{\{x\}}/\mu(x)$
+the representative of the computation in this row, $b=P_Be_x$, $Ju=\mathbb E[Zu]$.
+For $b\ne0$ the three families of changes of the state $Z(x)-Jv$ have different
+possibilities.
+\begin{enumerate}
+\item Deletions of all subspaces $U'\subseteq B$ give the sphere
+$\langle v,b\rangle=\|v\|^2$.
+\item Scalings $0\le t\le1$ along all unit $f\in B$ give the
+closed ball $\langle v,b\rangle\ge\|v\|^2$.
+\item Real scalings give a dense set in $B$.
+If the continuation is defined and continuous on the whole of $Z(x)+J(B)$,
+coincidence of the responses with the original one under all such interventions
+is equivalent to constancy on this slice.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+If $Ju=0$ for $u\in B$, then $u$ is orthogonal to the generators of $B$,
+hence $u=0$. Deletion gives $v=P_{U'}b$, whence the equation of the sphere.
+Conversely, for a nonzero point of the sphere it suffices to take its line,
+and for zero the zero subspace. In dimension one these are both points.
+
+Scaling gives $v=(1-t)\langle f,b\rangle f$. Within limits from zero
+to one the condition of the ball follows. For a nonzero point of the ball
+we take $f=v/\|v\|$ and $1-t=\|v\|^2/\langle v,b\rangle$. For $v=0$
+we take $t=1$. The same formula for arbitrary $t$ covers all
+$\langle v,b\rangle\ne0$. The remaining points are approximated by $v+b/n$.
+Continuity completes the proof of the third item.
+\end{proof}
+
+For $b=0$ all changes of the given row are trivial. On the sphere of deletions alone
+the function $\|v\|^2-\langle v,b\rangle$ equals zero, although at the center of the
+ball for $b\ne0$ it is nonzero. Constancy on the ball extends
+to a connected open region under real analyticity on it.
+For a continuous response and all real scalings one can choose in advance
+a countable dense family of directions and scales.
+
+If for a finite group of ports $j$ is positive and for the empty group it is
+zero, there exists a minimal-by-inclusion subgroup among the positive ones.
+It suffices to take one of the groups of least cardinality. It may include
+several ports. For the table $j(I)$ over all subsets the exact
+decomposition into interactions is given by the coefficients
+\[
+ d(J)=\sum_{I\subseteq J}(-1)^{|J|-|I|}j(I),\qquad
+ j(I)=\sum_{J\subseteq I}d(J).
+\]
+After substitution all smaller subsets cancel by the binomial theorem.
+This is the Möbius inversion on the lattice of subsets. For the effects of joint
+ablation of components it is applied in~\cite[formula~(4)
+and Proposition~2]{c5-gong}.
+Detection of dependence still leaves open its sign and its correspondence to a
+previously given linguistic distinction.
+
+Thus, the error on continuations makes a common contribution to the training
+of the lower unit. For an already obtained configuration, Theorem~\ref{c5:sk1}
+tests whether the upper distinction follows its record. The conditions of
+Theorem~\ref{c5:sk2} make it possible to indicate the act of reading itself.
+Equality of natural predictions does not determine the sign of this reading.
+Additional conditions can be checked by the distributions of the remainders,
+by the actual operators or by the possibility of exact exchange.
+The properties of tests by continuations and the rank estimates are analyzed
+in Appendices~\ref{c5:context} and~\ref{c5:rank-app}. Two examples
+in Appendix~\ref{c5:examples} show which stronger conclusions
+are given by restrictions on the language and on the way of training.
+The question of when the training itself ensures a small repeated
+recognition remains open.
+
+
+\paragraph{What is preserved along the actual training.}
+For an independent finite affine reader not participating in the formation of its own inputs, we denote by $H_n$
+all weighted natural inputs at step $n$, and by $Z_n$
+the weighted probabilistic residuals $q-p$. A trainable independent bias is included in the unit coordinate; for a fixed bias, $L^*$ below denotes the weighted target centered logits less this bias. Then exactly
+$W_{n+1}=W_n-\eta_nZ_nH_n^*$.
+For the mixed contrast $D_t=H_tC_t+U_t$,
+$C_t=H_t^+D_t$, $H_t^*U_t=0$, and the independent target $T_t^*$:
+\begin{align}
+ W_tD_t-T_t^*&=(W_tH_t-L^*)C_t+
+ (L^*C_t+W_lU_t-T_t^*)\nonumber\\
+ &\quad-\sum_{n=l}^{t-1}\eta_n Z_n(H_n-H_t)^*U_t .
+ \label{c5:alg-H12}
+\end{align}
+This is a summation of the exact update, without freezing the inputs.
+The norm of the last part is at most
+$\|U_t\|_F\sum_{n=l}^{t-1}\eta_n\|Z_n\|_{\rm op}\|H_n-H_t\|_{\rm op}$.
+The first part is bounded by $\sqrt{2L_{N,t}/\mu}\|C_t\|_{\rm op}$
+under the corresponding positive curvature and the full natural
+table. Thus the right-hand side of the norm estimate also contains $\|L^*C_t+W_lU_t-T_t^*\|_F$, which need not be small. If under the conditions of Theorem~\ref{ltint:p07:asym-60} (used here as a subsequent application), $\mathcal L_l=\Delta_l-d$, $\omega=1-\eta/(2K)\in[0,1)$, the table $H$ is Lipschitz with constant $M_H$ along the trajectory and $\|Z_n\|_{\rm op}\leq Z_{\max}$, then the accumulated term is bounded by
+\[
+ \|U_t\|_F\frac{4\eta Z_{\max}M_H\sqrt{K\mathcal L_l}}{1-\sqrt\omega}.
+\]
+This follows from the tail bound $4\sqrt{K\mathcal L_n}$ and the geometric estimate $\mathcal L_n\leq\mathcal L_l\omega^{n-l}$. For bounded $U_t$ this term is small on a late interval; smallness of $W_lU_t$ does not follow from this. If the inputs are constant, the last term vanishes exactly;
+a direction never seen by the natural updates preserves
+the initial reading. For a shared matrix its other gradient
+contributions $-\sum_{n=l}^{t-1}\eta_nG_n^{\rm other}U_t$ are added; for a nonzero residual risk the full
+error on the whole language cannot be replaced by the error on the sample without a proved factorization.
+
+Let, under the conditions of finite tail length of ordinary GD,
+$B_t=\sum_{j\geq t}\|\theta_{j+1}-\theta_j\|$,
+and let the aggregate difference of the mixed and natural responses
+$V_\theta$ on fixed admissible histories be Lipschitz in
+$L^2(\kappa)$ with constant $L$. Then
+\begin{equation}\label{c5:alg-C10}
+ \|V_{\theta_T}\|_{L^2(\kappa)}
+ \leq\|V_{\theta_t}\|_{L^2(\kappa)}+LB_t .
+\end{equation}
+For summable jumps their tail is added.
+When coupled with the natural measure, dominated with constant $c$, and with coincidence of independently given targets, this gives
+$\sqrt{D_{M,T}}\leq\sqrt{cD_{N,T}}+\|V_{\theta_t}\|+LB_t$.
+What is preserved is the already acquired aggregate operation, not necessarily
+every path. For a Lipschitz table $H$, similarly,
+$\|H_T-H_t\|\leq L_HB_t$; a singular direction with scale
+above $L_HB_t$ does not disappear. Here standard perturbation bounds for singular spaces are used (cf.~\cite{p03b-wedin1972}). For $\sigma_{\min}^+(H_t)=s_t>0$
+the distance of the semantic space to the new rows is at most
+the former distance plus $L_HB_t/s_t$.
+For an analytic risk function, an accumulation point inside the
+analytic region and sufficient descent, finite length
+follows from the convergence theorem for analytic GD; for
+$\|g\|\geq c(R-R_*)^\beta$, $0\leq\beta<1$,
+$B_t\leq2(R_t-R_*)^{1-\beta}/(c(1-\beta))$.
+A smooth bounded region and the descent conditions are checked separately.
+
+\paragraph{Observability of all functions and the limit of the economic conclusion.}
+For a full natural table $Z$ and a fixed vector
+of test errors $Y$, $A=DZ$, $U=DY$, $P_0=P_{\ker A}$:
+\begin{equation}\label{c5:rr-Q}
+ \operatorname{rank}\binom AU-\operatorname{rank}A
+ =\operatorname{rank}(UP_0),\qquad U=(UA^+)A+UP_0 .
+\end{equation}
+On a regular neighborhood of constant rank of $A$ the inclusion
+$\ker A\subseteq\ker U$ throughout the neighborhood is equivalent to
+a local factorization $Y=h(Z)$. On a connected regular fiber
+$Y$ is constant; different components may differ.
+For $Y(\theta_0)=0$ and $UP_0\ne0$ there are arbitrarily close
+points with the same full natural prediction and a nonzero
+test defect. If the original point is a minimum of the full
+risk, sufficiently close such points are also minima.
+This is a conditional result about a real language and catalog,
+and not an artificial language model.
+For analytic tables the maximal ranks are attained
+on open dense sets, but trained minima may
+belong to a singular set.
+For a minimum inside a smooth analytic region, a nonzero
+continuous defect in its neighborhood and, when required,
+a persisting positive saving, the conditions of strong descent
+and of stopping at zero gradient give local stability
+by~\cite[Proposition~3.3, Theorem~3.2]{c4-absil}: an open set
+of starts remains in the chosen neighborhood and converges to critical
+points with a nonzero defect under the conditions of the indicated theorem.
+This is not a proof that such an outcome is typical for modern models.
+
+Let $K$ be the map of all direct local changes of the actual
+operators with respect to the independent parameters on the full catalog,
+including natural and mixed histories. By the chain rule
+$A=A_0K$, $U=U_0K$, hence the additional rank does not exceed
+$\operatorname{rank}K-\operatorname{rank}A$.
+Under saturation $\operatorname{rank}A=\operatorname{rank}K$
+the natural differential sees all these directions.
+If in a regular chart a gauge
+$h(z_*)=0$ is additionally proved independently and $h$ is Lipschitz with constant $M_h$,
+then $\|Y\|^2\leq M_h^2\|Z-z_*\|^2$, and for positive
+curvature of the expected risk $\|Y\|^2\leq2M_h^2L_N/\mu$.
+Identifiability alone does not give a gauge. Directions unused
+by the expected risk cannot be removed from $K$ by definition.
+For physical transfer, actual compatible
+substitutions and separating uses are further necessary, and for directed
+training on mixed tests, additional conditions of Chapter~\ref{sec:ltint-homomorphism}.

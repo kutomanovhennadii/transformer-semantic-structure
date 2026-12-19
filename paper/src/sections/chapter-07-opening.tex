@@ -1,0 +1,54 @@
+In the third chapter we studied which properties of the internal representations
+of a transformer are preserved under consistent transformations of its
+computational mechanisms. In the fourth chapter we established which
+of these properties are accessible to the computational operators.
+
+We now fix a trained transformer and change the text itself.
+We reformulate one of the premises of an argument in different words, preserving its meaning.
+In doing so, even those properties of the internal representations may change
+that are invariant under all the symmetries of the transformer
+under consideration. What, then, must remain unchanged in passing
+from one formulation to another?
+
+We turn to the definition of a semantic unit given in the second chapter.
+If one of the arguments of a semantic operation is replaced by an equivalent one,
+the operation remains admissible in exactly the same cases and in every
+case yields an equivalent result. Starting from this property, we formulate
+requirements on the internal representations of the transformer and determine
+which of the accessible invariants, individually or jointly,
+satisfy these requirements. In this way we arrive at a third classification~---
+the \emph{classification of semantic invariants}. It covers all
+twelve families of invariant structures singled out in the third chapter.
+
+We distinguish \emph{invariance} and \emph{sufficiency}. A semantic invariant is preserved under any equivalent replacement of an expression. At the same
+time, it may take the same value on different semantic
+units. A collection of accessible features is sufficient if from it
+one can recover all the semantic distinctions essential for the given type.
+At the same time, it may also preserve information about the form of the expression.
+
+The ensemble character of the representations is especially essential here.
+When the formulation changes, each of the features may change
+separately, while some relation between them remains
+unchanged and uniquely determines the meaning.
+
+Does the transformer itself make use of the value that we have managed to
+recover? Let us return to our argument. This time we change
+the meaning of the premise itself so that, with the same rule of inference and the same
+remaining premises, a different conclusion is obtained. We use
+the substitution method of the preceding chapter. If in both cases
+we have managed to trace how the internal record of the premise is formed,
+we replace the first record by the second, keeping the remaining independent data.
+Shall we obtain precisely the conclusion prescribed by the rule of inference?
+
+Thus arises the problem of localizing the carrier of a semantic unit.
+We establish when only some of the ports
+at a chosen boundary of the computation suffice to transmit a value. We find the minimal number of such
+ports, taking into account that some messages can be replaced only
+jointly. We show that the lower and upper bounds obtained for this
+minimum are attained already in a causal transformer with a single block.
+
+Finally, we determine how many distinct semantic units can be
+identified at a given boundary of the computation and under what conditions their
+list is complete. If one and the same value of a given type is transmitted by
+several groups of ports, the corresponding semantic unit
+is counted only once.

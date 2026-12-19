@@ -1,0 +1,244 @@
+\section{Actual Attention and Semantic Invariants}
+\label{p06:appendix}
+
+This appendix refines the application of the twelve operator families to a given semantic signature, and also treats the measure factor of the cache, a conditional quantitative estimate and the limit of coincidence of the laws of removed records.
+
+\subsection{Selection in the twelve families of operator invariants}
+
+For each event and actual context, denote by $D_h>0$ the denominator of the head $h$, by $N_h$ its vector numerator over the permitted positions, and by $O_h$ the corresponding block of the common linear output map. For identical output maps, equality of the total contribution of two traces is checked by the condition
+\[
+ \sum_h O_h(N_h/D_h-N'_h/D'_h)=0.
+\]
+For a single head before the output map it is equivalent to $N_hD'_h=N'_hD_h$. After an irreversible merging, the requirement of componentwise equalities would be too strong. For a varying bias or a nonlinear merging, the actual operator as a whole is used. Joint permitted probes with identical remaining inputs are compared.
+
+We apply Theorem~\ref{p03b:b2-5} and Proposition~\ref{ltint:p06:g6-17} on a single labeled domain of each family. If the object of comparison is an entire table, a point denotes the whole table with its probes, and not a separate token. Let
+\[
+ D_0=\ker C_R\cap\ker C_P,\qquad
+ \kappa(I)=[\,\cdot\,]_{K_I\vee K_R\vee K_P}.
+\]
+Here $C_R,C_P$ are the matrices of differences on pairs with equal reads and signatures, and $I$ is the complete structural classifier in the corresponding domain. By functions of $\kappa$ we understand the functions of the class $\kappa(I)$ in the declared class of functions. The notation $B$ below denotes the actual linear map of the read.
+
+\paragraph*{1. Channel structures.}\label{ltint:p06:g6-37}
+Linear, orthogonal, conformal, discrete or affine replacements are admissible, each in its own class. For the linear and affine hulls we take the intersection with $D_0$. For the complete classifier we take the functions of $\kappa$ of the kernel of the table, the Gram matrix, its normalized form, the corresponding multisets of rows, or the kernel of support differences. The zero orbit is singled out separately under normalization. The quadratic case is treated below.
+
+\paragraph*{2. Scalar transformations of positions.}\label{ltint:p06:g6-38}
+Under a permitted scalar mixing of positions preserving prefixes, we take the functions of $\kappa$ of the flag of vector-valued prefix hulls. On a linear class both matrices of differences are applied. If the flag is the same on the whole domain, the invariant part is constant; a joint feature of position and content is checked separately.
+
+\paragraph*{3. Block transformations of a prefix.}\label{ltint:p06:g6-39}
+Under block causal replacements on complete prefixes, at each boundary we intersect the linear or affine hull and the algebra of functions with the corresponding $D_0$. For complete flags and the marked diagram we take the functions of $\kappa$. Under consistency requirements, the entire flag is preserved together with the inputs and outputs.
+
+\paragraph*{4. Channels and positions.}\label{ltint:p06:g6-40}
+Under a single consistent replacement of channels and positions, we take the functions of $\kappa$ of the joint class of the diagram. In the orthogonal case a complete system of traces of words is admissible in the domain of its completeness. Replacements suitable separately for different edges may contradict each other on a common slot.
+
+\paragraph*{5. The entire sequence.}\label{ltint:p06:g6-41}
+For a general change of coordinates with transfer of the filtration, we use the functions of $\kappa$ of the class of consistencies of the entire sequence, and in the corresponding cases of the sizes and joint graded Gram matrices. The criterion for a polynomial on the full space is applicable under a fixed linear read.
+
+\paragraph*{6. Interlayer links.}\label{ltint:p06:g6-42}
+Under independent or linked replacements of layers according to the marking, we use the functions of $\kappa$ of the common diagram. For a relative space $W/U$ we select the image of $W\cap D_0$ in $W/U$. This singles out the class that has a suitable representative. For suitability of all representatives, $U\subseteq D_0$ is required.
+
+\paragraph*{7. Normalization and shifts.}\label{ltint:p06:g6-43}
+Under admissible shifts $S_0$, centering and consistencies of normalization, for linear forms we take $S_0^\perp\cap\operatorname{row}B$ and impose equalities on $K_P$. For the logits of a softmax row at a fixed mask, these are the contrasts with zero coefficient sum on the permitted places; we also check $K_P$ and, for an external observation, $K_R$ of the actual output. For the nonlinear case the functions of $\kappa$ are used.
+
+\paragraph*{8. Nonlinear compensation.}\label{ltint:p06:g6-44}
+Under consistent nonlinear replacements with compensation in the subsequent operator, we intersect the declared algebra of functions with $D_0$ or take the functions of $\kappa$ of the attained classes with a common marking. A bijection of images at the attained points does not give a global change of coordinates.
+
+\paragraph*{9. Actual readers.}\label{ltint:p06:g6-45}
+Upon consistency of the declared stage of reading, for addressing we compare the differences of the scores under a common mask. For a fixed linear read of values we take $\operatorname{row}B$ with a check of $K_P$; for the final read we apply $D_0$ to the joined map. Compensation between heads is possible. Observation of the weights, of a separate head and of the common answer gives different $K_R$.
+
+\paragraph*{10. Tied parameters.}\label{ltint:p06:g6-46}
+Under common parameters, fixed features and degeneracies, we take the functions of $\kappa$ of the joint class preserving the links. In a linear problem we restrict the coefficients to the admissible directions and apply $D_0$. A function of the fixed parameters of a single model alone is constant on $D$ and cannot distinguish variable content.
+
+\paragraph*{11. Tangent and finite transformations.}\label{ltint:p06:g6-47}
+Upon consistency of the tangent data and the finite admissible replacements, for a local read we restrict the derivative to the tangent space. On the table of permitted scalar invariants we apply $D_0$, and to the complete classifier of the diagram $\kappa$. A derivative outside the observed data does not become accessible; integrability of an infinitesimal transformation is proved separately.
+
+\paragraph*{12. Topology and external responses.}\label{ltint:p06:g6-48}
+For replacements admissible in the given topologies and regularity classes, or for consistencies of external responses, we intersect the algebra of functions on classes with $D_0$. For complete $Y=P$ on $D$ we obtain $\mathcal A(P)$. Continuous and smooth descent have different conditions; coincidence on a finite $D$ does not prove regularity outside it.
+
+\begin{lemma}[Algebraic selection formulas]
+\label{ltint:p06:g6-49}
+For each of the classifiers considered, accessibility is checked on $K_R$, and invariance additionally on $K_P$. On the full space of values, a linear form $\lambda$ is accessible through $B$ if and only if $\lambda\in\operatorname{row}B$. For a symmetric matrix $M$, the quadratic function
+\[
+ f(v)=v^{\mathsf T}Mv+b^{\mathsf T}v+c
+\]
+is constant on the fibers of $B$ if and only if
+\[
+ \ker B\subseteq\ker M,\qquad b\in\operatorname{row}B.
+\]
+In the relative space $W/U$ (for $U\subseteq W$) the classes with a suitable representative form
+\[
+ ((W\cap D_0)+U)/U,\qquad
+ \dim=\dim(W\cap D_0)-\dim(U\cap D_0).
+\]
+\end{lemma}
+\begin{proof}
+For linear forms, constancy on the fibers is equivalent to vanishing on $\ker B$. For $h\in\ker B$ the difference of the quadratic functions equals $2v^{\mathsf T}Mh+h^{\mathsf T}Mh+b^{\mathsf T}h$. Its vanishing for all $v$ is equivalent to $Mh=0$ and $b^{\mathsf T}h=0$. For the relative space we apply the rank theorem to the kernel of the map $W\cap D_0\to W/U$ with kernel $U\cap D_0$. In the seventh family, a shift by $s\in S_0$ changes the linear form by $\lambda^{\mathsf T}s$, which gives an additional intersection.
+\end{proof}
+In a bounded domain of attained points, the unconditional criterion is the pairwise equalities on $K_R$ and $K_P$, and not conditions on the full space. For sufficiency we preserve the joint features before selecting the invariant parts, apply the cover of pairs and then check the actual operations. The absence of nonconstant invariant features in a separate family does not exclude its participation in a mixed carrier. All twelve specializations preserve the operator hypotheses of Theorem~\ref{p03b:b2-5} and of Appendix~\ref{p03b:operator-matrix}.
+
+\subsection{Measures of the cache and their identification}
+
+The measure representation of a positive normalized aggregation is established by Proposition~\ref{ltint:p00:measure}. In this subsection we additionally study the identification of precisely the marked cache from the observations available to a reader.
+\begin{definition}[Measure representation of an already computed cache]
+\label{ltint:p06:g6-50}
+In the standard profile the keys contain a prescribed positional transformation; one and the same prefix mask and scale are included in the inner product. A varying bias requires an extension of the argument. For $n>0$ entries we define
+\begin{align*}
+ \mu&=\sum_{i=1}^n\delta_{k_i},&
+ \nu&=\sum_{i=1}^n v_i\delta_{k_i},\\
+ D(q)&=\int e^{\langle q,k\rangle}\,d\mu(k),&
+ N(q)&=\int e^{\langle q,k\rangle}\,d\nu(k).
+\end{align*}
+Here $k_i$ are the keys, $v_i$ the values, $\mu$ is the scalar measure of multiplicities, and $\nu$ is the vector measure of sums of values. Repeated keys are counted with multiplicity. For suffix terms $D_s,N_s$ the answer equals $(N+N_s)/(D+D_s)$.
+\end{definition}
+The measure-theoretic view of attention and of normalized aggregates is known~\cite{p06-vuckovic2020,p06-zandieh2023}; here what is required is the joint preservation of two measures for adding already computed suffix entries. When the measures of all layers and groups are equal and the remaining live inputs are unchanged, the responses of the suffix are equal: the proof is by induction over the actual graph. Addition of measures corresponds to joining already computed arrays, and not to a statement about independent computation of prefixes.
+
+\begin{proposition}[Identification of the measures from the numerator and the denominator]
+If both functions $D,N$ of two finite caches coincide on an open set of queries, then both measures coincide.
+
+For two caches of the same length $n>0$, equality of the tensor moments of the measure $\mu$ of orders $0,\ldots,n$ and of the measure $\nu$ of orders $0,\ldots,n-1$ is sufficient. The order $n$ for identification of $\mu$ from its moments is sharp in the general case. If the common support is known and consists of $r$ distinct keys, then for the vector measure $\nu$ the order $r-1$ is sufficient. This bound is also sharp in the general case for arbitrary values.
+\end{proposition}
+\begin{proof}
+We take an interior point of the open set and a direction along which the projections of all the distinct keys of the two caches are pairwise distinct. It exists outside a finite union of proper hyperplanes. For $r$ distinct keys, the derivatives along the line of orders $0,\ldots,r-1$ give a Vandermonde system with nonzero exponential factors. Nondegeneracy of the system gives equality of the coefficients of the difference of measures coordinatewise.
+
+For the statement on moments we choose the same separating direction $u$. Denote $x_i=\langle u,k_i\rangle$. The contraction of the tensor moments of $\mu$ with powers of $u$ gives the power sums
+\[
+ p_j=\sum_{i=1}^n x_i^j,\qquad j=1,\ldots,n.
+\]
+By the Newton identities for the elementary symmetric polynomials $e_j$ we have
+\[
+ e_0=1,\qquad j e_j=\sum_{\ell=1}^j(-1)^{\ell-1}e_{j-\ell}p_\ell .
+\]
+Consequently, the sums determine all the coefficients of the monic polynomial
+\[
+ \prod_{i=1}^n(t-x_i)=t^n-e_1t^{n-1}+\cdots+(-1)^n e_n .
+\]
+Its roots with multiplicities determine the multiset of projections. Since the projection is injective on the union of the supports, equality of moments implies $\mu=\mu'$.
+
+Now both vector measures are concentrated on one set of $r\le n$ distinct keys. The contractions of the moments of $\nu$ and $\nu'$ of orders $0,\ldots,r-1$ give a Vandermonde system for the differences of the sums of values at these keys. Hence $\nu=\nu'$.
+
+To verify the sharpness of the second bound, we take known pairwise distinct one-dimensional keys $x_1,\ldots,x_r$. For $r\geq2$ the matrix of moments of orders $0,\ldots,r-2$ has a nonzero kernel vector $a\in\mathbb R^r$. We change the scalar sums of values at these keys by $a_i$. All the indicated moments are preserved, but the vector measure changes. For multidimensional values it suffices to change one coordinate. For $r=1$ the zero moment is necessary: without it the sum of values at the single key is unknown. Thus, without additional constraints on the values, a lower order does not ensure identification even for a known support.
+
+For the sharpness of the first threshold, one-dimensional keys suffice. The monic polynomial $\prod_{i=1}^n(t-i)$ and the polynomial obtained from it by adding a sufficiently small nonzero real constant each have $n$ simple real roots: in disjoint neighborhoods of the original roots, opposite signs are preserved at the endpoints. Their coefficients, except for the constant term, coincide. By the same identities the power sums coincide up to order $n-1$, and the zero moment equals $n$. The multisets of roots are different, so the measures are different. The proof uses unit masses of entries with multiplicities and does not transfer this threshold to arbitrary weights.
+\end{proof}
+A single normalized answer usually does not identify the measures. If the values at all positions are the same and there are no suffix terms, the normalized answer does not depend on the keys. The converse statement refers to the pair $D,N$.
+
+\subsection{Conditional quantitative estimate}
+\begin{proposition}[Differences of normalized reads through moments]
+\label{ltint:p06:g6-51}
+Let the norms of queries, keys and prefix values be bounded by $Q_0,K_0,V$, respectively. For two caches of the same length $n$, denote by $M_j,V_j$ the means of $k^{\otimes j}$ and $k^{\otimes j}\otimes v$, and by a prime the means of the second cache. Put
+\[
+ a_0=Q_0K_0,\qquad r_m=e^{a_0}a_0^{m+1}/(m+1)!.
+\]
+Then the differences of $D/n$ and $N/n$, in modulus and in norm, do not exceed, respectively,
+\begin{align*}
+ U_m&=\sum_{j=0}^m\frac{Q_0^j}{j!}\|M_j-M'_j\|+2r_m,\\
+ W_m&=\sum_{j=0}^m\frac{Q_0^j}{j!}\|V_j-V'_j\|+2Vr_m.
+\end{align*}
+For unchanged suffix arguments, the difference of the normalized answers is bounded by
+\[
+ e^{a_0}(W_m+V_{\rm all}U_m),
+\]
+where $V_{\rm all}$ is the maximum of the norms of all the values read.
+\end{proposition}
+\begin{proof}
+We expand each exponential to order $m$. For $|\langle q,k\rangle|\le a_0$ the remainder is bounded by $r_m$. Contraction with $q^{\otimes j}$ and averaging give $U_m,W_m$; the two remainders give the corresponding coefficient 2. Multiplying the difference of the outputs by $D+D_s$ gives $N-N'$ minus the second output multiplied by $D-D'$. Since $D\ge ne^{-a_0}$, and the second output is bounded by $V_{\rm all}$ as a normalized positive sum, we obtain the stated estimate.
+\end{proof}
+
+\begin{proposition}[Transfer of the estimate to the contrast]
+\label{ltint:p06:g6-52}
+For a successive replacement of caches by layers, assume that the inputs of the given layer are identical in the current pair of intermediate computations, that the uniform estimates of the preceding proposition hold for all suffix queries, and that Lipschitz estimates of the rest of the graph hold on all such mixed states. Denote by $C_c(z,z')$ the sum of the corresponding local estimates multiplied by the norms of the output blocks and the subsequent Lipschitz constants in the norm of the context $c$.
+
+Let $\lambda_s$ be the conditional law of the removed cache given $S=s$ in a context-independent experiment. We define $d_c(s,t)$ as the infimum of the mean of $C_c$ over couplings of $\lambda_s,\lambda_t$. For the contrast projection onto $H\subseteq L^2_0(S)$ and the contraction over the context we have
+\[
+ \|QY^-\|^2\le\frac12\mathbb E[d_c(s,t)^2]=\mathcal B^2,
+\]
+where $s,t$ are independent with one distribution. If $\|QT_*\|=a_*$, $\|Y-T_*\|\le E_0$ and the natural contrast is nonzero, then
+\[
+ j_H-\varepsilon_{\rm tr}\ge a_*-E_0-\mathcal B-\varepsilon_{\rm tr}.
+\]
+Positivity of the right side is sufficient for participation by Definition~\ref{ltint:p06:g6-08}.
+\end{proposition}
+\begin{proof}
+We telescope the replacement of layers, using the common inputs of the current layer and the stated estimates on hybrid computations. For common keys and values the actual queries are taken into account; paths outside the caches require separate control. For each coupling the difference of the conditional means is bounded by the mean of $C_c$, hence also by the infimum over couplings. The contrast projection and the contraction are bounded by the centered second moment of the conditional means. For two independent copies this moment equals half the mean squared difference. Finally, $\|QY\|\ge a_*-E_0$ by the triangle inequality, and the contribution of the removed answer to the oriented contrast does not exceed $\|QY^-\|\le\mathcal B$. We obtain the last inequality.
+\end{proof}
+The smallness of $\mathcal B$ does not follow from the fact of training alone. The quantitative passage is retained here with an explicit condition on the actual mixed computations.
+
+\subsection{Restriction on exact coincidence of laws}
+\begin{proposition}[Preservation of separate roles after removal of the projection]
+\label{ltint:p06:g6-53}
+Let $u,v$ be independent and uniform on a cyclic group of order $k$, $s=u+v$. For fixed positions each role separately is independent of $s$. Before the first contextual mixing, the keys and values depend on the separate roles, so the removal of $P_H$ for $H\subseteq L^2_0(s)$ does not change them.
+
+If distinct pairs give distinct multisets of tokens, the embeddings are free, and at least one coordinate of the projection of values is free, then in an RoPE profile with positive $\epsilon$ in RMSNorm, the mean of the values of the first layer separates such pairs for almost all parameters of a common connected open domain containing the choice described below.
+\end{proposition}
+\begin{proof}
+Independence follows from the uniformity of the second role: the conditional law of the sum is uniform for any first role. Consequently the conditional means of functions of each role are constant and their projection onto $H$ is zero.
+
+For embeddings along a single axis, normalization with positive $\epsilon$ admits distinct small scalars. The finite sums of distinct multisets differ outside a finite union of hyperplanes of these scalars. Hence the difference of each pair of means is a not identically zero real-analytic function of the parameters on the indicated domain. By Proposition 0 of Mityagin~\cite{c5-mityagin}, its zero set has measure zero; the same holds for a finite union over pairs.
+\end{proof}
+Independent constraints on the parameters may exclude the necessary choice. The complete measures after removal may preserve both roles and their sum, so coincidence of the conditional laws over different $s$ cannot be accepted automatically. It does not follow from this that an actual reader has recovered the roles or that the positive margin of the preceding subsection is impossible.
+
+
+\subsection{Consistency of the joint coverage}\label{p06:alg-coverage-proof}
+In Theorem~\ref{p06:alg-F1}, coincidence of the assignments on the intersections
+means that each original element is assigned a
+unique value regardless of the chosen group containing
+it. The extension gives $x^*$ by hypothesis.
+For each $v\in G_j$, from $A_v\subseteq B_j$ it follows that
+$x^{(j)}|_{A_v}=x^*|_{A_v}$, so the donor value
+equals $Z_v(x^*)$. This applies both to overlapping ports
+and to the unchanged group. When all live arguments coincide,
+the actual suffix and its conditional kernels coincide.
+For a factor support, every factor either has the same
+positive value as that of the donor containing it,
+or is checked directly. The finite product is
+positive; the required external joint law is checked
+separately. Induction over the actual acts gives the recursive
+form, provided the conditions are preserved at each attained state.
+
+In~\eqref{p06:alg-G6} the mass on each diagonal atom
+does not exceed the minimum of the two marginals; distributing this
+minimum along the diagonal and joining the remainders, we attain the bound.
+When additional edges are forbidden, a partial coupling
+is equivalent to a flow with capacities equal to the marginal masses.
+For a joint conditional law of assembly, the chain rule
+recovers precisely the natural measure of the complete state,
+and for independent marginals the decomposition of the logarithm
+of the density ratio gives~\eqref{p06:alg-E14}.
+For a conditional maximal coupling, identical atoms coincide
+on the diagonal, and the residual mass equals TV; after a single
+actual assembly function, TV does not increase.
+
+In~\eqref{p06:rr-S} we insert a common reader with the same remainder
+between the responses being compared, estimate the change of the remainder
+through $L_i^r\delta_i$, and apply the reverse separation
+or the upper sensitivity. For an admissible smooth
+segment with a differential close to a fixed map,
+integration and the reverse triangle inequality give
+$\gamma_i=\sigma-\epsilon$. For the old physical defect,
+the square of the sum of bounds is at most twice the sum of squares;
+the normalization $d^2/(1+d^2)\leq d^2$ and summation over the
+fixed catalog give the stated estimate.
+The natural probabilistic signatures are bounded by Pinsker's inequality,
+and mandatory failures are absent only under a separate
+check. An approximate functional coverage should not
+be regarded as an exact coincidence of physical states.
+
+\subsection{Realization of joint substitutions by a causal block}
+\label{p06:joint-realization-proof}
+
+\begin{proof}[Proof of Theorem~\ref{ltint:p06:g6-31}]
+We take an alphabet of the symbols $e_{j,+},e_{j,-}$ and the reading symbol $\#$; the natural prefixes have the form
+\[
+ e_{1,t_1}\cdots e_{m,t_m}\#.
+\]
+The external typed problem specifies $s(t)$ before the choice of parameters. The embedding of $e_{j,\pm}$ equals $\pm1$ on the coordinate $j$ and zero on the others, and the embedding of $\#$ and the positional shifts are zero. For zero queries and keys and the full causal mask, each head at $\#$ has weights $1/(m+1)$. For the two heads of the pair $j$, the projection of values takes the coordinate $j$ and multiplies it by $m+1$. Consequently each head returns $t_j$. The output map is the identity, and the residual input at $\#$ is zero. We mark the $2m$ physical outputs of the heads before the merging for the local FFN. They have different addresses; the natural coincidence is due to the parameters. This is a complete cut for the chosen observation, and the other inputs are constant. The consistent interventions of Subsection~\ref{p03b:b6} at the outputs of the separate heads are admissible independently. An intervention before the branching would be a different experiment.
+
+For each vertex $v\in\{-1,1\}^{2m}$ we define a hidden node
+\[
+ h_v(z)=\operatorname{ReLU}(\langle v,z\rangle-(2m-1)).
+\]
+On the sign table $h_v(v)=1$, and for $z\ne v$ the inner product does not exceed $2m-2$, so $h_v(z)=0$. Into the first output coordinate of the FFN we feed
+\[
+ \sum_{v\in\{-1,1\}^{2m}}(F(v)-v_1)h_v(z),
+\]
+and into the others, zeros. The residual addition restores $F(z)$ in the first coordinate. The output map reads it into one logit, and the remaining logits are zero. For two chosen output tokens the difference of logits equals $F(z)$; for positive probabilities the logarithm of their ratio equals the same. If the observation is an entire law, the softmax of a vector with this sign and zeros elsewhere is specified independently. Thus a single model for the given $\mathcal K$ realizes all the natural and mixed rows.
+\end{proof}

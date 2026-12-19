@@ -1,0 +1,33 @@
+Consider two consecutive layers of a transformer. The result
+of the computation of the first layer serves as the input of the second. Suppose that these layers
+admit one of the symmetries described in Chapter~\ref{ltint:p00:section}.
+Then we can transform both layers consistently so that the first
+writes its result in new coordinates and the second~---
+reads it in the same coordinates. The numerical record of the intermediate
+result may then change substantially, while the result of the
+joint action of the two layers remains the same on all admissible
+inputs.
+
+What, then, is the mathematical content of the intermediate
+representation? It is natural to look for it in those properties of the representation
+that are preserved under all admissible transformations of this kind.
+
+The class of admissible transformations is largely determined by the architecture
+of the transformer. Thus, residual connections require a consistent choice of
+coordinates in those branches of the computation whose results are added.
+Normalization further restricts this choice.
+
+In this chapter we consider twelve families of invariant structures.
+A natural question arises about the completeness of the classification. Can one
+determine, up to admissible transformations, uniquely from
+the values of the invariants the whole system of intermediate representations
+together with the operators that form and read them? The central
+Theorem~\ref{p03a:t14} establishes how the possibility of such a
+classification depends on the symmetry group of the computation.
+
+Among these invariant structures we shall subsequently look for
+carriers of semantic units. However, not every difference that
+we can detect in the intermediate representations is accessible to the transformer
+itself. In the next chapter we determine what information
+the computational mechanisms of the transformer are able to extract from these
+representations and how they transform it.

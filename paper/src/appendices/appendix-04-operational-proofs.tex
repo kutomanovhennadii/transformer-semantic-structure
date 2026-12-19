@@ -1,0 +1,353 @@
+\section{Substantive classification of operational factors}\label{p03b:operator-matrix}
+
+The general operator contracts are taken from Definitions~\ref{ltint:p00:f01}, \ref{ltint:p00:f03}, \ref{ltint:p00:f04}, \ref{ltint:p00:f05} and~\ref{ltint:p00:f06}. For derivatives and finite changes we use Theorems~\ref{ltint:p00:f08}, \ref{ltint:p00:f09} and~\ref{ltint:p00:f10}, and for consistent interventions Definition~\ref{ltint:p00:f12}. Below, the conditions of equality and distinguishability of actual responses are applied to them.
+This appendix presents the laws for all twelve families of invariants of Chapter~\ref{p03a:chapter} in accordance with the operator contracts of Proposition~\ref{p03b:b2-4}. Tables~\ref{pci:tab:operator-matrix-1} and~\ref{pci:tab:operator-matrix-2} summarize these laws in the main text of Chapter~\ref{p03b:chapter}. Their technical foundations and refinements follow.
+
+\subsection{Laws of the rows of the matrix}
+
+\paragraph{1. Channel transformations.} A complete linear or affine channel classifier of a table is determined by its hulls at fixed labels, and not by a single vector taken separately. An affine map changes these hulls according to contract A. Equality of the output hulls does not guarantee preservation of the complete information about the original hull. On the full free space, the quadratic criterion and the kernel saturation of Theorem~\ref{p03b:b2-3} determine all accessible invariant forms and functions. For an orthogonal action the Gram matrix is used, for a conformal one the normalized Gram matrix with a separate zero case, and for discrete sign and permutation actions an orbit test. For nonlinearities and multi-argument maps, the actual pairs of the corresponding contract are required. Equality of normalized attention scores does not mean equality of the transmitted values; exact equality of the output is given by \eqref{p03b:eq-attention}.
+
+\paragraph{2. Scalar-positional transformations.} Complete vector-valued hulls of prefixes are used. Contract P gives the exact change of each hull and of its rank. Pointwise maps that are identical across positions are consistent with the prefix interfaces, but need not transfer the hulls linearly. For fixed scalar attention weights and a common linear value map, P is applied after this map; for variable addressing, H is applied to all rows of the prefix. A sum may merge positional functions, while a concatenation preserves the joint signature. A mixing that is inconsistent with truncation does not preserve the given fixed prefix flag.
+
+\paragraph{3. Block-causal transformations.} For each complete prefix its $L_i,M_i,\mathcal A_i$ are used. For the observation $R_i$, the exactly readable part of any class $V_i$ equals $V_i\cap\mathcal A(R_i)$; its dimension is computed by Theorem~\ref{p03b:b1-2}. Under A and P, explicit matrices give the prefix deficits. An affine complete prefix transition preserves the inclusion of affine hulls, and an arbitrary complete deterministic transition preserves the inclusion of complete algebras. Under an invertible lower-triangular mixing with preserved marking, the linear and affine flags are unchanged. Under a noninvertible transition, the readability of the classifier of each prefix is checked on its actual collisions. All components of the marked triple $(V^{-1}F_i,RF_i,RV)$ of the preceding chapter are transferred jointly, and not only its ranks or the reader.
+
+\paragraph{4. Joint channel-positional transformations.} The joint group is determined by the entire system of admissible consistencies, including common slots. Equivalence of two diagrams requires a single transporter satisfying all the equations $C_yF=F'C_x$ on the declared domains. For a linear branch this is the system $C_yA_e=A'_eC_x$ with invertible maps. Under an orthogonal marked contract, the Gram matrices and the traces of words are preserved under the completeness hypotheses of the preceding chapter. If the relation $E_R$ is stable under the joint group, the orbit law applies. Nonemptiness of the individual sets of transporters does not guarantee nonemptiness of their intersection.
+
+\paragraph{5. Full sequence space.} The entire sequence is treated as a single vector together with the marked flag, if it is transferred. Under a block-orthogonal contract by gradations, the quadratic criterion is applied to the separate and the mixed forms. For isometries on the attained gradations that are consistent with the actual readers, their Gram matrices and sizes are preserved. Without consistency of the gradations there is no such conclusion. Mixing of the entire sequence is not identical to a block-causal transformation with a fixed prefix.
+
+\paragraph{6. Interlayer structures.} Let $W=U+V$, where $U$ is the declared denominator and $V$ is the new class under consideration. The classes in $W/U$ that have a representative readable through $R$ form
+\[
+ ((W\cap\mathcal A(R))+U)/U.
+\]
+Their dimension equals $\dim(W\cap\mathcal A(R))-\dim(U\cap\mathcal A(R))$. This is the rank theorem for the restriction of the quotient map. For a class that already has a readable representative, all representatives are readable if and only if $U\subseteq\mathcal A(R)$. The separate criterion for the kernel of a linear relative transition $W/U\to E(W)/E(U)$ has the form $((W\cap\ker E)+U)/U$. It is not identical to the criterion for the existence of a readable representative. For A, P and fixed weights of H, the map $E$ is determined by the actual linear read. For the remaining contracts, the actual equality relation is used, without introducing an artificial linear reader. Consistency of interlayer arrows requires the entire system of consistency equations.
+
+\paragraph{7. Normalization and shifts.} The space $S$ belongs to the joint admissible shifts. The linear invariants readable through A form $S^\perp\cap\operatorname{row}A$. For the full space and a translation action, the common factor equals $V/(S+\ker A)$: the closure of the joined relations corresponds to the sum of subspaces. Under N, one first uses the quotient by the centering kernel, and then the fibers of the radial or another actual map. In H, the internal address factor is given by the logarithms of ratios of weights on a fixed mask; linear contrasts of the logarithms have coefficient sum zero. An external read may lose these distinctions. For the other contracts, compatibility of shifts is checked by the actual output action; there is no universal equivariance.
+
+\paragraph{8. Nonlinear compensation.} On the attained domains, equality of the relations of two observations determines a unique bijection of their results. It does not prove the existence of an ambient homeomorphism or of a lift to admissible parameters. Consistency of nonlinear stages is given by the equation $g_{\mathrm{out}}F=F'g_{\mathrm{in}}$; injective stages do not lose the complete information algebra, but may change the affine class (for example, $x\mapsto x^3$ on four distinct labels). For bounded linear classes, a separate consistency of the denominator and of the representable class is required. A change of notation is not automatically a symmetry of a fixed instance.
+
+\paragraph{9. Actual reading interfaces.} Addressing, transmitted values, aggregation and output are different observations. The joint map is given by the intersection of the relations. In A the rows and kernels of the actual matrix are used, in P the block kernels, in N and F the separate stages, in B the tensor criterion. In H all stages and possible compensations of the heads are taken into account; in S a separate argument is guaranteed to be preserved when the other arguments are fixed, and in C a specific finite computation is observed. An arbitrary external probe decoder replaces none of these ports.
+
+\paragraph{10. Tied parameters and fixed features.} Common physical slots must be preserved. On the full affine space of admissible parameters $Tp=t$, the directions invisible to a linear observation $A$ form $\ker T\cap\ker A$, and the visible linear functions, up to restriction, form $(\operatorname{row}A+\operatorname{row}T)/\operatorname{row}T$. This follows from the restriction of the map to $\ker T$ and the corresponding annihilator. For nonlinear constraints, the actual admissible pairs are compared. With common key and value slots in H, they are joined before the kernel is computed; a degenerate output map does not allow addressing to be declared accessible from the final result. For fixed $\theta$, a constant feature does not distinguish labels.
+
+\paragraph{11. Infinitesimal and finite transformations.} Under a $C^1$ contract, the local linear selection of covectors is given by the rows of the actual derivative restricted to the admissible tangent space. For A and P this is $A$, for N it is $D\nu P$, for F it is $A_{\mathrm{out}}D\varphi A_{\mathrm{in}}$, and for B it is $B(\delta u,v)+B(u,\delta v)$. For H with fixed output maps and bias:
+\[
+ \delta R_c=\sum_h O_{ch}
+   \frac{\delta N_h D_h-N_h\delta D_h}{D_h^2},
+\]
+\[
+ \delta N_h=\sum_j(\delta w_{hj}v_{hj}+w_{hj}\delta v_{hj}),
+ \qquad \delta D_h=\sum_j\delta w_{hj}.
+\]
+If the output parameters vary, their derivatives are added. For a sum the derivatives add, for a residual connection we obtain $\operatorname{id}+DH$, and for a composition the product of the derivatives over the complete boundary. These formulas follow from the rules of differentiation on the declared types. Tangent classifiers belong to a separate domain of directions; finite equivalence is determined by the original pairs. A zero derivative at a point is not a finite symmetry.
+
+\paragraph{12. Topology and the external result.} If $F:X\to F(X)$ is a quotient map in the given topologies, a continuous function descends continuously through $F$ if and only if it is constant on its fibers. This is the definition of the quotient topology. For smooth descent, local smooth sections suffice; mutual regularity requires a consistent contract of both maps. Examples of sufficient conditions: a finite-dimensional surjective linear map onto the full image, a continuous surjection from a compact space onto a Hausdorff space, radial normalization on a nonzero domain with a corresponding section, a composition of quotient maps with consistent intermediate topologies. On finite labels, an exact information factorization does not establish ambient smoothness. The complete external result may merge different internal diagrams.
+
+Thus each column establishes the equality relation of the real result, and each row takes into account the structure of the original classifier and its marking. The common orbit or information factor and the bounded functional classes are computed on these data. This is not a requirement that all the specialized contracts hold for a single instance of the model.
+\subsection{Stabilizers of scalar types and proofs of the characteristic laws}\label{p03b:character-proofs}
+
+Let a finite group act by homeomorphisms of a real interval. An increasing element of finite order is the identity: if it strictly shifts some point, the sequence of its iterates is strictly monotone and does not return to the start. The sign of monotonicity is a homomorphism to $\{-1,1\}$; its kernel acts as the identity. Consequently every orbit has at most two points. This statement does not extend to an action given only on a finite table, or to a permutation of scalar ports.
+
+For $G=\{-1,1\}^n$ a one-point type corresponds to the trivial character, and a two-point type to the kernel of the unique nontrivial character $\xi_I$. Two atomic inputs with indices $I,J$ admit at an atomic output only $\varnothing,I,J,I\triangle J$: the common annihilator of the inputs must annihilate the output, so the output character belongs to their linear span over $\mathbb F_2$. For distinct nontrivial $I,J$ the joint domain has four points; the output $I\triangle J$ depends essentially on both arguments and strictly merges pairs.
+
+We prove Theorem~\ref{p03b:b3-6}. The projector identities follow from the orthogonality of characters of a finite abelian group: expanding the double sum $P_IP_J$, we change the variable and use
+\[
+ \frac{1}{|G|}\sum_g \xi_I(g)\xi_J(g)=\delta_{IJ}.
+\]
+The sum of all characters equals $|G|$ at the identity and zero otherwise, which gives the resolution of the identity. A change of variable in $\rho(g)P_I$ gives the eigencharacter. The remaining decomposition identities and the transfer of projectors follow by substitution.
+
+Fixed linear maps act on the coefficients of the decomposition; the constant of an affine map has only the trivial index. A sum and a concatenation introduce no new nontrivial characters. For invariant arguments of the potential, the weights are constant on an orbit, so the normalized aggregate is one and the same linear combination of the transmitted tables. Removal of the projector components commutes with the representation; applying a consistent continuation preserves equivariance. This argument requires it also on the modified states.
+
+For a pointwise map we decompose the channels into orbits. Since the group is abelian, the stabilizer $H_O$ fixes the entire orbit $O$; the admissible input indices $A_O$ lie in its annihilator of dimension $r_O$. Put $K=\bigcap_{I\in A_O}\ker\xi_I$. Each element of $K$ fixes the input table of the block and, consequently, its output under a pointwise map. If the output index $J$ does not belong to $\operatorname{span}_{\mathbb F_2}A_O$, there exists an element of $K$ on which $\xi_J=-1$, so the corresponding coefficient is zero. The dimension of the hull does not exceed $r_O$, which gives an estimate of the order. In particular, $r_O\leq\lfloor\log_2(\text{number of channels})\rfloor$; a sharper bound is determined by the specific orbit. For $r_O=0$ only the constant remains.
+
+For a bilinear map we substitute the decompositions of the two arguments and use $\xi_I\xi_K=\xi_{I\triangle K}$. We obtain the stated convolution of coefficients and the estimate $|I\triangle K|\leq |I|+|K|$. For a general equivariant node, the same argument with the common annihilator of all input indices bounds the support without using the permutation contract. This completes the proof.
+
+\subsection{Order filtration and metric criteria for carriers}\label{p03b:order-proofs}
+For two functions of the coordinates $S,T$, the product depends only on $S\cup T$. This proves the multiplicativity of the filtration of Theorem~\ref{p03b:b4-2}. In the relative quotient, the class $w+U$ has a representative from $F_{\leq k}$ if and only if $w\in W\cap(U+F_{\leq k})$. The inclusions and the dimension formula follow directly.
+
+On the full product, denote by $E_i$ the averaging over the coordinate $i$ with respect to the product measure. These maps are commuting orthogonal projectors. Put
+\[
+ P_S=\prod_{i\in S}(\operatorname{id}-E_i)
+       \prod_{i\notin S}E_i.
+\]
+Expanding the product $\prod_i[(\operatorname{id}-E_i)+E_i]$ gives $\sum_SP_S=\operatorname{id}$. For distinct $S,T$ the product $P_SP_T$ contains the factor $E_i(\operatorname{id}-E_i)=0$. Therefore the images of the projectors form an orthogonal direct sum. A tensor basis consisting of the constant and the centered complement for each coordinate gives $\dim\mathcal H_S=\prod_{i\in S}(|X_i|-1)$. The space $F_S$ decomposes into the sum of $\mathcal H_T$ over $T\subseteq S$, whence all the statements on the filtration and the grading follow. The canonical inclusions of $F_S$ into the quotient $F_{\leq k}/F_{\leq k-1}$ give the stated isomorphism; the choice of orthogonal representatives depends on the measure, but the algebraic quotient itself does not.
+
+\paragraph{Metric criteria.} Let $\mathcal H$ be finite-dimensional and equipped with an inner product, and let the original decomposition be orthogonal. The quotient by $U$ is representable through $Q=\operatorname{id}-P_U$, so that $K_S=Q\mathcal H_S\subseteq U^\perp$. On $U^\perp$ we have
+\[
+ \sum_S P_{K_S}\ \geq\operatorname{id}.
+\]
+Indeed, $QP_{\mathcal H_S}Q$ is positive, does not exceed the identity and has its image in $K_S$, whence $QP_{\mathcal H_S}Q\leq P_{K_S}$. Summation gives $Q$, that is, the identity on $U^\perp$. Consequently,
+\[
+ \operatorname{tr}\left(\sum_SP_{K_S}-\operatorname{id}\right)
+  =\sum_S\dim K_S-\dim U^\perp.
+\]
+The right-hand side is the dimension of the kernel of the addition map from the direct sum of all $K_S$ to $U^\perp$. This dimension is a known characteristic of the redundancy of fusion frames (systems of subspaces): Ameli et al. \cite[Definition~1, formula~(2), Theorem~5]{p03b-ameli2024}. Here it is applied to the images of the components after factorization; the condition on the sum of projectors additionally follows from the original orthogonal decomposition. A zero global defect is equivalent to directness of the sum. A zero compression on a separate $B$ does not mean the absence of overlap outside $B$.
+
+The compression $P_BP_KP_B|_B$ has its spectrum in $[0,1]$. Its eigenspace for the value $1$ equals $B\cap K$, since $\langle b,P_Kb\rangle=\|P_Kb\|^2$ attains $\|b\|^2$ exactly when $b\in K$. The rank of the compression equals the rank of $P_K|_B$, since the compression is $T^*T$ for $T=P_K|_B$. For orthogonal $K_S$ exhausting the ambient space, the sum of the compressions equals the identity. All the compressions are projectors if and only if $B$ decomposes into the sum of $B\cap K_S$: necessity follows from the unit eigenspaces and the sum, sufficiency from the decomposition.
+
+\paragraph{Mixed coefficient and degree of approximation.} Let $u,v,w$ be independent uniform signs,
+\[
+ Z=z_0+pu+rv+q\,uv,\qquad B=b_0+bw.
+\]
+Denote by $\alpha$ and $\beta$ the coefficients of $uvw$ in the actual scalar responses $G(Z,B)$ and $G(Z-q\,uv,B)$. For a polynomial $P_2$ of degree at most two on both tables, the coefficient of the removed response is zero. After substitution its arguments are affine in the three signs; the reduction of squares does not produce a monomial of order three. Therefore
+\[
+ |\beta|\leq\sup|G-P_2|.
+\]
+For $q=0$ the same estimate holds for $\alpha$. For an affine $P_1$ even the natural coefficient of $uvw$ is zero, and $|\alpha|\leq\sup|G-P_1|$. If $M(z,B)$ is the mixed bilinear part of $P_2$, the natural coefficient equals $M(q,b)$: all pure parts and the other sign indices vanish upon averaging with $uvw$. Consequently,
+\[
+ |\alpha-M(q,b)|\leq\sup|G-P_2|.
+\]
+The suprema are taken over the corresponding declared tables; the estimate follows from the modulus of the averaged error. Taking the infimum over polynomials gives estimates through the best approximation error of the corresponding degree. This is a functional law without any assumption of trainedness.
+
+\subsection{Identification of pairs of linear forms}\label{p03b:pencil-proof}
+For independent $\alpha,\beta$ the map $v\mapsto(\alpha(v),\beta(v))$ is surjective. In these two coordinates $q=\alpha\beta$ has a symmetric matrix with zero diagonal and equal nonzero off-diagonal entries. Therefore its rank is two and its signature is $(1,1)$. Conversely, the diagonalization of an indefinite form of rank two gives $a^2-b^2=(a+b)(a-b)$ with independent covectors after absorbing positive scales. The uniqueness of the pair of lines follows from the uniqueness of factorization of real polynomials. The same argument applies to an exact homogeneous product of an arbitrary number of linear factors, with multiplicities taken into account, but not to a sum of products. A square of rank one has one repeated factor.
+
+The relation to Theorem 4.1 of De Lathauwer \cite{p03b-delathauwer2008} is established directly. In a fixed basis let $u_j,v_j$ be the coefficient columns of the covectors $\alpha_j,\beta_j$. The symmetric matrix $H_l$ of the form $q_l$ admits the representation
+\[
+ H_l=\sum_j c_{lj}E_j^{(0)},\qquad
+ E_j^{(0)}=[u_j,v_j][v_j/2,u_j/2]^\top .
+\]
+Each $E_j^{(0)}$ has rank two. Both joined column matrices have full column rank $2r$, and the profiles $c_j$ are nonzero and pairwise nonproportional. The tensor with matrix slices $H_l$ thereby satisfies the hypotheses of Theorem 4.1 for a decomposition into terms of rank $(2,2,1)$. By this known theorem, the matrices $E_j^{(0)}$ are determined up to nonzero scalings and permutations with a consistent change of the profiles. Each such matrix defines an indefinite quadratic form of rank two, and its linear factors are determined by the first part of our theorem. Thus the entire conclusion on the identification of pairs is obtained from a known result and an elementary factorization.
+
+Below we give a specialized construction of a matrix pencil corresponding to the method of the cited theorem of De Lathauwer (and not an independent new proof of uniqueness of the block decomposition).
+
+For the family of Theorem~\ref{p03b:b4-5} we choose a linear combination $q_0$ with coefficients $a_j\ne0$ for all pairs. This is possible outside a finite union of proper hyperplanes in the space of coefficients of the combination. Independence of all $2r$ covectors gives a surjection onto $\mathbb R^{2r}$. On the quotient by
+\[
+ K=\bigcap_j(\ker\alpha_j\cap\ker\beta_j)
+\]
+the form $q_0$ has $r$ nondegenerate two-dimensional blocks. Therefore $K$ is a computable radical of $q_0$ and the common radical of the family.
+
+On $B/K$ denote the matrix of $q_0$ by $H_0$. We choose a second combination $q_1$ with coefficients $b_j$ such that the ratios $b_j/a_j$ are pairwise distinct. Each forbidden equality defines a proper hyperplane because of the nonproportionality of the profiles. Then $H_0^{-1}H_1$ acts as the scalar $b_j/a_j$ on each unknown two-dimensional block. Its $r$ eigenvalues are distinct and real; the corresponding two-dimensional subspaces and spectral projectors $E_j$ are determined by the pencil itself.
+
+The restriction $q_0(E_j[v])=a_j\alpha_j(v)\beta_j(v)$ recovers the pair of lines by the first part. Any other model with the same hypotheses gives the same subspaces and lines, up to admissible permutations and scalings. For verifiability one uses the two-dimensional rank, the indefiniteness of the restrictions and the proportionality of the forms on each distinguished block. This proof does not assume numerical stability of the pencil and does not establish uniqueness of the physical graph.
+
+\subsection{Additional metric estimates and the physical defect}\label{p03b:metric-proofs}
+
+\paragraph{Extension of the set of probes.} Let $D_{\mathrm{old}}\subseteq D_{\mathrm{new}}$, $U_{\mathrm{new}}|_{D_{\mathrm{old}}}\subseteq U_{\mathrm{old}}$, and let $y$ be fixed. If $y_{\mathrm{old}}\notin U_{\mathrm{old}}$, then $y\notin U_{\mathrm{new}}$, since otherwise the restriction to the old domain gives a contradiction. For $\mu_{\mathrm{new}}=(1-\varepsilon)\mu_{\mathrm{old}}+\varepsilon\nu$ we have
+\[
+ \operatorname{dist}_{\mu_{\mathrm{new}}}(y,U_{\mathrm{new}})
+ \geq\sqrt{1-\varepsilon}\,
+   \operatorname{dist}_{\mu_{\mathrm{old}}}(y_{\mathrm{old}},U_{\mathrm{old}}).
+\]
+For each $u\in U_{\mathrm{new}}$ the old contribution to the squared residual gives this lower bound; taking the infimum completes the proof. The result does not apply to an arbitrarily redefined function $y$.
+
+\paragraph{Change of the measure.} For a fixed finite dictionary $h$ denote $C=\mathbb E[Xh^\top]$, $G=\mathbb E[hh^\top]\geq\lambda\operatorname{id}$, $A=CG^{-1}$. For $\|\Delta C\|\leq c$, $\|\Delta G\|\leq g<\lambda$ the estimated map $\widehat A=(C+\Delta C)(G+\Delta G)^{-1}$ satisfies
+\[
+ \|\widehat A-A\|\leq\frac{c+\|A\|g}{\lambda-g}.
+\]
+This follows from $(\widehat A-A)(G+\Delta G)=\Delta C-A\Delta G$. If the dictionary itself changes, a separate consistency of it is required.
+
+\paragraph{Moment of stable accessibility.} For a previously chosen $v\ne0$ and spaces $L_t$ put $d_t=\operatorname{dist}(v,L_t)/\|v\|$. For a threshold $\tau$, stable accessibility from the moment $s$ on is defined by the condition $d_t\leq\tau$ for all $t\geq s$. In the exact case the corresponding spaces $\bigcap_{t\geq s}L_t$ increase. For the range $0,\ldots,m$ the first moment of continuous subsequent presence equals
+\[
+ s=1+\max\{t:d_t>\tau\},
+\]
+where the maximum of the empty set is taken to be $-1$, provided that $d_m\leq\tau$. If this condition fails, there is no such moment in the range under consideration. For perturbed data
+\[
+ |\widehat d_t-d_t|
+ \leq
+ \left\|\frac{\widehat v}{\|\widehat v\|}-\frac v{\|v\|}\right\|
+ +\|\widehat P_t-P_t\|.
+\]
+The inequality follows from the reverse triangle inequality and the projection onto the complement. A strict gap of all $d_t$ from the threshold preserves the index for a sufficiently small error. The presence of a function does not prove the physical transmission of its carrier.
+
+\paragraph{Mixed response and within-class variability.} In the sign example of Appendix~\ref{p03b:order-proofs} with $I=uv$ we have $V=\|p\|^2+\|r\|^2$. For
+\[
+ H(z)=\tfrac12\big(G(z,B(+))-G(z,B(-))\big)
+\]
+with Lipschitz constant $L$ on the required removed pairs, the coefficient $\beta$ equals $\frac14\sum_{u,v}uvH(z_0+pu+rv)$. Grouping by one sign, we obtain $|\beta|\leq L\|p\|$ and $|\beta|\leq L\|r\|$. Therefore, by Theorem~\ref{p03b:b5-4},
+\[
+ |\beta_e|\leq L_e\sqrt{V_e/2}
+ \leq \frac{L_e\sqrt{V_l/2}}{\prod_{j=e}^{l-1}m_j}.
+\]
+The constants must refer to the actual modified pairs. In a counterexample with recomputation of $uv$, the early coefficient equals one and the late one, after removal, equals zero. On $I$-pairs no positive $m$ exists.
+
+\paragraph{Physical defect of projective removal.} Let $P$ be an orthogonal projector in the space of labeled functions, with image in $D_0^\perp$, where $1\in D_0$. Denote
+\[
+ T=\operatorname{id}-P,\qquad R=XT,\qquad Z=XP,\qquad X=R+Z.
+\]
+For a fixed actual columnwise operator $G$ define $\delta=\|G(R)-G(X)T\|$ in the consistent tensor $L^2$-norm of tables. Putting $\Delta=G(X)-G(R)$, we obtain the exact decomposition
+\[
+ G(R)-G(X)T=G(R)P-\Delta T,
+\]
+\[
+ \delta^2=\|G(R)P\|^2+\|\Delta T\|^2.
+\]
+The second equality follows from the orthogonality of $P,T$ on labels. The first term describes the renewed formation of the removed direction, the second the change of the remaining functions; this is not an interpretation of the causal participation of a separate node.
+
+For affine $G$ the defect is zero, since $P$ annihilates constants. For $G=\operatorname{id}+B$ the identity part cancels. Let $A$ be a fixed linear map and $\sup\|DG-A\|\leq\eta$ on the segments $x_0\to R(\omega)$ and $R(\omega)\to X(\omega)$. We write $G(x)=Ax+b+e(x)$ with $b=G(x_0)-Ax_0$. Then $e(x_0)=0$. The integral estimate gives
+\[
+ \|G(R)P\|\leq\eta\|R-x_0\|,\qquad
+ \|\Delta T\|\leq\eta\|Z\|.
+\]
+In the first formula $x_0$ is repeated on all labels. Consequently,
+\[
+ \delta\leq\eta\sqrt{\|R-x_0\|^2+\|Z\|^2}.
+\]
+For $C^2$, an estimate of the Hessian on the corresponding segments allows one to obtain $\eta$ through the distance to the point of linearization. No such number follows from $C^1$-regularity alone.
+
+If the physical transitions after a local removal have Lipschitz constants $L_j$ on the compared pairs, the successive estimate of the early modified table $Y_l$ and of the late removal $X_lT$ gives
+\[
+ \|Y_l-X_lT\|
+ \leq\sum_{j=e}^{l-1}\delta_j\prod_{k>j}^{l-1}L_k.
+\]
+This follows from telescoping or from induction with local defects. For an actual reader $g=h\circ r$, where $r(x)=Ax+b$ is an affine complete stack, $\operatorname{Lip}h\leq K$, and $T_V$ is the second orthogonal removal projector, preserving constants, we compare the four-point mixed responses of the early and the late removal of the first direction. Two common terms cancel. For $E_b=Y_l-X_lT$ we have
+\[
+ \|C_{\mathrm{early}}-C_{\mathrm{late}}\|
+ \leq K(\|AE_b\|+\|AE_bT_V\|)
+ \leq2K\|AE_b\|.
+\]
+The affine map commutes with $T_V$ on tables, which gives the estimate. For a nonlinear $r$ one must instead take into account both explicit differences $r(Y_l)-r(X_lT)$ and $r(Y_lT_V)-r(X_lTT_V)$; commutation is not assumed. The observational law of Theorem~\ref{p03b:b5-5} allows one to use the constants of the actual suffix instead of products of physical constants.
+
+
+\section{Proofs of the laws of extension and of interventions}\label{p03b:extension-proofs}
+
+\paragraph{Extension of a single factor.}
+The necessity of the conditions of Theorem~\ref{p03b:b6-1} follows from the chain of factorizations. For sufficiency we take $E_{\min}=E_{R^*}\vee\widetilde E_J$. Any chain between old points can be split into links of the old relation and stretches of $E_{R^*}$, including stretches passing through new points. The endpoints of each stretch of the second kind belong to $E_{R^*}|_{D\times D}$ and, consequently, to $E_J$. Therefore the new chains do not merge distinct old classes. Both generating relations are contained in $E_{P^*}$ if this signature is declared; consequently their closure is also contained in it. Minimality follows from the fact that any extension must contain both generating relations. Invertibility of the renaming of classes does not require the literal old labels to coincide; the requirement to extend only to the old labels is checked separately.
+
+In each class of $P^*$ there are $a$ distinct old blocks and $b$ new classes of $R^*$ not meeting $D$. All the extensions are obtained by attaching some of the new classes to old blocks and partitioning the rest into new blocks. Their number in the given class equals
+\[
+ \sum_{k=0}^b\binom bk a^{b-k}\operatorname{Bell}(k),\qquad 0^0=1.
+\]
+The number obtained is the known generalized Bell number for partitions with distinct marked blocks \cite[formulas~(2)--(4), Section~1.1]{p03b-mezo2011}: the old blocks correspond to the marked elements, and the new classes to the remaining elements. This combinatorics is used here to count the extensions of a given quotient relation. For the entire system without operational constraints, the numbers multiply. Already one new class and two old blocks show why the coarsest extension need not be unique.
+
+\paragraph{Closure of a multityped system.}
+We start from $E_{\min}$ of each type, include the mandatory identifications and take the equivalence closure. We go through the pairs of compatible tuples that are componentwise equivalent in the current relations. Under strong descent, a mismatch of definedness means impossibility; if both results are defined, we add the pair of results to the relation of the output type. For weak descent only the defined pairs are compared. After each change we check the old relations, the target distinctions and the forbidden pairs. We repeat until stabilization. Each strict change decreases the total number of classes, so on finite domains the process terminates. Induction shows that every admissible solution contains the initial relations and each forced pair. Consequently a detected contradiction is irremovable, while the stabilized solution is minimal and does not depend on the order of the enumeration. Its admissible coarsenings exhaust the other solutions. On infinite domains this proof does not establish termination in finite time.
+
+\paragraph{Interpolation and the remainder.}
+For a finite set of distinct points there exists a linear functional distinguishing all of them: the forbidden functionals form a finite union of proper hyperplanes. One-dimensional Lagrange interpolation by the values of this functional gives a polynomial with an arbitrary table on the set. Therefore the restriction maps to $N$ and to $N\cup I$ are surjective onto the corresponding spaces of all tables. The kernel of the restriction from $N\cup I$ to $N$ has coordinates exactly in $I\setminus N$. A repeated appearance of one physical point does not create an additional coordinate; the response coefficients at this point are summed.
+
+\subsection{Converse criterion for consistency of removal}\label{p03b:intervention-proofs}
+
+For a fixed $a$ and two states $(a,z_1),(a,z_2)$, the removal along $f=(1,-1)$ replaces both $z$ by their mean. The commutation condition gives Jensen's equation for $z\mapsto g(a,z)$; continuity makes this map affine, $g(a,z)=J_a z+\gamma(a)$. Injectivity of $g$ implies injectivity of $J_a$.
+
+On a list with supports $(a,a,b,b)$ take $f=(1,-1,1,-1)$ and the varied components $(v,0,0,0)$. This $f$ is orthogonal to all rows of the dictionary. The third component of the commutation equality has the form
+\[
+ \gamma(b)-\tfrac14J_bv
+ =\gamma(b)-\tfrac14J_av.
+\]
+Hence $J_b=J_a=J$. For all $z_i=0$ the same condition shows that any finite dependence $\sum_i f_i h(a_i)=0$ implies $\sum_i f_i\gamma(a_i)=0$. Thus $\gamma$ is determined by a linear map on the linear span of the values of $h$, which can be extended to the entire finite-dimensional space of the dictionary. This gives $g(a,z)=Jz+Ch(a)$. Conversely, all such maps commute with the indicated removals: the supports are preserved, and $h(a)$ annihilates the removed direction.
+
+The separate condition $g(a,z+v)=g(a,z)+Jv$ for all $v$ is equivalent to the form $g(a,z)=\gamma(a)+Jz$ with a single $J$; for bijective $g$ a bijection of the supports with the quotient of the output space by $\operatorname{im}J$ is induced. The regularity of this bijection requires a separate proof. If $g-\mathrm{id}$ is bounded on the full space, the linear part in $z$ must coincide with the original inclusion. For a fixed dictionary the class of compatible recodings need not be a group: for $h(a)=(1,a,a^2)$ the maps $(a,z)\mapsto(z,a)$ and $(a,z)\mapsto(a,z+a^2)$ belong to the class, while their composition $(a,z)\mapsto(z,a+z^2)$ does not. Closure under composition and inversion is ensured if the maps and their inverses preserve the corresponding spaces of the dictionary on all lists. For an infinite dictionary, a finite-dimensional representation $C$ does not follow from the argument given.
+
+\subsection{Relative transport duality}\label{p03b:transport-proofs}
+
+For any transport plan $\pi$ between the positive and the negative parts of a measure $\omega$ of zero mass,
+\[
+ \left|\int g\,d\omega\right|
+ =\left|\sum_{x,y}\pi(x,y)(g(x)-g(y))\right|
+ \leq L\sum_{x,y}d(x,y)\pi(x,y).
+\]
+We minimize over plans and apply the result to $\omega=\nu-\sigma$. The remainder of the natural values is bounded by $\sum|\sigma(n)|e_n$. If $\nu=0$, the response is zero without metric conditions.
+
+The metric after the contraction of $N$ is the shortest-path distance with a permitted transition inside $N$ of zero cost. For two external points the optimal path either does not visit $N$ or passes through it; this gives the formula of Theorem~\ref{p03b:b6-4}. Functions that are zero on $N$ and Lipschitz with constant one correspond bijectively to the same functions of the quotient metric that are zero at $*$.
+
+If the measure is zero, the required equality is trivial. For a nonzero measure on a finite set, the dual transportation problem has the constraints $a_i+b_j\leq d(i,j)$ on positive and negative atoms. For admissible dual variables the function $h(x)=\min_j(d(x,j)-b_j)$ is 1-Lipschitz; on positive atoms $h(i)\geq a_i$, on negative ones $h(j)\leq-b_j$. Its integral is not less than the dual objective. Together with the direct estimate and the strong duality of a finite linear program, this proves the equality of the transport norm and the supremum. Subtracting $h(*)$ does not change the integral of a measure of zero mass. For a constant $t$, the functions $t\pm Lh$ give the sharpness of the estimate of the difference of extensions. For an approximate natural table we apply to $f=g-g_0$ the soft-thresholding transformation $\operatorname{sgn}(f)(|f|-e)_+$: it preserves the Lipschitz estimate $L+L_0$, is zero on $N$ and differs from $f$ by at most $e$. This proves the last estimate. On a finite metric quotient, the cost of transporting a nonzero measure of zero mass is strictly positive, which gives the criterion for zero.
+
+\paragraph{Boundary of geometric transfer.}
+Let the natural points have the form $z_i=(u_i,v_i,u_iv_i)$ for the four combinations of signs, $\chi_i=u_iv_i$, and let $x_i=(u_i,v_i,0)$ be obtained by removing the third component. The barycentric coefficients of $x_i$ with respect to the natural tetrahedron $K$ form the $i$-th row of $1-\chi\chi^\top/4$, where $1$ denotes the identity matrix. One coefficient equals $-1/4$, so each $x_i$ lies outside $K$. The functions $H_0(z)=z_3$ and $H_1(z)=H_0(z)+\sum_i\chi_i b_i(z)$, where $b_i$ are smooth functions with small pairwise disjoint supports outside $K$ and $b_i(x_i)=1$, coincide on $K$, but have the contrasts $\tfrac14\sum_i\chi_i H_j(x_i)$ equal to zero and one, respectively.
+
+Even an approximate equality of analytic functions on $K$ does not give a quantitative transfer without control outside $K$. Denote the barycentric coordinates by $\lambda_j$, the index of the negative coordinate of $x_i$ by $j(i)$, and $V(z)=\prod_j\|z-z_j\|^2$. The polynomials
+\[
+ h_{im}(z)=\frac{V(z)}{V(x_i)}
+      \left(\frac{1-\lambda_{j(i)}(z)}{5/4}\right)^m
+\]
+equal one at $x_i$, vanish at the natural vertices and tend to zero uniformly on $K$ and at the remaining $x_k$. The matrix of their values at the modified points tends to the identity. Therefore bounded coefficients of a linear combination can specify the exact required values $\chi_i$ at $x_i$ while the combination tends to zero on $K$. It does not follow from this that the derivatives are uniformly bounded on an extended domain, or that such a sequence is realizable by a specific transformer.
+
+\subsection{Tangent transfer}\label{p03b:tangent-proofs}
+
+A twofold application of the fundamental theorem of calculus gives
+\[
+ C_l(t,s)=\int_0^t\int_0^s
+ D^2g(X-uZ_U-vZ_V)[Z_U,Z_V]\,dv\,du .
+\]
+If $\rho$ is the modulus of continuity of the second derivative on the compared states, then the error after division by $ts$ on each probe is bounded by
+\[
+ \|Z_U\|\|Z_V\|\rho(t\|Z_U\|+s\|Z_V\|).
+\]
+On a finite table this gives convergence also in $L^2$. A nonzero projected limit ensures a nonzero response for all sufficiently small positive parameters.
+
+For early removal $Y'(0)=-W$. We differentiate the mixed contrast first with respect to $s$:
+\[
+ \partial_s C_e(t,0)=Dg(X)[XP_V]-Dg(Y(t))[Y(t)P_V].
+\]
+Differentiation with respect to $t$ at zero gives
+$D^2g(X)[W,Z_V]+Dg(X)[WP_V]$.
+Continuity of the mixed derivative on a small admissible rectangle gives the limit of the ratio to $ts$ by the same integral argument. Since $Z_UP_V=0$, the difference of the limits equals $D^2g(X)[E,Z_V]+Dg(X)[EP_V]$. We apply the estimates of the derivatives and the contractivity of $Q$. Finally, adding and subtracting $DG_j(X_j)[X_jP_U]$ in the formula for $W_{j+1}$, we obtain the recursion for the defect. Its successive application gives the sum of the local defects with the subsequent products of norms. For an affine map the support term is annihilated by the projector, and for the identity branch two local terms cancel.
+
+
+\subsection{Descent of a relation, refinement, and transfer of stochastic actions}\label{p03b:alg-proofs}
+
+\paragraph{Proof of Theorem~\ref{p03b:alg-rel-desc}.}\label{p03b:alg-rel-proof}
+Under condition~\eqref{p03b:alg-B2} we define $\bar F_a(\pi_i(z))$ as the unique element of $T_a(z)$ if it is nonempty, and leave the value undefined otherwise. Equality of the sets of results guarantees independence of the representative, and nonemptiness guarantees an actual lift. Conversely, if a partial operation preserves normal results and admits a lift from every representative of a defined class, then $T_a(z)$ equals one and the same singleton when defined and is empty when undefined. This gives necessity and uniqueness. For a composition, the condition of the next action holds for every attained intermediate representative; if the next operation is undefined, the set of its normal results is empty for all such representatives. Induction on the length of the composition gives the statement on actual chains. Failures of admissible calls and correct undefinedness are checked separately according to Definition~\ref{p03b:alg-relation}.
+
+\paragraph{Proof of Proposition~\ref{p03b:alg-refinement}.}\label{p03b:alg-refine-proof}
+Each refinement is the intersection of the previous equivalence with the kernels of the maps to sets of classes of successors, and therefore remains an equivalence. The number of classes does not decrease, and every strict refinement increases it by at least one. If a step does not change the relation, the following steps do not change it either, since the refinement rule is fixed. The number of strict steps is bounded by $N-N_0$. Let $E$ be any stable equivalence preserving the basic observations. It is contained in $E^0$. If $E\subseteq E^n$, equal sets of $E$-classes of successors have equal images in $E^n$-classes; hence $E\subseteq E^{n+1}$. Induction proves the maximality of the limit relation.
+
+\paragraph{Proof of Theorem~\ref{p03b:alg-kernel}.}\label{p03b:alg-kernel-proof}
+For an input measure $\nu$ and an output class $t$, under~\eqref{p03b:alg-C1}
+\begin{align*}
+ [(\pi_j)_*(\nu K_a)](t)
+ &=\sum_z\nu(z)\sum_{y:\pi_j(y)=t}K_a(z,y)\\
+ &=\sum_s[(\pi_i)_*\nu](s)\,k_a(s,t).
+\end{align*}
+Substituting a point measure in the reverse direction gives~\eqref{p03b:alg-C1}. The equality can be applied successively to each type-consistent kernel. For the approximate case, mixing of rows does not increase the mean TV error bounded by~\eqref{p03b:alg-C2}. If two input laws differ by $\delta$ in TV, then after applying the same stochastic kernel the distance is at most $\delta$: this follows from the nonnegativity of the entries of the kernel, from each row summing to one, and from the triangle inequality in $\ell^1$. Therefore at each step at most $\varepsilon_a$ is added. TV does not exceed one; for a nonzero initial error it is added to the sum. When the history is retained in the type, the same computation is carried out on its joint law. Instead of the maximum over rows one may take the mean bound with respect to the actual input measure.
+
+\subsection{Two messages with one component}
+\label{p03b:b7-example-proof}
+
+\begin{proof}[Proof of Proposition~\ref{p03b:b7-example}]
+For a token $t_i$ put $u_i=2t_i-1$. We take the embeddings $(u_i,0)$ and zero out the updates of both residual branches of the first block. Both vectors are preserved on the complete boundary. We define the label
+\[
+ h=(u_1+u_2)/2.
+\]
+It is invariant under the permutation of the two values $u_i$, since it is determined by the number of ones. This property of the label does not require permutation symmetry of the transformer. The possible values of $h$ are $-1,0,1$.
+
+The second block has one head. The queries and keys are zero, so at position~2 the weights of both permitted positions equal $1/2$. Before the attention we apply normalization with unit coefficients and an additive constant $\varepsilon>0$. At each input the denominator equals $\sqrt{1/2+\varepsilon}$. We take the value matrix and the output map of the head
+\[
+ \begin{aligned}
+ W_V&=\operatorname{diag}\bigl(\sqrt{1/2+\varepsilon},0\bigr),\\
+ W_O(v,w)&=(0,v).
+ \end{aligned}
+\]
+The values equal $(u_i,0)$, so the head adds $(0,h)$ to $(u_2,0)$. With zero update of the fully connected branch, the state of the last position equals $(u_2,h)$.
+
+After the final normalization with an additive constant $\varepsilon_f>0$, we choose an output matrix independent of the embeddings so that the logits are
+\[
+ \begin{aligned}
+ \ell_0&=0,\\
+ \ell_1&=\sqrt{1+\varepsilon_f}\,\log(3)\,
+ \frac{h}{\sqrt{(1+h^2)/2+\varepsilon_f}}.
+ \end{aligned}
+\]
+For $h=\pm1$ the roots cancel, and for $h=0$ the second logit is zero. Denote the probability of token~1 by $r$. Applying softmax we obtain
+\[
+\begin{array}{c|ccc}
+\text{prefix} & 00 & 01,\ 10 & 11\\
+\hline
+h & -1 & 0 & 1\\
+r & 1/4 & 1/2 & 3/4
+\end{array}
+\]
+
+The distance between two such distributions equals the modulus of the difference of the probabilities of token~1. Up to $\eta=1/8$ all labels are distinguishable by Proposition~\ref{p03b:b7-precision}. At $\eta=1/8$ the observed probability $3/8$ is compatible with the left and middle labels, and $5/8$ with the middle and right ones. These two coincidences link all three labels into one component.
+
+As long as $\eta<1/4$, the extreme labels are distinguishable. For the prefix $00$ the observed probability is strictly less than $1/2$, and for $11$ it is strictly greater than $1/2$. This gives a code of two messages. For $\eta\ge1/8$ a code of three would contain an adjacent pair. Finally, for $\eta\ge1/4$ the answer with probability $1/2$ is admissible for all three labels.
+\end{proof}
+
+\subsection{Proof of the completeness of the operational system of invariants}
+\label{p03b:b-full-proof}
+
+\begin{proof}[Proof of Theorem~\ref{p03b:b-full}]
+We construct the system successively, checking the necessity of each link.
+
+On each type the observation factor is uniquely determined by the equality relation of values. According to Theorem~\ref{p03b:b1-1}, the intersection of complete algebras corresponds to the union of relations with equivalence closure. A joint observation, on the contrary, corresponds to the intersection of relations. Therefore the common factor of joint classifiers and observations has exactly the form of item 1. Monotonicity of the union of relations with respect to inclusion and the decrease of the intersection when components are added give the surjections of item 2; their compositional consistency follows from uniqueness. Theorem~\ref{p03b:b1-2} exhausts the finite selection. The operator contracts determine the specific collision relations and compute the selection for each declared family; for a complete affine action this is, in particular, the saturation of the invisible directions, and for an arbitrary operator without additional hypotheses it is the exact relation of its actual collisions. In this way completeness is proved, and not only the sufficiency of specific constructions.
+
+On the attained quotient types and the declared compatible tuples, Theorem~\ref{p03b:b3-1} gives a necessary and sufficient condition for each induced arrow. When it holds, every equivalent system of factors has unique bijections of types consistent with these arrows; the compositions are preserved by Theorem~\ref{p03b:b3-2}. The chain of complete boundaries for a fixed original classifier is a special case of the factor order of item 1. The contextual, equivariant and relative specializations give the remaining statements of item 2 under their contracts. If $I=uv$ on four independent pairs of signs, then the common factors of $I$ with $u$ and with $v$ separately are constant, while the joint factor is nonconstant. The absence of an arrow from two constant factors does not refute completeness: it is detected by the exact necessary condition of descent.
+
+For formation we separately include in the system the declared class of representable functions and its denominator. By Theorem~\ref{p03b:b4-1}, the formation module is the cokernel of the inclusion $U_v\hookrightarrow U_v+V_v$. The filtration and the intersections of carriers from Theorems~\ref{p03b:b4-2}--\ref{p03b:b4-3} exhaust its relative classes. Under a compatible transfer of denominators this construction is consistent with the information factors and arrows already constructed. Without such consistency, the transfer of the complete information factor does not give a transfer of the bounded class. The laws of formation and of order are obtained for the same actual operations, and not from an assumption on the semantic structure of the subsequent chapters. Therefore the appearance of a relative class is compatible with the monotonicity of the complete algebra.
+
+Accessibility and sufficiency of an arbitrary carrier are two factorizations in the lattice already constructed. Theorem~\ref{p03b:b2-2} gives their necessary and sufficient conditions; the requirement of invariance replaces the lower bound by the common factor, and the requirement of joint consistency first unites the observations. For relative classes the same selection is applied to an explicitly given intersection of requirements on a representative; the general criterion is given after Theorem~\ref{p03b:b2-2}. Thus item 4 does not introduce a separate heuristic selection criterion.
+
+Upon extension of the domain we apply the same lattice, retaining the old relations as explicit constraints. For two natural points $(0,0),(1,1)$ the classifiers of the first and the second coordinate have a common distinguishing factor. Adding the point $(0,1)$ connects their classes through new links: the common factor becomes constant, although the restrictions of both original relations have not changed. Therefore, for an invariant extension one must check the restriction of precisely the joined relation, and not two independent restrictions. If the criterion holds, Theorem~\ref{p03b:b6-1} gives the minimal admissible relation and an exhaustive parametrization of the others. The closure for actual operations adds only the forced pairs, and every admissible solution must contain them. Thus either a compatible system has been constructed, or the absence of such a system under the given requirements has been proved. The exact sequence of the natural remainder and the criterion of consistent removal separate the definable responses from additional actions that do not follow from the natural table.
+
+Finally, metrics and derivatives are introduced on the constructed factors and actual observations only under the corresponding conditions. Theorems~\ref{p03b:b5-1}--\ref{p03b:b5-5} and \ref{p03b:b6-4}--\ref{p03b:b6-5} give all the stated quantitative conclusions, including the conditions for a nonzero mixed response and the necessary defect terms. They are not used for an unjustified strengthening of the qualitative part and do not form an exhaustive classification of all possible numerical metrics. All the constructed objects are defined by relations, functions and declared transitions; their uniqueness is understood up to a consistent isomorphism. This completes the construction and the proof of completeness.
+\end{proof}

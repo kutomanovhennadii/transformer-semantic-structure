@@ -1,0 +1,240 @@
+\section*{Theoretical background and prior work}
+
+\subsection*{Theory of language}
+
+``The meeting began'' is a complete statement. In the sentence
+``The secretary reported that the meeting had begun,'' the entire content of this
+statement occupies one place in a more complex construction.
+The question ``What did the secretary report?'' can be answered both in two words
+and by a detailed description of the event. In both cases the report enters
+into a more complex pattern as a single whole.
+
+In Ulf Grenander's general theory of patterns, the initial elements
+of a construction are generators. The rules for connecting them determine the admissible
+configurations, and a probability measure makes it possible to judge
+which configurations occur more often~\cite{grenander1997}.
+Particularly essential for us is the operation of abstraction
+introduced by Grenander. A recurring configuration can be represented
+by a new generator, and with its help patterns of the next
+level can be built~\cite[Sec.~7.3]{grenander2007}.
+
+But how do we recognize that we face the same semantic pattern if
+both the words and the way they are connected have changed? The phrases
+``The report immediately preceded the debate'' and ``The debate began
+right after the report'' differ even in the order in which the events are mentioned.
+Nevertheless, every inference about the sequence of events that follows
+from one formulation follows from the other as well.
+
+In algebraic semantics, the principle of compositionality is expressed by
+a homomorphism between the algebra of the construction of expressions and the algebra of
+their meanings. Partial operations make it possible to take into account
+which combinations of arguments are admissible~\cite{kracht2006}.
+To determine which contents may be regarded as one meaning,
+we trace their further use. If two contents
+of the same type are interchangeable in all the contexts under consideration
+while preserving admissibility and the result, they belong to the same
+class. Together with the type, this class determines a semantic unit.
+The first homomorphism assigns such a unit to each admissible parse
+of an expression, and to each rule for constructing an expression ---
+the corresponding operation on the meanings of its parts.
+
+\subsection*{Economics of learning and accommodation}
+
+Trained to predict the next token, a transformer encounters the same semantic relations
+again and again in different contexts.
+Why can learning in one context facilitate mastering another?
+
+Rumelhart, Hinton, and Williams showed how, under error
+backpropagation, representations of the features essential for the task are formed
+in the hidden layers of a network~\cite{c5-rumelhart}.
+Lippl and Lindsey studied the reuse of features
+in learning several tasks. For diagonal linear networks
+and networks with one hidden layer and ReLU activation, they showed how
+the character of this reuse depends on whether the network learns the
+tasks simultaneously or sequentially~\cite{p07-lippl2024}.
+
+For a single-layer attention mechanism with a linear output head,
+Li et al., under stated assumptions, derived how gradient
+descent on the logarithmic loss separates tokens into groups with
+different priorities and distributes probabilities within
+a group~\cite[Theorem~2]{pci-li2024mechanics}.
+This is one example of how the structure of the training data
+determines the limiting computation. Here we pose a different question:
+under what conditions does a learned relation become suitable for
+actual reuse in new semantic operations
+of a multilayer system.
+
+One and the same linguistic pattern may enter into many patterns
+of higher order. If the network can already recognize it, for
+a new use it sometimes suffices to learn to pass the ready
+value to the next operation. This may require a smaller
+change of weights than learning the entire computation anew.
+There is also an opposite effect. By improving a general method
+of recognition, the network may improve the prediction in many contexts at once.
+
+How does this benefit affect the course of training? The weights change under
+the action of the prediction error. If similar changes of the shared weights are useful for different uses,
+the contributions of these uses to the gradient
+reinforce one another. Under opposite requirements they may
+cancel each other. Thus arises a question central to the economics of
+learning. Under what conditions does a link that is advantageous in executing
+the computation also have an advantage in the process of learning it?
+
+Observations of trained models show that reuse
+does indeed occur. Merullo, Eickhoff, and Pavlick
+compared the circuits by which the GPT-2 model solves two different tasks
+and found that these circuits consist to a considerable extent of the same
+attention heads~\cite{pci-merullo2024reuse}. Varma
+and coauthors explain grokking, that is, generalization that sets in
+much later than the memorization of the training examples, by the fact that the generalizing
+circuit is more efficient than the memorizing one: it gives the same output at a smaller
+parameter norm. In their setting, this advantage is realized through
+weight regularization~\cite{pci-varma2023efficiency}. In our
+setting there is no regularization, and training proceeds by full gradient
+descent on the expected risk. The cost of reading a previously
+formed value is compared with the cost of recomputing it,
+and the conditions under which this difference determines the course of training
+are formulated explicitly.
+
+Rydel studies the identifiability of additive compositional
+laws from training examples and the speed of learning them in linear
+networks~\cite[Secs.~4.2--4.4]{pci-rydel2026spectral}. The sufficiency of
+examples for determining a law and the time of its learning are different
+questions. In our setting, to these is added the question of how
+an internal operator actually uses a previously learned result.
+
+Jean Piaget distinguished two interrelated processes. In assimilation,
+an established scheme of action is applied to new experience. In
+accommodation, under the influence of this experience the scheme
+itself changes~\cite[pp.~6--7]{ltint-piaget1952}. This distinction makes it possible
+to describe more precisely the training effect of interest to us. The network applies
+a learned method of recognition in a new context. An error made
+in this context may, in turn, change both the method of
+recognition itself and the connections with those operations that use its
+result. It is in such a restructuring that the accommodation of the
+transformer manifests itself.
+
+\subsection*{Algebras of ensembles}
+
+Let us return to the story about the meeting. Suppose it is not yet clear from the text
+who opened the meeting and who closed it. Each of these actions
+could with equal probability have been performed by the chairman or by his deputy.
+What is the probability that one and the same person opened and closed the meeting?
+
+It may equal both one and zero. The same probabilities
+for each role taken separately admit two extreme situations. In the first,
+the whole meeting was conducted either by the chairman or by his deputy.
+In the second, one opened the meeting and the other closed it.
+
+In the probabilistic theory of syntactic analysis, already in computing
+the probability of the beginning of a text, the various ways of
+continuing it are taken into account~\cite{ltint-ladder-stolcke1995}. For semantic operations
+it is also important to know which interpretations of individual fragments are compatible
+with one another. In our example, the answer is determined entirely by the dependence
+between the values of the two roles.
+
+In the \emph{algebra of semantic ensembles}, each operation acts
+on joint interpretations. In each of them it forms a result
+and preserves the values of the roles that will still be needed. If one
+role enters into several operations, all of them receive the same
+value of it. The probability of each result is composed
+of the probabilities of those interpretations that lead to it.
+Therefore, even after several operations, one can trace how the inference
+depends on the original ambiguity of the text.
+
+What corresponds to this algebra inside a transformer? Already in simple
+models of neural networks, the representations of different features may
+overlap~\cite{p06-elhage2022}. In a transformer, several
+mechanisms may jointly perform one operation, and one and the same
+mechanism may take part in different operations. To single out
+a \emph{functional ensemble}, we establish how and under what
+conditions these mechanisms take part in performing a common function,
+where they obtain their data, and how the result of their work is used.
+
+The possibility of recovering a value from the state of the network leaves
+open the question of whether the network itself uses it. In studies of
+causal abstraction, this question is addressed by means of substitutions of
+intermediate representations~\cite{c5-geiger,p03b-geiger2025}.
+Suppose that from the subsequent story it became known who opened
+and who closed the meeting. If an independent replacement of the first role is admissible,
+we change in the network the already formed representation of who opened
+the meeting, keeping the information about who closed it. One can check
+whether the answer of the network to our question changes together with this replacement.
+
+In the \emph{algebra of actions of functional ensembles}, two actions
+are joined when the result of the first serves as an argument of the second.
+All the other data needed for
+continuing the computation must then be preserved. Different ways of representing one semantic
+unit may turn out to be equivalent for all such continuations.
+Comparing such realizations,
+we determine what is preserved in them under recoding, what is accessible to
+the operators of the network, and what preserves precisely those distinctions that are
+essential for the language. These three questions are answered by three classifications
+of invariants.
+
+Shai et al. compare a joint representation of latent
+factors with their representation in separate orthogonal subspaces.
+Under conditional independence of the factors, the latter can preserve
+predictive information at a lower dimension;
+a violation of independence gives rise to a tradeoff between dimension
+and accuracy~\cite[Secs.~2.4--3]{pci-shai2026factored}.
+In our classification, what is essential is not orthogonality in itself,
+but the accessibility of an invariant to an actual computation, including under
+joint use of dependent semantic parts.
+
+Jacob Andreas proposed to assess the compositionality of learned
+representations by how accurately one can recover
+the representation of a whole by successively combining the representations of the parts
+along a parse tree~\cite{ltint-andreas2019}. An and Du measure
+the composition error with an auxiliary trainable operator and study
+training with the composition error added to the cross-entropy~
+\cite[Secs.~3.2 and~3.4.1]{p07-an2026}. Wang et al., on
+a transformer with a repeatedly applied block, separately test
+whether an intermediate result can be decoded and whether it works
+when read at the next step. In this setting they also
+assess additional conditions of training on hidden states~
+\cite[Sec.~6.1, App.~E.3]{c5-wang}.
+
+Pruthi et al. show on tasks of sequential
+composition that coincidence of finite maps and differences in
+the coverage of modules by training and test examples can substantially
+distort the estimate of generalization~\cite[Secs.~3.1--3.2, 5]{pci-pruthi2026equivalence}.
+Therefore an identical prediction does not in itself indicate
+that two sequences are realized in one and the same
+way. We separately verify the reading, the transfer, and the joint
+actions of the internal operators; these requirements are included in
+the conditions of our result on composition.
+
+For our tests, the initial semantic operations are set by the language.
+Substitutions from the theory of causal abstraction make it possible to verify
+how the transformer's own computational segment reads the
+transferred write and forms the result~\cite[Sec.~2.5]{p03b-geiger2025}. The error of these
+operations we estimate along gradient training
+on next-token prediction.
+
+The first homomorphism is set by the language. The second, relating semantic
+units to internal invariants, takes shape in the course of training.
+At each finite stage the correspondence may be partial and approximate.
+We establish under what conditions a decrease of the prediction error
+also contributes to a decrease of the composition error. Under these conditions, for
+each sequence of operations of positive weight on which
+the cost advantage of reuse is stably maintained,
+the composition error tends to zero.
+The representations themselves and the ways of transforming them may meanwhile
+continue to change.
+
+The idea of a family of maps that preserve operations ever more accurately
+is known in the theory of operator algebras under the name of asymptotic
+homomorphism~\cite[p.~210, Definition~4.1.3]{p07-shtern2007}.
+In our case, such a correspondence further requires that in the limit
+the semantic distinctions, the admissibility of operations, the shared roles,
+and the actual transfer of values be preserved.
+
+Thus the recurrence of linguistic patterns has two sides.
+In language, it allows one and the same meaning to enter into many
+more complex constructions. In training, each such use
+may influence how the network recognizes this meaning and passes it
+on. When, in the course of this restructuring, the joint actions
+of functional ensembles reproduce ever more accurately the operations on
+the semantic ensembles of the language, and the stated limiting
+conditions hold, we speak of an \emph{accommodative homomorphism}.

@@ -1,0 +1,409 @@
+\section{Additional Proofs and Realization Conditions of the Invariants}\label{p03a:appendix}
+This appendix supplements Chapter~\ref{p03a:chapter} with proof details. It introduces no additional hypotheses for the general statements of the chapter.
+
+
+\subsection{Joint marked diagrams}\label{p03a:diagram}
+
+This is a specialization of the alignment of internal coordinates (Definition~\ref{ltint:p00:f06}) and of the compatible action on the computation (Theorem~\ref{ltint:p00:src:a08:thm:compatibility}) to a marked graph with additional linear contracts.
+
+Let a computational object contain typed vertices $W_v$, linear arrows $A_e:W_v\to W_w$, references, spaces of shifts, prefix flags, and anchored external boundaries. The alignment is described by one system of equations
+
+\[
+C_wA_e=A'_e C_v,
+\]
+
+where the maps $C_v$ are invertible and satisfy all markings and linking constraints. For the full linear group and linear conditions on the markings, this is an affine space of solutions with the requirement that the determinant of each map be nonzero. For a finite number of arrows, this is an exact finite check. If the constraints themselves are nonlinear, they cannot be replaced by a linear system alone.
+
+For an orthogonal group, the corresponding criterion is constructed as follows.
+
+Let $L$ --- the joint space of admissible shifts in the state space $\mathcal M$, and let $P_L$ --- the orthogonal projector onto it. The blocks of $P_L$ between copies of $W_v$ are represented by additional arrows of the graph, the projectors onto marked subspaces by endomorphisms, and the components $(I-P_L)m$ by marked vectors. Thereby the problem reduces to a simultaneous orthogonal isomorphism of a system of linear maps. To fix the external coordinates, arrows are introduced from a common one-dimensional space to all external spaces, given by their standard basis vectors. The marked vectors are also given by arrows from the same source. Its orthogonal transformation has only a common sign $\pm1$.
+
+Embed the arrows and the projectors of the vertices into the space of endomorphisms of the direct sum $\bigoplus_v W_v$, including the one-dimensional source, and add the transposed maps. Let $D$ --- the sum of the dimensions of all these spaces. It suffices to compare the traces of all words of length at most $L(D)$ from Section~\ref{p03a:joint}: the hull of pairs of words stabilizes no later than at length $2D^2-1$, and the bounds of Shitov and Sprung from the proof of Theorem~\ref{p03a:t7} apply to the generated algebra of block-diagonal pairs of order $2D$. Therefore any one of the estimates entering the definition of $L(D)$ suffices. From the criterion of simultaneous orthogonal similarity \cite[Corollary~2.3]{p03-jing2015} and its variant for systems of maps \cite{p03-futorny2017}, a single orthogonal intertwiner is obtained. The projectors of the vertices ensure its block-diagonal form. The conditions on the fixed external coordinates are recovered by eliminating the common sign. We obtain an exact criterion for the declared orthogonal group; additional nonlinear constraints are verified separately.
+
+Indeed, if the map of the common source equals $\varepsilon=\pm1$, the basis arrows give $C_ve_j=\varepsilon e_j$ on the external spaces, and the arrows of the references give $C_va=\varepsilon a'$. Multiplying all maps, including the map of the source, by $\varepsilon$ preserves the linear intertwiners and ensures the required fixing of the bases and references. Independent signs of different sources would not ensure this property. The bound on the length of words is obtained from the joint algebra of pairs of words and not from the separate spectra.
+
+\subsubsection{Fixed readers and shared parameters}\label{p03a:parameters}
+
+For a fixed set of affine readings combined into one map $R$, the stabilizer of the states is described by the condition $Rg(x)=Rx$. Decompose the space into a complement to $K=\ker R$ and $K$. Then all invertible affine alignments have the form
+
+\[
+g(h,k)=(h,Ah+Bk+c),\qquad B\in GL(K).
+\]
+
+For arbitrary bijections, the form is $g(h,k)=(h,\psi_h(k))$, where each $\psi_h$ is a bijection of the corresponding fiber; the required joint regularity and causality are verified separately. If $R$ is injective, a fixed reader does not admit a nontrivial action on the full state, but a consistent transformation of the reader itself remains possible.
+
+Suppose that, instead of fixed readings, the parameters of an affine operator $r_a(x)=W_ax+b_a$ are compared under the alignments $x'=A_ax+c_a$, $y'=B_ay+d_a$. The necessary and sufficient condition of compensation on the full independent space
+ has the form
+
+\[
+W'_a=B_aW_aA_a^{-1},
+\]
+
+\[
+b'_a=B_ab_a+d_a-W'_ac_a.
+\]
+
+Collect all the coefficients into a common vector $p$. If the admissible family of shared parameters is given by an affine subspace $p_0+\mathcal V$, the induced invertible affine map $p\mapsto Mp+t$ preserves the family if and only if $M\mathcal V=\mathcal V$ and $Mp_0+t-p_0\in\mathcal V$. This is a check of the entire joint family, including the shared matrices, the fixed coefficients, and the links between layers, and not of individual free matrices.
+
+In particular, when two matrices are linked by transposition $W,W^T$ and $W$ varies freely, the conditions of the four linear alignments $A,B,C,D$ reduce to
+
+\[
+D=\lambda A^{-T},\qquad C=\lambda B^{-T},\qquad \lambda\ne0.
+\]
+
+This is obtained by substituting all matrix units into the equality $(BWA^{-1})^T=DW^TC^{-1}$. Transposition requires duality of the alignments but does not by itself require orthogonality. With the additional identifications $C=B,D=A$, a general conformal condition arises; the scale is fixed only by additional constraints.
+
+On a finite family of labeled states  $\Lambda$  coincidence of the affine hulls of the tables assembled simultaneously over texts and positions is a criterion for a single common invertible affine map of channels. For a residual step with a fixed table of internal features $H_*$ and a free common output, the required correction $Y-X$ is realizable if and only if
+
+\[
+\operatorname{row}(Y-X)\subseteq\operatorname{span}(\operatorname{row}H_*,1).
+\]
+
+In the absence of a free bias, the constant is excluded. This is an exact criterion of realizability on the given table. If the parameters are linked, all the coefficient equations are combined and the whole finite computational diagram is checked. Equality of the reached tables does not guarantee full operator equivalence outside these tables.
+
+For a family $F_p(x)=F_0(x)+L_xp$ with a common input alignment $g$ and a bijection of admissible parameters $T$, two maps on the common set of pairs $(x,p)$ are considered: $F_p(x)$ and $F'_{T(p)}(g(x))$. If both maps are surjective onto the corresponding domains, a unique invertible output alignment exists if and only if these maps have the same fibers. Regularity requires additional conditions on quotient maps or on the function algebras of Secs.~\ref{p03a:fullstates} and \ref{p03a:diff}. If $T$ is affine, the output alignment is affine on each plane $F_0(x)+\operatorname{im}L_x$; the presence of one full output plane forces global affinity. Conversely, for an affine output alignment, the joint linear observations of the target parameter determine the affine action $T$ up to their common kernel; for a zero kernel, $T$ itself is affine. These criteria refer to one joint parameter with preserved links and not to independent reparameterizations of each vertex.
+
+For fixed affine local readers with linear parts $R_j$ on the full product of independent inputs, the condition for a causal affine map to preserve the reading has the form
+\[
+ R_j A_{jj}=R_j,\qquad R_j A_{jt}=0\quad(t<j),\qquad R_jc_j=0.
+\]
+The diagonal blocks $A_{jj}$ must be invertible. For a family $F_p=F_0+L_xp$ and one common map of parameters $T$, the fibers are compared on all pairs $(x,p),(y,q)$ and not separately for each $p$. If $T$ is affine on a proper affine domain of parameters, then on each full plane $F_0(x)+\operatorname{im}L_x$ the output alignment is affine when the kernels of the corresponding coefficient maps coincide. A full-rank plane forces global affinity. Otherwise compatibility on intersections and coverings is necessary. Conversely, a joint map of parametric readings determines $T$ up to a common kernel, and for a zero kernel $T$ is affine. These conditions do not permit an arbitrary independent replacement of linked parameters.
+
+\subsection{The coefficient space of causal mixing}\label{p03a:coeff}
+
+To prove the realizability of shifts, one must first determine which coefficients are available for fixed mixing matrices.
+\begin{proposition}[Coefficient image of causal mixing]\label{p03a:p2}
+
+Let a profile admit a family of fixed causal matrices $A^h$, a common local map $v:E\to\mathbb R^r$, and independently chosen linear output maps $O_h:\mathbb R^r\to E$. The correction to the state has the form
+
+\[
+p_i(x)=\sum_{j\leq i}B_{ij}v(x_j),
+\]
+
+\[
+B_{ij}=\sum_h A^h_{ij}O_h.
+\]
+
+If $T=\operatorname{span}\{A^h\}$, then the space of reachable coefficients is exactly $T\otimes\operatorname{Hom}(\mathbb R^r,E)$.
+
+\end{proposition}
+\begin{proof}
+
+Each matrix entry of the output map gives a scalar linear combination of the $A^h$. Conversely, a decomposition of the required matrix entries into linear combinations of the $A^h$ defines the corresponding entries of the independent $O_h$.
+\end{proof}
+
+This is an exact criterion for the coefficients, not a mandatory characterization of all functions on the degenerate image of $v$. All the matrices must be jointly reachable in one profile, and their choice must be consistent across lengths. For the subsequent construction, it suffices that $T$ contain the required causal differences of matrix units. Full controllability by all matrices with a common row sum is only one sufficient condition. A sufficient condition of completeness is proved in Lemma~\ref{p03a:l4}; a realization of this condition is given in Appendix~\ref{p03a:r2}. It is not assumed to hold in an arbitrary profile.
+
+\begin{lemma}[Sufficient condition for completeness of the causal coefficient space]\label{p03a:l4}
+
+Let $N$ --- a fixed context limit, and $T_N$ --- the space of lower triangular matrices with one common row sum. Let normalized matrices be reachable in the profile for each tuple $a=(a_0,\dots,a_{N-1})$ from an open rectangle of positive relative potentials:
+
+\[
+A(a)_{ij}=\frac{a_{i-j}}{\sum_{l=0}^{i-1}a_l}\quad (1\le j\le i\le N).
+\]
+
+For $j>i$ the entries are zero. If it is permitted to choose $1+N(N-1)/2$ independent heads simultaneously and the same set of parameters is applied on shorter lengths, then the matrices of the heads can be chosen so that their linear span equals $T_N$.
+
+\end{lemma}
+\begin{proof}
+
+All such matrices have row sum 1. Changing only $a_{i-1}$ leaves the preceding rows unchanged; the difference in the $i$-th row is proportional to the difference between the new coordinate direction and the normalized vector of the preceding potentials. Varying the latter inside the open rectangle gives a relatively open subset of the simplex: in a neighborhood of a fixed tuple, one can keep the sum of these potentials and vary them in the corresponding hyperplane. Therefore one can choose $i-1$ affinely independent normalized vectors. Their differences with the new coordinate vector are linearly independent: if a linear combination vanishes, then first the sum of its coefficients is zero (by the new coordinate), and then the affine dependence of the original vectors follows, so all the coefficients are zero. These differences span the space of row directions with zero sum. Successive correction of the rows from the first to the last, after the common sum is fixed, gives all matrices of $T_N$. The dimension of this space equals the number of permitted heads in the condition: one common row sum and $i-1$ free coordinates in each row $i$. Therefore a finite basis consisting of reachable normalized matrices themselves is chosen in advance; no limiting concentration of weights is required.
+\end{proof}
+
+Surjectivity of the map of relative scores and the presence of a nonempty open positive interval in the image of each potential are sufficient. For example, for linearly independent relative features, a free functional sets their scores independently. This is a conditional sufficient resource, not a minimal universal threshold. For linked outputs, bounded features, or another mask, the reachable image must be computed separately. A verification of the sufficient condition in a specific profile is given in Appendix~\ref{p03a:r2}.
+
+The linear summation of heads and the relation of position-dependent attention to convolution are considered in \cite[Theorem~1, Lemmas~1--2]{p03-cordonnier2020}. Here an exact finite space of normalized strictly positive causal matrices with a common row sum is established. This condition is sufficient for the subsequent construction of shifts; it is not a necessary universal number of heads.
+
+\subsection{Joint shifts and fiber groups}\label{p03a:shifts}
+
+\subsubsection{The joint image of shifts}\label{p03a:shiftimage}
+
+Let $\mathcal M$ --- the direct sum of the state spaces of all labeled compared slots (texts, positions, boundaries). Let $L\subseteq\mathcal M$ --- the actual joint linear image of the admissible compensable changes. If a group of linear alignments induces a map $C_{\mathcal M}$ and carries $L$ to $L'$, then the comparison by the free translations from these spaces has an exact criterion
+
+
+\[
+C_{\mathcal M}L=L',\qquad m'-C_{\mathcal M}m\in L'.
+\]
+
+All references, fixed readers, and markings must also be aligned. For an orthogonal action, one can store $P_L$ and the remainder $(I-P_L)m$, and then apply the joint criterion of Sec.~\ref{p03a:diagram} to their blocks, reader subspaces, and references. For a nonorthogonal action, a joint linear transporter with the invertibility condition is applied, not orthogonal conjugation of the projectors.
+
+$L$ cannot be replaced by the product of its projections. For example, the space of admissible shifts $\{(h,h):h\in S\}$ preserves the difference of two states; independent elimination of each summand would destroy this difference. For finite-dimensional spaces of functions on a full, possibly infinite domain of inputs, the pairwise check reduces to the finite-dimensional hull of all coordinates of the two traces and of the generators of the joint shifts. The existence of such a finite-dimensional hull does not mean that its exact basis is accessible from an arbitrary number of probes.
+
+\subsection{Joint actions of channels, shifts, and readers}\label{p03a:jointapp}
+\subsubsection{Channel actions and reference shifts}\label{p03a:shiftjoint}
+
+In the notation of Theorem~\ref{p03a:t5}, set $S=\operatorname{row}H_*$, $\Pi=P_{S^\perp}$, and combine the references and the late remainders into the matrix
+
+\[
+W=[X_1,\ldots,X_k,Z_{k+1}\Pi,\ldots,Z_n\Pi].
+\]
+
+Let $V$ --- the actual linear reader of the reference features. For a consistent change of channels $C$ and of reading coordinates $D$, one requires $V'=DVC^{-1}$ and covariance of the local operator, so that $H'_*=(I\otimes D)H_*$ and $S$ is indeed preserved. For independent free shifts we have two complete classifications:
+
+\begin{itemize}
+\item for $C\in O(d)$, $D\in GL(r)$ --- $\operatorname{rank}V$, $W^TP_VW$, $W^T(I-P_V)W$, where $P_V$ projects onto the row space of $V$;
+\item for the full $C\in GL(d)$ and a compatible operator contract --- $\ker W$, $\ker(VW)$, $\operatorname{rank}V$.
+\end{itemize}
+
+In the first branch, equality of two Gram matrices gives isometries of the visible and invisible parts, extendable to the whole space. In the second branch, coincidence of kernels allows us to align $VW,V'W'$, and coincidence of ranks --- to extend the alignment to the image of the reader. After that, Theorem~\ref{p03a:t8} with the trivial flag gives the required map $C$. In both branches, the remaining difference of the late tables lies in $S$ and is eliminated by one admissible shift. Cases of incomplete rank are not excluded. These formulas do not extend to an arbitrary nonorthogonal change of coordinates with an unchanged local operator: its covariance must be proved.
+
+If a reduced object is studied in which $S$ is stored but not the specific matrix $V$, the complete invariants become $(S,W^TW)$ or $(S,\ker W)$ for the stated actions. For fixed references and $S$, the dimension of the late quotient equals $(n-k)d(m-\dim S)$ for $m$ labels and the same width $d$. If $V$ is forgotten entirely, the maximal common invariant of all declared shifts is obtained by factorization over the linear span of all $S_V$ and not over one chosen $S_V$. This is a classification of the generated group and not of the nontransitive one-step relation of Theorem~\ref{p03a:t6}.
+
+A more general normalizer of the reference group $g_B(a,z)=(a,z+Bh(a))$ among invertible causal linear maps $A(a,z)=(Pa,Ra+Sz)$ is characterized by the condition of equality of the hulls of the components $h(Pa)$ and $h(a)$ under independence of the original components. This follows from the computation $Ag_BA^{-1}(a,z)=(a,z+SBh(P^{-1}a))$. A narrow classification of a specific normalizing operator and the corresponding flag of late states require additional properties of $h$; examples of sufficient conditions are given in Appendix~\ref{p03a:realization}. These properties are not assumed for every normalizer.
+
+\subsubsection{Fiber structure of local operators}\label{p03a:localfiber}
+
+Let $N:X\to Y$ --- an arbitrary local operator on the declared domain, $Y$ --- its image, and suppose that the collection of actual affine readers separates the points of the affine hull of $Y$. For compensated readers $r,r'$ with injective restrictions to the corresponding affine hulls, the equality $r'N'g=rN$ for a bijection $g$ is equivalent to the existence of a unique affine alignment $C$ of the images satisfying $N'g=CN$ and $r'C=r$. When the separating power of the whole family of readers is proved and the map is common, independent of the parameter, the same conclusion is possible even if an individual reader is not injective. The existence of the base map $C$ does not guarantee the existence of a continuous lift $g$ along the fibers.
+
+For a given product $X\simeq Y\times K$ of the required regularity and a free admissible action in the fibers, the local group is a semidirect product of the group of fiber transformations and the group of admissible base alignments. Without such a trivializing product, the splitting does not follow.
+
+If the full step has a proven form $F_p(y,k)=(f(y),k+b_p(y))$, the alignment $g_l(y,k)=(C_l(y),\psi_l(y,k))$ is equivalent to two equations:
+
+\[
+C_{l+1}f=f'C_l,
+\]
+
+\[
+\psi_{l+1}(f(y),k+b_p(y))=\psi_l(y,k)+b'_{T(p)}(C_l(y)).
+\]
+
+If $b_p(y)$ varies freely over the entire fiber space, the parametric map is common, and $g_l$ does not depend on $p$, these equations force $\psi_l$ to be affine in $k$: subtracting the equalities for two parameters turns the differences into translation-invariant increments, and a continuous additive function is linear. If the changes cover only a subspace, linearity is mandatory only along the proven joint space of increments. For a linked family, all the equations must be consistent with one parametric action. This is a general operator result; special classifications of specific local operators are obtained only when their additional conditions hold.
+
+The formula $V'=DVC^{-1}$ refers to the case in which the input of the reading operator and the residual space have the same alignment of coordinates. In the general typed case, a map $C_W$ acts on the input of the reader, where
+\[
+ \nu(Cx)=C_W\nu(x),\qquad V'=DV C_W^{-1}.
+\]
+The completeness of special formulas for a narrower or linked action requires a separate proof. The joint image of shifts is not replaced by its projections.
+
+For a fixed $N$ and an affine reader $r(y)=Ly+b$, separation of the normalized image $Y$ is equivalent to the condition
+\[
+ \ker L\cap(Y-Y)=\{0\}.
+\]
+Injectivity on the space of directions $\operatorname{aff}Y$ is sufficient but not necessary. In the compensated branch, injectivity of $r,r'$ on $\operatorname{aff}Y,\operatorname{aff}Y'$ ensures a unique affine base alignment
+\[
+ C=(r'|_{\operatorname{aff}Y'})^{-1}\circ r|_{\operatorname{aff}Y}.
+\]
+Equality of the observable images gives coincidence of their affine hulls; then $N'g=CN$. For an arbitrary bijection, a lift exists if and only if the corresponding fibers are equinumerous. Continuity and smoothness require additional conditions. Instead of individual injectivity, it suffices to have a full joint space of affine readings with a constant on the proper affine hull of the image, for common $g,T$, fixed $N$ and observations, and a surjective map $T$: equality of the spaces of preimages in both directions gives $C$ and $C^{-1}$. The splitting of the group into a semidirect product follows only under a trivialization $X\simeq Y\times K$ of the necessary regularity, when the canonical lift $(Cy,k)$ is a homomorphism. Residual and bypass connections and shared parameters may violate this splitting. For a fixed chain with proper quotient surjections of the prefixes, joint preservation of the trace $J(g_0x)=J(x)$, preservation and reflection of all equality relations of the prefixes, and the equality $P_mg_0=P_m$ give a unique lift. For $g_0=I$ and surjective prefixes, all internal maps are the identity.
+
+For a proven skew composition $F_p(y,k)=(f(y),k+b_p(y))$, precisely an affine splitting of the state space is required; one topological trivialization is not sufficient. Let the increments $b_p(y)-b_{p_0}(y)$ of an affine family of parameters form a linear space $L_y$. Subtracting the alignment equations gives $\psi(z+v)-\psi(z)=A_yv$ for $v\in L_y$. Additivity and continuity give the linearity of $A_y$, and injectivity of $\psi$ gives injectivity of $A_y$. For several $y$ in one fiber of $f$, compatibility on the sum of the spaces $L_y$ is required. For $L_y=K$, equal dimensions, and surjectivity of $f$, the following formulas are obtained
+\[
+ \psi_\ell(y,k)=A_\ell(y)k+c_\ell(y),
+\]
+\[
+ A_{\ell+1}(f_\ell y)=A_\ell(y),
+\]
+\[
+ b'_{T(p)}(C_\ell y)=A_\ell(y)b_p(y)+c_{\ell+1}(f_\ell y)-c_\ell(y).
+\]
+In them, one and the same parameter map $T$ must preserve all links and fixed boundaries; the required regularity is part of the alignment conditions.
+
+\subsection{Local algebras and multiplicities}\label{p03a:multiplicity}
+We obtain a system of quotient algebras $\mathcal B/J_{l,i}$ with natural maps. The set of real zeros of $J_{l,i}$ is the relation of equality of states, but the ideal itself also retains information about multiplicities.
+
+Fix an input $x_0$. In the ring of smooth germs $\mathcal O_{x_0}$ with maximal ideal $\mathfrak m$, set $I_{l,i,x_0}=\langle P_{l,i}(x)-P_{l,i}(x_0)\rangle$. Define the finite local invariants
+
+\[
+h_{l,i,x_0}(q)=\dim_{\mathbb R}\mathcal O_{x_0}/(I_{l,i,x_0}+\mathfrak m^{q+1}).
+\]
+
+These are the sizes of truncated local algebras. They are computed in the space of Taylor polynomials of degree at most $q$, hence they are bounded by $\binom{D+q}{q}$. In depth, $h$ does not decrease; in the prefix length, it does not increase for a fixed input domain. At first order, $h(1)=1+D-\operatorname{rank}DP_{l,i}(x_0)$. The rank is only the first term of a richer system of local invariants.
+
+In the example of Sec.~\ref{p03a:rank}, the ideals at zero equal $(x^3)$ and $(x^9)$, since the leading coefficient of the composition $H\circ H$ is nonzero and its order equals nine. The corresponding local algebras have dimensions 3 and 9, and the truncated dimensions equal $\min(q+1,3)$ and $\min(q+1,9)$. Already for $q=3$ they differ. At the same time, all the sets of fibers and the ranks of the derivatives coincide. This is a concrete differential-algebraic invariant of the intermediate representation, not a complete smooth invariant in all cases. The apparatus of local algebras and germs itself is known; the specific application consists in distinguishing the multiplicities of two chains with the same external function. Membership of a specific operator in a smooth or analytic class is verified separately.
+
+\subsubsection{The intrinsic second derivative}\label{p03a:second}
+
+Let $F'\circ g=h\circ F$, where the operators and the invertible alignments have regularity $C^2$. At a point $x$, set $L=DF_x$. Then the form
+
+\[
+\mathrm{II}_x:\ker L\times\ker L\to Y/\operatorname{im}L,
+\]
+
+\[
+\mathrm{II}_x(v,w)=[D^2F_x(v,w)]
+\]
+
+is covariant under all such alignments. The second chain rule contains a term $DF' D^2g$, which vanishes in the quotient by the image of the derivative, and a term $D^2h[Lv,Lw]$, which vanishes on the kernel of $L$. Therefore we obtain an exact form on the invariant spaces of the kernel and the cokernel. For a fixed output, it is permissible to consider all input tangent directions in the same quotient; for full rank, the quotient or the kernel may be zero.
+
+The intrinsic derivative of a singular map is a known tool of singularity theory (Boardman, 1967 \cite{p03-boardman1967}). Here precisely its particular form is applied to typed computational interfaces; no general mathematical novelty of this tool is claimed. The regularity $C^2$ is an additional condition of this result only and not a new requirement on all transformers.
+
+\subsection{Singular analytic fibers}\label{p03a:analytic}
+
+Under an additional analytic contract, there is another criterion that does not require a Lipschitz estimate of the induced field. Let $H_l(\theta,x,y)=P_l(\theta,x)-P_l(\theta,y)$, and let $\mathcal L_v$ --- the derivative along an analytic parametric field. For each equal pair $H_l=0$, preservation of equality along a connected interval of the analytic flow is equivalent to
+
+\[
+\mathcal L_v^j H_l(\theta,x,y)=0\quad\text{for all }j\ge1.
+\]
+
+This follows from analytic uniqueness. All the declared equal pairs and both sides of the flow must be checked. Smoothness without analyticity is not sufficient for this argument.
+
+Noetherianity of the ring of analytic germs gives a local reduction to a finite order for a fixed field. The ideals generated by the components $H_l,\allowbreak\mathcal L_v H_l,\ldots,\allowbreak\mathcal L_v^N H_l$ stabilize; after stabilization, the derivative of each generator is expressed through a finite set of generators. On a common neighborhood we obtain a homogeneous linear system along the flow in which a zero initial vector remains zero. On a compact set of initial triples, one can take the maximum of finitely many local orders. A global uniform bound on an arbitrary noncompact domain does not follow from the local Noetherianity of analytic germs.
+
+The principle of stabilization of the ideal of successive Lie derivatives and of a finite criterion for invariance of the zero set is itself known from the theory of differential radicals \cite[Theorems~1--2]{p03-ghorbal2014}. For polynomial equations and a polynomial field, stabilization occurs already in the global polynomial ring; therefore, for a fixed field and equations, a single finite order is obtained. The reduction to a linear homogeneous system and its generalization to function languages with a computable differential radical are considered in \cite[Condition~(R), Theorems~4.3,~4.5]{p03-platzer2020}. For arbitrary analytic prefixes, local stabilization in the ring of germs is used here; the existence of a global polynomial realization or of a computable differential radical is not assumed. Applying this apparatus to equal pairs of inputs of prefix computations additionally requires preserving the fixed terminal function and verifying the conditions of interblock alignment.
+
+If the regular part of the set $H_l=0$ is dense in it, tangency of the field to this regular part, supplemented by analyticity, is sufficient: the local flow on a smooth submanifold preserves equality, all derivatives vanish there, and by density they vanish on the entire set. Another exact formulation uses preservation of the local ideal of all analytic functions vanishing on the set of equal pairs. This ideal should not be replaced by an arbitrary set of written equations: for the equation $t^2=0$, its derivative along $\partial_t$ equals zero at zero, but the flow itself leaves the zero set. Thus, in the singular case, a simple check of the first derivative may be insufficient. The general Noetherian and analytic facts are known mathematics; the relation to the actual prefix fibers is the content of the research step.
+
+In the condition of joint lift, the parameter space and the space of the group are metrizable; in another topology, the quotient-map condition for the product is necessary. For integration, the full surjective prefixes of each compared cut and length, $C^1$ regularity in the parameters, and the field on an internal connected parametric manifold are used. Continuous dependence of the solutions ensures continuity of the lift but not smoothness of the inverse map.
+
+Analytic identity is applied on a connected interval of the analytic flow in both directions of time. Under stabilization $I_N=I_{N+1}$, a finite number of equalities of germs is realized on a common neighborhood. The vector of generators $G$ satisfies a linear homogeneous system of differential equations along the flow. On a compact set of initial triples, a finite cover gives a common order only for this set; preservation and reflection of equality requires checking the forward and backward initial points.
+
+The regular part $Z=H^{-1}(0)$ consists of the points of full rank of $DH$ in all the joint variables. Tangency of the field $W=(v,0,0)$ ensures local invariance of a smooth submanifold. Density carries the vanishing of all derivatives along the field, and analyticity extends this equality along the interval. A sufficient condition through ideals refers to the ideal of all analytic functions vanishing on $Z$, and not only to the chosen equations. For example, for $t^2=0$ the derivative along $\partial_t$ at zero equals zero, but the flow does not preserve the zero set. For the construction of alignments by Theorem~\ref{p03a:t10} and Proposition~\ref{p03a:p6}, their conditions on the full domains, surjectivity, and topology are preserved; stationarity of the terminal map is required for preservation of the external function. These conditions do not follow from invariance of the set of equal pairs.
+
+\subsubsection{Local description of parametric classes}\label{p03a:localparam}
+
+In an open domain of parameters of constant maximal rank of the terminal differentials, there exists a finite set of $r$ scalar terminal observations with independent derivatives that locally completely determines the terminal function. Indeed, independence persists in a neighborhood, and all the remaining differentials lie in their hull. By the constant rank theorem, one can take local coordinates $(z,k)$, where $z$ are the chosen observations, and all terminal observations are constant along connected local slices $z=\mathrm{const}$. If, in addition, all prefixes are invertible on this open domain, Theorem~\ref{p03a:t10} gives local classes of broad alignment of dimension $p-r$. This is not global identifiability of the model, not a universal list of probes, and not a result for all singular parameters.
+
+\subsubsection{Canonical representatives and their limits}\label{p03a:canonical}
+
+For a semialgebraic group acting semialgebraically on a finite-dimensional marked object, the orbits are semialgebraic by the Tarski--\hspace{0pt}Seidenberg theorem. For a nonempty semialgebraic subset of the line, a canonical choice can be defined by the minimum of a finite set or by the first open interval component of its interior, choosing an interior point from the endpoints of the interval. Applying the rule successively to projections and the corresponding slices, we obtain one representative of each class. This is a complete invariant, but not necessarily continuous or computationally accessible for arbitrary real coefficients.
+
+The same procedure works in any o-minimal structure, in particular in the real field with the exponential by virtue of Wilkie's theorem \cite{p03-wilkie1996}. If the actual prefix functions, the parameter space, and the comparison conditions are definable in one such structure, the formula of Theorem~\ref{p03a:t10} for all cuts and lengths defines a definable equivalence relation. The canonical representative of its class is a finite-dimensional complete invariant. Injectivity of the prefixes is not required, but their topological conditions and the fixed external boundaries are. Effective quantifier elimination for the real exponential does not follow from definability. The same principle of definable choice gives a canonical choice of a distinguishing input or pair of inputs for inequivalent objects, and not one finite universal set of checks. This is an additional classification of parametric classes and not a replacement for the structural invariant of the intermediate boundary.
+
+For a compact linear action on a finite marked tensor space, complete invariants can be obtained by averaging polynomial functions over the normalized Haar measure. Completeness follows from the separation of distinct compact orbits by polynomials and from averaging, and finiteness of the set from the Noetherianity of the polynomial ring on the pair of compared objects. This is a known general apparatus of compact groups and not a new theorem about transformers. Under an additional contract, a reduction of the complete analytic diagram to a finite set of derivatives is possible in the presence of a finite differential-polynomial lift. Finite termination of the closure of the ideal under derivatives is a known method of algebraic observability and identifiability \cite{p03-ident2021}. For nonanalytic operators, equality of all derivatives at one point does not guarantee global equality. The general apparatus is not declared here to be a proof of the maximal physical group.
+
+For canonization, a definable choice of a representative is applied that depends on the class and not on a point of the class; see \cite[Theorem~4.1, Corollary~4.2]{p03-starchenko}. Neither continuity nor effective computation follows from definability. Local stabilization of analytic ideals does not give a global uniform order on a noncompact domain. Smoothness without analyticity does not replace the hypothesis used.
+
+In the one-dimensional case, a definable canonical choice for a nonempty set can be given explicitly. If the interior is empty, the minimum of the finite set is chosen. Otherwise the left component $(a,b)$ of the interior is taken: for finite endpoints, $(a+b)/2$ is chosen; for $b=+\infty$ and finite $a$ --- $a+1$; for $a=-\infty$ and finite $b$ --- $b-1$; for two infinite endpoints --- $0$. In the multidimensional case, the choice is repeated in projections and slices. This rule depends only on the set and is definable uniformly. Its application to the set of distinguishing inputs or pairs gives a canonical distinguishing example and not a single finite universal sample.
+
+On a stretch of constant maximal rank of the terminal differentials in a single coordinate product, all the remaining differentials vanish on a connected slice of fixed observations $z$. Therefore all the terminal observations are constant on this slice. The description of the classes of broad alignment by the terminal map is complete only for invertible prefixes and a fixed terminal remainder. Local translations along the slice are admissible only in an open domain of the corresponding condition.
+
+\subsection{Realization of the sufficient operator conditions}\label{p03a:realization}
+
+In the following examples, the positional rules, the aggregation, and the composition are taken from Definitions~\ref{ltint:p00:f03}, \ref{ltint:p00:f04} and~\ref{ltint:p00:f05}; individual realizable invariants require the constructions given below.
+
+\paragraph{Local collision.}\label{p03a:r1}
+For the witness of Theorem~\ref{p03a:t4}, one scalar reading channel with the three indicated values and a free linear output map suffice. As a concrete profile, consider $E=\mathbb R^d$, $d\ge2$, with the normalization
+\[
+ N_\varepsilon(x)=\frac{x}{\sqrt{\|x\|^2/d+\varepsilon}},\qquad \varepsilon>0.
+\]
+Choose the states $a=0$, $b=e_1$, $c=e_2$ and the reading channel
+\[
+ \psi(x)=\operatorname{SiLU}(e_1^TN_\varepsilon(x))\, e_1^TN_\varepsilon(x).
+\]
+For $t_*=(1/d+\varepsilon)^{-1/2}>0$ we have $\psi(0)=\psi(e_2)=0$, $\psi(e_1)=t_*\operatorname{SiLU}(t_*)>0$. Positivity follows from $\operatorname{SiLU}(t)=t/(1+\exp(-t))$. A free output column allows us to choose $u=-e_1/\psi(e_1)$ or $u=0$. Such a channel is realized by one scalar SwiGLU channel with identical linear readings $e_1^T$ in both branches and the remaining channels switched off. In the described profile, the scalar branch has no biases, and the contributions of attention and of unused mechanisms are zero. In both instances, the parameters are fixed on all lengths. With fixed embeddings and an output reading independent of them, one can choose two rows of the output matrix $e_2^T$ and $0$. The ratio of the corresponding output probabilities on the states $0,e_2$ equals $1$ and $\exp(1)$, respectively (with an additional positive RMS normalization, in the second case $\exp(t_*)$). All maps in this profile are smooth, causal, and consistent across lengths. This example verifies the sufficient conditions of the theorem; it does not define the class of operators under study.
+
+\paragraph{Controllability of relative potentials.}\label{p03a:r2}
+Let a context limit $N\ge1$ be fixed. In Lemma~\ref{p03a:l4}, reachability of an open rectangle of positive potentials and the possibility of choosing a finite basis of head matrices simultaneously suffice. These conditions are not mandatory for a profile in which the required linear space is already generated by the available matrices. It suffices that the map of the relative feature $\ell\mapsto k_\ell$ into a finite-dimensional space $K$ admit a free linear reading $q\in K^*$ and that the values $k_0,\ldots,k_{N-1}$ be linearly independent. Then the map
+\[
+ q\longmapsto (q(k_0),\ldots,q(k_{N-1}))
+\]
+is surjective. If the image of each positive potential $\rho_\ell(s_\ell)$ contains a nonempty open interval, all tuples from the product of such intervals are reachable. Compatibility with the causal mask, independence of the scores from the content, absence of dependence of the parameters on the length, and an independent choice of heads are required.
+
+For example, for relative RoPE rotation with at least $N$ two-dimensional planes and pairwise distinct $z_j=\exp(i\omega_j)$, one can fix a key with the component $(1,0)$ in each plane. The relative features have the form
+\[
+ k_\ell=(\cos(\ell\omega_1),\sin(\ell\omega_1),\ldots,
+          \cos(\ell\omega_N),\sin(\ell\omega_N)).
+\]
+If $\sum_{\ell=0}^{N-1}\lambda_\ell k_\ell=0$, then the polynomial $\sum_\ell\lambda_\ell z^\ell$ vanishes at $N$ distinct points $z_j$. Its degree does not exceed $N-1$, hence all $\lambda_\ell$ are zero. Independence of the lag features is proved. With admissible constant queries and keys, the positive potential $\exp(s)$, and the full causal mask, any positive tuple $a$ is attained. In this profile, the constant queries and keys are given by the permitted biases, so normalization of the input does not affect them. A fixed scale of the score does not change the rank, and a change of sign of the relative rotation changes only the sign of the sine components. For a smooth profile, the regularity of the operators is verified separately; the existence of a finite basis does not require a smooth choice of parameters for a given set of potentials.
+
+By Lemma~\ref{p03a:l4}, one can choose in advance $H=1+N(N-1)/2$ heads. In the usual scheme of combining heads with the same width of queries, keys, and values, it suffices that the width of each head be at least $2N$ and the total width be $d=H d_{\mathrm{head}}$; the common reading vector is packed into $r\le d_{\mathrm{head}}$ coordinates of each head. If the width of the values differs from the width of the keys, the number of available reading coordinates is bounded precisely by the width of the values. The output blocks are chosen independently; the mixing weights are fixed once, and the output blocks are changed in accordance with the required coefficients. Completeness refers to the space of coefficients with a common reading interface and not to arbitrary full-rank blocks on the whole residual space with a smaller reading width. For $N=3$ we obtain $H=4$, $d_{\mathrm{head}}\ge6$, $d\ge24$. This is one sufficient resource, not a minimal universal threshold. For a bounded mask, linked parameters, impossibility of constant reading, or insufficient rank of the features, the reachable space of coefficients must be determined separately.
+
+\paragraph{Nonlinear shift.}\label{p03a:r3}
+In the described profile, set $N=3$, $k=2$, $r=1$, $V=e_1^T$, use $N_\varepsilon$ before the reading operator with unit scale and zero bias, and also independent output maps of the two blocks. The contributions of the remaining operators, including the FFN outputs, are zero. For the embeddings $0,e_1,2e_1$ and the output direction $e_2$ we obtain
+\[
+ f(t)=\frac{t}{\sqrt{t^2/d+\varepsilon}}.
+\]
+Here $f(0)=0$ and $f(2)<2f(1)$, since $4/d+\varepsilon>1/d+\varepsilon$. Consequently, the condition of Corollary~\ref{p03a:c2} holds. On the full space, for full row rank of $V$, the derivative $(V N_\varepsilon)'(0)=\varepsilon^{-1/2}V$ is surjective. Local openness of the reading follows from the submersion theorem, which ensures faithfulness of the action for independent references. On a finite set of texts, faithfulness is not assumed. For an orthogonal map $C$, we have $N_\varepsilon(Cx)=CN_\varepsilon(x)$; for additional scales, biases, or linked parameters, a separate check of covariance is necessary. Shared linked parameters, fixed boundaries, and joint use of matrices may narrow the admissible action.
+
+\paragraph{Reader of bounded rank.}\label{p03a:r4}
+In the same profile, let the embeddings $0,e_1,\ldots,e_d$ be fixed. The matrix of reference differences of the normalized state equals $t_*I_d$, where $t_*>0$. The readers $V_1=e_1^T/t_*$, $V_2=e_2^T/t_*$ give the rows $e_1^T,e_2^T$ on the probes. The choices of outputs $B_{32}=e_1$, $0$, $e_2$ form the three tables of Theorem~\ref{p03a:t6}. Each correction is compensated by the next block on the entire common domain. The zero output is compatible with both readers. The matrix of reference differences has full column rank. Equality of the terminal computation under compensation refers to all inputs of the common domain and not only to the chosen probes. A single common linear or affine map that fixes all these references is the identity. The nontriviality of the restriction refers to one admissible reading and not to compositions of an arbitrary number of readings.
+
+\paragraph{Linear cross-positional action.}\label{p03a:r5}
+Suppose that the effective reading is linear, a causal mixer $T$ with a nonzero strictly lower entry is available, and free nonzero $u,v$ satisfy $v^Tu=0$. Then for $A=T\otimes uv^T$ we have $A^2=0$. Therefore the $I+tA$ form an invertible additive group, and two consecutive blocks with parameters $t,-t$ give the identity external map. In particular, zero scores of queries and keys with a full mask give $T_{ij}=1/i$ for $j\le i$. In this special profile, one head with linear reading in the direction $v$ and output in the direction $u$, zero FFN outputs, and an identity effective normalizing operator are used; nontrivial cross-positional mixing arises in the presence of at least two positions. Such an example requires admissibility of effective linearity of the reading: the mandatory nonlinear normalization does not allow it to be transferred without verification. In the presence of free linear slots on the full space of the sequence, the map $C$ is compensated by the replacements $W'=CW$ and $R'=RC^{-1}$. An ordinary position-wise map is not automatically such a slot.
+
+\paragraph{Singular smooth example.}\label{p03a:r6}
+For the example of Section~\ref{p03a:rank}, a one-dimensional residual map suffices:
+\[
+ H(x)=x-\frac{\sqrt\varepsilon\,x}{\sqrt{x^2+\varepsilon}},
+ \qquad \varepsilon>0.
+\]
+It is realized by a free linear output of the normalized reading. We have $H(0)=H'(0)=0$, $H'(x)>0$ for $x\ne0$, and boundedness of $H(x)-x$. The leading term at zero has degree three and coefficient $1/(2\varepsilon)$. Therefore $H$ is an analytic homeomorphism, but its inverse map is not differentiable at zero. The map $H\circ H$ has a leading term of degree nine at zero. Thus the conditions of the example with the same fibers and ranks of derivatives but different local multiplicities are satisfiable.
+
+\paragraph{Replacement of the realization.}\label{p03a:r7}
+The local channel $\psi$ admits replacement by any typed channel with $\psi(a)=\psi(c)=0$, $\psi(b)\ne0$ and the same free output. The matrices $A^h$ may be replaced by any family with the required linear span of coefficients. The positional operator admits replacement by any lag interface with a surjective score map, and the potential --- by any positive potential with the required open interval of the image. The local reading map must satisfy the corresponding condition at three points or the condition of separability of references. A one-dimensional reader may be any permitted reader of this rank. In the linear example, an admissible causal cross-positional operator with zero square suffices. Under these substitutions, the general proofs do not change. If a specific profile does not satisfy the corresponding contract, the general functional theorem remains valid, but the realization of the example does not follow.
+
+
+\subsection{Proof of the classifiability theorem}\label{p03a:centralproof}
+
+To verify the elementary contracts of residual addition and normalization, we use Propositions~\ref{ltint:p00:src:a08:prop:residual}, \ref{ltint:p00:src:a08:prop:rms} and~\ref{ltint:p00:src:a08:prop:ln}. The central conclusion on the completeness of the classification refers already to the whole marked diagram.
+
+The proof of Theorem~\ref{p03a:t14} proceeds in four steps: rigidity of the residual map, reduction of the internal vertices, a criterion for a compact and orthogonal stabilizer, and an embedding of the problem about a pair of matrices.
+
+\subsubsection{Rigidity}
+Let a recoding be given by affine maps $x\mapsto A_\ell x+b_\ell$ of the residual boundaries, linear maps of the outputs of writers and blocks, and linear maps $B$ of the outputs of normalizations. Preservation of the addition $x_{\ell+1}=x_\ell+u_\ell$ on independent arguments gives, by Proposition~\ref{p03a:p5}, equality of the linear parts of the maps of $x_\ell$, $u_\ell$, $x_{\ell+1}$ and $b_{\ell+1}=b_\ell$, since the map of the block output is linear. Addition of the outputs of the writers inside a block gives the same for the maps of the individual writers. Consequently, all these linear parts are equal to one map $A$, and all the shifts to one vector $b$. At the input of a normalization node, preservation of the arrow $\nu$ means
+\[
+\nu(Ax+b)=B\nu(x)\quad\text{for all }x\in E.
+\]
+By the contract (N1), $\nu(0)=0$. Substituting $x=-A^{-1}b$ gives $B\nu(x)=0$, whence $\nu(x)=0$, $x=0$, and $b=0$. Then $\nu\circ A=B\circ\nu$, and by the contract (N2), $B=A$, that is, $A\in\operatorname{St}(\nu)$.
+
+Conversely, for $A\in\operatorname{St}(\nu)$, set all residual maps and the maps of the outputs of writers and normalizations equal to $A$, the gauges identity, $\sigma=\mathrm{id}$, and transfer the arrows:
+\[
+R_k\mapsto R_kA^{-1},\quad W_k\mapsto AW_k,\quad P_k\mapsto P_kA^{-1},\quad Q_k\mapsto Q_kA^{-1},\quad v\mapsto Av,\quad c\mapsto cA^{-1}
+\]
+for the marked vectors $v$ and covectors $c$. All squares commute, where the square of the normalization node commutes by virtue of $\nu A=A\nu$.
+
+\subsubsection{Reduction of the internal vertices}
+For a fixed residual map $A$, the gauges of different vertices are chosen independently, so the alignment reduces to individual vertices.
+
+\begin{lemma}[Reduction of vertices]\label{p03a:l8}
+The transport vertices $(R_k,W_k)$ and $(R'_k,W'_k)$ are aligned by some gauge $C_k$, that is, $R'_k=C_kR_kA^{-1}$ and $W'_k=AW_kC_k^{-1}$, if and only if
+\[
+\ker R'_k=A\ker R_k,\qquad\operatorname{im}W'_k=A\operatorname{im}W_k,\qquad W'_kR'_k=AW_kR_kA^{-1}.
+\]
+The pair vertices $(P_k,Q_k)$ and $(P'_k,Q'_k)$ are aligned by some gauge, that is, $P'_k=C_kP_kA^{-1}$ and $Q'_k=C_k^{-\top}Q_kA^{-1}$, if and only if
+\[
+\ker P'_k=A\ker P_k,\qquad\ker Q'_k=A\ker Q_k,\qquad P'^{\top}_kQ'_k=A^{-\top}P_k^{\top}Q_kA^{-1}.
+\]
+\end{lemma}
+\begin{proof}
+Replacing $(R_k,W_k)$ by $(R_kA^{-1},AW_k)$ and the analogous replacement for a pair vertex reduce the statement to the case $A=I$. For a transport vertex, apply Theorem~\ref{p03a:t8} with the trivial flag to the table $V=R_k:E\to F_k$ and the reader $W_k:F_k\to E$. The action of the gauge $(V,W_k)\mapsto(C_kV,W_kC_k^{-1})$ coincides with the action of the theorem, and its complete invariant equals
+\[
+(\ker R_k,\ \operatorname{im}W_k,\ W_kR_k).
+\]
+For a pair vertex, set $V=P_k$ and take the reader $Q_k^{\top}:F_k\to E$. The action $(P_k,Q_k)\mapsto(C_kP_k,C_k^{-\top}Q_k)$ carries this pair to $(C_kV,Q_k^{\top}C_k^{-1})$, and Theorem~\ref{p03a:t8} gives the complete invariant
+\[
+(\ker P_k,\ \operatorname{im}Q_k^{\top},\ Q_k^{\top}P_k).
+\] Here $\operatorname{im}Q_k^{\top}$ --- the annihilator of $\ker Q_k$, and $Q_k^{\top}P_k=(P_k^{\top}Q_k)^{\top}$.
+\end{proof}
+
+The internal operations of the vertices commute with the gauges, so after the readers and writers are transferred, the entire computation is transferred. Consequently, $\mathcal G$ and $\mathcal G'$ are aligned if and only if there exist $A\in\operatorname{St}(\nu)$ and $\sigma\in\mathfrak S$ for which the scalar tables of $\mathcal G$ and $\sigma\mathcal G'$ coincide, the marked data of $\sigma\mathcal G'$ are obtained from the data of $\mathcal G$ by the action of $A$, and for each vertex the conditions of Lemma~\ref{p03a:l8} hold.
+
+\subsubsection{Compact and orthogonal stabilizer}
+If the group $K=\operatorname{St}(\nu)$ is compact, averaging an arbitrary scalar product over the Haar measure gives a $K$-invariant scalar product. In an orthonormal basis for it, $K\subseteq O(d)$ and $A^{-\top}=A$ for $A\in K$. Then the conditions of Lemma~\ref{p03a:l8} are equivalent to conjugation $X\mapsto AXA^{\top}$ of the compositions $W_kR_k$, $P_k^{\top}Q_k$ and of the orthogonal projectors onto kernels and images, since $\operatorname{pr}_{AS}=A\operatorname{pr}_SA^{\top}$ and an orthogonal projector determines the subspace. The marked vectors and covectors transform by the rule $v\mapsto Av$. Therefore alignment of the diagrams is equivalent to the following: for some $\sigma\in\mathfrak S$, the points $z(\mathcal G)$ and $z(\sigma\mathcal G')$, composed of the family $\mathcal F$ and the vectors $v_a$, lie on one orbit of the linear action of $K$, and the scalar tables coincide.
+
+The orbits of a compact group are compact. For two distinct orbits, there exists a continuous function equal to zero on one and to one on the other. By the Stone--Weierstrass theorem, it can be uniformly approximated by a polynomial with accuracy $1/3$ on a ball containing both orbits. Averaging this polynomial over the Haar measure gives a $K$-invariant polynomial of the same degree, since the action is linear; its values differ from zero and one on the corresponding orbits by no more than $1/3$. Consequently, invariant polynomials separate the orbits. The finite group $\mathfrak S$ is accounted for by enumeration.
+
+Now let $K=O(d)$. If $A$ aligns the diagrams, then $AXA^{\top}=X'$ for all elements of the families, in particular $Av_av_b^{\top}A^{\top}=v'_av'^{\top}_b$. Conversely, let an orthogonal $A$ conjugate the family $\mathcal F(\mathcal G)$ into $\mathcal F(\sigma\mathcal G')$. The diagonal equalities $Av_av_a^{\top}A^{\top}=v'_av'^{\top}_a$ give $Av_a=\varepsilon_av'_a$ with $\varepsilon_a=\pm1$, and the cross equalities show that the sign $\varepsilon$ is common for all nonzero $v_a$. The map $\varepsilon A$ is orthogonal, conjugates the family in the same way, and carries each $v_a$ to $v'_a$; by Lemma~\ref{p03a:l8}, it aligns the diagrams. The existence of an orthogonal $A$ conjugating the family is equivalent to the coincidence of the traces of all words of length at most $L(d)$ in the family and the transposed matrices: this is proved in the second item of the proof of Theorem~\ref{p03a:t7}, through the criterion of Jing, a real intertwiner, its polar part, and the estimates of the length of the generated algebra by Shitov and Sprung.
+
+\subsubsection{Full linear group}
+Let $\operatorname{St}(\nu)=GL(d)$, $E=\mathbb R^m\oplus S$ with $S=\mathbb R^{d-m}$, and let $(X,Y)$ be a pair of matrices of order $m$. We construct a diagram $\mathcal G(X,Y)$. The marked data are zero, the scalar tables are fixed, and all vertices except $k_1,k_2$ are zero. The reader $R_{k_1}$ has kernel $S$ and rank $m$, the writer $W_{k_1}$ is zero on the complement to $\operatorname{im}R_{k_1}$ and is chosen so that $W_{k_1}R_{k_1}=X\oplus0$; the vertex $k_2$ is constructed in the same way from the matrix $Y$. The reduced data of the vertex $k_1$ equal $(S,\operatorname{im}(X\oplus0),X\oplus0)$, and those of the vertex $k_2$ equal $(S,\operatorname{im}(Y\oplus0),Y\oplus0)$, while for the zero transport and pair vertices the kernels equal $E$, the images are zero, and the compositions are zero.
+
+The permutation $\sigma$ acts within a block. If it carried $k_1$ to a zero vertex, Lemma~\ref{p03a:l8} would require $AS=E$, which is impossible for $m\ge1$, since $\dim S<d$. Therefore $\sigma$ preserves $k_1$ and $k_2$ and permutes only zero vertices. By Lemma~\ref{p03a:l8}, the diagrams $\mathcal G(X,Y)$ and $\mathcal G(X',Y')$ are aligned if and only if there exists $A\in GL(d)$ with
+\[
+AS=S,\quad A(X\oplus0)=(X'\oplus0)A,\quad A(Y\oplus0)=(Y'\oplus0)A
+\]
+and the corresponding equalities of images. If $X'=TXT^{-1}$ and $Y'=TYT^{-1}$, then $A=T\oplus I$ works. Conversely, from $AS=S$ follows the block form
+\[
+A=\begin{pmatrix}A_{11}&0\\A_{21}&A_{22}\end{pmatrix}
+\]
+with invertible $A_{11}$. The upper left block of the equality $A(X\oplus0)=(X'\oplus0)A$ gives $A_{11}X=X'A_{11}$, and similarly $A_{11}Y=Y'A_{11}$. Therefore the pairs are simultaneously similar.
+
+Let $m\ge2$ and let $J$ be a nilpotent Jordan block of order two, padded with zeros to order $m$. For $D_t=\operatorname{diag}(t,1,\ldots,1)$ we have $D_tJD_t^{-1}=tJ$, hence the diagrams $\mathcal G(tJ,0)$ for $t\ne0$ lie on the orbit of $\mathcal G(J,0)$. For $W_{k_1}(t)=tW_{k_1}(1)$ they converge to $\mathcal G(0,0)$, which lies on a different orbit, since $J$ is not similar to zero. By Lemma~\ref{p03a:t9}, a continuous invariant with values in a Hausdorff space does not distinguish these orbits.
+
+\subsection{Limits of machine verification}\label{p03a:formal}
+
+The formal verification in Lean refers to explicitly given mathematical objects and conditions and not to an arbitrary instance of a trained transformer. For nine statements, the verified formal derivations cover the main stated theorem: \ref{p03a:l1}, \ref{p03a:t2}, \ref{p03a:l2}, \ref{p03a:t8}, \ref{p03a:p1}, \ref{p03a:p2}, \ref{p03a:l4}, \ref{p03a:t9}, \ref{p03a:l7}. Additional analytic consequences and the realization of the conditions in a specific profile are not automatically included in this status.
+
+For fifteen statements, the substantive formal parts have been verified, whereas the full formulation includes separate mathematical proofs: \ref{p03a:t1}, \ref{p03a:p3}, \ref{p03a:t7}, \ref{p03a:t5}, \ref{p03a:c2}, \ref{p03a:t6}, \ref{p03a:p4}, \ref{p03a:t10}, \ref{p03a:t11}, \ref{p03a:t12}, \ref{p03a:p6}, \ref{p03a:t13}, \ref{p03a:t3}, \ref{p03a:c1}, \ref{p03a:t4}. The statements \ref{p03a:p5} and \ref{p03a:l5} have analytic proofs without a corresponding full formal declaration. In addition, the following have been verified in Lean: Proposition~\ref{p03a:p13} on the stabilizer of RMS normalization, Proposition~\ref{p03a:p11} on the contrast operator, the estimate of Corollary~\ref{p03a:c3}, and both items of Theorem~\ref{p03a:t5} in the form of linear maps. Theorem~\ref{p03a:t14}, Lemma~\ref{p03a:l8}, and Propositions~\ref{p03a:p7}, \ref{p03a:p12}, \ref{p03a:p8}, \ref{p03a:p9}, \ref{p03a:p10} have mathematical proofs without a formal declaration. Seven definitions and contracts are accounted for separately; the smooth ideal and some other mathematical objects are represented in the formal apparatus only within the stated algebraic properties.
+
+In particular, a formal equality of spaces of constraints does not replace a proof of uniqueness of the solution of a differential equation, and a formal criterion of the coefficient space does not replace a verification of realizability of its basis in an architecture. Smooth and analytic conditions, conditions of actual reading, completeness of boundaries, and compatibility of parameters remain essential. The formal verification does not establish maximality of the group of physical transformations, typicality of the special example, or the presence of a semantic structure.
+
+\subsection{Proof of the joint channel-positional classification}
+\label{p03a:joint-channel-position-proof}
+
+\begin{proof}[Proof of Theorem~\ref{p03a:t7}]
+The first item. Necessity follows from the invariance of the prefix hulls with respect to $T$. When the right-hand side holds, apply the completeness of the scalar flag to $(I_m\otimes C)M$ and $M'$; we obtain one invertible $T$.
+
+The second item. For an orthogonal $C$, the projector onto $(I_m\otimes C)\mathcal L_i(M)$ equals $(I_m\otimes C)P_i(I_m\otimes C)^{\top}$, so the condition of the first item is equivalent to simultaneous orthogonal similarity $CP_i^{ab}C^{\top}=P_i'^{ab}$ of all blocks. By the criterion of simultaneous orthogonal similarity of Jing \cite[Corollary~2.3]{p03-jing2015}, which develops the criteria of Specht and Wiegmann, this similarity exists if and only if the traces of all words in the family, closed under transposition, coincide. The criterion gives a complex intertwiner $U=P+iQ$. The polynomial $\det(P+tQ)$ is not identically zero, since it is nonzero at $t=i$; therefore there is a real $t$ with invertible $S=P+tQ$. The matrix $S$ satisfies all the real intertwiner equations, including the equations for the transposed matrices, $S^{\top}S$ commutes with the family, and the orthogonal part $S(S^{\top}S)^{-1/2}$ preserves these equations.
+
+It remains to prove the bound on the length. Consider the block-diagonal pairs $\operatorname{diag}(X,X')$ of corresponding elements of the two families. They lie in the algebra of matrices of order $2d$, and the difference of traces $\operatorname{tr}X-\operatorname{tr}X'$ is a linear functional on the algebra they generate. Its dimension is at most $2d^2$, and the hull of words of length at most $k$ grows strictly until it stabilizes; this gives $2d^2-1$. By the theorem of Shitov \cite{p03-shitov2019}, words of length at most $2n\log_2n+4n$ in any set of matrices of order $n$ generate the whole algebra of this set; for $n=2d$ we obtain the second estimate. For the same generated algebra, shorter bounds are established by Sprung \cite[Theorem~A and Theorem~2.6]{p03-sprung2026}; substituting them for $n=2d$ gives the remaining terms of the minimum. All these estimates refer to the algebra generated by the given family and not only to the case in which it coincides with the whole matrix algebra. A functional that vanishes on the generating words is zero on the whole algebra. In the presence of references, equality of the diagonal and cross products $e_ae_b^{\top}$ fixes all references up to a common sign, and the common sign of the map is corrected without changing the similarities.
+\end{proof}

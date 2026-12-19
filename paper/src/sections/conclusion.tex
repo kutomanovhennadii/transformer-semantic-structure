@@ -1,0 +1,118 @@
+\section*{Conclusion}
+
+This work establishes under what conditions semantic actions and their
+compositions acquire a correspondence in the actual computations of a
+transformer. The strength of this approach is that
+semantic distinctions are specified independently of the model, and the correspondence is
+verified through reading, formation, and the actual transfer of values,
+and not through the accuracy of the external prediction or the presence of a decoder. The main
+theorem relates such a correspondence to the ordinary objective function of
+next-token prediction under full gradient descent on the
+expected risk. The conclusion of asymptotic exactness refers to
+a finite, previously fixed catalog with positive weights,
+provided that all the conditions of the theorem hold, including the consistency of
+training, an infinite sum of the saving over the training steps, coverage,
+and the distinguishability conditions.
+Saving alone is not sufficient, as the counterexample presented shows.
+Whether these conditions are satisfiable for specific trained
+models, and the extension of the catalog beyond the established domain,
+remain separate research problems.
+
+Knowing the meaning of a linguistic expression, we can look for its carrier
+in the computations of a transformer. It is natural to pose the converse problem as well.
+Can one, from the internal invariants of a transformer and the operations on them,
+determine what knowledge the model has acquired and how this knowledge is organized?
+
+Suppose that from several facts stated in a text the model
+has drawn a conclusion that is nowhere formulated in the text itself.
+What premises did it extract from what it read? What knowledge,
+acquired in the course of training, did it use to connect
+these premises with one another? How did the new judgment arise, and how did it
+itself become a premise of further reasoning?
+
+To answer these questions, it will be necessary to trace how one
+and the same knowledge manifests itself in the computations when processing different
+texts. It remains to determine to what extent the totality of such
+observations makes it possible to recover the relations formed in the course of training.
+In this we see one of the initial problems of a mathematical theory of the
+representation, organization, and transformation of knowledge in neural
+models.
+
+For the study of the internal mechanisms of a transformer, the possibility of
+predicting properties of the computation from the regularities of language is especially
+important. Suppose, for example, that one statement
+can be reached in two different ways. If on the domain under consideration
+the conditions of the internal homomorphism theorem hold, then in any
+admissible continuation on this cover, a consistent replacement of one
+record of the statement by another preserves the meaning of the inference. The verification requires
+compatible substitutions, an actual transfer to the receiver, and preservation of the
+remaining live arguments. The method of substituting intermediate
+representations provides the corresponding test~\cite{p03b-geiger2025}.
+Applying the conclusion to new continuations requires verifying that
+their reached states belong to the domain under consideration.
+
+If a violation of this regularity can be localized, it will be possible
+to distinguish the causes of errors of a transformer. One and the same
+erroneous answer may arise for different reasons. The network may have
+lost an essential distinction between premises already when reading
+the text. It may also have preserved this distinction but, in the inference,
+used a different premise. Having established where and how the
+semantic link was broken, one can pose the problem of a targeted correction
+of the error while preserving the other functions in which
+the same parts of the network participate.
+
+The semantic structure of language also gives a common basis for comparing
+models of different architectures. If two models, under the conditions of
+Theorem~\ref{p07:alg-A10}, exactly reproduce all the operations of one
+and the same algebra of semantic actions and their compositions, then through the language
+one can establish an isomorphism between the algebras of actions of functional
+ensembles of these models on the corresponding classes of states.
+Such a comparison is carried out by the domains of definition
+and the results of the actions on common semantic classes. In each
+model, these actions have their own physical realizations.
+In connection with the hypothesis of convergence of representations
+in different neural networks~\cite{ltint-huh2024}, it is especially interesting
+to determine how close these algebras are for models that have attained different
+degrees of mastery of language. Which features of the internal organization of models
+are predetermined by the language itself, and which depend on the architecture and the history
+of training of each of them?
+
+For cognitive science, one of the central questions is
+how the ability to understand new combinations of familiar
+elements arises~\cite{ltint-fodor1988,ltint-lake2023}. The study of the
+accommodation of a transformer makes it possible to relate this question to the economics of
+learning. One and the same content may occur thousands of times
+as part of a few stable expressions or equally often enter
+into a multitude of different semantic constructions. What diversity of
+uses ensures, for a given architecture, a stable
+advantage of a general method of recognition? To what extent does this
+advantage explain the ability of a network to apply learned
+operations in combinations it has not encountered before?
+
+The three classifications of invariants may become the basis of a quantitative
+study of the computational capabilities of a transformer. How many
+distinct semantic invariants take part in the processing of a specific
+text? How many of them must be preserved simultaneously at each
+stage of the computation? For such a count, it will be necessary to distinguish the formation
+of a new invariant from the transfer or repeated computation of an already
+obtained value and to take into account the possibility of several physical
+realizations of one invariant. For example, for counting actions one can
+identify realizations with the same domain of definition
+and the same results on common semantic classes in a given
+system of continuations. Counting physical carriers will require distinguishing
+places and groups of ports. If one establishes which semantic distinctions can
+change independently and must remain accessible to subsequent
+operations, it will be possible to estimate from below the volume of resources needed
+to solve entire classes of problems.
+
+Finally, the very question of how the structure of the subject of learning
+is reproduced in the internal organization of the learning system
+goes beyond the theory of language. It can also be posed in the study of
+visual perception and in the investigation of how a system
+masters spatial relations and the regularities of the physical
+world. In each of these areas, it will be necessary to describe, independently of the model,
+how a whole is formed from parts and what is preserved under its
+transformations. By comparing these regularities with those that
+take shape in the system itself in the course of training, it will be possible to determine
+to what extent the accommodative homomorphism expresses a general principle
+of the formation of internal representations.

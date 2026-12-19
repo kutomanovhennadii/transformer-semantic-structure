@@ -1,0 +1,628 @@
+\section{Proofs for the chapter on the trained transformer}\label{c4:appendix}
+\subsection{Proof of the theorem on the recognition hierarchy}
+\label{app:p04:ladder-L}
+We prove Theorem~\ref{p04:ladder-L}.
+For a natural complete continuation $w$, from the chain rule and Definition~\ref{p04:o6} we have
+\[
+ \ln\frac{P_x(w)}{Q_\theta^x(w)}
+ =\sum_{t=1}^{|w|}\ln
+ \frac{p_{xw_{<t}}(w_t)}{q_\theta(xw_{<t})(w_t)}.
+\]
+Averaging over $P_x(w)=P(xw)/P(x)$ and regrouping over all $x'\succeq x$ and the next symbol, we obtain the weight $P(x'a)/P(x)$ for the corresponding logarithm. Therefore
+\[
+ \operatorname{KL}(P_x\Vert Q_\theta^x)
+ =\frac1{P(x)}
+ \sum_{\substack{x'\in\Xi\\x\preceq x'}}P(x')
+ \operatorname{KL}(p_{x'}\Vert q_\theta(x'))
+ =\frac{\Delta_x(\theta)}{P(x)}.
+\]
+This is a specialization of the chain rule for KL \cite[Sec.~2.4, Eq.~(4)]{ltint-training-hutter2003}. The finite tree is normalized, branches of zero natural mass make no contribution, and the predictions on the natural support are positive. Pinsker's inequality
+$\operatorname{KL}(p\Vert q)\ge2\operatorname{TV}(p,q)^2$
+gives~\eqref{p04:ladder-tv}; the coefficient corresponds to the convention $\operatorname{TV}=\tfrac12\|p-q\|_1$ \cite{ltint-training-fedotov2003}. The formal verification also used the well-known scalar estimate given by Garling \cite[Theorem~3.6.1]{ltint-training-garling2007}.
+
+Both distributions of variants are obtained by one kernel $\kappa_k$, and
+\begin{align*}
+ &\sum_\tau\left|
+ \sum_w(P_x(w)-Q_\theta^x(w))\kappa_k(\tau\mid xw)\right|\\
+ &\qquad\le\sum_w|P_x(w)-Q_\theta^x(w)|
+ \sum_\tau\kappa_k(\tau\mid xw)\\
+ &\qquad=\sum_w|P_x(w)-Q_\theta^x(w)|.
+\end{align*}
+Division by two gives~\eqref{p04:ladder-sem}. The difference of the probabilities of a single class does not exceed the total variation; hence the estimate of the reliability of recognition. Squaring the inequality gives the price of the error $\Delta_x\ge2P(x)\tau_0^2$. The nesting of the cylinders gives the monotonicity of the masses, and the nesting of the sets of summed prefixes together with the nonnegativity of KL gives the monotonicity of $\Delta_x$. The refinement of the model distribution is established in Lemma~\ref{p04:o6-refine}.
+
+\subsection{Computation through the continuation operators}\label{c4:app-a}
+
+The initial derivatives of the complete composition, the integral transfer, and the differential of attention are given by Theorems~\ref{ltint:p00:f08}, \ref{ltint:p00:f09} and~\ref{ltint:p00:f10}. In this appendix we derive the special norms and remainders needed for the estimates for the trained transformer.
+
+\subsubsection{Estimates of the first and second derivatives}
+Consider a finite computation graph in a given context.
+In each vertex we specify a domain containing all attainable
+values under the indicated variations of the inputs. Let $\ell_{va}$ and
+$m_{vab}$ bound the norms of the first and mixed second derivatives
+of the local function $F_v$ with respect to the input places $a,b$. For an input $k$
+put $L_{ki}=\mathbf1_{\{k=i\}}$, $M_{kij}=0$, and for data independent
+of the ports put all these numbers equal to zero. We then compute
+in the order of the graph
+\[
+ L_{vi}=\sum_a\ell_{va}L_{ai},\qquad
+ M_{vij}=\sum_a\ell_{va}M_{aij}+
+                \sum_{a,b}m_{vab}L_{ai}L_{bj}.
+\]
+Here
+\begin{itemize}
+\item $L_{vi}$ bounds the norm of the derivative at the vertex $v$
+with respect to the original port $i$,
+\item $M_{vij}$ bounds the norm of the second derivative at this vertex
+with respect to the ports $i$ and $j$.
+\end{itemize}
+Both estimates follow by induction from the rule of differentiation
+of a composition and the triangle inequality. The second sum also accounts for the meetings
+of two paths at one vertex. Repeated accesses to a single record
+are counted over all places of use. At the output we obtain
+the bounds for~\eqref{c4:remainder}.
+
+\paragraph{Attention.}
+For a single row of a head with a fixed nonempty mask
+$A=\sum_j p_j v_j$, where $p=\operatorname{softmax}s$,
+$s_j=\langle q,k_j\rangle/\sqrt{d_k}$. We take the maximum of the norms
+over positions. Let $Q_0,K_0,V_0$ bound the norms of the queries, keys,
+and values, and let $q_w,k_w,v_w$ be the norms of the linear parts of the corresponding
+maps, taking into account positional transformations. Then
+\[
+ \ell_s=(Q_0 k_w+K_0 q_w)/\sqrt{d_k},\qquad
+ m_s=2q_w k_w/\sqrt{d_k}.
+\]
+Indeed, upon the second differentiation of the inner product
+two mixed summands remain. For the probabilities
+\begin{align*}
+ Dp[h]_j&=p_j(h_j-\mathbb E_p h),\\
+ D^2p[h,k]_j&=p_j\big((h_j-\mathbb E_p h)(k_j-\mathbb E_p k)
+                         -\operatorname{Cov}_p(h,k)\big).
+\end{align*}
+In the norm of the sum of moduli the first row is bounded by $\|h\|_\infty$,
+the second by $2\|h\|_\infty\|k\|_\infty$ by the Cauchy--Schwarz inequality
+and the bound of the variance by the second moment. Differentiating $A$, we obtain
+\[
+ \ell_A=v_w+V_0\ell_s,\qquad
+ m_A=V_0(m_s+2\ell_s^2)+2v_w\ell_s .
+\]
+When the heads are combined into a Euclidean direct sum we take the root
+of the sum of squares of the bounds and account for the output matrix.
+If the keys and values are already in memory, their reading enters
+the graph as separate inputs.
+
+\paragraph{Local transformations.}
+Let $t_i$ bound the modulus of the activation function and of its derivatives
+of order $i=0,1,2$ on the attained arguments. For
+$W_2\sigma(W_1x)$ it suffices to take
+$\ell=\|W_2\|t_1\|W_1\|$, $m=\|W_2\|t_2\|W_1\|^2$.
+For $W_o(\sigma(W_gx)\odot W_ux)$ with $\|W_ux\|_\infty\le U_0$
+the product rule gives
+\begin{align*}
+ \ell&=\|W_o\|(U_0t_1\|W_g\|+t_0\|W_u\|),\\
+ m&=\|W_o\|(U_0t_2\|W_g\|^2+2t_1\|W_g\|\|W_u\|).
+\end{align*}
+For $N(x)=\Gamma x/s$, $s^2=\varepsilon+\|x\|^2/d$, $s\ge s_0>0$,
+the first derivative before multiplication by $\Gamma$ equals
+$(I-xx^*/(ds^2))/s$. Its norm is at most $1/s$.
+Upon the second differentiation three terms have norm at most
+$\|x\|/(ds^3)$ each, and the last one $3\|x\|^3/(d^2s^5)$.
+From $\|x\|\le\sqrt d\,s$ we obtain $m=6\|\Gamma\|/(\sqrt d\,s_0^2)$.
+The preliminary subtraction of the mean is an orthogonal projection.
+
+\paragraph{Sequence of residual blocks.}
+For $x\mapsto x+U_l(x)$ with bounds $u_l,v_l$ of the derivatives of $U_l$
+and a linear output of norm $w$ the recursion gives
+\[
+ M\le w\sum_l v_l\prod_{k<l}(1+u_k)^2\prod_{k>l}(1+u_k)
+ \le w\exp(2\textstyle\sum_l u_l)\sum_l v_l .
+\]
+The first derivative enters twice before the place of the second variation.
+In a homogeneous cut with one port it suffices to take
+$B_0=MS^2/(2\sqrt{\mu_0})$. The writing of the new memory and the final
+normalization require their own operators.
+
+\subsubsection{Directional derivatives and numerical error}
+For two given input directions denote the first variations
+by $A,B$ and the mixed one by $C$. At each node, for tuples
+of input variations, we obtain
+\[
+ A_v=DF_v[A],\quad B_v=DF_v[B],\quad
+ C_v=DF_v[C]+D^2F_v[A,B].
+\]
+At the input $C=0$. For $A=B=R_U$ this gives the quantity $K$ from
+Theorem~\ref{c4:t172} before centering. The signs of the summands are preserved.
+
+In the binary case let $k(t,h)=D^2g(W_0+tp+hr)[p,r]$.
+Then $|\beta|\le(\mathbb E|k|^2)^{1/2}\le\sup|k|$ on the uniform
+square $[-1,1]^2$. With proved Lipschitz constants $L_t,L_h$
+in each coordinate and values $k_{ij}$ at the centers of equal
+cells of an $N\times N$ grid
+\[
+ \left|\beta-N^{-2}\sum_{i,j}k_{ij}\right|
+ \le(L_t+L_h)/(2N).
+\]
+Indeed, the mean absolute deviation of each coordinate
+from the center of a cell equals $1/(2N)$. Bounds on the third derivatives
+along $p,r$ give such constants. To prove $j>0$
+it suffices to verify
+\[
+ \frac1{N^2}\sum_{i,j} k_{ij}
+ +\frac{L_t+L_h}{2N}+\varepsilon_{\rm num}<\alpha_0 ,
+\]
+where $\varepsilon_{\rm num}$ bounds the error of computing the mean,
+and $\alpha_0\le\alpha$ is established from the natural predictions.
+The values $k_{ij}$ are summed with their signs.
+Without control between the grid nodes the conclusion does not follow.
+
+\subsubsection{Transfer to the write site}\label{c4:transfer}
+Let $W(x)$ be given at an earlier complete boundary, and let before the appearance of the
+context the transition $Z=F(W)$ act without new variable inputs.
+Suppose that a single affine part $Az+b$ approximates $F(z)$
+with remainder $r(z)$ on both tables. Put $P=P_U$,
+$\|r(W)\|\le\varepsilon_n$, $\|r((I-P)W)\|\le\varepsilon_d$.
+Then
+\[
+ F((I-P)W)-(I-P)F(W)=r((I-P)W)-(I-P)r(W),
+\]
+since $P$ preserves linear relations and annihilates constants.
+The norm of the difference is at most $\varepsilon_d+\varepsilon_n$.
+Therefore, for a Lipschitz constant $L_G$ on both inputs of the continuation
+and for a positive margin of Theorem~\ref{c4:t171},
+\[
+ j_U^{\rm early}\ge a_{*U}-e-B_U-L_G(\varepsilon_d+\varepsilon_n).
+\]
+Here the contraction under projection and the unit norm of the direction
+of the natural response are used. The same correction applies to the strengthened sign.
+If there are additional writes depending on $x$ on the path,
+they must be included in the early boundary or estimated separately.
+
+\subsection{Finite realizations and joint training}\label{c4:b-1-b-3-b-12-b-13}
+
+The general finite realization apparatus is given by Theorems~\ref{ltint:p00:f16} and~\ref{ltint:p00:src:a11:thm:bridge}; here a concrete program, the preservation of differences under interventions, and the attainment of the conditions in the course of training are additionally required.
+
+\subsubsection{Two auxiliary facts}
+
+\begin{lemma}[Minimum-norm solution]\label{c4:min-norm}
+Let $A$ be surjective, let $\ell$ be the sum of logarithmic losses
+over positive target rows with positive weights in the space
+of centered logits, and let $T$ be its minimizer in the argument.
+From zero the gradient flow for $\ell(Au)$ and gradient descent
+with a sufficiently small constant step converge to $A^*(AA^*)^{-1}T$.
+\end{lemma}
+\begin{proof}
+All increments lie in $\operatorname{im}A^*$. On this space
+$A$ is bijective. The sublevel sets of $\ell$ are compact, since for a row $y$
+its loss is at least $\max y_i-\sum p_i y_i$, and the latter quantity
+is at least $(\min p_i)(\max y_i-\min y_i)$. On a sublevel set the Hessian
+is positive definite with a common lower bound in centered
+coordinates. From above it is bounded globally by the variance formula.
+We obtain strong convexity on the sublevel set and a decrease of the loss
+for a sufficiently small step. As in the proof of
+Theorem~\ref{c4:t37}, the excess tends to zero geometrically
+(exponentially for the flow). In the subspace there is a unique
+preimage of $T$ orthogonal to the kernel of $A$. It has the minimal norm.
+\end{proof}
+
+\begin{lemma}[Different visit frequencies]\label{c4:slow}
+Let $f$ have a minimum at $x_*$ and Hessian $\ge hI$, $h>0$,
+in a closed ball with center $x_*$, and let $g$ be smooth. For the joint
+gradient flow $f(x)+\epsilon g(x,u)$ from the interior of the ball
+we introduce the time $s=\epsilon t$. Let $v'=-\nabla_u g(x_*,v)$,
+$v(0)=u(0)$, and let this solution exist up to $S$. Then for sufficiently
+small $\epsilon>0$ on $[0,S]$
+\begin{align*}
+ \|x(s)-x_*\|&\le D\exp(-hs/\epsilon)+
+     C\epsilon(1-\exp(-hs/\epsilon))/h,\\
+ \sup_{0\le s\le S}\|u(s)-v(s)\|&\le K_S\epsilon,
+ \qquad D=\|x(0)-x_*\|.
+\end{align*}
+\end{lemma}
+\begin{proof}
+In a closed tube of radius one around the trajectory $v$ and in the indicated
+ball we bound $\|\nabla_x g\|$ by a number $C$. Before the first exit
+the upper right derivative of the distance to $x_*$ is at most
+$-h\|x-x_*\|/\epsilon+C$. Integration gives the first estimate,
+and its integral does not exceed $\epsilon(D+CS)/h$.
+By the Lipschitz property of $\nabla_u g$ on the enclosing compact set with constant
+$M$ and Gr\"onwall's inequality one can take
+$K_S=M\exp(MS)(D+CS)/h$. For small $\epsilon$ both estimates exclude
+the first exit.
+\end{proof}
+
+\subsubsection{How to realize a finite program}
+We describe the passage from operations on tables to a single finite
+transformer profile. All lengths are bounded, the masks are causal,
+and each permitted attention row contains at least one place.
+The initial symbol is distinguished, and the positions in the construction are determined
+without reference to future words. The number of working coordinates and the width
+of the local blocks are chosen before training.
+
+\paragraph{Averages and selectors.}
+With zero query and key matrices attention with the usual softmax
+is uniform. The values select the necessary memory regions, and the result
+is written into free coordinates of the residual vector. A constant
+coordinate allows one to specify biases by linear maps.
+At different finite nodes we choose a linear form with distinct
+values $t_i$, excluding a finite union of hyperplanes.
+The functions
+\[
+ p_i(t)=\prod_{j\ne i}(t-t_j)/(t_i-t_j)
+\]
+give selectors of the necessary rows. To realize a single table in a single
+local block, linear combinations of the functions
+$\operatorname{SiLU}(K(t-b_i))/K$ also suffice. We choose $b_i$ strictly between
+neighboring values in increasing order, $b_1<t_1$.
+As $K\to\infty$ the matrix of values tends to a lower triangular one
+with positive diagonal, hence it is invertible already at finite $K$.
+This allows one to realize a table without adding blocks.
+In a block with coordinatewise multiplication we take the second factor
+equal to one. There exact bilinear operations before normalization
+are obtained from two branches by the identity
+$\operatorname{SiLU}(t)-\operatorname{SiLU}(-t)=t$.
+For a family with variable coefficients we choose fixed
+selectors by the prefix code, and place the coefficients in the output
+matrices. The product of a selector and a passed value is realized
+by the second branch of the multiplication. For general polynomials a finite
+number of such blocks is allowed.
+
+\paragraph{Normalization and modification of messages.}
+We encode the working vector $z$, including the constant coordinate,
+as $\rho z$, $\rho>0$. With normalization scale $\sqrt\varepsilon$
+in decoded units we obtain
+\[
+ N_\rho(z)=z(1+\rho^2\|z\|^2/(d\varepsilon))^{-1/2}.
+\]
+The input matrices compensate $\rho$, and the output ones return this
+factor into the new record. On a fixed compact set $N_\rho$
+tends to the identity together with the first two derivatives,
+since the expression is smooth at $\rho=0$. For a finite composition
+this convergence is preserved by the chain rule, including with respect to
+parameters entering affinely into the chosen matrices. We take a compact set
+with a margin around all reference trajectories. At the next node
+the uniform convergence of the predecessors keeps the input in this
+compact set for sufficiently small $\rho$. Since the number of nodes is finite,
+a single $\rho$ suffices.
+
+On the complete cut the projection removal is a fixed
+bounded linear operation on a finite table of actual
+messages. Therefore the induction continues after the removal as well,
+if the changed trajectories are included in the compact set. In particular, one must include all keys and values that
+can still be read, and the computation of the attention weights themselves. For zero
+keys their removal changes nothing. In the construction of
+Theorem~\ref{c4:t22} the matrix of the sixth block at all nodes,
+including the changed ones, after the last normalization in decoded
+units has the form $I+o(1)$. This justifies the inversion of the
+finite matrix in the proof.
+
+\paragraph{Early removal.}
+In the reference program the fourth block first writes at the distinguished position
+$h=\sum_i a_i p_i(b)$, zero for zero coefficients.
+The fifth block transfers this value linearly into the mean, and the known
+length is compensated upon reading. Before the write the messages crossing the boundary
+depend on the separate roles, and after it on the way to the reading
+there are no new joint messages from the lower positions. The removal at the moment of
+the write and in the passed values gives one and the same row:
+the linear transfer commutes with the projection. In a finite smooth
+profile both changed tables converge to this row, whence
+$\beta_e-\beta\to0$. In the presence of additional paths the estimate
+of Subsection~\ref{c4:transfer} is required.
+
+\paragraph{From the flow to the update of all parameters.}
+On a fixed finite interval of a smooth reference flow
+the explicit Euler method converges uniformly. Indeed, in a compact
+neighborhood of the trajectory the error satisfies
+$e_{n+1}\le(1+hL)e_n+Ch^2$ for step $h$, whence $e_n=O(h)$
+for bounded $nh$ and there is no exit from the neighborhood for small steps.
+We choose a finite number of steps. The convergence of the first derivatives
+of the loss gives the convergence of all these steps by induction.
+
+Let the chosen free coefficients $a$ be written into the actual
+parameters as $\Theta=\Theta_0+A a$. A step from zero in $a$ corresponds
+to a step in $\Theta$ with the factor $AA^*$ at the gradient. In a fixed finite profile we replace it by
+\[
+ P=AA^*+\delta I,\qquad\delta>0 .
+\]
+All independent directions are now available. The finite composition
+of steps $\Theta\mapsto\Theta-hP\nabla L(\Theta)$ is continuous in
+$P$ and the initial state. Any finite set of strict margins
+is preserved for sufficiently small $\delta$, and then in open
+neighborhoods of the parameters and of the positive definite matrix $P$.
+This is Euclidean descent in the coordinates $P^{-1/2}\Theta$.
+The argument refers to a finite horizon. It does not automatically carry over
+the limit minimum under a perturbation of the metric.
+
+\subsubsection{Proof of finite attainability}\label{c4:finite}
+We prove the second part of Theorem~\ref{c4:t170}. At the lower step
+$h=a uv$ is computed from the two roles. At the upper step the stored
+$h$ and, separately, $u,v$ are available. In normalized units
+\[
+ Y_1=a\chi,\qquad Y_2=w(bh+\kappa c uv)=z\tau,\qquad z=ab+\kappa c .
+\]
+Here $c$ is a trainable scalar. The scale $\kappa>0$ is chosen before
+training. On the two binary outputs the natural loss has the form
+$f(a)+g(z)$ with $f=p_1\ell$, $g=p_2\ell$ for positive total
+visit weights. Indeed, upon a change of sign two
+probabilities and two predictions are permuted. The remaining rows give a constant background.
+
+We start from zero. First put $\kappa=0$. Then
+\[
+ \dot a=-f'(a)-b g'(ab),\qquad \dot b=-a g'(ab).
+\]
+On the faces of the nonnegative quadrant the field points inward
+or tangentially. The decrease of the loss bounds $a$ and $ab$,
+since both functions grow at infinity. For $a\ge1$ this
+also bounds $b$. On the intervals $a\le1$ we have
+$(a^2-b^2)'=-2af'(a)\ge0$.
+If an interval begins at zero, then $b^2\le a^2$. If it begins
+at $a=1$, then $b$ does not exceed its initial value on it.
+We obtain a compact trajectory. The integral of the square of the gradient is finite,
+and the gradient is uniformly continuous in time, hence it tends
+to zero. At $a=0$ the first component of the field is strictly positive.
+For $a>0$ stationarity requires $ab=1$, and then $a=1$.
+Consequently $(a,b)\to(1,1)$.
+
+We choose a finite moment when $|a-1|,|ab-1|<0.01$.
+By the continuous dependence of the solution on $\kappa$ on this interval,
+for sufficiently small $\kappa>0$, already with the update
+$\dot c=-\kappa g'(z)$, we have
+\[
+ |a-1|,|z-1|<0.02,\qquad |\kappa c|<0.04 .
+\]
+On the rectangle $|u|,|v|\le1$, $|h|\le|a|$, for fixed
+parameters we differentiate $bh+\kappa c uv$ with respect to three independent
+inputs. One cannot substitute $h=auv$ before taking derivatives, since
+the removal changes $h$ while preserving $u,v$. We obtain
+\begin{align*}
+ L_u,L_v&\le|\kappa c|, & L_h&=|b|,\\
+ R_u=R_v&=1, & R_h&=|a|.
+\end{align*}
+By Theorem~\ref{c4:t75}
+\[
+ C_{\rm cut}\le |ab|+2|\kappa c|\le |z|+3|\kappa c|<1.14.
+\]
+Since $\ell''\le(\log3)^2/4$ and $\ell'(1)=0$, we have
+$\Delta_i\le(\log3)^2(0.02)^2/8<0.000061$.
+
+For the passage to an actual network we single out different coordinates
+of the attention values for the two role positions and for the write of $h$.
+At the other positions the corresponding value is zero. With constant
+attention weights the length is compensated by a linear factor.
+At the lower position we compute the product of the roles and write $h$,
+at the upper one we multiply the passed value and the bypass product
+by $w$ and apply the output coefficients. The choice of position and phase
+depends only on fixed markings and on the context. On the entire
+mixed domain $u,v,h$ vary independently, hence in the reference
+the other variable ports have zero derivative of influence.
+For the complete vocabulary we take the logits outside the pair equal to
+a sufficiently large negative number. Their contribution to the loss
+and its derivatives is uniformly small on the compact set.
+
+We enlarge the rectangle with a small margin. The convergence proved above
+of the first derivatives with respect to all input ports gives the convergence of the upper
+bounds of sensitivity, since the difference of suprema is bounded by
+the supremum of the difference. With constant reference keys their deviations
+tend to zero for bounded derivatives. This also accounts for those
+coordinates that did not affect the reference response. The scale of each
+port and the inverse scale of the derivative cancel in $L_i R_i$.
+We use the finite passage to gradient steps, then to
+a smooth profile and a positive definite step matrix.
+The strict margins allow us to preserve simultaneously
+$\Delta_i<0.0010$ and $C_{\rm cut}<1.20$.
+
+\subsubsection{Acquisition of the code under competition of paths}\label{c4:competition}
+
+\paragraph{Proof of Theorem~\ref{c4:t121}.}
+The fourth block, from the indicators of the original rows, writes free
+vectors $a_x$ upon the arrival of $x$. They also define the lower logits.
+The fifth block passes them on, and the sixth, by the context, selects the common
+matrix $A_c$. From the code of the complete prefix the sixth block independently
+selects the row $d_{x,c}$. For this the products suffice
+of the indicators and of the passed coordinates described above.
+The direct path receives the code from the separate original messages.
+By the conditions on $\xi$ they do not change under the removal. The lower write
+occurs exactly once. Consequently, as in the proof of
+Theorem~\ref{c4:t120}, after the removal only the direct path
+remains in the chosen contrast.
+
+The sum of the natural losses has the form $f(a)+\epsilon g(a,u)$
+up to a common factor and a constant background, where
+$u=((A_c),(d_{x,c}))$. The minimum of $f$ is attained at $a=h^*$,
+and on each fixed ball the Hessian of the lower loss is bounded
+below by a positive constant in centered coordinates.
+From zero at $a=h^*$ the reduced flow converges by
+Lemma~\ref{c4:min-norm}. We choose a finite slow time $S>0$
+at which the strict margin of the condition of the theorem is preserved and
+the required accuracy is obtained with a margin. By Lemma~\ref{c4:slow}, for small
+positive $\epsilon$ both results are preserved in the joint
+flow from zero. On a finite family one can simultaneously preserve
+all strict comparisons separating the classes. If the $\xi$-coefficient
+of the code were zero, the early removal would change nothing, contrary to
+the strengthened sign. The finite transfer to all parameters and the continuity of
+the early removal complete the proof.
+
+\paragraph{Proof of Theorem~\ref{c4:t119}.}
+In the binary problem one can use the true loss in the presence of
+zero target probabilities. For the two responses we set the model
+probabilities $p_+=3/4-\delta/2$, $p_-=1/4-\delta/2$ and distribute
+$\delta$ equally among the remaining tokens, $0<\delta<1/2$.
+For the opposite sign we interchange the first two probabilities.
+Let $m,d$ be the half-sum and half-difference of the logarithms of these vectors.
+For the positive sign the loss of the model with logits $m+dt$ on the
+original distribution has at $t=1$ the derivative
+$\tfrac12\log(p_+/p_-)(p_+-p_--1/2)=0$ and a positive second
+derivative $\operatorname{Var}_{q_t}d$. For the negative sign
+it suffices to replace $t$ by $-t$. The normalized contrast at $t=1$
+equals $c_\delta=\log(p_+/p_-)/\log3\to1$.
+
+For the four first rows $i$ we train from zero the numbers $\theta_i$.
+For each of the two contexts $w$ there is one common coefficient
+$\eta_w$ and four independent coefficients of the direct path $z_{iw}$.
+They also start from zero. The upper argument has the form
+\[
+ \eta_w\theta_i+\kappa z_{iw}.
+\]
+The signs $\chi_i,w$ are used only in the analysis. In the orthogonal
+coordinates $x_i=\chi_i\theta_i$, $y_w=w\eta_w$,
+$r_{iw}=\chi_i w z_{iw}$ the lower loss has its minimum at $x_i=1$,
+and the upper one at $x_i y_w+\kappa r_{iw}=1$.
+For fixed $x_i=1$ the minimum-norm solution on each
+$w$ minimizes $y_w^2+4(1-y_w)^2/\kappa^2$.
+For $\kappa=1$ we have $y_w=4/5$ and $r_{iw}=1/5$.
+Thus $\alpha_1=\alpha=c_\delta$,
+$\beta_e=\beta=c_\delta/5$ in the reduced limit.
+
+To separate the frequencies we provide, after ``along'', two equivalent
+names of the relation. The main form is chosen with probability
+$\epsilon$, its variant with probability $1-\epsilon$.
+Both forms are admissible and distinguishable as prefixes. On the variants we assign
+a reading constant in the trainable coefficients by separate selectors.
+Therefore the weight of the first group remains $1/4$ per row, and the weights of the eight
+main continuations equal
+$\epsilon\,P(\text{``along''}\mid\chi_i)/8$. This change of the distribution
+of visits is used only in the given example.
+We choose first a small $\delta$, then a finite $S$ and a small
+$\epsilon$ by Lemma~\ref{c4:slow}. All the strict margins of the
+theorem arise, including the probability above $1/2$. We transfer them to the finite
+steps of the smooth profile. For a zero initial write matrix
+$\mathbb E[\chi h]=0$, and at the end the modulus of this coefficient
+$d_h$ is positive. Narrowing the open neighborhoods of the step and of the start,
+we obtain both stated estimates through $d_h$.
+
+\paragraph{Why the lower signal launches the upper parameters.}
+We also examine two limiting situations in the reference problem.
+With the bypass switched off, after the indicated change of signs the arguments
+of the losses have the form $x_i$ and $x_i y_w$. More generally, let
+$M_j(x)=\prod_i x_i^{a_{ji}}$ with nonnegative integer exponents,
+and let the loss equal $\sum_j \mu_j\phi_j(M_j)$ with $\mu_j>0$.
+Let the smooth $\phi_j$ have a derivative of the sign of $t-1$ for $t\ge0$
+and a minimum at one. In the flow from zero the nonnegative orthant
+is invariant. On the face $x_i=0$ the summand of the field is either zero
+or has the factor $-\phi'_j(0)>0$ and a nonnegative product.
+The function
+\[
+ V=\sum_i v(x_i),\quad v(t)=\tfrac12 t^2\log t-t^2/4+1/4,\quad
+ v(0)=1/4
+\]
+is nonnegative, tends to infinity as one goes to infinity, and
+satisfies
+\[
+ \dot V=-\sum_j\mu_j\phi_j'(M_j)M_j\log M_j\le0 .
+\]
+Indeed, $v'(t)=t\log t$, and the sum of the contributions to the derivative
+of a single monomial equals $M_j\log M_j$ with continuous extension at zero.
+
+We add the index $i$ if in some row $a_{ji}=1$ and all
+other indices with positive exponent in it have already been added.
+When all indices have been added in this way, for each $t>0$ all coordinates
+are positive by induction and the strict direction of the field on the
+corresponding face. After any $t_0>0$ they are separated from zero:
+on the resulting compact set, for sufficiently small $x_i$ all monomials containing
+it are less than one and $\dot x_i\ge0$. Then $-\dot V$
+is integrable and uniformly continuous, hence it tends to zero.
+At every limit point all monomials equal one. The chosen
+rows of exponents give a triangular matrix with ones on the diagonal,
+so that $A\log x=0$ implies $x_i=1$ for all $i$.
+In our problem first the four $x_i$ are added, then the two $y_w$.
+For positive $\phi_j''(1)$ the Hessian at the unit point equals
+$A^*\operatorname{diag}(\mu_j\phi_j''(1))A>0$.
+Therefore in a small ball strong convexity is preserved under small
+$C^2$-perturbations. The minimum stays inside by the strict separation
+of the boundary of the ball, and the entry into its neighborhood is preserved by continuity
+on a finite time. This gives local convergence for a smooth
+realization as well, when the indicated six parameters are varied.
+
+\paragraph{Small nonzero bypass.}
+For $\kappa>0$ an exact minimum also exists at $x_i=1$, $y_w=0$,
+$r_{iw}=1/\kappa$. In it the upper prediction is obtained entirely through the bypass.
+We show why the existence of this solution does not prevent reaching another one.
+Near $(\mathbf1,\mathbf1,0)$ put
+$D=(d,e,r)=(x-\mathbf1,y-\mathbf1,r)$,
+$b_{iw}=x_i y_w+\kappa r_{iw}-1$. The derivative of the upper argument
+along $D$ equals $b_{iw}+d_i e_w$.
+On a small ball of radius $R$ with $0<\kappa\le1$ the second derivatives
+of the scalar losses are bounded above and separated from zero below.
+Therefore, with constants independent of $\kappa$,
+\begin{align*}
+ \langle\nabla L,D\rangle&\ge
+ c(\|d\|^2+\|b\|^2)-CR\|d\|\|b\|,\\
+ \|\nabla L\|^2&\le C'(\|d\|^2+\|b\|^2).
+\end{align*}
+The first estimate follows by summation over rows and the Cauchy--Schwarz
+inequality for the mixed term, the second from the boundedness of the Jacobian.
+After decreasing $R$ the distance to the center does not increase either under
+the flow or under a sufficiently small gradient step, as is seen by
+expanding the square of the distance. The entry into the ball follows
+from the case $\kappa=0$ by continuity on a finite interval.
+For fixed $\kappa>0$ the Jacobian of the map $(x,y,r)\mapsto(x,b)$
+is surjective thanks to the independent $r_{iw}$. Applying on this ball
+the length estimate from Theorem~\ref{c4:t37}, we obtain convergence to the exact
+minimum of the reference. To the general smooth profile we transfer the required
+strict inequalities at a finite step.
+
+\paragraph{Limiting share for equal scales.}
+For fixed $\kappa>0$ in slow time consider
+$H_\epsilon=f/\epsilon+g$, subtracting the minima of the scalar losses.
+Here $f$ sums the lower losses, and $g$ the upper ones before multiplication
+by the relative frequency $\epsilon$.
+In a small ball near the reduced limit the smallest singular
+value of the adjoint Jacobian of the map $(x,b)$ is bounded below by $\sigma>0$.
+Let $h,H$ bound below and above the second derivatives
+of the scalar losses, and $m>0$ be the minimum of the original positive weights.
+For $\epsilon\le1$ the square of each new weight is at least this
+weight multiplied by $m$. Therefore
+$\|\nabla H_\epsilon\|^2\ge2\sigma^2 h^2 m H_\epsilon/H$.
+At the moment $S>0$ from Lemma~\ref{c4:slow} we have $f=O(\epsilon^2)$
+for fixed $S$, while $g$ is made arbitrarily small by choosing
+first $S$, then $\epsilon$. The estimate of the remaining path length
+keeps the flow in the ball and gives the exact limit as close
+to the reduced solution as required. In particular, for
+$\kappa=1$ the limiting share of the bypass tends to $1/5$
+as $\epsilon\downarrow0$.
+
+\subsubsection{Negative sign in all directions}\label{c4:negative}
+In the cyclic example with $k=4$ we write at the lower prefix
+$h=e_{u+v}-\bar e$ and pass it on by averages. The projection onto the entire
+space of centered functions of $u+v$ annihilates this write
+and preserves the original messages of the separate roles. The natural
+and the changed nodes are distinct thanks to the nonzero write and the code
+of the complete prefix. As in Theorem~\ref{c4:t22}, we assign to them
+respectively $T_*$ and $2T_*$. For each nonzero centered
+$f(s)$ the vector $\mathbb E_s f(s)e_{s+c}$ is a permutation of the values
+$f/4$ and has zero mean over $c$. Consequently $A_*$ is injective
+and $M=-A_*^*A_*<0$. Moreover, the most probable alternative
+is preserved for each input. The strict sign is stable under a sufficiently
+small perturbation of both tables.
+
+
+\subsection{Natural joint contrasts and their coverage}
+
+\paragraph{Proof of Theorem~\ref{c4:alg-G3} and Proposition~\ref{c4:alg-G5a}.}\label{c4:alg-contrast-proof}
+The first equality for $d_p$ follows from the doubled conditional variance~\eqref{c4:alg-C4}. For the error $e_x=q_x-p_x$ the same formula gives
+\[
+ \mathbb E\|e_x-e_{x'}\|^2
+ =2\mathbb E\|e_x-\mathbb E[e_x\mid Z]\|^2
+ \leq 2\mathbb E\|e_x\|^2\leq4L.
+\]
+The reverse triangle inequality in $L^2$ gives~\eqref{c4:alg-G3-eq}. For $m_Z=\mathbb E[p_x\mid Z]$ the inequality $\log u\leq u-1$ gives
+\[
+ D_{\rm KL}(p_x\|m_Z)
+ \leq\sum_{y:m_Z(y)>0}\frac{(p_x(y)-m_Z(y))^2}{m_Z(y)} .
+\]
+After averaging the left-hand side equals $K_A$, hence $V_p\geq\alpha K_A$. Every positive component of $m_Z$ contains at least one positive contribution of a row with conditional weight at least $w_{\min}$; hence the stated bound for $\alpha$. We apply~\eqref{c4:alg-G1}. For $\langle d_q,d_p\rangle\leq0$ and $\|d_p\|\geq\tau$ the square of the difference is at least $\tau^2$; Markov's inequality gives~\eqref{c4:alg-G5}.
+
+Upon expanding the two KL terms the difference of the mean entropies of $p_x$ and $m_Z$ equals $K_A$. The remaining term is $-\mathbb E\langle p_x-m_Z,\log q_x\rangle$, which gives~\eqref{c4:alg-G5a-eq}. For zero components of $m_Z$ the corresponding components of $p_x$ are zero almost surely. The conditional independence of the two samples gives
+\[
+ \mathbb E\langle p_x-p_{x'},\log q_x-\log q_{x'}\rangle
+ =2\mathbb E\langle p_x-m_Z,\log q_x\rangle.
+\]
+By the nonnegativity of KL this is at least $2(K_A-L)$. The common normalization constant of the logits vanishes in the pairing with a difference of probabilities whose components sum to zero. On the inadmissible mass the modulus of the pairing does not exceed $\sqrt2 M$ per row.
+
+\paragraph{Proofs of Theorems~\ref{c4:alg-E11}, \ref{c4:alg-F9} and Propositions~\ref{c4:alg-H6}, \ref{c4:alg-H9}.}\label{c4:alg-cover-proof}
+The decomposition $D=XC+U_D$ gives $WD=WXC+WU_D$. We use the 1-Lipschitz property of softmax and $\|WXC\|_F\leq\|WX\|_F\|C\|_{\rm op}$. For a constant true target within each class the Jensen gap of logsumexp between the means and the actual logits does not exceed the expected risk (the mean prediction has nonnegative KL). The lower bound of the Hessian gives $L_N\geq\mu V_\ell/2$. If a column of $D$ has a nonzero projection outside $\operatorname{im}X$, a linear form annihilating this span but not the column defines a readable direction with nonzero $WD$ and zero $WX$. When the spans are included, the converse is immediate.
+
+The substitution $D=HC_*+U_*$ gives~\eqref{c4:alg-F7}. The quadratic lower bound of the risk on segments from the target gives $\|WH-L^*\|_F^2\leq2L_N/\mu$; hence~\eqref{c4:alg-F8}. If $U_*\ne0$, we find a column $d$ with nonzero $r=(I-HH^+)d$. For a nonzero centered output vector $v$ the matrix $\Delta W=vr^*$ has $\Delta WH=0$, but $\Delta Wd=v\|r\|^2\ne0$. For a free reading this is an admissible change, so $WD$ cannot be zero for all naturally exact readings. For $U_*=0$ the condition $T_*=0$ is necessary and sufficient.
+
+The substitution $D_A=JC+U_A$ and~\eqref{c4:alg-H1-eq} give~\eqref{c4:alg-H4} and~\eqref{c4:alg-H5}. For the necessity in~\eqref{c4:alg-H6-eq} we apply the preceding argument to the complete table $\binom{H_A}{H_B}$ and the columns $\binom{D_A}{0}$. The membership of the column $(d,0)$ in its span is equivalent to the existence of $c$ with $H_Ac=d$, $H_Bc=0$, that is, to the membership of $d$ in the span of $J$. Moreover,~\eqref{c4:alg-H4} requires $T_0=T^*$.
+
+In~\eqref{c4:alg-H9-eq} the common contribution $a_d$ cancels. Every coupling of the physical remainders projects to a coupling of their read values; on a finite catalog every coupling of the read values lifts by conditional sampling of the original remainders within the corresponding fibers, preserving the marginals. This proves the equality of the free minima~\eqref{c4:alg-H10}. Under admissibility constraints such a lift may be impossible. For~\eqref{c4:alg-H11} we apply the triangle inequality in $L^2$ to the difference of the mixed response and the natural response of the donor, estimate the first term by~\eqref{c4:alg-H9-eq} and the Lipschitz property of softmax, and the second by~\eqref{c4:alg-E3}.

@@ -1,0 +1,1361 @@
+\section{Mathematical Theory of Language: Semantic Patterns, Their Organization, and the Probabilistic Law}
+\label{sec:p01}
+\input{sections/chapter-02-opening.tex}
+
+The boundary of the section is as follows. A statement is placed in this section if its formulation and proof speak only about language: about its algebra, its probabilistic law, contexts, and observations. Such statements contain no model parameters, model states, or reactions computed by a model. General lemmas on continuation laws --- stability of observation classes, late contrast, identification by contexts --- are proved here for laws of language; the subsequent sections apply them to laws of a model by reference. The section does not rely on any subsequent section.
+
+The section consists of three parts. The first part (subsections~\ref{p01:generators}--\ref{p01:operations}) constructs the algebra of language: regular configurations and patterns, partial composition and interfaces, the hierarchy of formation, expression and content, contextual congruence with its finite criteria, and semantic operations. The second part (subsections~\ref{p01:law}--\ref{p01:demand}) introduces the probabilistic law of language: partial observation and continuation laws, the mass algebra, identification by contexts and the predictive factor, recognition of an incomplete pattern, prefix probabilities and the hierarchy of nested semantic patterns (subsection~\ref{p01:ladder}), stability of observation classes, and the new content of a composition. The third part (subsections~\ref{p01:witness} and~\ref{p01:pwitness}) constructs witnesses: a bounded multilevel speech class and probabilistic laws on it and on other finite languages. The witnesses show that the requirements of the general model are jointly satisfiable and serve as concrete objects of study, but they do not restrict the general model of language. Long proofs are moved to Appendix~\ref{app:p01}.
+
+\medskip\noindent\textbf{Part I. The algebra of language.} The first part defines language as a many-sorted partial algebra of configurations with observations. It defines patterns and their composition, the hierarchy of formation, the content of expressions, and the contextual congruence, which identifies objects indistinguishable by the declared observations.
+
+\subsection{Generators, Bonds, and Regular Configurations}
+\label{p01:generators}
+The theory of patterns of Grenander rests on generators, the places where they are bound, and the regularity conditions of configurations \cite{grenander1997,grenander2007}. To describe linguistic structures we use a many-sorted partial algebra: it allows one to distinguish the types of objects and to specify explicitly the admissibility of operations (cf.\ \cite[Sect.~3]{kracht2006}).
+
+\begin{definition}[Regular configuration]\label{p01:d01}
+A signature contains a set of types $Q$, sets of elementary generators $G_q$ for $q\in Q$, types of bonds and binding places, and a family of constructors $F$. For each constructor a partial function is given:
+\[
+ f:C_{q_1}\times\cdots\times C_{q_m}\rightharpoonup C_q .
+\]
+Here:
+\begin{itemize}
+\item $Q$ --- the set of types;
+\item $G_q$ --- the set of elementary generators of type $q$;
+\item $F$ --- the family of constructors;
+\item $C_q$ --- the set of admissible configurations of type $q$;
+\item $(q_1,\ldots,q_m)$ --- the finite list of argument types;
+\item $q$ --- the result type;
+\item $\operatorname{Dom}(f)$ --- the set of admissible argument tuples.
+\end{itemize}
+A \emph{regular configuration} can be specified by a finite set of occurrences, their labels, named roles, typed relations on the occurrences, and external binding places with parameters. Bonds may have arity greater than two. Local regularity determines the admissibility of individual bonds; global regularity determines the admissibility of the configuration as a whole, including the consistency of shared parameters. The carrier $C_q$ contains only regular configurations. On its domain of definition a constructor returns a regular configuration with a declared external interface.
+\end{definition}
+An object, its occurrence, its type, and its referent are distinguished: two occurrences of a name may point to one object. When configurations are identified up to renaming of internal identifiers that preserves roles, labels, and bonds, the constructors are required to be well defined on the classes. One can also work with the finite structures themselves, without factorization. Nullary constructors belong to the elementary generators. The general model does not require finiteness of carriers, binarity, totality, associativity, or tree structure. Global regularity is not derived from local regularity without an additional condition.
+
+\subsection{Pattern, Its Invariants, and Instances}
+\label{p01:patterns}
+The passage from a concrete configuration to a regularity requires separating the scheme from the set of its instances. Invariant families of configurations are considered by Grenander \cite[Sect.~2.3]{grenander2007}; below, a transformation group is an additional structure rather than a mandatory part of every pattern.
+
+\begin{definition}[Pattern]\label{p01:d02}
+A \emph{pattern} of type $q$ is a regular scheme $P$ with a nonempty set of instances
+\[
+ \operatorname{Inst}(P)\subseteq C_q .
+\]
+A \emph{constructive scheme} contains:
+\begin{itemize}
+\item $e$ --- a finite expression over generators, typed variables, and constructors;
+\item $H_P$ --- a predicate of admissible joint substitutions.
+\end{itemize} The set of instances is formed by the values of $e$ under substitutions from $H_P$ for which all constructors used are defined. One variable has one value in all its occurrences. Schemes given by a structural predicate on $C_q$ are also admitted.
+\end{definition}
+Different schemes may have the same sets of instances; the sets of different patterns may intersect. An empty set of instances is not a realizable pattern. Nonemptiness by itself does not ensure that a scheme is meaningful. In language a pattern is a recurring scheme whose recurrence is measured by the probability mass of its instances (subsection~\ref{p01:ladder}) rather than by the number of distinct values of the scheme.
+
+If a group $H$ acts on the carriers preserving types, invariance of the set of instances means
+\[
+ h\operatorname{Inst}(P)=\operatorname{Inst}(P)\qquad(h\in H).
+\]
+A special case is the orbit of a configuration; an invariant set may consist of several orbits. For example, the scheme of two atoms $E(a,b)$ and $E(b,c)$ with a shared variable $b$ is preserved under a consistent renaming of names. Fixing the name $a$ restricts the group of transformations preserving the scheme. Preservation of the scheme does not mean preservation of the content of a statement in a fixed world. Under a transformation, the external parameters must be preserved, or their transformation must be specified explicitly.
+
+The dependence of an instance on the parameters of the scheme is preserved by the substitution graph; it is needed for joint substitution and for the composition of schemes.
+
+\begin{definition}[Parameterized scheme]\label{p01:d11}
+For a finite set of typed variables $X$, denote by $\operatorname{Val}(X)$ the product of their carriers. For $X=\varnothing$ this is the one-element set of empty assignments. For a \emph{parameterized scheme} $P=(e,H)$, where $H\subseteq\operatorname{Val}(X)$, define the graph
+\[
+ G(P)=\{(u,s):u\in H,\ e(u)\text{ is defined and equals }s\}.
+\]
+Here $u$ is an assignment of the parameters from $X$, and $s\in C_q$ is the result of the expression. The set $\operatorname{Inst}(P)$ is the projection of $G(P)$ onto the result. Empty intermediate graphs are admissible but do not define a realizable pattern.
+\end{definition}
+The graph preserves the dependence of the result on the parameters, which may disappear under projection. Thus the expressions $x$ and $1-x$ on $\{0,1\}$ have the same set of values but different graphs.
+
+\begin{lemma}[Joint substitution into a scheme]\label{p01:t14}
+Suppose that each $x\in X$ is assigned a typed expression $t_x$ over a common set $Y$ with a constraint $H_x$. The substitution into $P=(e,H)$ is defined exactly for those $v\in\operatorname{Val}(Y)$ for which all conditions $H_x$ hold, all $t_x(v)$ are defined, the assignment $u=(t_x(v))_{x\in X}$ belongs to $H$, and $e(u)$ is defined. The result equals $e(u)$. The conditions apply to all declared parameters, including those not used in $e$.
+\end{lemma}
+\begin{proof}
+When all $t_x(v)$ are defined, the substitution lemma for many-sorted partial terms (Remark~2.38, Definition~2.34 in \cite{climent2026}) gives the equivalence of definedness of the substituted expression at $v$ and of the expression $e$ at $u=(t_x(v))_{x\in X}$, and, when defined, the equality of their values. In our scheme one additionally requires $v\in H_x$ for all $x$ and $u\in H$. All constraints are checked on a single assignment; definedness is required for all declared parameters, even those not occurring in $e$. Therefore the graph of the composite scheme has exactly the stated domain, and for a nonempty graph the scheme is realizable by Definition~\ref{p01:d11}.
+\end{proof}
+
+\begin{remark}[Schemes over composite objects]\label{p01:sch}
+For the descriptions themselves one can introduce a separate type $\operatorname{Sch}(X,q)$ with fixed types of parameters and result. The application operation $\operatorname{app}(P,u)$ is defined when $u\in H$ and $e(u)$ is defined, and returns $e(u)$. The variables of a scheme may range over carriers of composite types, in particular over sets of values of other schemes and over the type $\operatorname{Sch}(X',q')$ itself. Such a scheme remains a parameterized scheme in the sense of Definition~\ref{p01:d11} over the corresponding types, and Lemma~\ref{p01:t14} applies to it. Constructors whose operands are schemes or their sets of instances are specified separately on these types and obey Definition~\ref{p01:d01}. Arbitrary self-applicability, finiteness of all schemes, or their expressibility in each particular language are not assumed here. The order of a pattern is understood below as the order of its formation (Definition~\ref{p01:d13}), not as the level of a type in this construction.
+\end{remark}
+
+\subsection{Algebra of Operations on Patterns}
+\label{p01:algebra}
+The composition of patterns must preserve not only the admissibility of the individual arguments but also the constraints on their joint use. This subsection introduces partial composition, then establishes which part of a relational block suffices for its further use, and transfers this result to sums of products over a commutative semiring; the nonnegative case of the latter yields the block masses of the probabilistic law in subsection~\ref{p01:masses}.
+
+\begin{definition}[Partial composition of patterns]\label{p01:d03}
+Let $f$ be a constructor with input types $(q_1,\ldots,q_m)$, and let $A_i=\operatorname{Inst}(P_i)$. For a joint constraint $R\subseteq\prod_i C_{q_i}$ put
+\begin{align*}
+ D&=R\cap\operatorname{Dom}(f)\cap\prod_i A_i,\\
+ B&=f[D].
+\end{align*}
+Here:
+\begin{itemize}
+\item $D$ --- the set of jointly admissible tuples;
+\item $B$ --- the set of instances of the result.
+\end{itemize} The composition of realizable patterns is defined when $D\ne\varnothing$. If there is no separate constraint, $R$ is the whole product.
+\end{definition}
+The scheme of the result uses a joint set of variables and the expression $f$ over the schemes of the arguments. For structural predicates, membership in $B$ is determined by the existence of a tuple from $D$. If $R$ depends on the roles of the scheme, these roles remain part of the object. A specialization fixes the value of a variable; its nonempty set of instances is contained in the original one. Abstraction means a passage to an explicitly given scheme or class, not a single algorithm for finding a regularity. Transformations of parameters must preserve regularity on their domain of definition. Even nonempty $A_i$ do not guarantee that $D$ is nonempty: for example, two schemes may assign different fixed names to one common role.
+
+For schemes given by expressions, the joint constraint is generated by the shared variables.
+
+\begin{lemma}[Joint composition of schemes]\label{p01:t02}
+For schemes represented by expressions $e_i$, the set of values of $f(e_1,\ldots,e_m)$ equals $f[D_{\mathrm{joint}}]$, where $D_{\mathrm{joint}}$ contains the tuples of argument values obtained by a single admissible common substitution and belonging to $\operatorname{Dom}(f)$. If the variables are independent and the joint constraint depends only on the values of the arguments, then $D_{\mathrm{joint}}=D$ from Definition~\ref{p01:d03}.
+\end{lemma}
+\begin{proof}
+The evaluation of a composite expression uses the values of the arguments under a single substitution; conversely, every tuple from $D_{\mathrm{joint}}$ has such a substitution. For independent variables, separate substitutions can be combined and $R$ can be checked on their values. For shared variables there is no such combination without a check of consistency.
+\end{proof}
+The binding of shared roles is essential also in compositional relational semantics \cite[Sect.~2.4]{liang2013}. We establish which part of a relational block suffices for its further use.
+
+\begin{theorem}[Exact projection of a relational block]\label{p01:t15}
+Let $R_j\subseteq\operatorname{Val}(V_j)$ be a finite family of relations on finite sets of typed variables. Denote
+\begin{align*}
+ V&=\bigcup_j V_j,\\
+ J&=\{v\in\operatorname{Val}(V):\forall j,\ v|_{V_j}\in R_j\},\\
+ I_j&=(V_j\cap O)\cup(V_j\cap\bigcup_{k\ne j}V_k),\\
+ V'&=\bigcup_j I_j .
+\end{align*}
+Here:
+\begin{itemize}
+\item $O\subseteq V$ --- the required output variables;
+\item $J$ --- the joint relation;
+\item $I_j$ --- the retained interface of block $j$;
+\item $\pi_I$ --- the projection onto the variables $I$.
+\end{itemize}
+Then
+\[
+ \pi_O(J)=\pi_O\{u\in\operatorname{Val}(V'):
+                  \forall j,\ u|_{I_j}\in\pi_{I_j}(R_j)\}.
+\]
+\end{theorem}
+\begin{proof}
+The restriction of $v\in J$ to $V'$ satisfies the right-hand side. Conversely, for each $j$ there exists a witness $v_j\in R_j$ that agrees with $u$ on $I_j$. Any variable shared by two blocks lies in both interfaces, so the witnesses agree on the intersections. Gluing them, we obtain $v\in J$ that agrees with $u$ on $V'$. Since $O\subseteq V'$, the outputs coincide.
+\end{proof}
+Empty relations and interfaces are admissible. No tree structure or acyclicity of the bonds is required. Additional joint constraints are accounted for as separate relations or inside the blocks. This is an application of the usual joins and projections to the problem of preserving semantic roles; cf.\ the relational representation of conjunctive queries of Chandra and Merlin \cite[Sect.~3]{chandra1977}. Elimination of a variable while preserving the joint constraint on the remaining variables is a known technique for solving constraint systems: the adaptive consistency procedure \cite[pp.~18--19, Theorem~2.12]{dechter1987}, variable elimination by blocks \cite[Sect.~2.1, Fig.~3, Theorem~1]{dechter1999}, and \cite[Sect.~4.5]{poole2023}. Here a version is proved for arbitrary carriers and for all required output variables, without transferring estimates of computational complexity.
+
+\begin{theorem}[Sufficiency of the interface and repeated encapsulation]\label{p01:t16}
+For a fixed $I$, the equality $\pi_I(R)=\pi_I(R')$ suffices for indistinguishability of the blocks in external relational contexts that meet the block only in $I$ and observe the external outputs or nonemptiness, but not the hidden variables. If all tests $I=u$ are available, this equality is also necessary. In any finite sequence of groupings, replacing a block by the projection of its internal join preserves the resulting relation, provided that all variables shared with the rest of the system and the required outputs are preserved.
+\end{theorem}
+\begin{proof}
+Sufficiency follows from Theorem~\ref{p01:t15}. For distinct projections, choose $u$ from their symmetric difference. The join with the one-element relation $\{u\}$ is nonempty for exactly one of the blocks. Repeated grouping preserves the result by induction on the number of replacements, applying Theorem~\ref{p01:t15} at each step.
+\end{proof}
+Repeated encapsulation uses the known principle of successive elimination of variables \cite[Sect.~2.1]{dechter1999}. The necessity condition in this theorem refers to the declared class of external tests. For example, the relations $\{(a,b_1)\}$ and $\{(b_2,c)\}$ with $b_1\ne b_2$ do not join over the shared variable. Its premature removal creates a spurious pair $(a,c)$. Similarly, the two constraints $g=2$ and $g=3$, after independent removal of $g$, become two nonempty nullary relations although there is no joint solution. Shared referents, the world $W$, and the law parameter $g$ must be preserved until the last constraint that uses them. For a fixed world, the result is applied pointwise; otherwise the world enters the interface. A projection does not automatically preserve the origin and all internal bonds, and an arbitrary partial algebra need not be relational.
+
+Theorems~\ref{p01:t15} and~\ref{p01:t16} use only the fact that existence distributes over a conjunction of conditions on disjoint variables. The same computation holds for sums of products in any commutative semiring; in the probabilistic law of language it computes the block masses.
+
+\begin{theorem}[Variable elimination over a commutative semiring]\label{p01:t26}
+Let $(\mathbb K,\oplus,\otimes,0,1)$ be a commutative semiring, let $V_j$, $V$, and $O$ be as in Theorem~\ref{p01:t15}, let the carriers of all variables be finite, and let the interfaces $I_j\subseteq V_j$ satisfy the inclusion
+\[
+ I_j\supseteq(V_j\cap O)\cup\Bigl(V_j\cap\bigcup_{k\ne j}V_k\Bigr),\qquad V'=\bigcup_j I_j .
+\]
+Let each block be assigned a factor $\psi_j:\operatorname{Val}(V_j)\to\mathbb K$, and let its marginal on the interface be
+\[
+ \hat\psi_j(i)=\bigoplus_{\substack{w\in\operatorname{Val}(V_j)\\ w|_{I_j}=i}}\psi_j(w),\qquad i\in\operatorname{Val}(I_j).
+\]
+Then for each $o\in\operatorname{Val}(O)$
+\[
+ \bigoplus_{\substack{v\in\operatorname{Val}(V)\\ v|_O=o}}\ \bigotimes_j\psi_j(v|_{V_j})
+ =\bigoplus_{\substack{u\in\operatorname{Val}(V')\\ u|_O=o}}\ \bigotimes_j\hat\psi_j(u|_{I_j}).
+\]
+\end{theorem}
+\begin{proof}
+A variable from $V\setminus V'$ occurs in exactly one set $V_j$: if it occurred in two, it would lie in the interfaces of both. Moreover, $V_j\cap V'=I_j$: a variable from $V_j\cap I_k$ with $k\ne j$ is shared by $V_j$ and $V_k$ and therefore lies in $I_j$. Consequently, $V$ is partitioned into $V'$ and the pairwise disjoint parts $V_j\setminus I_j$, and each $v\in\operatorname{Val}(V)$ is uniquely written as a tuple $(u,w_1,w_2,\ldots)$ with $u\in\operatorname{Val}(V')$, $w_j\in\operatorname{Val}(V_j\setminus I_j)$, and $v|_{V_j}=(u|_{I_j},w_j)$. Since $O\subseteq V'$, the condition $v|_O=o$ concerns only $u$. The sum over $v$ splits into a sum over $u$ and sums over $w_j$; by distributivity and commutativity, the sum over $w_j$ enters the $j$-th factor and yields $\hat\psi_j(u|_{I_j})$.
+\end{proof}
+The Boolean semiring $(\{0,1\},\vee,\wedge)$ with factors equal to the indicators of the relations $R_j$ gives Theorem~\ref{p01:t15} on finite carriers; for arbitrary carriers it is proved above directly. The semiring $(\mathbb R_{\ge0},+,\times)$ gives the block masses of the probabilistic law (Theorem~\ref{p01:t29}). This is the generalized distributive law for sums of products, known in the theory of message-passing algorithms \cite[Sect.~II, formulas~(2.1)--(2.2)]{p01-aji2000}, \cite[Sect.~II, formulas~(1), (3), (4)]{p01-kschischang2001}; novelty is not claimed. The value of the formulation is that the relational and the probabilistic cases are one theorem.
+
+\begin{corollary}[Sufficiency and necessity of the block marginal]\label{p01:t27}
+Suppose that under the conditions of Theorem~\ref{p01:t26} the factor $\psi_j$ is replaced by a factor $\psi'_j$ on the same variables $V_j$ with the same interface $I_j$. If $\hat\psi'_j=\hat\psi_j$, then both sides of the equality of Theorem~\ref{p01:t26} do not change for any remaining factors that meet block $j$ only in $I_j$. Conversely, if the full sums coincide for all such systems of the remaining factors, then $\hat\psi'_j=\hat\psi_j$.
+\end{corollary}
+\begin{proof}
+The first statement follows from the right-hand side of the equality of Theorem~\ref{p01:t26}, which depends on block $j$ only through $\hat\psi_j$. For the second, take an external factor $\varepsilon_i$ on the variables $I_j$ equal to $1$ at the point $i$ and $0$ at the other points. If the system contains additional external variables, we fix each of them by a pointwise factor; the remaining factors are chosen equal to one. For a fixed set of output variables $O$, sum the equal observable sums over all its values. In the full sum there remain exactly the assignments of block $j$ for which $w|_{I_j}=i$. Therefore we obtain $\hat\psi_j(i)$ and $\hat\psi'_j(i)$, respectively. Their coincidence for each $i$ gives the equality of the marginals.
+\end{proof}
+If only normalized sums are observed, such as probabilities in a single external context, the overall scale of the block is not observable. Theorem~\ref{p01:t33} establishes when it becomes observable.
+
+\begin{remark}[A shared variable on the interface]\label{p01:overlap}
+The requirement to preserve shared variables on the interface is essential also when the factors of the blocks are preserved instead of the blocks themselves. Let the signs $x_1,x_2,x_3\in\{\pm1\}$ be independent, and let the observed response be $O(x_1,x_2,x_3)=x_1x_2x_3$. For the blocks on the variables $\{x_1,x_2\}$ and $\{x_2,x_3\}$ the local factors are $x_1x_2$ and $x_2x_3$. The tuples $(+,+,+)$ and $(-,-,-)$ have equal local factors but opposite values of the response. If, however, the shared variable $x_2$ is preserved on the interface of both blocks, the response is recovered:
+\[
+ x_1x_2x_3=(x_1x_2)\,(x_2x_3)\,x_2 .
+\]
+\end{remark}
+
+\subsection{Recursive Formation of Patterns and the Term Graph}
+\label{p01:recursion}
+\label{p01:hierarchy}
+A composite configuration can become an argument of the next operation if its type and interface satisfy the domain of definition of the constructor. The idea of encapsulating configurations into generators is present in Grenander \cite[Sect.~4.11, 5.5]{grenander2007}; in contrast to the special case of closed bonds, we explicitly preserve the necessary external roles. The construction of a generated subalgebra by successive application of finitary operations is known not only for total algebras \cite[Ch.~II, Theorem~3.2]{burris1981} but also for partial ones \cite[Sect.~1.2, Proposition~1.4]{burmeister1993}. Below this principle is applied to a typed hierarchy of configurations. Then the term graph, its rank, and superimposed families of occurrences over a single string are introduced.
+
+\begin{definition}[Generated hierarchy]\label{p01:d04}
+Let $A_{q,0}\subseteq C_q$ be the elementary configurations, including the results of nullary constructors. Define recursively
+\begin{align*}
+ A_{q,k+1}&=A_{q,k}\cup
+ \bigcup_{f:\,\operatorname{out}(f)=q}
+ \{f(a): a\in\operatorname{Dom}(f),\ a_i\in A_{q_i,k}\},\\
+ A_{q,*}&=\bigcup_{k\ge0} A_{q,k}.
+\end{align*}
+Here:
+\begin{itemize}
+\item $k$ --- the number of the formation step;
+\item $\operatorname{out}(f)$ --- the output type;
+\item $a$ --- a tuple of arguments.
+\end{itemize} Being elementary is relative to the chosen initial family.
+\end{definition}
+
+\begin{theorem}[Closure and structural induction]\label{p01:t03}
+The family $A_*$ is the smallest family that contains $A_0$ and is closed under all declared partial constructors on their domains of definition. A property that holds on $A_0$ and is preserved by every admissible constructor holds on $A_*$.
+\end{theorem}
+\begin{proof}
+Take the disjoint union of the carriers $C_q$. The label of each element indicates its type. Each constructor defines a partial operation on this union: its domain contains only tuples of the declared input types, and the result has the declared output type. Such a passage to a single-sorted partial algebra is described in \cite[appendix, Theorem~3.6]{burmeister1993}. At each step, the union of the labeled sets $A_{q,k}$ coincides with the result of $k$ successive applications of the generation operator from Proposition~1.4 of the same work: the initial set, including the defined nullary results, and the rule for adding values on the domain of definition coincide. By Proposition~1.4(ii), the union over all steps is the generated closed set. Its intersections with the individual carriers give exactly the family $A_*$, and the structural induction from Sect.~1.2 of \cite{burmeister1993} gives the second statement of the theorem.
+\end{proof}
+Finiteness of $A_*$ does not follow without an additional restriction. Even on a finite carrier the number of syntactic descriptions may be infinite, although the number of extensional families is finite.
+
+The recursion defines a term graph, which should be distinguished from the network of substantive relations between objects.
+
+\begin{definition}[Term graph]\label{p01:d06}
+A \emph{finite term graph} is a finite directed acyclic graph of occurrences $V$. An edge $u\to v$ means the use of the value $u$ as an immediate constituent of $v$. A nonelementary node has a finite tuple of predecessors with labeled roles, a constructor of the required type, and its defined result. Elementary nodes have values from $A_0$.
+\end{definition}
+One node may be used in several roles and by several parents; there may be several roots. A similar organization of many-sorted term graphs with shared subterms is considered in the theory of term hypergraphs \cite[Definitions~3.1--3.2]{hoffmann1991} and \cite[Sect.~1.3.3]{plump1999}. Here, in addition, the values of the partial constructors and the semantic roles are fixed. Substantive connections may be cyclic and may link different levels without being edges of formation. One configuration may have several histories.
+
+\begin{lemma}[Order and rank of a graph]\label{p01:t05}
+In a finite acyclic graph, the relation $u\prec v$, meaning the existence of a nonempty directed path from $u$ to $v$, is a strict partial order. There exists a unique function $d:V\to\mathbb N$ satisfying
+\[
+ d(v)=
+ \begin{cases}
+ 0,&\text{if }v\text{ has no predecessors},\\
+ 1+\max_{u\to v} d(u),&\text{otherwise}.
+ \end{cases}
+\]
+It equals the maximal length of a path ending at $v$. From $u\prec v$ it follows that $d(u)<d(v)$.
+\end{lemma}
+\begin{proof}
+Transitivity follows from the concatenation of paths, irreflexivity from acyclicity. In a nonempty finite acyclic graph there is a node without predecessors, since otherwise successive passage to a predecessor would lead to a cycle. Successive removal of such nodes defines a topological order. The recursion in it defines $d$ uniquely. The maximal path length satisfies the same recursion, since the last step of a nonempty path is an edge $u\to v$. Along an edge the rank strictly increases, hence it increases along a path. For the empty graph the function is empty.
+\end{proof}
+A term graph can be unfolded into a finite tree of constructors by copying the shared preceding nodes in decreasing order of rank. The values are preserved by the functionality of the operations. The unfolding of a term graph into a term and the distinction between representations with shared and copied subterms belong to the known apparatus of term graphs \cite[Sect.~1.3]{plump1999}. In this, the preservation of the identity of occurrences and of all shared roles is not guaranteed. The rank of a graph is not necessarily equal to the minimal step at which a value appears in $A_*$ and is not an invariant rank of meaning. Different expressions of one content may have different depths. The recursive repetition of the composition principle formalizes multilevel structure but does not establish geometric self-similarity, a scaling law, or a fractal dimension of speech. Words, groups of words, utterances, and descriptions of laws need not form a single strict partition.
+
+The order of a pattern in the subsequent sections is understood through the rank of a history, and one string, as a rule, carries several histories at once. We introduce two notions for this purpose.
+
+\begin{definition}[Order of an occurrence and superimposed family of occurrences]\label{p01:d13}
+Let a term graph $V$ with the rank $d$ from Lemma~\ref{p01:t05} be given. The \emph{order} of an occurrence $v\in V$ in this graph is the number $d(v)$. Let $x=x_1\cdots x_n$ be a string over an alphabet $\Sigma$, and let $[n]=\{1,\ldots,n\}$ be the set of its positions. A \emph{superimposed family of pattern occurrences} in the string $x$ is a finite family
+\[
+ (p_i,J_i,V_i)_{i\in I},
+\]
+where
+\begin{itemize}
+\item $p_i$ --- a pattern (Definition~\ref{p01:d02}) of which the occurrence $i$ is an instance;
+\item $J_i\subseteq[n]$ --- the carrier of the occurrence, not necessarily contiguous;
+\item $V_i$ --- the term graph of the occurrence (Definition~\ref{p01:d06}), whose root gives its instance.
+\end{itemize}
+The carriers and the history nodes of different occurrences may intersect and coincide; coinciding nodes denote shared constituents.
+\end{definition}
+The union of the histories of a superimposed family with the shared nodes identified is a finite directed graph. If the identification is consistent and the graph is acyclic, Lemma~\ref{p01:t05} applies to it, and the rank of a shared node does not depend on the history in which it is considered. There is no single mandatory tree for all occurrences: the syntactic, semantic, logical, and rhetorical descriptions of one string define different families, which are superimposed on the same positions. Different patterns are not automatically considered independent. The order of an occurrence refers to a declared history: one configuration may have several histories, and different expressions of one content may have different orders. One content, as a rule, also has several expressions: the set $L_{q,k}(s)$ of subsection~\ref{p01:semantics} generally contains many strings; in the speech class of subsection~\ref{p01:witness}, the direct and the inverse forms of one proposition are arranged in this way. Invariance of a syntactic scheme and equality of content are distinct. The order of formation is equal neither to the level of a type in Remark~\ref{p01:sch} nor to the degree of interaction of roles (Proposition~\ref{p01:t44}).
+
+\subsection{Linguistic Expression and Semantics}
+\label{p01:semantics}
+To pass from configurations to language, one must distinguish the observable string, its structured content, and the interpretation of the content in a world. Recursive denotation and the binding of roles are used, for example, in \cite[Sect.~2.2--2.4]{liang2013}; the formation of a linguistic form from a semantic structure is considered separately in \cite{shieber1990}.
+
+\begin{definition}[Expression, content, and denotation]\label{p01:d07}
+For each type $q$ there are given a set of syntactic configurations $X_q$, a set of structured contents $S_q$, and functions
+\begin{align*}
+ d_q &: X_q\to S_q,\\
+ y &: X_q\to\Sigma^*,\\
+ \operatorname{den}_{W,q} &: S_q\to Y_{W,q}.
+\end{align*}
+Here:
+\begin{itemize}
+\item $d_q$ --- the map of a configuration to its content;
+\item $y$ --- the map of a configuration to the observable expression over the alphabet $\Sigma$;
+\item $W\in\mathcal W$ --- a world;
+\item $Y_{W,q}$ --- the carrier of denotations.
+\end{itemize} A syntactic configuration includes the choice of specific terminal forms. If the admissible expressions are given by a relation, $y$ is defined on pairs of a configuration and a chosen expression, preserving the content. For a context $k$ with a set of admissible configurations $X_{q,k}\subseteq X_q$ define
+\[
+ \operatorname{Sem}_{q,k}(x)=
+ \{d_q(c):c\in X_{q,k},\ y(c)=x\}.
+\]
+For the corresponding syntactic and semantic constructors $f_X,f_S$ it is required that
+\[
+ d(f_X(c))=f_S(d(c))
+\]
+on the domain of admissibility of $f_X$; the right-hand side is then defined. The converse requirement is not imposed.
+\end{definition}
+Content is not replaced by its denotation in one world; an empty denotation is not equal to undefinedness of a constructor. For $s\in S_q$ put
+\[
+ L_{q,k}(s)=\{x:\operatorname{Sem}_{q,k}(x)=\{s\}\}.
+\]
+\emph{Weak expressibility} means the existence of a string with $s\in\operatorname{Sem}_{q,k}(x)$; \emph{unambiguous expressibility} means nonemptiness of $L_{q,k}(s)$.
+
+For a complete speech segment, the context determines the expected type and the speech act. Let $\operatorname{Att}_{q,k}(c)$ be the set of asserted propositions of a specific complete parse, empty for a nonassertive object. When several parses are admissible, only the propositions from
+\[
+ \bigcap_{\substack{c\in X_{q,k}\\y(c)=x}}\operatorname{Att}_{q,k}(c),
+\]
+are considered unconditionally asserted, provided that at least one complete parse exists. In the absence of such a parse there is no admissible assertion. The intersection over alternative interpretations also underlies the classical construction of certain answers in databases with incomplete information \cite[formula~(1)]{libkin2015}; here it is applied to the literally asserted propositions of the admissible complete parses, not to arbitrary answers to queries. The alternatives can be preserved explicitly. The truth of the asserted content is verified separately. A substring or a quotation does not automatically become an independent speech act.
+
+The carrier of an occurrence in a concrete expression is the set of positions assigned to it. When the expressions of the constituents are included in the parent expression, their carriers are included in the carrier of the parent. In a tree with concatenation of expressions, each subtree has a contiguous interval: by induction, the intervals of the children follow one another and form the interval of the parent. In the general case, overlaps, noncontiguous carriers, and ambiguous parses are possible. Nesting of carriers does not prove a compositional dependence.
+
+\subsection{Equivalence, Distinguishability, and Admissibility of Substitution}
+\label{p01:equivalence}
+An abstraction is useful only if it preserves the distinctions that are essential for subsequent use. For a partial algebra, a difference in the definedness of operations is itself an observable difference. We use strict totalization and a criterion by contexts (cf.\ \cite[Sect.~3--5, Theorem~5 of the author's version]{kracht2006}).
+
+\begin{definition}[Contextual equivalence]\label{p01:d08}
+Let $O_q:C_q\to Y_q$ be given observations. Extend each carrier by an element $\bot_q$ and strictly totalize the operations: the presence of an argument $\bot$ or undefinedness of the original operation gives $\bot$ of the output type; otherwise the original result is preserved. Extend the observations by a new value for $\bot$, distinct from all the original ones.
+A \emph{context} $C[-]$ is a finite typed expression built from the totalized operations, one occurrence of a hole, and fixed admissible arguments. The identity context is included. For $a,b\in C_q$ define
+\[
+ a\approx_q b \quad\Longleftrightarrow\quad
+ \forall C[-]\text{ with input }q,\quad O_t(C[a])=O_t(C[b]),
+\]
+where $t$ is the output type of the context.
+\end{definition}
+The constants of a context are taken from all admissible carriers. The equivalence refers to the declared observations, not to all possible meaning.
+
+\begin{theorem}[Greatest strong observational congruence]\label{p01:t06}
+The relations $\approx_q$ are equivalences. If $a_i\approx_{q_i} b_i$ for all arguments of $f$, then $f(a)$ and $f(b)$ are either both defined or both undefined; when defined, $f(a)\approx_q f(b)$. This is the greatest strong congruence contained in the componentwise $\ker O_q$. The observations and the partial operations are well defined on the quotient sets $C_q/{\approx_q}$.
+\end{theorem}
+\begin{proof}
+In the totalized many-sorted algebra of Definition~\ref{p01:d08}, take the family of equivalences $\ker O_q$ for the extended observations. By Proposition~2.50 and the following remark of \cite{climent2018}, the greatest congruence inside this family is given by preservation of the equivalence under all typed translations. They are formed by successive composition of elementary one-hole contexts. A translation with a fixed argument $\bot$ gives $\bot$ by strictness and adds no distinctions. The remaining translations coincide with the contexts of Definition~\ref{p01:d08}. Therefore the restriction of the indicated congruence to the original carriers equals $\approx$.
+
+In each extended carrier the class $\bot_q$ is a singleton, since the observation distinguishes it from all the original elements. From congruence it follows that the definedness of operations on equivalent arguments coincides, and, when defined, the results are equivalent. Conversely, any strong congruence of the original partial algebra contained in the kernel of the observations extends to a congruence of the totalization by adding only the pairs $(\bot_q,\bot_q)$. For an argument $\bot$ both results equal $\bot$; otherwise the strong congruence applies. The extension remains in the kernel of the extended observations. Maximality of the congruence of the totalization gives maximality of its restriction. Such a passage from partial to total operations by means of strict completion is considered in the single-sorted case in Proposition~20 of \cite{nesin2011}. On the quotient, definedness, the class of the result, and the observation do not depend on the representatives.
+\end{proof}
+A strong congruence preserving definedness corresponds to the notion of a closed congruence in the terminology of Burmeister \cite[Sect.~1.4, Propositions~1.15--1.16]{burmeister1993}; there it is established, in particular, that a partial algebra has a greatest closed congruence without the additional requirement of being contained in the kernel of given observations. Similar constructions of an observational congruence are given by Kracht (Theorem~5) \cite{kracht2006} and by Roșu and Goguen (Theorem~4 for many-sorted total hidden algebras) \cite[Sect.~2]{rosu1998}. In the single-sorted case this principle goes back to Słomiński (1974, pp.~32--33; as presented in \cite[p.~29, reference~29]{climent2016}). Here the general result \cite{climent2018} is applied to partial operations with distinguishable undefinedness. For an arbitrary reduction of the set of contexts the proof may cease to work; subsection~\ref{p01:finite} establishes when a reduced system of contexts gives the same congruence. If only truth in one world is observed, only the corresponding contextually observable truth is preserved. For example, for $C=\{a,b\}$, $O(a)=O(b)=0$, $f(a)=a$, and undefined $f(b)$, the identification of $a,b$ does not give a well-defined quotient operation, although for two defined results the weak condition of coincidence of classes is not violated.
+
+The quotient map $\pi_q$ of Theorem~\ref{p01:t06} is the coarsest representation preserving all contextual observations; the following theorem gives its universal property.
+
+\begin{theorem}[Universal property of a sufficient abstraction]\label{p01:t19}
+Let $\pi_q:C_q\to C_q/{\approx_q}$ be the quotient of Theorem~\ref{p01:t06}, and let $h_q:C_q\to H_q$ be an arbitrary representation. All contextual observations are determined by $h_q$ if and only if
+\[
+ \ker h_q\subseteq\approx_q.
+\]
+Equivalently, there exists a unique $g_q:\operatorname{im}(h_q)\to C_q/{\approx_q}$ for which $\pi_q=g_q\circ h_q$. For finite $C_q$, at least $|C_q/{\approx_q}|$ distinct values of the representation are necessary.
+\end{theorem}
+\begin{proof}
+If the observations are determined by the representation, equal values of $h_q$ give equal observations in all contexts. Conversely, the inclusion of kernels ensures that the definition $g_q(h_q(a))=[a]$ is correct. It is unique on the image of $h_q$ and surjective. The observations are constant on the classes and therefore factor through this map. Surjectivity gives the bound on the number of values.
+\end{proof}
+This is the universal property of factoring a map through equivalence classes, not a bound on the dimension, length, or computational cost of a representation. In contrast to the homomorphism theorem for algebras \cite[Ch.~II, Sect.~6]{burris1981}, here the representation map is not assumed to be a homomorphism. For the induced partial operations directly on $\operatorname{im}(h_q)$, the strong congruence property of $\ker h_q$ is additionally required. An internal encoding is not constructed here.
+
+\begin{theorem}[Refinement of observations]\label{p01:t20}
+Let $O_1$ be componentwise a function of $O_2$ for the same algebra, strict totalization, contexts, and separate observation of $\bot$. Then $\approx_2\subseteq\approx_1$ and the map
+\[
+ [a]_2\longmapsto[a]_1
+\]
+is well defined, surjective, and preserves the operations and their definedness.
+\end{theorem}
+\begin{proof}
+Equality of $O_2$ in all contexts implies equality of $O_1$. Correctness and surjectivity of the map follow from the inclusion of the equivalences; preservation of the operations follows from Theorem~\ref{p01:t06}.
+\end{proof}
+The monotonicity of this construction in many-sorted total algebras is established in Proposition~2.51 of \cite{climent2018}. The order of the quotients and the depth of the term graph are distinct.
+
+\subsection{Transfer of k-Equivalence and Finite Systems of Contexts}
+\label{p01:finite}
+The subsequent sections work not with all contexts of Definition~\ref{p01:d08} but with a declared system of contexts, often finite. Here we establish when such a system gives the same congruence as all contexts, and what depth of contexts suffices for this. First, elementary contexts and k-equivalence are introduced; then the characterization by depth, the transfer of k-equivalence, and the exact bound on depth are proved; after that, a finite criterion of sufficiency of a system of contexts and a finite separating subsystem are derived. At the end, the quotient structure of the language is defined. The statements of the subsection use only the many-sorted partial algebra with observations from Definition~\ref{p01:d08}, and finiteness of carriers, where it is needed, is stipulated explicitly. Therefore they hold for any such algebra, in particular for the mass algebra of subsection~\ref{p01:masses}.
+
+Throughout the subsection, the carriers are extended by the element $\bot$, the operations are strictly totalized, and the observations are extended to $\bot$, as in Definition~\ref{p01:d08}.
+
+\begin{definition}[Elementary context, depth, and k-equivalence]\label{p01:d14}
+An \emph{elementary context} with input $q$ is a context of the form
+\[
+ E[-]=f(c_1,\ldots,c_{i-1},-,c_{i+1},\ldots,c_m),
+\]
+where
+\begin{itemize}
+\item $f$ --- a constructor with input types $(q_1,\ldots,q_m)$, in which $q_i=q$, and with output type $t$;
+\item $c_j\in C_{q_j}$ for $j\ne i$ --- fixed admissible arguments.
+\end{itemize}
+The \emph{depth} of a context equal to the composition $E_r\circ\cdots\circ E_1$ of elementary contexts is $r$; the identity context has depth~$0$. The \emph{k-equivalence} is defined on the extended carriers by recursion on $r\ge0$:
+\begin{align*}
+ a\approx^0_q b&\iff O_q(a)=O_q(b),\\
+ a\approx^{r+1}_q b&\iff a\approx^r_q b\ \text{and}\ E[a]\approx^r_t E[b]\ \text{for all}\ E\in\mathcal E_q .
+\end{align*}
+Here $\mathcal E_q$ is the set of elementary contexts with input $q$, and $t$ is the output type of the context $E$.
+\end{definition}
+
+\begin{remark}[Contexts as compositions of elementary ones]\label{p01:ctxform}
+Every context of Definition~\ref{p01:d08}, as a map of the extended carriers, is either identically equal to $\bot$ or coincides with a composition of elementary contexts. Indeed, each maximal subexpression of the context without the hole is evaluated to a fixed element of the extended carrier and stands as an argument of some operation on the path from the root to the hole. If at least one such value equals $\bot$, strictness gives $\bot$ on this path and further up to the root for any argument. Otherwise each operation of the path, with the remaining arguments evaluated, is an elementary context, and the depth equals the number of operations on the path. A context identically equal to $\bot$ does not distinguish any elements. The relation $\approx^0$ separates $\bot$ from all the original elements, and $E[\bot]=\bot$ by strictness; therefore, for every $r$, $\bot$ is equivalent only to itself.
+\end{remark}
+
+\begin{proposition}[Characterization by depth]\label{p01:t21}
+For elements $a,b$ of an extended carrier of type $q$ and every $r\ge0$, the relation $a\approx^r_q b$ holds if and only if
+\[
+ O_t(C[a])=O_t(C[b])
+\]
+for all contexts $C$ with input $q$ of depth at most $r$, where $t$ is the output type of the context $C$. The contextual equivalence of Definition~\ref{p01:d08} is the intersection of the k-equivalences: $a\approx_q b$ if and only if $a\approx^r_q b$ for all $r$.
+\end{proposition}
+\begin{proof}
+Induction on $r$. For $r=0$ the only context of depth $0$ is the identity. Suppose the statement holds for $r$. A context of depth at most $r+1$ either has depth at most $r$ or equals $C'\circ E$, where $E$ is the elementary context closest to the hole and $C'$ has depth $r$. Therefore the coincidence of observations in all contexts of depth at most $r+1$ is equivalent to the coincidence in all contexts of depth at most $r$ together with the coincidence of the observations on $E[a]$ and $E[b]$ in all contexts of depth at most $r$ for each $E$. By the induction hypothesis this is exactly $a\approx^r b$ together with $E[a]\approx^r E[b]$ for all $E$, that is, $a\approx^{r+1}b$. The second statement follows from Remark~\ref{p01:ctxform}: each context either is identically equal to $\bot$ and distinguishes nothing, or has finite depth.
+\end{proof}
+
+k-equivalence is transferred through a constructor with the depth decreasing by one. This is the exact form of the requirement to type objects by the remaining depth of contexts.
+
+\begin{proposition}[Transfer of k-equivalence]\label{p01:t22}
+Let $f$ be a constructor with input types $(q_1,\ldots,q_m)$ and output type $q$, and let $a_i,b_i\in C_{q_i}$ and $a_i\approx^{r+1}_{q_i}b_i$ for all $i$. Then $f(a)$ and $f(b)$ are either both defined or both undefined, and when defined,
+\[
+ f(a)\approx^r_q f(b).
+\]
+\end{proposition}
+\begin{proof}
+We replace the arguments one at a time. The elementary context
+\[
+ E_1[-]=f(-,a_2,\ldots,a_m)
+\]
+takes on $a_1$ and on $b_1$ the values $f(a_1,\ldots,a_m)$ and $f(b_1,a_2,\ldots,a_m)$. By the definition of the relation $\approx^{r+1}$ they are equivalent in the sense of $\approx^r$. Then the same argument is applied to the elementary context
+\[
+ E_2[-]=f(b_1,-,a_3,\ldots,a_m)
+\]
+and so on. The relation $\approx^r$ is an equivalence, being an intersection of kernels of observations (Proposition~\ref{p01:t21}), so for the strict totalizations $f(a)\approx^r f(b)$. Since $\bot$ is equivalent only to itself, the definedness coincides.
+\end{proof}
+
+The following theorem shows that the k-equivalences stabilize and gives the exact bound on the depth on finite carriers.
+
+\begin{theorem}[Stabilization and exact bound on depth]\label{p01:t23}
+\begin{enumerate}
+\item $\approx^{r+1}_q\subseteq\approx^r_q$ for all $q$ and $r$.
+\item If $\approx^{r+1}_q=\approx^r_q$ for all types $q$, then $\approx^s_q=\approx^r_q=\approx_q$ for all $s\ge r$.
+\item Let the set of types $Q$ and all carriers $C_q$ be finite, and let
+\begin{align*}
+ n&=\sum_{q\in Q}|C_q|,\\
+ n_0&=\sum_{q\in Q}|O_q(C_q)|.
+\end{align*}
+Then $\approx_q=\approx^{n-n_0}_q$ on $C_q$ for all $q$: to check contextual equivalence it suffices to use contexts of depth at most $n-n_0$.
+\item The bound of item~3 is attained: for each $n\ge2$ there exists an algebra with one type, $|C|=n$ and $n_0=1$, in which $\approx^{n-2}\ne\approx^{n-1}=\approx$.
+\end{enumerate}
+Here $n$ is the total number of original elements of all types, and $n_0$ is the total number of distinct values of observations on them.
+\end{theorem}
+\begin{proof}
+Item~1 follows from the definition. For item~2, denote by $\Phi$ the map that sends a family of relations $\mathcal R=(\mathcal R_q)_q$ to the family
+\[
+ \Phi(\mathcal R)_q=\{(a,b)\in\mathcal R_q:\ (E[a],E[b])\in\mathcal R_t\ \text{for each elementary $E$ with input $q$}\}.
+\]
+Then $\approx^{r+1}=\Phi(\approx^r)$. If $\approx^{r+1}=\approx^r$, then $\approx^{r+2}=\Phi(\approx^{r+1})=\Phi(\approx^r)=\approx^{r+1}$, and by induction $\approx^s=\approx^r$ for $s\ge r$. By Proposition~\ref{p01:t21}, $\approx=\bigcap_s\approx^s=\approx^r$.
+
+For item~3, denote by $\kappa_r$ the total number of classes of the relations $\approx^r_q$ on the original carriers of all types. The classes of the element $\bot$ do not change (Remark~\ref{p01:ctxform}), so $\kappa_0=n_0$ and $\kappa_r\le n$. As long as the family has not stabilized, at least one class of at least one type splits, and $\kappa_{r+1}\ge\kappa_r+1$. Let $r_*$ be the first index with $\approx^{r_*+1}=\approx^{r_*}$; it exists since $\kappa_r$ is bounded. Then $n\ge\kappa_{r_*}\ge n_0+r_*$, that is, $r_*\le n-n_0$, and by item~2, $\approx=\approx^{r_*}=\approx^{n-n_0}$.
+
+For item~4, take one type, $C=\{0,\ldots,n-1\}$, a constant observation, and one operation $s(i)=i+1$ for $i<n-1$, undefined at the point $n-1$. Then $n_0=1$. By induction on $r$ one verifies that the classes of $\approx^r$ on $C$ for $r\le n-1$ are $\{n-1\},\ldots,\{n-r\}$ and $\{0,\ldots,n-r-1\}$: the element $n-r-1$ is separated at step $r+1$ because its image $n-r$ has already been separated, while the images of the other elements of the last class have not. All classes are singletons only for $r=n-1$; in particular, the elements $0$ and $1$ are equivalent under $\approx^{n-2}$ and are distinguished only by the context $s^{n-1}(-)$, which is defined on $0$ and undefined on $1$.
+\end{proof}
+The technique of item~3 is a successive refinement of a partition, known from the minimization of finite automata \cite{p01-moore1956,p01-hopcroft1971} and from bounded bisimulation \cite{p01-kanellakis1990,p01-blackburn2001}; here it is transferred to a many-sorted partial algebra with observable undefinedness, and novelty of the technique is not claimed. The example of item~4 is arranged in the same way as the image operator of the object description under a depth restriction in the speech class of subsection~\ref{p01:witness}: distinctions by the remaining depth budget require deep contexts.
+
+We pass to declared systems of contexts.
+
+\begin{definition}[System of contexts and its equivalence]\label{p01:d15}
+A \emph{system of contexts} is a family $\mathcal K=(\mathcal K_q)_{q\in Q}$, where $\mathcal K_q$ is a set of contexts with input $q$ containing the identity context. Its equivalence on an extended carrier of type $q$ is given by the formula
+\[
+ a\approx^{\mathcal K}_q b\iff O_t(C[a])=O_t(C[b])\ \text{for all $C\in\mathcal K_q$},
+\]
+where $t$ is the output type of the context $C$. The system is \emph{sufficient} if $\approx^{\mathcal K}_q=\approx_q$ on $C_q$ for all $q$.
+\end{definition}
+
+\begin{theorem}[Finite criterion of sufficiency of a system of contexts]\label{p01:t24}
+A system of contexts $\mathcal K$ is sufficient if and only if its equivalence is preserved by every elementary context: for every elementary context $E$ with input $q$ and output type $t$ and all $a,b\in C_q$
+\[
+ a\approx^{\mathcal K}_q b\ \Longrightarrow\ E[a]\approx^{\mathcal K}_t E[b].
+\]
+If the set of types, all carriers, the set of constructors, and all $\mathcal K_q$ are finite, the condition is checked by a finite enumeration. If the set of types, the carriers, and the set of constructors are finite, then the system of compositions of at most $n-n_0$ elementary contexts is finite and sufficient.
+\end{theorem}
+\begin{proof}
+Suppose the condition holds. The identity context in $\mathcal K_t$ separates $\bot$ from the original elements, and $E[\bot]=\bot$, so the condition also holds for the pairs of the extended carrier. By induction on depth (Remark~\ref{p01:ctxform}) we obtain $C[a]\approx^{\mathcal K}C[b]$ for each context $C$ when $a\approx^{\mathcal K}b$; for a context identically equal to $\bot$ this is obvious. Applying the identity context from $\mathcal K$ to $C[a]$ and $C[b]$, we obtain $O(C[a])=O(C[b])$ for all contexts, that is, $a\approx b$. The converse inclusion $\approx\subseteq\approx^{\mathcal K}$ holds because $\mathcal K$ consists of contexts. Conversely, if $\approx^{\mathcal K}=\approx$, the condition holds by Theorem~\ref{p01:t06}: an elementary context is an operation with the remaining arguments fixed, and they are equivalent to themselves.
+
+For finite carriers and a finite set of constructors, there are finitely many elementary contexts, so the enumeration is finite. There are also finitely many compositions of at most $n-n_0$ elementary contexts; their equivalence equals $\approx^{n-n_0}$ by Proposition~\ref{p01:t21} and coincides with $\approx$ by Theorem~\ref{p01:t23}.
+\end{proof}
+The criterion uses only the partial algebra and the observations. Therefore it applies to any many-sorted partial algebra with observations, including algebras whose carriers do not consist of linguistic configurations. If a system is not closed under elementary contexts, the transfer of a congruence through an operation remains exact in the form of the transfer of equivalence by Proposition~\ref{p01:t22}. On any finite domain, a sufficient finite system of contexts exists by the last statement of the theorem, and its existence need not be assumed.
+
+A smaller system suffices to distinguish a finite number of classes.
+
+\begin{proposition}[Finite separating subsystem]\label{p01:t25}
+Let $X\subseteq C_q$ meet exactly $k$ classes of the relation $\approx_q$, and let $r_0=|O_q(X)|$ be the number of distinct immediate observations. There exists a system $\mathcal K'_q$ containing the identity context and at most $k-r_0$ additional contexts such that for $x,y\in X$
+\[
+ x\approx_q y\iff O_t(C[x])=O_t(C[y])\ \text{for all $C\in\mathcal K'_q$}.
+\]
+\end{proposition}
+\begin{proof}
+The observation in each context is constant on the classes of the relation $\approx_q$. Consider the partition of the $k$ classes meeting $X$ by immediate observations. It consists of $r_0$ blocks. If two distinct classes remain in one block, then by the definition of $\approx_q$ there exists a context distinguishing them. Add this context to the system and refine the partition by the joint observations. The number of blocks increases by at least one, since the former blocks are not merged. After at most $k-r_0$ such refinements all blocks will be singletons. The converse implication follows from the constancy of the observations on the classes.
+
+If $X$ is empty, the identity context suffices. In the remaining cases $r_0\ge1$, hence
+\[
+ |\mathcal K'_q|\le 1+k-r_0\le k.
+\]
+\end{proof}
+This way of choosing a separating system is known in the theory of testing of finite automata \cite[Sect.~4.2]{p01-lee-yannakakis1996}. Here it is applied to the contexts of a partial algebra with observable undefinedness. If a separate context is chosen in advance for each pair of classes, the former coarser bound $1+k(k-1)/2$ is obtained. Separation of the classes on $X$ does not mean sufficiency of the system $\mathcal K'$ in the sense of Definition~\ref{p01:d15}: for the transfer of operations, Theorem~\ref{p01:t24} or the transfer of equivalence by Proposition~\ref{p01:t22} is needed.
+
+The subsequent sections compare objects of language not individually but by the classes of contextual equivalence, and only on that part of the language that is represented by the declared realizations.
+
+\begin{definition}[Quotient structure of language and its covered part]\label{p01:d16}
+The \emph{quotient structure} of a partial algebra with observations $A=\bigl((C_q)_q,F,(O_q)_q\bigr)$ is the family
+\[
+ L_q=C_q/{\approx_q}
+\]
+with the induced partial operations and observations (Theorem~\ref{p01:t06}); the notation is $L=A/{\approx}$. For a sufficient system of contexts $\mathcal K$, the \emph{signature} of an element $a\in C_q$ is the tuple
+\[
+ P_q(a)=\bigl(O_t(C[a])\bigr)_{C\in\mathcal K_q};
+\]
+by Definition~\ref{p01:d15}, $a\approx_q b$ if and only if $P_q(a)=P_q(b)$. For a family of \emph{reached} objects $A^{\mathrm{reach}}_q\subseteq C_q$, the \emph{covered part} of the quotient structure is the family
+\[
+ L^{\mathrm{cov}}_q=\{[a]:a\in A^{\mathrm{reach}}_q\}\subseteq L_q .
+\]
+\end{definition}
+Reached objects are, for example, those that have instances in a declared family of texts; the statements of correspondence in the subsequent sections refer to the covered part. A type may account for the remaining depth budget in the sense of Proposition~\ref{p01:t22}. If an object is ambiguous, it is represented by the joint distribution of subsections~\ref{p01:law} and~\ref{p01:masses} rather than by a chosen interpretation; for indistinguishable hidden meanings, the object is a class rather than a hidden value. If the relative masses of the alternatives or the shared variables are essential, they enter the preserved interface of the object.
+
+When matching with a model, the family of linguistic observations
+is fixed before the analysis of its computations. For example, in the world
+of subsection~\ref{p01:example}, the propositions $(A,E,B)$ and $(B,E,C)$
+are both true and coincide in the observation of truth. With a depth
+budget for one application of $\operatorname{Path}$, the context
+$\operatorname{Path}(\square,(B,E,C))$ separates them. In the first
+case a path from $A$ to $C$ is obtained; in the second the operation is
+undefined because of the mismatch of the middle name. Therefore a system
+restricted to the observation of truth is insufficient for this
+operation.
+
+\smallskip
+\noindent\textbf{A semantic unit and its instances.}
+A pattern specifies a scheme and the set of its instances
+(Definition~\ref{p01:d02}). To establish which of them are
+equivalent for further use, we apply
+Definition~\ref{p01:d16} to the algebra of contents.
+In it $C_q=S_q$, and the operations are the semantic constructors.
+We call a \emph{semantic unit} a pair $(q,[s])$,
+where $q$ is the type of the content $s$ and $[s]$ is its class under the contextual
+equivalence of Definition~\ref{p01:d08}. For a fixed type, we call
+the class $[s]$ the \emph{value} of the unit.
+Two contents of this type give one value if and only if
+their signatures in a sufficient system of contexts coincide.
+
+Each admissible parse $c\in X_q$ corresponds to such a unit.
+Indeed, the content $d_q(c)$ belongs to its class.
+For example, in subsection~\ref{p01:example}, the expressions
+``A immediately precedes B'' and ``B immediately follows A''
+under the parse as a proposition have the same content $(A,E,B)$
+and therefore express one semantic unit.
+If a string $x$ admits several parses, we preserve all
+admissible alternatives, and in the probabilistic setting also
+their dependences and relative masses.
+
+The passage from a parse to the value of a unit preserves the operations.
+Denote by $\pi_q$ the quotient map from Theorem~\ref{p01:t19}
+and put
+\[
+ \varphi_q(c)=\pi_q(d_q(c))=[d_q(c)].
+\]
+Let $f_X$ be a syntactic constructor, $f_S$ the corresponding
+semantic constructor, and $\bar f_S$ the operation on classes induced by it.
+For each admissible tuple of arguments $\mathbf c$ of the constructor $f_X$
+we obtain
+\[
+ \varphi(f_X(\mathbf c))
+ =\pi(f_S(d(\mathbf c)))
+ =\bar f_S(\varphi(\mathbf c)).
+\]
+Here, on tuples of arguments, the maps act componentwise,
+each in its own type. The first equality follows from the compositionality condition
+in Definition~\ref{p01:d07}, the second from Theorem~\ref{p01:t06}.
+Thus the family $\varphi_q$ defines a homomorphism on the admissible
+syntactic constructions. For the grammar of subsection~\ref{p01:witness},
+the compositionality condition is verified in Theorem~\ref{p01:t09}.
+
+One semantic unit may occur several times.
+In a term graph we distinguish its separate occurrences.
+In Definition~\ref{p01:ya3}, an accumulated unit is specified by the
+sequence of types of occurrences from the first level of the chosen
+hierarchy up to and including the one under consideration.
+
+\subsection{Composite Regularities and Closure of Semantic Operations}
+\label{p01:operations}
+A composite content must admit not only a description but also further use in a correct inference. This subsection defines a semantic operation and the correctness of an inference, proves the basic properties of the composition of relations, and introduces the description of a law as a linguistic object.
+
+\begin{definition}[Semantic operation and correctness of inference]\label{p01:d09}
+A \emph{semantic operation} is a partial function
+\[
+ R:S_{q_1}\times\cdots\times S_{q_m}\rightharpoonup S_q
+\]
+with a given domain of definition. For propositions, a predicate $\operatorname{True}_W(p)$ is given. An inference is correct under the declared conditions of the world and of applicability if the definedness of the operation, the truth of all propositional premises, and the fulfillment of the additional conditions imply the truth of the propositional result. For object and relational operations, a corresponding denotational contract is specified instead of truth.
+\end{definition}
+Expressibility of the result separately requires nonemptiness of $L_{q,k}(s)$ in the required context. Not every rearrangement of a configuration is a logical inference. The main example of a correct operation is the composition of relations. For binary relations $E,F\subseteq U\times U$ denote
+\[
+ E;F=\{(a,c):\exists b,\ (a,b)\in E\ \land\ (b,c)\in F\}.
+\]
+\begin{lemma}[Composition of relations]\label{p01:t08}
+Composition is associative. From $E(a,b)$ and $F(b,c)$ it follows that $(E;F)(a,c)$.
+\end{lemma}
+\begin{proof}
+Membership of a pair $(a,d)$ in the relation $(E;F);G$ is equivalent to the existence of $b,c$ with $E(a,b)$, $F(b,c)$, $G(c,d)$. The same formula defines $E;(F;G)$. In the second statement $b$ is a common witness.
+\end{proof}
+Associativity of relations does not identify syntactic trees and does not extend to arbitrary constructors. It does not imply commutativity: for distinct $a,b,c$, the relations $\{(a,b)\}$ and $\{(b,c)\}$ give a nonempty composition in only one order. Two independent existential statements may have different witnesses $b_1,b_2$ of the same set, so a common path does not follow from them. For named atoms, the commonality of the name ensures compatibility. From $E(a,b)$ and $E(b,c)$ it follows that $E^2(a,c)$, but not necessarily $E(a,c)$. The absence of a derivable path does not prove falsity of an arbitrary fact.
+
+\begin{definition}[Description of a law]\label{p01:d10}
+A \emph{description of a law} is a structured linguistic object containing the name of the relation being defined and a formal expression in terms of other relations. Its truth is the equality of the corresponding relations in the world.
+\end{definition}
+The name of a relation, the description of a law, and a proposition with the given relation are distinct. Propositions with the name $r$ and different possible definitions of $r$ can be expressed before the true definition is established. An algorithm for discovering an unknown law is not constructed in this chapter.
+
+\medskip\noindent\textbf{Part II. The probabilistic law of language.} An incomplete text specifies a probabilistic law of continuations and interpretations rather than a single content. The second part introduces this law and proves general statements about it on which the subsequent sections rely: the refinement law, block masses and their composition, the congruence on masses, identification by contexts, properties of recognition of an incomplete pattern, stability of observation classes, and the decomposition of role functions into individual and joint components. Throughout the second part, finite languages are considered: a finite alphabet, a bounded length of texts, and a finite set of labeled realizations.
+
+\subsection{The Law of Language and Partial Observation}
+\label{p01:law}
+This subsection introduces a finite probabilistic language, continuation laws and text contexts, the hierarchy of continuation observations, and the joint distribution of an incomplete text. Then the refinement law under the addition of an observation is proved, together with the statement that a generating process on semantic objects realizes the law of language.
+
+\begin{definition}[Finite probabilistic language]\label{p01:d17}
+Let $\Sigma$ be a finite alphabet with a distinguished end symbol $\mathrm{EOS}\in\Sigma$, and let $N\ge1$ be the length bound. A \emph{text} is a string $y_1\cdots y_n$ with $n\le N$ in which $y_n=\mathrm{EOS}$ and the symbol $\mathrm{EOS}$ does not occur earlier; denote the set of texts by $\mathcal T$. A \emph{finite probabilistic language} is a tuple $(\Omega,\mu,Y,\mathbf s)$, where
+\begin{itemize}
+\item $\Omega$ --- a finite set of complete labeled realizations;
+\item $\mu$ --- a probability on $\Omega$ with $\mu(\omega)>0$ for all $\omega$;
+\item $Y:\Omega\to\mathcal T$ --- the manifestation: the text of a realization;
+\item $\mathbf s(\omega)$ --- the structured content of a realization: a configuration of Part~I with a declared term graph and, if necessary, a world $W$, the type $p(\omega)$ of a distinguished occurrence of a pattern, and the assignment of its roles $a(\omega)$.
+\end{itemize}
+The \emph{law of language} on texts is the image measure:
+\[
+ P(y)=\mu\{\omega:Y(\omega)=y\},\qquad y\in\mathcal T .
+\]
+\end{definition}
+Different realizations may have the same text: alternative interpretations of one text are different realizations. The type of the distinguished occurrence is fixed for a complete realization, so the object of study does not change as observations arrive. It is not required that the hidden roles be uniquely recoverable from the text. Factorization of the law, independence of roles, and uniqueness of the parse are not assumed.
+
+An incomplete text is observed by a prefix; what follows describes the law of its continuation.
+
+\begin{definition}[Cylinder, continuation law, and text context]\label{p01:d18}
+For a string $x$ over $\Sigma$ without the symbol $\mathrm{EOS}$, the \emph{cylinder} is the set of realizations whose text begins with $x$:
+\[
+ \Omega_x=\{\omega:Y(\omega)\ \text{begins with}\ x\},\qquad P(x)=\mu(\Omega_x).
+\]
+For a complete text the cylinder is $\{Y=y\}$, and the notations agree. For $P(x)>0$, the \emph{continuation law} of the prefix $x$ is given on strings $w$ by the formula
+\[
+ P_x(w)=\frac{P(xw)}{P(x)} .
+\]
+A \emph{text context} for a set of prefixes $X$ is a string $c$ with $P(xc)>0$ for all $x\in X$; the \emph{contextual continuation law} is the law
+\[
+ p^c_x=P_{xc}.
+\]
+A family of text contexts $\mathcal C$ is \emph{admissible} for $X$ if each of its elements is admissible.
+\end{definition}
+A text context is a continuation string; it should be distinguished from the algebraic context of Definition~\ref{p01:d08}, which applies operations to content. A text context expresses an algebraic one only if the law of language makes the observation of the latter a function of the contextual continuation law (Proposition~\ref{p01:t37} and Definition~\ref{p01:d29}). The continuation $w$ in the formula $P_x(w)$ may be incomplete: then $P_x(w)$ is the probability that the remaining text begins with $w$.
+
+The observation of a continuation can be carried out at different levels of detail: from the choice of a grammar branch to the complete text.
+
+\begin{definition}[Hierarchy of continuation observations]\label{p01:d19}
+Let $\mathcal W$ be a finite set of continuations of the prefixes under consideration. A \emph{hierarchy of observations} is a sequence of maps
+\[
+ C_j:\mathcal W\to\mathcal O_j,\qquad j=0,\ldots,k,
+\]
+where
+\begin{itemize}
+\item $C_0$ is constant;
+\item $C_k$ is injective, that is, it observes the continuation completely;
+\item $C_{j-1}=g_j\circ C_j$ for some maps $g_j$: each coarser observation is determined by a more detailed one.
+\end{itemize}
+The \emph{law of level} $j$ of a prefix $x$ is the image of the continuation law: $p^{(j)}_x=(C_j)_\#P_x$.
+\end{definition}
+Since $p^{(j-1)}_x=(g_j)_\#p^{(j)}_x$, equality of the level-$j$ laws of two prefixes implies equality of the laws of all coarser levels. The levels may be joint refinements of several branches of the language. The observations are common to all compared prefixes; the external arguments of the observation maps are included in the interface or fixed. In the speech class of subsection~\ref{p01:witness}, the first level may observe the choice of the direct or the inverse form of a proposition, the second the whole proposition, and the last the entire remaining text.
+
+The hidden structure of an incomplete text is described by the joint law of its components given a prefix.
+
+\begin{definition}[Joint distribution]\label{p01:d20}
+Let $S=(S_1,\ldots,S_k)$ be a joint configuration of alternative interpretations and simultaneously realized patterns, that is, a map
+\[
+ S:\Omega\to\mathcal S_1\times\cdots\times\mathcal S_k,
+\]
+determined by the content $\mathbf s(\omega)$. For a prefix $x$ with $P(x)>0$ put
+\begin{align*}
+ M_x(s)&=\mu\bigl(\Omega_x\cap\{S=s\}\bigr) &&\text{--- the mass of the configuration $s$ at the prefix $x$},\\
+ R(x)&=M_x/P(x) &&\text{--- the joint distribution of the prefix $x$}.
+\end{align*}
+\end{definition}
+The marginals of a joint distribution do not determine it. The uniform measures on the sets
+\[
+ \{(0,0),(1,1)\}\qquad\text{and}\qquad\{(0,1),(1,0)\}
+\]
+have the same uniform marginals, but the event $S_1=S_2$ has probabilities $1$ and $0$ under them. Therefore shared roles and the relative masses of alternatives are preserved in the object (Theorem~\ref{p01:t26}, subsection~\ref{p01:masses}). The common mass factor of $M_x$ can be eliminated only if the declared operations are insensitive to it (Theorem~\ref{p01:t33}).
+
+\begin{proposition}[Refinement law and generating process]\label{p01:t28}
+\begin{enumerate}
+\item If $P(xa)>0$, then for all strings $w$
+\[
+ P_{xa}(w)=\frac{P_x(aw)}{P_x(a)} .
+\]
+\item Suppose $P_x(w)=P_{x'}(w)$ for all strings $w$ of length at most $h$, and $P_x(a)>0$ for a string $a$ of length $|a|\le h$. Then $P_{x'}(a)=P_x(a)>0$ and $P_{xa}(w)=P_{x'a}(w)$ for all $w$ of length at most $h-|a|$.
+\item Suppose that each state $\sigma$ from a set $\Sigma_{\mathrm{st}}$ is assigned a law $P_\sigma$ on strings and a refinement $\sigma\mapsto D_a\sigma$, defined when $P_\sigma(a)>0$, with
+\[
+ P_{D_a\sigma}(w)=\frac{P_\sigma(aw)}{P_\sigma(a)} .
+\]
+A process that from a state $\sigma$ chooses the next symbol $a$ with probability $P_\sigma(a)$ and moves to $D_a\sigma$ generates strings $a_1a_2\cdots a_n$ with probabilities $P_\sigma(a_1\cdots a_n)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Item~1:
+\[
+P_{xa}(w)=P(xaw)/P(xa)=\bigl(P(xaw)/P(x)\bigr)\big/\bigl(P(xa)/P(x)\bigr).
+\]
+Item~2: $P_{x'}(a)=P_x(a)$ by assumption, and for $|w|\le h-|a|$ the string $aw$ has length at most $h$, so item~1 gives the equality of the refined laws. Item~3 is proved by induction on $n$: the probability of the first symbol equals $P_\sigma(a_1)$, and by the refinement condition
+\[
+ P_\sigma(a_1)\,P_{D_{a_1}\sigma}(a_2\cdots a_n)=P_\sigma(a_1a_2\cdots a_n).
+\]
+If $P_\sigma(a_1)=0$, the process generates no strings with this beginning, and both sides are zero.
+\end{proof}
+Item~2 means that equality of the continuation laws up to the horizon $h$ is preserved by a refinement with the passage to the horizon $h-|a|$; the horizon enters the type, and the family of continuations is closed under residual continuations. Item~3 applies to the prefixes themselves ($\sigma=x$, $D_ax=xa$), to any of their quotients that determines the continuation law and is consistent with refinement, and to the joint distribution $R(x)$ if the law of the future depends on the prefix only through the hidden configuration. This is a law of language, not a statement about any computation.
+
+\subsection{The Mass Algebra}
+\label{p01:masses}
+The joint law of language is often given by a product of nonnegative factors, and for the further use of a block of factors its mass on the interface suffices. This subsection introduces a factor system and block masses, the kernels of unfinished fragments and their operators, the linear form of constructors on masses, and the mass algebra as a partial algebra with observations. The results of subsections~\ref{p01:equivalence} and~\ref{p01:finite} are then applied to the mass algebra.
+
+\begin{definition}[Factor system and block mass]\label{p01:d21}
+A \emph{finite factor system} is given by a finite set $V$ of typed variables with finite carriers and a family of nonnegative factors
+\[
+ \psi_j:\operatorname{Val}(V_j)\to\mathbb R_{\ge0},\qquad V_j\subseteq V,\ j\in J .
+\]
+Each variable enters at least one factor: $V=\bigcup_{j\in J}V_j$. The unnormalized joint law of the system is
+\[
+ \Psi(v)=\prod_{j\in J}\psi_j(v|_{V_j}),\qquad v\in\operatorname{Val}(V).
+\]
+For a \emph{block} of factors $A\subseteq J$ put $V_A=\bigcup_{j\in A}V_j$. The \emph{interface} of a block $I_A\subseteq V_A$ contains all variables from $V_A$ that enter factors outside $A$, and all required observable and output roles of the block. The \emph{mass of a block} on the interface is
+\[
+ m_A(i)=\sum_{\substack{w\in\operatorname{Val}(V_A)\\ w|_{I_A}=i}}\ \prod_{j\in A}\psi_j(w|_{V_j}),\qquad i\in\operatorname{Val}(I_A).
+\]
+\end{definition}
+Factorization is a separate probabilistic contract, not a consequence of Definition~\ref{p01:d01}. Lexical observations, admissibility of constructors, the world $W$, bonds, and rules may be separate factors; observations of the unfinished fragment $x$ enter as indicators or conditional probabilities. Each factor enters exactly one block; a factor that depends on several regions is counted once, and its bonds remain on the interface. Zero masses are admissible. A tree structure, binarity, independence of semantic roles, and uniqueness of the parse are not assumed.
+
+\begin{theorem}[Factorization of the law through the block mass]\label{p01:t29}
+Let $J=A\sqcup B$, where the block $A$ contains the factors of the observed fragment $x$ and the block $B$ the factors of the context $c$ and of the continuation. Let the continuation variable $Y_B$ lie in $V_B\setminus V_A$, and let the interface $I_A$ contain $V_A\cap V_B$. Put
+\[
+ k_c(i,y)=\sum_{\substack{w\in\operatorname{Val}(V_B)\\ w|_{V_B\cap I_A}=i|_{V_B\cap I_A},\ w(Y_B)=y}}\ \prod_{j\in B}\psi_j(w|_{V_j}),\qquad i\in\operatorname{Val}(I_A).
+\]
+Then for each value $y$
+\[
+ \sum_{\substack{v\in\operatorname{Val}(V)\\ v(Y_B)=y}}\Psi(v)=\sum_{i\in\operatorname{Val}(I_A)}m_A(i)\,k_c(i,y),
+\]
+and for positive total mass the continuation law is
+\[
+ P(y\mid x,c)=\frac{\sum_i m_A(i)\,k_c(i,y)}{\sum_{i,y'}m_A(i)\,k_c(i,y')} .
+\]
+\end{theorem}
+\begin{proof}
+Since $V_A\cap V_B\subseteq I_A$, the set $V$ is partitioned into $I_A$, $V_A\setminus I_A$, and $V_B\setminus I_A$. The sum over $v$ splits into a sum over $i\in\operatorname{Val}(I_A)$ and sums over the two remaining parts. The factors of the block $A$ depend on $i$ and on the variables $V_A\setminus I_A$, the factors of the block $B$ on $i|_{V_B\cap I_A}$ and on the variables $V_B\setminus I_A$. By distributivity the sum splits into the product $m_A(i)\,k_c(i,y)$. This is a special case of Theorem~\ref{p01:t26} for the semiring $(\mathbb R_{\ge0},+,\times)$ with two blocks. Normalization over $y$ gives the formula for the continuation law.
+\end{proof}
+Theorem~\ref{p01:t15} is the Boolean case of the same computation. The formula is a known technique of sums of products; what is essential here is the preservation of all shared roles and parameters on the interface and the fact that the mass $m_A$ is the same for all contexts $c$.
+
+The mass of a block is itself an object of the same nature, so blocks can be combined repeatedly.
+
+\begin{proposition}[Composition of blocks]\label{p01:t30}
+Let $A_1,\ldots,A_m\subseteq J$ be pairwise disjoint blocks, let $A=\bigcup_l A_l$, and let the interfaces $I_{A_l}$ contain all variables shared with factors outside $A_l$ and all required outputs of the block $A$. Then
+\[
+ m_A(i)=\sum_{\substack{u\in\operatorname{Val}(V')\\ u|_{I_A}=i}}\ \prod_{l=1}^m m_{A_l}\bigl(u|_{I_{A_l}}\bigr),\qquad V'=\bigcup_l I_{A_l},
+\]
+that is, the mass of the combined block is obtained as the product of the masses of the parts, summed over the variables that are no longer needed by any external factor. In particular, let the input of a constructor be the roles $s_1,\ldots,s_m$ of blocks with masses $m_1,\ldots,m_m$, let the constructor itself be given by a nonnegative factor $F$ of the variables $t,s_1,\ldots,s_m$, and let the blocks have no other shared variables. Then
+\[
+ m_{\mathrm{parent}}(t)=\sum_{s_1,\ldots,s_m}F(t,s_1,\ldots,s_m)\prod_{l=1}^m m_l(s_l).
+\]
+\end{proposition}
+\begin{proof}
+Each variable from $I_A$ is either shared with a factor outside $A$ and therefore outside the block $A_l$ that contains it, or is a required output; in both cases it lies in the corresponding $I_{A_l}$, so $I_A\subseteq V'$. The interfaces $I_{A_l}$ satisfy the inclusion of Theorem~\ref{p01:t26} for the blocks $A_1,\ldots,A_m$ with outputs $O=I_A$, and the marginals of these blocks on the interfaces equal $m_{A_l}$. Theorem~\ref{p01:t26} for the semiring $(\mathbb R_{\ge0},+,\times)$ gives the formula. The special case is obtained by combining the blocks $A_1,\ldots,A_m$ with interfaces $\{s_l\}$ and the block consisting of the single factor $F$ with interface $\{t,s_1,\ldots,s_m\}$; the interface of the combined block is $\{t\}$, and the mass of a single-factor block on its interface equals $F$ itself.
+\end{proof}
+For correlated inputs, instead of the product $\prod_l m_l(s_l)$ a joint mass is needed, for example $m_{12}(s_1,s_2)$, or the shared parameter must be preserved on the interface. The operation is the same for an object of any order, so the result admits further encapsulation. The order of formation is determined by the history (Definition~\ref{p01:d06}), not by the number of coordinates of the mass.
+
+An unfinished fragment specifies not only a mass but also a transition between semantic states.
+
+\begin{definition}[Kernel of a fragment and its operator]\label{p01:d22}
+The \emph{kernel} of an unfinished fragment $x$ is a nonnegative matrix $K=K_x:S\times T\to\mathbb R_{\ge0}$, where $K(s,t)$ is the joint likelihood of observing $x$ and of the transition from the input semantic state $s\in S$ to the output state $t\in T$. For a distribution $\pi$ on $S$, written as a row vector, with $\pi K\mathbf 1>0$, the \emph{fragment operator} is
+\[
+ \Phi_K(\pi)=\frac{\pi K}{\pi K\mathbf 1},
+\]
+where $\mathbf 1$ is a column of ones. A \emph{projective object} $[m]$ is a nonzero nonnegative mass $m$ up to a positive factor.
+\end{definition}
+
+\begin{proposition}[Fragment operators]\label{p01:t31}
+\begin{enumerate}
+\item If kernels $K:S\times T\to\mathbb R_{\ge0}$ and $L:T\times U\to\mathbb R_{\ge0}$ are such that $\pi K\mathbf 1>0$ and $\pi KL\mathbf 1>0$, then $\Phi_K(\pi)L\mathbf 1>0$ and
+\[
+ \Phi_L\bigl(\Phi_K(\pi)\bigr)=\Phi_{KL}(\pi).
+\]
+\item Sequential composition is well defined on projective objects: $[\pi K]$ depends only on $[\pi]$, and $\Phi_{\lambda K}=\Phi_K$ for $\lambda>0$.
+\item The sum of alternatives is not defined on projective objects:
+\begin{align*}
+ (1,1)+(1,2)&=(2,3),\\
+ 2(1,1)+(1,2)&=(3,4),
+\end{align*}
+and the results are not proportional. Therefore the normalized conditional laws of alternative fragments alone do not suffice to combine them; their relative masses or previously known mixing weights are needed.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Item~1: $\Phi_K(\pi)L=\pi KL/(\pi K\mathbf 1)$ and $\Phi_K(\pi)L\mathbf 1=\pi KL\mathbf 1/(\pi K\mathbf 1)>0$; the quotient equals $\pi KL/(\pi KL\mathbf 1)=\Phi_{KL}(\pi)$. Item~2: $(\lambda\pi)K=\lambda(\pi K)$, and the normalization cancels the factor. Item~3 is verified directly.
+\end{proof}
+This is standard Bayesian filtering and composition of kernels; what is essential is the incompleteness of the fragment and the external context. For one fixed context, the scale of the whole block is not observable: the normalization cancels it.
+
+Each constructor of the algebra of language acts on the joint masses of its arguments by the same linear formula.
+
+\begin{definition}[Deterministic kernel]\label{p01:d23}
+Let $f:A_1\times\cdots\times A_k\rightharpoonup B$ be a typed partial constructor on finite carriers, and let $f^+$ be its strict totalization with the value $\bot$ outside the domain of definition. The \emph{deterministic kernel} of the constructor and its \emph{action on masses} are given by the formulas
+\begin{align*}
+ K_f(b;a)&=\mathbf 1\{f^+(a)=b\},\\
+ (L_fm)(b)&=\sum_{a\in A_1\times\cdots\times A_k}K_f(b;a)\,m(a),
+\end{align*}
+where
+\begin{itemize}
+\item $b\in B\cup\{\bot\}$ --- the value of the result;
+\item $a=(a_1,\ldots,a_k)$ --- a tuple of arguments;
+\item $m$ --- a joint nonnegative mass on tuples of arguments, including a point mass.
+\end{itemize}
+\end{definition}
+
+\begin{proposition}[Linear form of constructors]\label{p01:t32}
+\begin{enumerate}
+\item For the point mass $e_a$ of a tuple $a$, $L_fe_a=e_{f^+(a)}$ holds.
+\item The mass is preserved: $\sum_{b\in B\cup\{\bot\}}(L_fm)(b)=\sum_a m(a)$.
+\item In the Boolean variant, where the sum is replaced by a disjunction and the product by a conjunction, $L_f$ maps the indicator of a set of tuples $D$ to the indicator of the set $f[D\cap\operatorname{Dom}(f)]$, to which $\bot$ is added if $D\not\subseteq\operatorname{Dom}(f)$; for $D$ from Definition~\ref{p01:d03} this is the set $B$ of instances of the composition of patterns.
+\item For unary constructors $f:A\rightharpoonup B$ and $g:B\rightharpoonup C$ extended to $\bot$ strictly, $L_gL_f=L_{g^+\circ f^+}$. For a multiary composition, the same formula is applied to the joint interface and the graph of the composite operation.
+\item For independent operands $m=\bigotimes_i m_i$
+\[
+ (L_fm)(b)=\sum_{a:\,f^+(a)=b}\ \prod_i m_i(a_i)
+\]
+--- a special case of Proposition~\ref{p01:t30} with the constructor factor $F=K_f$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Each column of the matrix $K_f$ has exactly one unit, in the row $f^+(a)$; hence items~1 and~2. Item~3: the disjunction over $a\in D$ of the quantities $\mathbf 1\{f^+(a)=b\}$ equals one exactly when $b=f^+(a)$ for some $a\in D$. Item~4:
+\[
+ (L_gL_fm)(c)=\sum_a\Bigl(\sum_b\mathbf 1\{g^+(b)=c\}\,\mathbf 1\{f^+(a)=b\}\Bigr)m(a)=\sum_a\mathbf 1\{g^+(f^+(a))=c\}\,m(a).
+\]
+Item~5 is a substitution of the product into the definition.
+\end{proof}
+This is the standard linear notation for the image of a distribution; the formula covers every declared operation of the algebra of language, including operations on schemes over their given domain. The joint mass of dependent operands cannot be replaced by the product of marginals (Definition~\ref{p01:d20}). For a random constructor, a nonnegative stochastic kernel is taken instead of the deterministic kernel. If an external contract requires a conditional law on admissible alternatives, the relative mass of admissibility is preserved until normalization.
+
+We assemble the operations on masses into a partial algebra with observations in order to apply the contextual congruence to it.
+
+\begin{definition}[Mass algebra]\label{p01:d24}
+Let $\mathfrak S$ be a family of finite sets, called interface types. The carrier of type $S\in\mathfrak S$ is the set of nonnegative masses $\mathbb R_{\ge0}^S$. The signature of the mass algebra consists of operations of the following kinds:
+\begin{itemize}
+\item application of a kernel $m\mapsto mK$ for a nonnegative matrix $K:S\times T\to\mathbb R_{\ge0}$; this includes the kernels of fragments and the deterministic kernels of constructors;
+\item multiplication by a likelihood $m\mapsto m\odot e$ for $e\in\mathbb R_{\ge0}^S$;
+\item multilinear composition $(m_A,m_B)\mapsto m_C$, where
+\[
+ m_C(t)=\sum_{i,j}L(t,i,j)\,m_A(i)\,m_B(j)
+\]
+with nonnegative $L$;
+\item the sum of alternatives $(m_1,m_2)\mapsto m_1+m_2$ on one type.
+\end{itemize}
+The observation of type $S$ is the normalized law
+\[
+ O_S(m)=\frac{m}{\sum_{s\in S}m(s)}\quad(m\ne0),\qquad O_S(0)=\ast,
+\]
+where $\ast$ is a separate value: a zero mass is observed as impossibility. A subsignature is declared, that is, a set of operations that are available as contexts.
+\end{definition}
+All operations are total, so Definition~\ref{p01:d08}, Theorems~\ref{p01:t06}, \ref{p01:t19}, \ref{p01:t24}, and Proposition~\ref{p01:t25} apply to the mass algebra without change. The depth bound of Theorem~\ref{p01:t23} and the last statement of Theorem~\ref{p01:t24} require finite carriers and do not directly apply to the mass algebra. The contextual equivalence depends on the declared subsignature and constants.
+
+\begin{theorem}[Congruence of the mass algebra]\label{p01:t33}
+Let $\approx$ be the contextual equivalence of the mass algebra with a declared subsignature and constants.
+\begin{enumerate}
+\item If every operation of the subsignature is positively homogeneous of degree one in each argument --- as are the application of a kernel, the multiplication by a likelihood, and the multilinear composition --- then $m\approx m'$ if and only if $m'=\lambda m$ for some $\lambda>0$ or $m=m'=0$.
+\item If the subsignature contains the sum of alternatives on a type $S$ with $|S|\ge2$, and among the constants of type $S$ there is a mass $n$ linearly independent of a nonzero mass $m$, then $m\not\approx\lambda m$ for every $\lambda>0$, $\lambda\ne1$. If all masses of type $S$ are constants, then $\approx$ on this type is equality.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Item~1. A context with one hole, composed of homogeneous operations, satisfies $C[\lambda m]=\lambda C[m]$: by induction on depth, since each operation is linear in the argument with the hole and the constants do not change. Since $O(\lambda y)=O(y)$ for $\lambda>0$, including $O(0)=\ast$, proportional masses are indistinguishable. Conversely, the identity context gives $O(m)=O(m')$: for $m\ne0$ this means $m'\ne0$ and $m'=(|m'|/|m|)\,m$, where $|m|=\sum_sm(s)$, and for $m=0$ it means $m'=0$.
+
+Item~2. Consider the context $E[-]=-+n$. The mass $n$ is nonzero, and the sums $m+n$ and $\lambda m+n$ are nonzero, since all coordinates are nonnegative. If $O(m+n)=O(\lambda m+n)$, then $\lambda m+n=\nu(m+n)$ with $\nu=|\lambda m+n|/|m+n|>0$, that is, $(\lambda-\nu)m+(1-\nu)n=0$. The masses $m$ and $n$ are linearly independent, so $\nu=1$ and $\lambda=1$. Let all masses be constants and $|S|\ge2$. Two distinct masses that are not proportional to each other are distinguished by the identity context. If, however, $m'=\lambda m$ with $m\ne0$ and $\lambda\ne1$, then there is a point mass $e_s$ linearly independent of $m$, and the first part of the item gives $m\not\approx m'$.
+\end{proof}
+The projective object of Proposition~\ref{p01:t31} is exactly the class of Theorem~\ref{p01:t06} for sequential homogeneous operations alone. The sum of alternatives makes the scale observable, and the normalized law of a branch becomes insufficient; the example of item~3 of Proposition~\ref{p01:t31} is the context of item~2.
+
+\begin{corollary}[Invariance of the composition of masses on the quotient]\label{p01:t34}
+Suppose that a system of contexts $\mathcal K$ of the mass algebra satisfies the criterion of Theorem~\ref{p01:t24}. Then the equivalence $\approx^{\mathcal K}$, computed only from the contexts of the system, is preserved by every operation of the declared subsignature. In particular, if a multilinear composition with kernel $L$ belongs to the subsignature, then $m_A\approx^{\mathcal K}m'_A$ and $m_B\approx^{\mathcal K}m'_B$ imply
+\[
+ \sum_{i,j}L(\cdot,i,j)\,m_A(i)\,m_B(j)\ \approx^{\mathcal K}\ \sum_{i,j}L(\cdot,i,j)\,m'_A(i)\,m'_B(j).
+\]
+The class of the result depends only on the classes of the operands, and the operations are well defined on the quotient of the mass algebra by $\approx^{\mathcal K}$.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{p01:t24}, $\approx^{\mathcal K}=\approx$, and by Theorem~\ref{p01:t06} the relation $\approx$ is a congruence: equivalent operands give equivalent results.
+\end{proof}
+If a shared hidden role links the operands, their joint mass $m_{AB}(i,j)$ is preserved on the interface and replaces the product; each factor of the language enters exactly once (Proposition~\ref{p01:t30}).
+
+\subsection{Identification and the Predictive Factor}
+\label{p01:ident}
+The operator of an unfinished fragment is observed only through normalized predictions. This subsection establishes when these predictions determine the operator and how many contexts are needed for this. Then the predictive factor of a prefix is introduced --- the tuple of its continuation laws in all text contexts --- and its universal property, the relationship of three equivalences of prefixes, and the linear identifiability of the joint distribution from the laws of contexts are proved.
+
+\begin{theorem}[Identification of the fragment operator]\label{p01:t35}
+Let $K,L:S\times T\to\mathbb R_{\ge0}$ be kernels with positive row sums, $|S|=n$, and $T$ finite.
+\begin{enumerate}
+\item $\Phi_K(\pi)=\Phi_L(\pi)$ for all distributions $\pi$ on $S$ if and only if either $K=\lambda L$ for some $\lambda>0$, or all normalized rows of both kernels coincide with one distribution $r$ on $T$; in the second case the row sums are not identified.
+\item Let $u$ be a strictly positive distribution on $S$, let $0<\eta<1$, and let
+\[
+ \pi_i=(1-\eta)\delta_i+\eta u,\qquad i=1,\ldots,n,
+\]
+where $\delta_i$ is a point distribution. If $\Phi_K=\Phi_L$ at the $n(n+1)/2$ points $\pi_i$ and $(\pi_i+\pi_j)/2$, $i<j$, then $\Phi_K=\Phi_L$ on all distributions.
+\item If the midpoints are allowed to be chosen after the answers on the basis distributions $\pi_i$ have been obtained, then at most $2n-1$ probes suffice to check the equality of the operators.
+\end{enumerate}
+\end{theorem}
+The proof is given in Appendix~\ref{app:p01:t35}. The input distributions of items~2 and~3 are contexts with known input expectations. In item~3 the choice of contexts depends on the answers already observed; the bound does not refer to a system fixed in advance. Whether such contexts are admissible in a given language and whether the observations of the output distinguish the required distributions on $T$ is a property of the law of language, which is verified separately; if only a part of the contexts is available, the identifiability theorem asserts nothing. For a degenerate kernel in which all normalized rows are equal, the relative masses of the rows are recovered by an additional observation of the likelihood of the fragment itself: the ratios $\pi_iK\mathbf 1/\pi_{\mathrm{ref}}K\mathbf 1$ over the basis $\pi_1,\ldots,\pi_n$ determine the vector of row sums up to a common factor. This is essential for Theorem~\ref{p01:t33} in the subsequent joining of alternatives. The connection with observable operators \cite{p01-jaeger2000} and with the Hankel matrices of weighted automata \cite{p01-carlyle1971,p01-fliess1974} is known; priority is not claimed.
+
+The continuation laws in all text contexts determine everything that the language allows one to predict about the future of a prefix.
+
+\begin{definition}[Predictive factor]\label{p01:d25}
+Let $X$ be a finite set of prefixes with positive masses, and let $\mathcal C$ be a finite family of text contexts admissible for $X$. The \emph{predictive factor} of a prefix $x\in X$ is the tuple of its contextual continuation laws:
+\[
+ \mathsf S(x)=\bigl(p^c_x\bigr)_{c\in\mathcal C}.
+\]
+\end{definition}
+
+\begin{proposition}[Universal property of the predictive factor]\label{p01:t36}
+Let $h:X\to H$ be an arbitrary map.
+\begin{enumerate}
+\item All contextual laws are determined by the value of $h$, that is, $p^c_x=G(h(x),c)$ for some $G$, if and only if $\ker h\subseteq\ker\mathsf S$. Equivalently, there exists a unique $g:\operatorname{im}h\to\operatorname{im}\mathsf S$ with $\mathsf S=g\circ h$.
+\item For such $h$, $|\operatorname{im}\mathsf S|\le|\operatorname{im}h|$ holds.
+\item For such $h$ and any probability $\rho$ on $X$, the entropies satisfy the inequality
+\[
+ H_\rho(\mathsf S(X))\le H_\rho(h(X)),
+\]
+and equality is attained if and only if $h$ and $\mathsf S$ correspond to each other one-to-one on the support of $\rho$.
+\end{enumerate}
+The factor $\mathsf S$ itself determines all contextual laws, so it is the smallest representation of prefixes with this property.
+\end{proposition}
+\begin{proof}
+Item~1 is proved as Theorem~\ref{p01:t19}: if the laws are determined by $h$, equal values of $h$ give equal $\mathsf S$; conversely, the inclusion of kernels makes $g(h(x))=\mathsf S(x)$ well defined, and $G(\eta,c)$ is the component $c$ of the tuple $g(\eta)$. Item~2 follows from the surjectivity of $g$ onto $\operatorname{im}\mathsf S$. Item~3: $\mathsf S(X)=g(h(X))$, so $H(h(X))=H(\mathsf S(X))+H(h(X)\mid\mathsf S(X))$, and the second summand is nonnegative; it equals zero exactly when $h(X)$ is determined by $\mathsf S(X)$ on the support of $\rho$.
+\end{proof}
+The predictive factor is a quotient with respect to all declared contexts, not an internal semantic label. For stationary processes, the same identification of histories with the same law of the future defines the causal states of computational mechanics, and their minimality among predictively sufficient representations is proved in \cite{p03-shalizi2001}; item~3 is an analogue of this minimality for a finite family of text contexts. The representation of a state by predictions of future tests is also known in the theory of predictive state representations \cite[Sect.~1--2]{p06-littman2001}. Minimality of a conditional predictive state is studied in a more general measurable setting by Wang and Dai \cite[Sect.~II, Theorem~1]{g10-wang-dai2026}. Here a finite family of contextual laws is considered. This factor does not guarantee strict compression: if all prefixes differ in their laws, $\mathsf S$ is in one-to-one correspondence with $X$.
+
+Prefixes can be identified in three ways: by the attribute of the parse, by the contextual congruence of its content, and by the continuation laws. The following proposition establishes how these identifications are related.
+
+\begin{proposition}[Order of the three equivalences]\label{p01:t37}
+Suppose that each prefix $x\in X$ is assigned a declared content $\mathbf s(x)\in C_q$, and let $\mathcal C$ be an admissible family of text contexts. Define
+\begin{align*}
+ x\equiv_{\mathrm{attr}}x'&\iff \mathbf s(x)=\mathbf s(x') &&\text{--- equality of the attribute},\\
+ x\equiv_{\mathrm{ctx}}x'&\iff \mathbf s(x)\approx_q\mathbf s(x') &&\text{--- contextual congruence},\\
+ x\equiv_{\mathrm{law}}x'&\iff \mathsf S(x)=\mathsf S(x') &&\text{--- equality of continuation laws}.
+\end{align*}
+\begin{enumerate}
+\item $\equiv_{\mathrm{attr}}\subseteq\equiv_{\mathrm{ctx}}$.
+\item If the contextual laws depend on the prefix only through the class of its content, that is, $p^c_x=G([\mathbf s(x)],c)$, then $\equiv_{\mathrm{ctx}}\subseteq\equiv_{\mathrm{law}}$.
+\item If for each context $C$ of a sufficient system $\mathcal K_q$ (Definition~\ref{p01:d15}) there exist a text context $c_C\in\mathcal C$ and a map $\Gamma_C$ with $O(C[\mathbf s(x)])=\Gamma_C(p^{c_C}_x)$ for all $x\in X$, then $\equiv_{\mathrm{law}}\subseteq\equiv_{\mathrm{ctx}}$.
+\item Without the conditions of items~2 and~3, the relations $\equiv_{\mathrm{ctx}}$ and $\equiv_{\mathrm{law}}$ are in general incomparable, and even $\equiv_{\mathrm{attr}}\not\subseteq\equiv_{\mathrm{law}}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Items~1 and~2 are obvious. Item~3: equal laws give equal observations in all contexts of a sufficient system, that is, $\mathbf s(x)\approx^{\mathcal K}\mathbf s(x')$, and this is $\approx$ by the definition of sufficiency. Item~4: the law~T01$(\varepsilon)$ of subsection~\ref{p01:pwitness} gives propositions with one attribute and different continuation laws (Proposition~\ref{p01:t49}). Conversely, if in a language two distinct names $a\ne b$ are distinguished by an algebraic context, while after the prefixes $n_a$ and $n_b$ the text ends with the symbol $\mathrm{EOS}$ with probability one, then the continuation laws are equal for inequivalent contents.
+\end{proof}
+For an ambiguous prefix, the joint distribution $R(x)$ is taken instead of a single content, and the same arguments apply to its classes in the mass algebra. The condition of item~3 requires the language to express the observations of a sufficient system of algebraic contexts on each manifestation from $X$. It is stronger than the pairwise demand of classes from Definition~\ref{p01:d29}, which will be introduced below. Functional completeness there ensures observability of the declared results of constructors, but by itself does not guarantee the condition of item~3 for each manifestation.
+
+If the contextual laws are linear images of the same joint distribution, a linear inverse problem arises. The following proposition gives a condition for its stability.
+
+\begin{proposition}[Linear identifiability of the joint distribution]\label{p01:t38}
+Suppose that for each $c\in\mathcal C$ a column-stochastic matrix $K_c$ of size $m\times|\mathcal S|$ is given and
+\[
+ p^c_x=K_cR(x)\qquad(x\in X,\ c\in\mathcal C).
+\]
+Let $\nu$ be a probability on $\mathcal C$ with $\nu(c)>0$, and let
+\begin{align*}
+ \mathsf K&:v\mapsto(K_cv)_{c\in\mathcal C} &&\text{--- the map into $L^2(\nu;\mathbb R^m)$},\\
+ V&=\operatorname{span}\{R(x)-R_0:x\in X\} &&\text{--- the space of deviations},\\
+ \sigma&=\sigma_{\min}(\mathsf K|_V) &&\text{--- the smallest singular value on $V$},
+\end{align*}
+where $R_0$ is a fixed distribution on $\mathcal S$, $V\ne0$, and the norm in $L^2(\nu;\mathbb R^m)$ is $\|(z_c)_c\|^2=\sum_c\nu(c)\|z_c\|_2^2$. If $\sigma>0$, then for each $x\in X$ and each tuple $q=(q^c)_{c\in\mathcal C}$ the vectors
+\[
+ \hat R=R_0+(\mathsf K|_V)^+\bigl(q-\mathsf KR_0\bigr)
+\]
+satisfy
+\[
+ \|\hat R-R(x)\|_2\le\frac{\|q-\mathsf KR(x)\|}{\sigma},
+\]
+where $(\mathsf K|_V)^+$ is the Moore--Penrose pseudoinverse map. In particular, for $q=\mathsf S(x)$ we obtain $\hat R=R(x)$.
+\end{proposition}
+\begin{proof}
+Since $\sigma>0$, the map $\mathsf K|_V$ is injective, and $(\mathsf K|_V)^+$ is its left inverse with norm $1/\sigma$. The vector $R(x)-R_0$ lies in $V$, so $(\mathsf K|_V)^+\mathsf K(R(x)-R_0)=R(x)-R_0$, and
+\[
+ \hat R-R(x)=(\mathsf K|_V)^+\bigl(q-\mathsf KR_0\bigr)-(\mathsf K|_V)^+\mathsf K\bigl(R(x)-R_0\bigr)=(\mathsf K|_V)^+\bigl(q-\mathsf KR(x)\bigr).
+\]
+It remains to estimate the norm.
+\end{proof}
+The Euclidean projection of $\hat R$ onto the simplex does not increase the error, since the projection onto a convex set containing $R(x)$ does not expand distances. If $\mathsf K$ is degenerate on $V$, only the distinguishable quotient is identified. The linearity condition requires that the same weight vector $R(x)$ be preserved in all contexts. If the context $c$ is an observable continuation, and the outcome is conditionally independent of the prefix given the hidden configuration and the context, then the law has the form
+\[
+ p^c_x(y)=\sum_s K_c(y\mid s)\,R(xc)(s).
+\]
+Here $R(xc)$ is the distribution of the same hidden configuration after the observation of $c$. In general it differs from $R(x)$. The condition of the proposition holds, for example, if the observation $c$ does not change these weights or if the context is assigned externally without selection of hidden configurations. The difference between the assignment of an action and conditioning on an observation is essential also in the theory of predictive state representations \cite[Sect.~1--2]{p06-littman2001}.
+
+\subsection{Recognition of an Incomplete Pattern}
+\label{p01:recognition}
+The type of a pattern can be recognized from its incomplete manifestation before its roles are filled. This subsection introduces the posterior distribution and proves the monotonicity of the unnormalized masses and the nesting of their supports, the decomposition of the law of the future by types, the stability of early recognition under further filling, a geometric criterion of recognition by observable tests, and the lemma on late contrast.
+
+\begin{definition}[Posterior distribution]\label{p01:d26}
+Suppose that in a finite probabilistic language (Definition~\ref{p01:d17}) each realization $\omega$ carries a distinguished occurrence of a pattern with the type $p(\omega)\in\mathcal P$ and a compatible assignment of roles $a(\omega)\in\mathcal A_{p(\omega)}$. For a prefix $x$ with $P(x)>0$ define
+\begin{align*}
+ M_x(p,a)&=\mu\{\omega\in\Omega_x:p(\omega)=p,\ a(\omega)=a\} &&\text{--- the residual mass},\\
+ \Pi(x)&=\{p:\ M_x(p,a)>0\ \text{for some}\ a\} &&\text{--- the possible types},\\
+ A_p(x)&=\{a:\ M_x(p,a)>0\} &&\text{--- the still admissible fillings},\\
+ r_x(p)&=\frac{1}{P(x)}\sum_aM_x(p,a) &&\text{--- the posterior probability of the type},\\
+ \mu^p_x&=\mu\bigl(\cdot\mid\Omega_x\cap\{p(\omega)=p\}\bigr) &&\text{--- the conditional law given the type $p$}.
+\end{align*}
+The conditional law $\mu^p_x$ is defined for $r_x(p)>0$.
+A type $p$ is \emph{exactly recognized} at the prefix $x$ if $\Pi(x)=\{p\}$, and \emph{recognized with reliability} $1-\varepsilon$ if $r_x(p)\ge1-\varepsilon$.
+\end{definition}
+
+\begin{remark}[Recognition and filling]\label{p01:fill}
+Recognition of a type and filling of its roles are different processes: the set $\Pi(x)$ and the sets $A_p(x)$ are different projections of the residual mass. A recognized type restricts the admissible roles of the future text and the probabilistic regularities of their filling through $A_p(x)$ and $\mu^p_x$. A type may be known exactly while many fillings remain: in the speech class of subsection~\ref{p01:witness}, after the prefix ``some of'' the expected proposition has a long direct or inverse form, and its roles are not yet filled. The fragment operator of subsection~\ref{p01:masses} is a functional manifestation of the recognized pattern, not a replacement of the notion of a pattern; the identity of a pattern may be preserved when the concrete content changes. The stability of a type and the preservation of the identity of a concrete occurrence are distinguished. One cannot claim that a type is always unambiguous, is never revised, or that a recognized pattern is already the unique concrete content.
+\end{remark}
+
+\begin{theorem}[Posterior distribution]\label{p01:t39}
+Let $x$ and $xy$ be prefixes with positive masses, and let $Y_{\mathrm{fut}}$ be the remainder of the text after $x$.
+\begin{enumerate}
+\item $\Omega_{xy}\subseteq\Omega_x$, $M_{xy}\le M_x$ pointwise, $\Pi(xy)\subseteq\Pi(x)$, and $A_p(xy)\subseteq A_p(x)$. An exactly recognized type is preserved on all continuations of positive mass, while the set of fillings may strictly decrease. The same holds for a coarse type $h(p)$ and for a class of content by Theorem~\ref{p01:t06}.
+\item The law of the future is a mixture over types:
+\[
+ P\bigl(Y_{\mathrm{fut}}\in B\mid\Omega_x\bigr)=\sum_pr_x(p)\,\mu^p_x(Y_{\mathrm{fut}}\in B).
+\]
+\item The refinement is diagonal: $\mu(\cdot\mid\Omega_{xy})$ is the restriction of $\mu(\cdot\mid\Omega_x)$ to $\Omega_{xy}$ with normalization, it does not transfer mass between fixed types, and
+\[
+ r_{xy}(p)=\frac{r_x(p)\,\mu^p_x(\Omega_{xy})}{\sum_{p'}r_x(p')\,\mu^{p'}_x(\Omega_{xy})}.
+\]
+\item If $r_x(p)\ge1-\varepsilon$, then
+\[
+ \operatorname{TV}\Bigl(P(Y_{\mathrm{fut}}\in\cdot\mid\Omega_x),\ \mu^p_x(Y_{\mathrm{fut}}\in\cdot)\Bigr)\le\varepsilon .
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Item~1: a text beginning with $xy$ begins with $x$; the mass of a subset does not exceed the mass of the set, and the projections of smaller sets are smaller. For a coarse type $h(p)$ and a class of content, the projections are taken through the maps $h$ and $\mathbf s\mapsto[\mathbf s]$. Item~2 is the formula of total probability over types. Item~3 is the Bayes formula: $\mu(\omega\mid\Omega_{xy})=\mu(\omega)\mathbf 1_{\Omega_{xy}}(\omega)/\mu(\Omega_{xy})$, and the type of a realization does not change. Item~4: by item~2 the law of the future equals $rQ_p+(1-r)Q'$, where $r=r_x(p)$, $Q_p$ is the law given the type $p$, and $Q'$ is the mixture of the remaining types. Therefore the total variation distance to $Q_p$ equals $(1-r)\operatorname{TV}(Q',Q_p)\le1-r\le\varepsilon$.
+\end{proof}
+The separate normalized components $\mu^p_x$ without the weights $r_x(p)$ are insufficient for mixing alternatives (Proposition~\ref{p01:t31}). A high probability of a type does not prove logical unambiguity. Refinement of an observation is consistent with specialization (Definition~\ref{p01:d03}), but a specialization of the semantic filling does not necessarily coincide with the addition of symbols. Item~4 is the exact meaning of the statement that an already recognized pattern restricts future manifestations.
+
+Early recognition is stable: with high probability it will not be lost over the entire remaining segment of the text.
+
+\begin{theorem}[Stability of early recognition]\label{p01:t40}
+Let $B\subseteq\Omega$ be the event ``the distinguished occurrence has the declared type or class of types'', let $x$ be a prefix of length $k$ with $P(x)>0$, and let
+\[
+ r_k=\mu(B\mid\Omega_x)\ge1-\varepsilon .
+\]
+For a realization $\omega\in\Omega_x$ and $t\ge k$, denote by $r_t(\omega)=\mu(B\mid\Omega_{x_t(\omega)})$ the posterior probability of the event after the first $t$ symbols $x_t(\omega)$ of its text; after the symbol $\mathrm{EOS}$ the text is padded with blank symbols. Then for each $\delta>0$, where $N$ is the length bound of texts from Definition~\ref{p01:d17},
+\[
+ \mu\bigl(\exists t\in[k,N]:\ r_t\le1-\delta\ \bigm|\ \Omega_x\bigr)\le\frac{\varepsilon}{\delta}.
+\]
+\end{theorem}
+\begin{proof}
+Consider on $\Omega_x$ the measure $\mu(\cdot\mid\Omega_x)$ and the quantities $M_t=1-r_t$, $t=k,\ldots,N$. The quantity $M_t$ is the conditional expectation of the indicator $\mathbf 1_{\Omega\setminus B}$ given the first $t$ symbols, so $M_t=\mathbb E[M_N\mid\mathcal F_t]$, where $\mathcal F_t$ is the partition of $\Omega_x$ by the first $t$ symbols. Let $\tau$ be the first moment $t\in[k,N]$ with $M_t\ge\delta$, and if there is none, $\tau=N$. The event $\{\tau=t\}$ is determined by the first $t$ symbols, so
+\[
+ \mathbb E[M_\tau]=\sum_{t=k}^N\mathbb E[M_t\mathbf 1\{\tau=t\}]=\sum_{t=k}^N\mathbb E[M_N\mathbf 1\{\tau=t\}]=\mathbb E[M_N]=M_k\le\varepsilon .
+\]
+On the event $A=\{\exists t\in[k,N]:M_t\ge\delta\}$ we have $M_\tau\ge\delta$, and everywhere $M_\tau\ge0$. Therefore $\delta\,\mu(A\mid\Omega_x)\le\mathbb E[M_\tau]\le\varepsilon$. It remains to note that $r_t\le1-\delta$ is equivalent to $M_t\ge\delta$.
+\end{proof}
+This is the classical Doob maximal inequality for a nonnegative martingale \cite{p01-doob1953}; novelty is not claimed. Monotonicity of the posterior probability on each realization and independence of the subsequent symbols are not required, and in the presence of new evidence against the original type the posterior probability may change. For $r_k=1$, the quantity $M_t$ equals zero almost surely for all $t\ge k$; this is a probabilistic analogue of item~1 of Theorem~\ref{p01:t39}. The bound is informative for $\delta>\varepsilon$. For example, for $\varepsilon=0.01$ and $\delta=0.1$ the probability of at least one drop to the level $0.9$ or below is at most $0.1$; this is a statement about probability, not about every continuation. For $\delta=1$, the event $r_t\le0$ means that the posterior probability of the event $B$ has vanished, that is, the declared type has been fully excluded; the probability that this happens anywhere on the segment $[k,N]$ is at most $\varepsilon$. For nested classes of different orders, the inequality is applied to each class separately, and the events are combined by the bound on the sum of probabilities; membership in a refined class implies membership in the superclass, but not conversely.
+
+A recognized type manifests itself in the laws of observable continuation tests, even when the fillings are different.
+
+\begin{proposition}[Geometry of type tests]\label{p01:t41}
+Let $B_1,\ldots,B_d$ be events on the not yet read continuation, common to all prefixes under consideration, and let
+\begin{align*}
+ E^p_x&=\bigl(\mu^p_x(B_j)\bigr)_{j=1}^d &&\text{--- the vector of tests given the type $p$},\\
+ E_x&=\bigl(P(B_j\mid\Omega_x)\bigr)_{j=1}^d=\sum_pr_x(p)\,E^p_x &&\text{--- the external forecast of tests}.
+\end{align*}
+Suppose that for each type $p$ a nonempty compact convex set $C_p\subset[0,1]^d$ is given, containing $E^p_x$ for all prefixes under consideration with $r_x(p)>0$, and that $\operatorname{dist}_\infty(C_p,C_q)\ge\gamma>0$ for $p\ne q$. If $r_x(p)\ge1-\varepsilon$, then
+\begin{enumerate}
+\item $\operatorname{dist}_\infty(E_x,C_p)\le\varepsilon$;
+\item for each $E\in\mathbb R^d$ with $\|E-E_x\|_\infty\le\eta$ and $2(\varepsilon+\eta)<\gamma$, the type $p$ is the unique minimizer of the distance $q\mapsto\operatorname{dist}_\infty(E,C_q)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Item~1: $E_x-E^p_x=\sum_{q\ne p}r_x(q)(E^q_x-E^p_x)$, and the coordinates of the vectors lie in $[0,1]$, so $\|E_x-E^p_x\|_\infty\le1-r_x(p)\le\varepsilon$, and $E^p_x\in C_p$. Item~2: $\operatorname{dist}_\infty(E,C_p)\le\varepsilon+\eta$. For $q\ne p$ and the point $z\in C_p$ nearest to $E$, each point $y\in C_q$ is at distance at least $\gamma$ from $z$, so $\operatorname{dist}_\infty(E,C_q)\ge\gamma-(\varepsilon+\eta)>\varepsilon+\eta$.
+\end{proof}
+The set $C_p$ can be specified independently as the convex hull of a finite set of predictive laws of pure fillings of the type; convexity is needed because $E^p_x$ is a mixture of the laws of fillings. Separability of all patterns is not assumed: types indistinguishable by these tests are merged into a coarser classification. If $C_p$ and $C_q$ have a common attainable value for pure cases, the type is not determined by these tests. Equality of the test vector for one type is not required: different fillings and different forecasts are admissible.
+
+The difference between the continuation laws of two prefixes is detected in the one-step law on some common history.
+
+\begin{lemma}[Late contrast]\label{p01:t42}
+Let $Q$ and $Q'$ be laws on strings of length $H\ge1$ over a common alphabet (after $\mathrm{EOS}$ the strings are padded with blank symbols), let $q(\cdot\mid u)$ and $q'(\cdot\mid u)$ be their one-step conditional laws after a history $u$, and
+\[
+ D_j(u)=\operatorname{TV}\bigl(q(\cdot\mid u),q'(\cdot\mid u)\bigr),\qquad |u|=j-1,\ Q(u)>0,\ Q'(u)>0 .
+\]
+Denote by $d_j=\max_uD_j(u)$ the maximal discrepancy at step $j$ over histories of positive probability under both laws. If there are no such histories, put $d_j=0$. Then
+\[
+ \operatorname{TV}(Q,Q')
+ \le 1-\prod_{j=1}^H(1-d_j)
+ \le \sum_{j=1}^Hd_j
+ \le H\max_j d_j.
+\]
+If $\operatorname{TV}(Q,Q')\ge d>0$, then there exist $j\le H$ and a common reachable history $u$ of length $j-1$ for which
+\[
+ D_j(u)\ge 1-(1-d)^{1/H}\ge d/H.
+\]
+If $q(\cdot\mid\varnothing)=q'(\cdot\mid\varnothing)$ and $H>1$, then in this bound $H$ can be replaced by $H-1$ and $j\ge2$ can be chosen. For $d=0$ the existence of a corresponding common history follows from the coincidence of the empty history, and in the second case from the coincidence of the first conditional law.
+\end{lemma}
+A multiplicative bound for perturbations of conditional laws is known in a more general setting \cite[Theorem~2, formula~(2.2)]{p01-abate2014}. Appendix~\ref{app:p01:t42} gives a finite version of the proof that uses only common reachable histories. Applied to the continuation laws $P_x$ and $P_{x'}$ of two prefixes, the lemma shows that coincidence of the laws of the next symbol does not mean coincidence of the complete continuation laws: the difference may appear only at a later step, and then it appears on a common reachable history.
+
+
+\subsection{Prefix Probabilities and the Semantic Hierarchy}
+\label{p01:ladder}
+One semantic unit is used in different units of higher order. To describe such use in the law of language, this subsection introduces prefix probabilities, the embedding multiplicity, and the conditional variants of all levels of one term graph, and then the interpretation of a complete string. First, the probability of a prefix is defined and the additivity of probabilities is proved (Definition~\ref{p01:ya1}, Lemma~\ref{p01:ya2}). Then a hierarchy of nested units is distinguished in the term graph, and the embedding multiplicity is defined --- the number of distinct units of the next level into which a given unit enters (Definition~\ref{p01:ya3}, Lemma~\ref{p01:ya4}). Next, the probabilistic variants of each level for a given beginning are defined, and it is proved how they are refined when the text is lengthened and when passing to the next level (Definition~\ref{p01:ladder-variants}, Lemmas~\ref{p01:ya5} and~\ref{p01:ya6}). At the end, the interpretation of a complete string is defined, which is needed to compare the law of language with the law of prediction (Definition~\ref{p01:ladder-interpretation}).
+
+The probability of a beginning as the sum of the probabilities of all texts with this beginning, its computation from compatible parses, and the conditional probability of the next word as the ratio of the probabilities of two beginnings are known in the theory of probabilistic context-free grammars \cite[Sect.~1]{ltint-ladder-jelinek1991}, \cite[Sect.~1 and Definition~1(d) in Sect.~4.1]{ltint-ladder-stolcke1995}. Repeated nested structures with the frequencies of their occurrence in a corpus are used in Data-Oriented Parsing \cite{ltint-ladder-bod1992}. Definitions~\ref{p01:ya1}, \ref{p01:ya3}, \ref{p01:ladder-variants} and Lemmas~\ref{p01:ya2}, \ref{p01:ya4}, \ref{p01:ya5}, \ref{p01:ya6} below apply elementary laws of finite probability to the accepted term graph of patterns; novelty of these laws is not claimed.
+
+A pattern of language is a recurring scheme. On the space of realizations of Definition~\ref{p01:d17}, its mass is the probability of the presence of an occurrence. If all occurrences are counted, recurrence is measured by the expectation of their number. Even a scheme with a single possible instance may recur many times. For a fixed labeled occurrence, the mass of its type is determined by the measure of the corresponding event.
+
+\begin{definition}[Probability of a prefix]\label{p01:ya1}
+The \emph{probability} of a prefix $x$ not containing $\mathrm{EOS}$ is the mass of its cylinder (Definition~\ref{p01:d18}):
+\[
+ P(x)=\mu(\Omega_x).
+\]
+The words ``beginning'' and ``prefix'' are synonymous; the empty beginning is admitted.
+\end{definition}
+In a corpus of $M$ independent texts, the expected number of texts with such a beginning equals $MP(x)$, by linearity of expectation of a sum of indicators.
+
+The probability of a prefix is the sum of the probabilities of its continuations.
+
+\begin{lemma}[Additivity of probabilities]\label{p01:ya2}
+For a prefix $x$ of positive mass without $\mathrm{EOS}$ and each of its continuations $w$
+\[
+ P(x)=\sum_{a\in\Sigma} P(xa),\qquad P(xw)\le P(x).
+\]
+If a finite family of continuations $w_1,\ldots,w_n$ defines a partition of $\Omega_x$ into the cylinders $\Omega_{xw_1},\ldots,\Omega_{xw_n}$, then $P(x)=\sum_{i=1}^nP(xw_i)$.
+\end{lemma}
+\begin{proof}
+By Definition~\ref{p01:d17}, a text ends with the symbol $\mathrm{EOS}$ no later than length $N$, so each prefix of positive mass without $\mathrm{EOS}$ has a next symbol. Its cylinder is the disjoint union of the cylinders of the next symbols; the general form follows from additivity of the measure. Prefixes outside the support are assigned zero mass.
+\end{proof}
+
+One and the same unit may enter several distinct units of higher order. In contrast to counting subtrees in a corpus \cite{ltint-ladder-bod1992}, the following definition fixes a labeled chain of occurrences in the term graph and counts the number of its refinements of positive mass. The difference between the number of occurrences of a unit and the number of distinct units containing it is known in usage-based linguistics as the difference between token and type frequency: the type frequency of a unit is the number of distinct types, usually words, in which it occurs, and for a word stem it is called the size of the morphological family \cite[Sect.~1]{ltint-ladder-kapatsinski2023}. The embedding multiplicity is a count of the same kind, defined not over a corpus but by the measure of the language and for an accumulated unit of the hierarchy.
+
+\begin{definition}[Semantic hierarchy and embedding multiplicity]\label{p01:ya3}
+In each realization $\omega$ under consideration, choose in the term graph (Definitions~\ref{p01:d06},~\ref{p01:d13}) a chain of occurrences
+\[
+ v_1(\omega)\prec\cdots\prec v_L(\omega),
+\]
+in which each preceding occurrence is a constituent of the next one, directly or through intermediate nodes. The chosen chain is called a \emph{semantic hierarchy}, and the number $k$ of an occurrence in it is its \emph{level}. Let $T_k$ denote the type of the $k$-th occurrence, including, if necessary, the class of content. Put
+\begin{align*}
+ E_k&=(T_1,\ldots,T_k) &&\text{--- the accumulated unit of level $k$},\\
+ m_k(\tau)&=\mu\{E_k=\tau\} &&\text{--- the mass of the unit $\tau$},\\
+ K_k(\tau)&=\#\{t:\ m_{k+1}(\tau,t)>0\} &&\text{--- the embedding multiplicity of the unit $\tau$ for $k<L$}.
+\end{align*}
+Here:
+\begin{itemize}
+\item $L$ --- the number of levels of the hierarchy;
+\item $v_k(\omega)$ --- the occurrence of level $k$ in the realization $\omega$;
+\item $\prec$ --- the relation ``is a constituent of'' in the term graph;
+\item $\tau$ --- the value of the unit $E_k$, that is, the tuple of types of the first $k$ occurrences;
+\item $t$ --- the type of the occurrence of level $k+1$;
+\item $(\tau,t)$ --- the value of the unit $E_{k+1}$ extending $\tau$ by the type $t$; it is called the \emph{upper refinement} of the unit $\tau$, and the unit $\tau$ with respect to it is called \emph{lower}.
+\end{itemize}
+The \emph{accumulated unit} $E_k$ is a joint random variable in the sense of Definition~\ref{p01:d20}, and $E_k$ is a function of $E_{k+1}$ (truncation). The \emph{embedding multiplicity} $K_k(\tau)$ is the number of upper refinements of the unit $\tau$ that have positive mass. For several chains their labeling is preserved; if a chain is defined only on an event of positive mass, the formulas refer to the conditional language on this event.
+\end{definition}
+The embedding multiplicity counts distinct upper refinements of positive mass, not physical copies and not the number of occurrences in a text. Uniqueness of the parse and of the hierarchy is not required.
+
+The mass of a lower unit is the sum of the masses of its upper refinements.
+
+\begin{lemma}[Addition over embedding]\label{p01:ya4}
+For each $k<L$ and each unit $\tau$ of level $k$
+\[
+ m_k(\tau)=\sum_t m_{k+1}(\tau,t).
+\]
+Therefore $m_k(\tau)\ge m_{k+1}(\tau,t)$ for each $t$: a lower unit recurs at least as often as each of the upper ones. If all upper refinements of positive mass have equal masses, then the mass of the lower unit is $K_k(\tau)$ times the mass of each of them.
+\end{lemma}
+\begin{proof}
+The events on the right partition the event on the left. A sum of nonnegative masses is not less than each summand; for equal shares, each of the $K_k(\tau)$ positive summands equals $m_k(\tau)/K_k(\tau)$.
+\end{proof}
+
+An incomplete text leaves several units of each level possible. The following definition gives their probabilities for a given beginning, and Lemma~\ref{p01:ya5} describes the refinement of these probabilities when the text is read and when passing to a higher level of the hierarchy. The conditional distribution of complete syntactic structures for a given beginning of a sentence and its update with each next word were introduced in probabilistic models of sentence comprehension. In \cite[Sect.~3 and~4]{ltint-ladder-hale2001}, all parses compatible with the beginning are preserved, and the cognitive load of a word is determined through the total probability of the parses rejected by this word. In \cite[Sect.~2.1, formulas~(3) and~(4)]{ltint-ladder-levy2008}, the conditional distribution of complete structures for a given beginning is defined, and it is proved that the relative entropy of the updated distribution with respect to the previous one equals minus the logarithm of the conditional probability of the new word. Here the general law of conditional probability and the previously introduced refinement law (Theorem~\ref{p01:t39}) are used, applied to accumulated semantic units.
+
+\begin{definition}[Variants of a level of the hierarchy]\label{p01:ladder-variants}
+For a prefix $x$ with $P(x)>0$ and a level $k$ put
+\begin{align*}
+ r^k_x(\tau)&=\mu(E_k=\tau\mid\Omega_x) &&\text{--- the probability of the unit $\tau$ at the beginning $x$},\\
+ \Pi_k(x)&=\{\tau:\ r^k_x(\tau)>0\} &&\text{--- the support of the variants of level $k$}.
+\end{align*}
+The distribution $r^k_x$ on the units of level $k$ is called the \emph{variants of level} $k$ at the beginning $x$. A unit $\tau$ is \emph{exactly recognized} at the prefix $x$ if $\Pi_k(x)=\{\tau\}$, and \emph{recognized with reliability} $1-\varepsilon$ if $r^k_x(\tau)\ge1-\varepsilon$.
+\end{definition}
+If the accumulated unit $E_k$ is taken as the type of the distinguished occurrence, then $r^k_x$ and $\Pi_k(x)$ coincide with the posterior probability of the type $r_x$ and the set of possible types $\Pi(x)$ of Definition~\ref{p01:d26}, and both kinds of recognition coincide with the recognition of a type in the same definition.
+
+\begin{lemma}[Narrowing of variants]\label{p01:ya5}
+Let $x$ and $xy$ be prefixes of positive mass.
+\begin{enumerate}
+\item \emph{Narrowing by the text.} For each level $k$
+\[
+ \Pi_k(xy)\subseteq\Pi_k(x),\qquad
+ r^k_{xy}(\tau)=
+ \frac{r^k_x(\tau)\,\mu(\Omega_{xy}\mid\Omega_x,E_k=\tau)}
+ {\sum_{\tau'}r^k_x(\tau')\,\mu(\Omega_{xy}\mid\Omega_x,E_k=\tau')}.
+\]
+Thus, when the text is lengthened, the support of the variants of each fixed level narrows or is preserved.
+\item \emph{Narrowing by the hierarchy.} For each $k<L$
+\[
+ r^{k+1}_x(\tau,t)=r^k_x(\tau)\,\mu(T_{k+1}=t\mid\Omega_x,E_k=\tau),\qquad
+ \sum_t r^{k+1}_x(\tau,t)=r^k_x(\tau).
+\]
+\item If a lower unit $\tau$ of level $k<L$ is exactly recognized at the prefix $x$, then there are at most $K_k(\tau)$ upper variants, and all of them refine precisely this unit:
+\[
+ \Pi_{k+1}(x)\subseteq\{(\tau,t):\ m_{k+1}(\tau,t)>0\},\qquad |\Pi_{k+1}(x)|\le K_k(\tau).
+\]
+\end{enumerate}
+Summands of zero mass are omitted: for $r^k_x(\tau)=0$ the conditional probability given $E_k=\tau$ is not defined, and the corresponding summand or product is considered equal to zero.
+\end{lemma}
+Item~1 is Theorem~\ref{p01:t39} applied to accumulated types. The proof is given in Appendix~\ref{app:p01:ladder}.
+
+The lemma does not assert that the number of variants decreases with the level number: without exact recognition, the cardinalities of the sets $\Pi_k(x)$ of different levels need not decrease monotonically.
+
+The law of the next symbol is expressed through the variants of any level. For a prefix $x$ of positive mass without $\mathrm{EOS}$, denote the law of the next symbol by
+\[
+ p_x(a)=\frac{P(xa)}{P(x)},\qquad a\in\Sigma;
+\]
+this is the continuation law $P_x$ of Definition~\ref{p01:d18} on continuations of one symbol.
+
+\begin{lemma}[The next symbol as a mixture over units]\label{p01:ya6}
+For a prefix $x$ of positive mass without $\mathrm{EOS}$ and each level $k$
+\[
+ p_x(a)=\sum_\tau r^k_x(\tau)\,\mu(\Omega_{xa}\mid\Omega_x,E_k=\tau),\qquad a\in\Sigma,
+\]
+where the sum is taken over the units $\tau\in\Pi_k(x)$.
+\end{lemma}
+\begin{proof}
+This is the formula of total probability over the partition $E_k$ (Theorem~\ref{p01:t39}); unambiguity of the hidden type is not assumed.
+\end{proof}
+
+The variants of levels were defined above for the law of language. To compare different continuation laws, a common interpretation of a complete string is required.
+
+\begin{definition}[Interpretation of a complete string]\label{p01:ladder-interpretation}
+The texts of the language are still given by Definition~\ref{p01:d17}. For comparison with an arbitrary generator, we introduce the \emph{augmented terminal set}
+\[
+ \mathcal T_N^\dagger=\mathcal T\cup\{y\in\Sigma^N:\ y\ \text{does not contain}\ \mathrm{EOS}\}.
+\]
+Its elements are called \emph{complete}, or terminal, strings: these are the texts with the first $\mathrm{EOS}$ no later than length $N$, as well as strings of length $N$ without $\mathrm{EOS}$ (a stop at the horizon, not a text of the language). The law of language has zero mass on the latter: $P(y)=0$ for them. A \emph{complete continuation} $w$ of a prefix $x$ satisfies the condition $xw\in\mathcal T_N^\dagger$. The \emph{interpretation} of a complete string $y$ at level $k$ is the probability $\kappa_k(\cdot\mid y)$ on the set of units of level $k$ augmented by the value $\bot$:
+\[
+ \kappa_k(\tau\mid y)=\mu(E_k=\tau\mid Y=y)\quad(P(y)>0),
+ \qquad \kappa_k(\bot\mid y)=1\quad(P(y)=0).
+\]
+For any probability $Q$ on the complete continuations of a prefix $x$, its variants of level $k$ are given by the same interpretation:
+\[
+ r_x^{Q,k}(\tau)=\sum_w Q(w)\kappa_k(\tau\mid xw).
+\]
+Here:
+\begin{itemize}
+\item $\bot$ --- a separate value ``outside the language'', which is not a unit of any level; it is not related to the element $\bot$ of the totalization of operations in Definition~\ref{p01:d08};
+\item $\kappa_k(\tau\mid y)$ --- the probability of the unit $\tau$ for the complete string $y$; for positive mass $\kappa_k(\bot\mid y)=0$, and for zero mass $\kappa_k(\tau\mid y)=0$ for each unit $\tau$;
+\item $w$ --- a complete continuation of the prefix $x$, and $Q(w)$ is its probability;
+\item the argument $\tau$ of the variants $r_x^{Q,k}$ ranges over the units of level $k$ and the value $\bot$.
+\end{itemize}
+The kernel $\kappa_k$ admits different interpretations of one text and is consistent with the truncation of the hierarchy, including $\bot$: for $k<L$ we have $\kappa_k(\tau\mid y)=\sum_t\kappa_{k+1}((\tau,t)\mid y)$ and $\kappa_k(\bot\mid y)=\kappa_{k+1}(\bot\mid y)$.
+\end{definition}
+For $Q=P_x$ this is $r_x^k$ by the formula of total probability: $\sum_wP_x(w)\,\mu(E_k=\tau\mid Y=xw)=\mu(E_k=\tau\mid\Omega_x)$. The interpretation is determined from the language independently of the model; it is not an internal reader of the transformer.
+
+\subsection{Stability of Observation Classes}
+\label{p01:stability}
+Classes that the observation laws separate with a margin are recovered also from approximate laws. The following lemma gives the exact threshold.
+
+\begin{lemma}[Stability of observation classes]\label{p01:t43}
+Let $\mathcal A$ and $\mathcal C$ be finite sets, and let $p(a,c)$ and $q(a,c)$ be laws on a finite set of outcomes for $a\in\mathcal A$, $c\in\mathcal C$, with $\operatorname{TV}(q(a,c),p(a,c))\le\varepsilon$ for all $a,c$. Put
+\begin{align*}
+ d(a,b)&=\max_c\operatorname{TV}\bigl(p(a,c),p(b,c)\bigr),\\
+ d_Q(a,b)&=\max_c\operatorname{TV}\bigl(q(a,c),q(b,c)\bigr).
+\end{align*}
+\begin{enumerate}
+\item $|d_Q(a,b)-d(a,b)|\le2\varepsilon$ for all $a,b$.
+\item Suppose that $d(a,b)=0$ exactly on the pairs of one equivalence class of a relation $\sim$ on $\mathcal A$, and $m=\min\{d(a,b):a\not\sim b\}>0$. If $4\varepsilon<m$, then for each threshold $t\in(2\varepsilon,m-2\varepsilon)$
+\[
+ a\sim b\iff d_Q(a,b)<t .
+\]
+\item The threshold of item~2 is sharp: for $\varepsilon=m/4$ there exist two systems of laws $p$ and $p'$ with the same $m$ and different partitions that lie at distance at most $\varepsilon$ from the same system $q$; therefore no rule that uses only $q$ recovers the partition.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Item~1 is the triangle inequality for each $c$:
+\[
+ \operatorname{TV}(q(a,c),q(b,c))\le\operatorname{TV}(p(a,c),p(b,c))+2\varepsilon,
+\]
+and symmetrically; the maximum over $c$ preserves the bound. Item~2: for $a\sim b$ we have $d_Q\le2\varepsilon<t$, and for $a\not\sim b$ we have $d_Q\ge m-2\varepsilon>t$. Item~3: take three objects, one context, and Bernoulli laws specified by the probability of one: $q=(0.2;\ 0.4;\ 0.6)$, $p=(0.3;\ 0.3;\ 0.7)$, and $p'=(0.1;\ 0.5;\ 0.5)$. Both systems are at distance $0.1$ from $q$ for each object. For $p$ the classes are $\{1,2\}$ and $\{3\}$, for $p'$ they are $\{1\}$ and $\{2,3\}$, and in both cases $m=0.4=4\varepsilon$.
+\end{proof}
+The lemma recovers the partition given by the distance $d$. It coincides with the contextual congruence only if the declared contexts are sufficient (Theorem~\ref{p01:t24}) and the observations distinguish all classes; for uncovered contexts the conclusion is restricted to the covered domain. The lemma applies to any level of the hierarchy of observations (Definition~\ref{p01:d19}).
+
+\subsection{New Content of a Composition and Conditional Relevance}
+\label{p01:demand}
+The composition of two groups of roles can create content that does not reduce to the sum of the contributions of the individual roles. This subsection introduces the factor of the first constructor and the space of joint contrasts, proves its characterization, and shows that the order of formation and the degree of interaction of roles are different quantities. Then the conditional relevance of a pattern in the law of language and a functionally complete language are defined.
+
+\begin{definition}[Factor of the first constructor and the space of joint contrasts]\label{p01:d27}
+Let $X=U\times V$ be a finite product of sets of values of two independently varied groups of roles of the first constructor $f_1$ (each group may be a set of roles), let $\mu$ be a probability on $X$ with positive masses, and let $\mathcal C$ be a finite family of contexts of the second constructor with a probability $\nu$, $\nu(c)>0$. The \emph{factor of the first constructor} is the map
+\[
+ S:X\to\mathcal S,\qquad S(u,v)=[f_1(u,v)],
+\]
+which assigns to a pair of roles the class of the result by Theorem~\ref{p01:t06} or by the predictive factor (Definition~\ref{p01:d25}). The second constructor $F(S,c)$ is defined on the declared rectangle $\mathcal S\times\mathcal C$ and is well defined on classes by Theorem~\ref{p01:t06}. Denote
+\begin{align*}
+ L^2_0(\mu)&=\{g:X\to\mathbb R:\ \mathbb E_\mu g=0\} &&\text{--- centered functions, }\langle g,h\rangle=\mathbb E_\mu[gh],\\
+ V_U&=\{g\in L^2_0(\mu):\ g(u,v)=g_1(u)\} &&\text{--- functions of the first group of roles},\\
+ V_V&=\{g\in L^2_0(\mu):\ g(u,v)=g_2(v)\} &&\text{--- functions of the second group of roles},\\
+ H_0&=L^2_0(\mu)\cap(V_U+V_V)^\perp &&\text{--- the space of joint contrasts}.
+\end{align*}
+An \emph{independent contrast space} is a subspace $H\subseteq L^2_0(\mu)$ declared by the law of language; its \emph{orthogonality to the functions of individual roles} means $H\subseteq H_0$.
+
+For independent roles $x_1,\ldots,x_r$ with a product measure, each function $g$ is uniquely decomposed into the sum
+\[
+ g=\sum_{I\subseteq\{1,\ldots,r\}}g_I,
+\]
+where $g_I$ depends only on the roles with indices from $I$ and $\mathbb E[g_I\mid x_J]=0$ for each set $J$ not containing $I$ (the Hoeffding--Efron--Stein decomposition \cite{p01-hoeffding1948,p01-efron1981}). The \emph{degree of interaction} of a function $g$ is the largest $|I|$ with $g_I\ne0$.
+\end{definition}
+
+\begin{proposition}[Joint contrasts]\label{p01:t44}
+\begin{enumerate}
+\item A function $\xi\in L^2_0(\mu)$ lies in $H_0$ if and only if $\mathbb E_\mu[\xi\mid u]=0$ and $\mathbb E_\mu[\xi\mid v]=0$.
+\item For each measure $\mu$ of Definition~\ref{p01:d27}, without the assumption of independence of the groups of roles, the sum $V_U+V_V+H_0$ is direct and equals $L^2_0(\mu)$, the space $H_0$ is orthogonal to $V_U+V_V$, and
+\[
+ \dim V_U=|U|-1,\qquad \dim V_V=|V|-1,\qquad \dim H_0=(|U|-1)(|V|-1).
+\]
+If, moreover, $\mu=\mu_U\otimes\mu_V$, then $V_U\perp V_V$, and all three spaces are pairwise orthogonal.
+\item For $\xi\in H_0$ and any functions $g_1(u)$, $g_2(v)$
+\[
+ \|\xi-g_1-g_2\|^2=\|\xi\|^2+\|g_1+g_2\|^2\ge\|\xi\|^2 ,
+\]
+so the best additive approximation of $\xi$ by functions of individual roles is zero.
+\item The order of formation (Definition~\ref{p01:d13}) and the degree of interaction of roles are independent: the function $(uv)w$ of the signs $u,v,w\in\{\pm1\}$, formed by two constructors, has order $2$ and degree of interaction $3$; the function $uvw$, formed by one ternary constructor, has order $1$ and degree $3$; the function $S(u,v)=u$ followed by $F(S,c)=S$ has order $2$ and degree $1$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Item~1: $\xi\perp V_U$ is equivalent to $\mathbb E[\xi g_1(u)]=0$ for all centered $g_1$, and since $\mathbb E\xi=0$, for all $g_1$. This is equivalent to $\mathbb E\bigl[\mathbb E[\xi\mid u]\,g_1(u)\bigr]=0$ for all $g_1$, that is, $\mathbb E[\xi\mid u]=0$ for positive masses; likewise for $v$. Item~2: a function from $V_U$ is given by a function $g_1$ on $U$ with $\mathbb E_{\mu_U}g_1=0$, where $\mu_U$ is the marginal of the measure $\mu$ on $U$. The marginal is positive, so centering is one nontrivial linear condition, and $\dim V_U=|U|-1$; likewise $\dim V_V=|V|-1$. If $g_1(u)=g_2(v)$ for all $(u,v)\in U\times V$, then $g_1$ is constant, and a centered constant equals zero; therefore $V_U\cap V_V=0$ and $\dim(V_U+V_V)=|U|+|V|-2$. For positive masses $\langle\cdot,\cdot\rangle$ is an inner product on $L^2_0(\mu)$, and $H_0$ is the orthogonal complement of the subspace $V_U+V_V$ in $L^2_0(\mu)$. Hence $L^2_0(\mu)=(V_U\oplus V_V)\oplus H_0$ and $\dim H_0=(|U||V|-1)-(|U|+|V|-2)=(|U|-1)(|V|-1)$. For a product of measures $\mathbb E[g_1(u)g_2(v)]=\mathbb E g_1\,\mathbb E g_2=0$, so $V_U\perp V_V$. Item~3: by item~1, $\xi$ is orthogonal to all functions of one group of roles, including constants, so $\langle\xi,g_1+g_2\rangle=0$, and the norm of the difference decomposes by the Pythagorean theorem. Item~4: for uniform independent signs, the function $uvw$ is orthogonal to all functions of any two of the three signs, that is, it is a pure interaction of degree three, while the function $u$ is of degree one; the orders of formation are counted by histories.
+\end{proof}
+The functional decomposition by interactions is applied, in particular, in the experimental study of compositional tasks by Arora and coauthors \cite[Sect.~2.2--3.2]{c4-arora}. Here the space of contrasts is specified independently of the architecture and training of the model.
+
+A special case arises when every centered function of the class of the result of the first constructor is a joint contrast.
+
+\begin{definition}[Correlation immunity]\label{p01:ladder-combination}
+Under the conditions of Definition~\ref{p01:d27}, denote by
+\[
+ L^2_0(S)=\{\phi\circ S:\ \phi:\mathcal S\to\mathbb R,\ \mathbb E_\mu[\phi(S)]=0\}\subseteq L^2_0(\mu)
+\]
+the space of centered functions of the class $S(u,v)$. The factor $S$ is called a \emph{correlation-immune composition} with respect to two groups of roles and the measure $\mu$ if
+\[
+ L^2_0(S)\subseteq H_0 .
+\]
+\end{definition}
+By Proposition~\ref{p01:t44}, this is equivalent to $\mathbb E[\phi(S)\mid u]=\mathbb E\phi(S)=\mathbb E[\phi(S)\mid v]$ for each function $\phi$ of the class, that is, to statistical independence of $S$ from each group separately, not from their joint pair. For combining devices with independent input sequences, the vanishing of the mutual information between the output and each set of $m$ inputs is called correlation immunity of order $m$ \cite[Sect.~II]{ltint-ladder-siegenthaler1986}; our composition is correlation-immune in the indicated sense for $m=1$ for a function of two groups of roles, and independence of the groups themselves is not assumed here. This is a special linguistic contract, not a property of all patterns.
+
+A joint contrast $\xi\in H_0$ is new content of the composition: it cannot be obtained by summing the contributions of individual roles, and when any one group of roles is removed, its best approximation equals zero. The dimension of the space of joint contrasts is the same for independent and for dependent groups of roles; independence is needed only for the orthogonality of $V_U$ and $V_V$, that is, for the additive part of a function to decompose into orthogonal contributions of the individual groups. The order of formation is determined by the history of independent constructors, not by the degree of the decomposition of the function by interactions. Not every semantic operation need have a nonzero joint contrast. The witnesses of subsection~\ref{p01:pwitness} give the joint contrasts $\chi=uv$ and $\xi=f(u+v)$.
+
+The extent to which a pattern is needed for predicting a continuation when other patterns are already known is measured by the conditional mutual information in the law of language.
+
+\begin{definition}[Conditional relevance of a pattern]\label{p01:d28}
+Suppose that a probability is given on pairs consisting of a prefix and a text context: the law of language on prefixes together with a declared measure of contexts. Consider the random variables:
+\begin{itemize}
+\item $C$ --- a text context;
+\item $Y$ --- the continuation of the text after the prefix and the context, distributed by the contextual continuation law;
+\item $S$ --- the pattern under study: a type, a filled structure, or a class of content;
+\item $N$ --- other chosen structural observations: grammatical, semantic, logical, rhetorical.
+\end{itemize}
+$S$ and $N$ are functions of the prefix and the context, specified from the language. The \emph{conditional relevance} of a pattern $S$ given known $N$ is the conditional mutual information
+\[
+ K_S=I(S;Y\mid N,C).
+\]
+\end{definition}
+
+\begin{proposition}[Properties of conditional relevance]\label{p01:t45}
+\begin{enumerate}
+\item $K_S\ge0$, and $K_S=0$ if and only if $S$ and $Y$ are conditionally independent given $(N,C)$; in particular, $K_S=0$ if $S$ is a function of $(N,C)$.
+\item For an observation $Y'=\varphi(Y,N,C)$, where $\varphi$ is an arbitrary map, $I(S;Y'\mid N,C)\le K_S$ holds.
+\item For a joint system $S_{\mathrm{all}}=(S_1,\ldots,S_m)$
+\[
+ K_{S_{\mathrm{all}}}=\sum_{i=1}^mI(S_i;Y\mid N,C,S_1,\ldots,S_{i-1}),
+\]
+and independence of the patterns is not needed for this.
+\item If the continuation law depends on the prefix only through $(N,C)$, then $K_S=0$ for any $S$: the frequency of occurrence of a pattern without an influence on the continuation law does not create conditional relevance.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Item~1 is the nonnegativity of conditional mutual information and its vanishing exactly under conditional independence. Item~2 is the data processing inequality for fixed $(N,C)$. Item~3 is the chain rule. All three facts are standard \cite[Ch.~2]{p01-cover2006}. Item~4: if the law of $Y$ for a given prefix and context depends only on $(N,C)$, then $Y$ is conditionally independent of the prefix, and hence of its function $S$, given $(N,C)$.
+\end{proof}
+Conditional relevance is a property of the law of language, not of any representation. If $S$ is determined by $N$, nested or logically connected objects add no independent functional directions.
+
+Finally, we define a language in which all constructors of the algebra are used and their results are observable.
+
+\begin{definition}[Functionally complete language]\label{p01:d29}
+Let $A$ be a finite typed partial algebra with constructors $F$ and observations, and let a finite probabilistic language realize its objects: each object $a\in C_q$ has manifestations, that is, texts or fragments of texts of positive mass with the content $a$. The language is \emph{functionally complete} for $A$ if for each constructor $f\in F$ and each type-admissible tuple $a$ declared in the language,
+\begin{itemize}
+\item there exist manifestations of the arguments and uses of $f$ of positive mass;
+\item the class of the result $[f^+(a)]$, including $\bot$ if preservation of undefinedness is declared, is determined by the continuation laws of this use in text contexts of positive mass;
+\item the manifestations of the result have the same semantic type as the object in independent use.
+\end{itemize}
+The structure is \emph{demanded} by the language if for each pair of distinct classes $[a]\ne[b]$ of one type there exist their manifestations $x_a$, $x_b$ and a text context $c$ of positive mass with $p^c_{x_a}\ne p^c_{x_b}$.
+\end{definition}
+Functional completeness is a property of the law of language that is verified before any model is considered; it is not an assumption of a ready internal operator. The appearance of a word does not testify to the use of all operations connected with it. If a law lacks a distinguishing functional use, the frequency of other uses does not compensate for the loss of distinguishability.
+
+\begin{proposition}[Finite separating system of text contexts]\label{p01:t46}
+Suppose that the algebra $A$ is finite and the structure is demanded by the language. Then there exists a family of at most $\sum_qk_q(k_q-1)/2$ text contexts, where $k_q=|C_q/{\approx_q}|$, with chosen manifestations for each pair of distinct classes of one type. For each such pair, one of the chosen contexts has positive mass for both manifestations and distinguishes their continuation laws.
+
+If, moreover, the language is functionally complete, the class of each result $f^+(a)$ of a declared tuple is determined by the continuation laws of the corresponding use of the constructor in the contexts that observe its result.
+\end{proposition}
+\begin{proof}
+For each pair of distinct classes of one type, choose manifestations and a distinguishing text context from the definition of demand. The number of pairs equals $\sum_qk_q(k_q-1)/2$, and coinciding contexts can be counted once. The second statement follows directly from the requirement of functional completeness for each declared use of a constructor.
+\end{proof}
+Contexts and observations are chosen from the language, not from any model. A pairwise system of witnesses need not distinguish arbitrary manifestations of these classes: the continuation laws of different manifestations of one class may differ. The conditions for recovering the class of an arbitrary manifestation are formulated separately in Proposition~\ref{p01:t37}. The distinction between the structural irreducibility of an operation and its distinguishability by a finite set of inputs and outputs is essential also in the experimental setting of Ma and Anand \cite[Sect.~2.1, 5]{g10-ma-anand2026}; a finite system of tests there does not establish inexpressibility in all possible contexts.
+
+\input{sections/chapter-02-patterns-witness.tex}

@@ -1,0 +1,48 @@
+Until now we have studied the transformer while leaving aside the question
+of the origin of its parameters. The subject of our investigation now
+becomes the \emph{accommodation} of the transformer~--- the restructuring of its internal
+organization in the course of training on a given language.
+
+Learning the many regularities of a language involves competition
+for the limited resources of the transformer. The same elements of the network
+take part in the work of different functional ensembles. A change of the
+weights needed to learn one regularity can facilitate
+or hinder the learning of another.
+
+The hierarchical structure of language opens the possibility of saving these
+resources. One and the same semantic pattern enters into many
+patterns of higher order. If the transformer has already learned to
+recognize it, then to solve a new task it sometimes suffices
+to learn to pass the ready result to the next operation. This
+may require a considerably smaller change of the weights than
+learning the entire computation anew. In turn, by improving the common
+recognition mechanism, the transformer can improve the prediction in
+many contexts at once.
+
+The costs of learning and of performing computations are not explicitly included in the
+training objective. If two ways of computing give one
+and the same prediction, then the values of the loss function coincide as well. Why, then,
+in the course of gradient training can the more economical way acquire
+an advantage?
+
+We begin with the fact that the law of the language itself determines the price of losing the differences
+that are essential for the prediction. It depends on how often
+the compared prefixes of the text occur and how different their continuation distributions are.
+Comparing this price with the achieved accuracy of the prediction, we establish
+which differences the transformer is forced to preserve at each stage
+of the computation.
+
+We investigate how, in the course of accommodation, the geometry of the internal
+representations changes and how it agrees with the mechanisms of their reading.
+Special attention is paid to the conditions under which, to achieve a given
+accuracy, the transformer is forced to use the result of the previous
+operation. Using the example of a finite language we show how, in the course of training,
+such a link between operations arises even when the network can
+compute this result anew.
+
+Finally, we establish the limits of the conclusions that can be drawn from the very
+fact of having been trained. Even on one and the same language, gradient descent,
+depending on the initial conditions, can lead to different
+local minima. We show that in these minima, with complete
+agreement of the predictions, the role of an intermediate result in the subsequent
+computation can be different.

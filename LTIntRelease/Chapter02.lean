@@ -1,0 +1,23 @@
+/- Language and semantic patterns. See the README for exact paper-number references. -/
+import LTIntRelease.Chapter02.Core.Generalization
+import LTIntRelease.Chapter02.Core.Grammar
+import LTIntRelease.Chapter02.Core.Hierarchy
+import LTIntRelease.Chapter02.Core.Language
+import LTIntRelease.Chapter02.Core.Observation
+import LTIntRelease.Chapter02.Core.Patterns
+import LTIntRelease.Chapter02.Core.Relations
+import LTIntRelease.Chapter02.Revised.Contrasts
+import LTIntRelease.Chapter02.Revised.Demand
+import LTIntRelease.Chapter02.Revised.DepthExample
+import LTIntRelease.Chapter02.Revised.Graded
+import LTIntRelease.Chapter02.Revised.Ident
+import LTIntRelease.Chapter02.Revised.Ladder
+import LTIntRelease.Chapter02.Revised.LateContrast
+import LTIntRelease.Chapter02.Revised.Law
+import LTIntRelease.Chapter02.Revised.Masses
+import LTIntRelease.Chapter02.Revised.Postfix
+import LTIntRelease.Chapter02.Revised.Recognition
+import LTIntRelease.Chapter02.Revised.Semiring
+import LTIntRelease.Chapter02.Revised.Stability
+import LTIntRelease.Chapter02.Revised.WitnessSig
+import LTIntRelease.Chapter05.Core.LadderBridge

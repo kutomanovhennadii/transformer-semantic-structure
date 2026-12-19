@@ -1,0 +1,204 @@
+\section*{Main results}
+
+We construct two transformers of the same architecture with identical weights
+in the lower layers. For each beginning of a text under consideration, both models
+predict the distribution of the next token exactly. In the constructed example,
+a fixed projection of the logit table singles out a nonzero contrast.
+Let us remove one and the same component of the internal
+representation in both models and continue the computation, keeping the weights of each model.
+In the first model the contrast disappears, and in the second it doubles.
+
+The possibility of different responses to an intervention when the observations coincide
+is known from the theory of causal models~\cite{c5-khanzadeh}. In our
+example, both models attain the global minimum of the cross-entropy.
+In a neighborhood of each of the two solutions there is an open
+region of initial conditions from which gradient descent with a sufficiently
+small constant step size converges to the exact solution with the same sign
+of the intervention effect~(Theorem~\ref{c5:t153}).
+
+This observation determines the formulation of the problem. Which properties of the internal
+organization of a transformer can be derived from the structure of the language, the conditions
+of training, and the attained accuracy of prediction?
+
+\paragraph*{Two homomorphisms.}
+We describe the language and the computation of the transformer independently of each other.
+The mathematical model of the causal transformer in Chapter 1 is based
+on the apparatus developed by the author in a parallel study
+of the abstract transformer; the definitions and results needed for the present
+work are presented here. For the causal transformer, we
+establish under what conditions a consistent recoding of
+intermediate states preserves the result of the entire computation~(Theorems~\ref{ltint:p00:src:a08:thm:compatibility}
+and~\ref{ltint:p00:src:a01:thm:commute}).
+On the side of the language, we rely on the classical view
+of compositionality as a homomorphism of syntactic and semantic
+algebras~\cite{kracht2006}.
+
+The first homomorphism assigns a semantic unit to each admissible parse
+of an expression. It is determined by the type of content and the class of interchangeable
+contents~(Theorem~\ref{p01:t06}, Proposition~\ref{ltint:p07:g2-01}).
+For an ambiguous text, we take into account the joint distribution of
+interpretations of its parts. If one semantic role enters into several
+operations, then within each interpretation its value in all these
+operations is the same~(Proposition~\ref{ltint:p07:g2-02}).
+This map is carried out by the transformer: semantic units are formed
+in it while it processes a text (Chapter~\ref{c5:chapter}), and under the conditions
+of Theorem~\ref{ltint:p07:g2-03} the trained network reproduces the semantic
+classes and the operations on them in its reactions.
+
+The second homomorphism maps semantic classes to classes of their
+internal realizations. On the verified domain, the operations on
+realizations are given by actual computational segments of the
+transformer with verified reads and transfer of writes.
+To establish this correspondence, one needs to determine
+which properties of representations are preserved under recoding, which
+of them are available to computational operators, and which serve as carriers
+of a given meaning. These three questions are answered by three classifications
+of invariant structures.
+
+\paragraph*{Basic classification.}
+For twelve families of invariant structures, we indicate which
+properties of representations are preserved under admissible transformations.
+In studies of the symmetries of transformer parameters~\cite{p03-wang2026gauge}
+and of the recovery of parameters from the external function~\cite{p03-konda2026},
+nondegeneracy conditions play an essential role. We consider
+intermediate states together with the operators that form
+and read them, including the degenerate cases.
+
+Theorem~\ref{p03a:t14} establishes how the design of the network affects
+the possibility of a classification. Residual connections require a single linear
+recoding at all residual boundaries of the diagram under consideration.
+Normalization restricts the group of admissible recodings.
+If this group is compact, the classes of diagrams can be distinguished by means of
+invariant polynomials. If, however, all invertible linear
+transformations are admitted, then under the conditions stated in the theorem the classes of
+diagrams cannot be separated by a continuous invariant with values
+in a Hausdorff space.
+
+\paragraph*{Classification of accessible invariants.}
+For the same twelve families and eight kinds of computational operations,
+we find exact criteria by which one can determine which invariants
+are recoverable from the result of the operation~(Theorem~\ref{p03b:b2-5}).
+In the notation of this theorem, where $I$ is the classifier of a family,
+and $R$ is the observation of the result of an actual operator, the general
+criterion on the declared domain is $\mathcal A(I)\cap\mathcal A(R)$.
+Tables~\ref{pci:tab:operator-matrix-1} and~\ref{pci:tab:operator-matrix-2}
+in the main text of the chapter systematize the conditional specializations of the criterion
+for each pair of a family and a contract. Their technical foundations are given
+in Appendix~\ref{p03b:operator-matrix}.
+Several operators may
+jointly preserve a distinction that is inaccessible to each of them separately.
+By the completeness theorem~\ref{p03b:b-full}, for a fixed graph,
+given families of invariants, readers, and a domain of probes, the typed
+system of accessible distinctions, their transformations, and admissible continuations
+is unique up to isomorphism.
+
+\paragraph*{Classification of semantic invariants.}
+To each of the twelve families we apply one more criterion,
+which is set by the language itself~(Section~\ref{p06:classification},
+Appendix~\ref{p06:appendix}). A semantic invariant is preserved
+under any equivalent replacement of the content. A sufficient carrier allows one
+to recover all essential semantic distinctions and may contain
+additional information. Sometimes the meaning is recovered only from
+a collection of features, each of which taken separately changes
+while the meaning is preserved.
+
+Let $(u,v)$ range over the whole binary square, let the accessible
+observation be $R=u$, and let the semantic signature be $P=v$.
+Each class of $P$ contains both values of $u$, hence every
+semantic invariant accessible through $R$ is constant. If the linguistic
+task sets $P=u$, the same reader already distinguishes all the classes.
+
+To establish how the network uses such a carrier, we apply
+the method of substituting internal representations~\cite{c5-geiger,p03b-geiger2025}.
+In the search for minimal computational circuits, restrictions
+on admissible substitutions are essential~\cite{p06-hadad2026}. We establish
+when a part of the ports at a chosen boundary of the computation is sufficient
+for transmitting a value, and we determine the minimal number of such ports,
+taking into account that some messages can be replaced only jointly
+(Theorems~\ref{ltint:p06:g6-24} and~\ref{ltint:p06:g6-27}).
+The resulting lower and upper bounds on the minimal size of a carrier
+are sharp. Both are attained already in a one-block transformer~(Theorems~\ref{ltint:p06:g6-30}
+and~\ref{ltint:p06:g6-31}).
+
+\paragraph*{Formation and reuse of a semantic unit.}
+When is a trained transformer forced to use a certain
+distinction? Let us remove it simultaneously from all messages available to
+subsequent operations. Nonlinear operations may
+recover the lost distinction from other data. We obtain an
+independent upper bound on such recovery. If the contrast required by the
+language exceeds the sum of this bound and the prediction error,
+the removal necessarily weakens the response in the direction of the original contrast.
+The size of this excess gives a lower bound on the effect
+(Theorems~\ref{c4:t171} and~\ref{c4:t172}).
+
+The theorem on gradient contributions and their balance~\ref{c5:force-thm} shows
+how prediction errors in all subsequent uses of a semantic
+unit add up to a common training signal and under what conditions
+their contributions cancel one another.
+We establish under what conditions one can find the first step
+of the computation at which the required distinction arises, and separate the contribution
+of the value already obtained from its repeated recognition from the initial
+data~(Proposition~\ref{c5:t154},
+Theorems~\ref{c5:sk1}--\ref{c5:sk3}).
+
+\paragraph*{Internal homomorphism.}
+The internal homomorphism theorem~\ref{ltint:p07:g2-06} establishes
+the passage from individual semantic operations to their compositions. If for
+each operation the reading of the arguments, the formation of the result,
+and its transfer to the next operation with preservation of the other needed
+data have been verified, then the correspondence is preserved along the entire
+sequence of computations under consideration. With full coverage of the generating operations
+and their compositions, under the conditions of Theorem~\ref{p07:alg-A10}, the algebra of semantic
+actions and the algebra of joint actions of functional ensembles
+on the corresponding classes of states are isomorphic.
+
+At the level of discrete semantic classes, composition may be preserved
+exactly even in the presence of a nonzero error. For this, under the conditions of
+Theorem~\ref{p07:alg-J6}, it suffices that the error be small
+in comparison with the distance between the classes. The probabilities of individual
+interpretations may in this case differ from those given by the language.
+
+\paragraph*{Saving and accommodation.}
+How does such a correspondence take shape in the course of training?
+In~\cite{p07-an2026}, the homomorphism error is measured by means of
+an auxiliary trainable operator, and the effect of including it
+in the objective function is studied. We estimate how the accuracy of composition changes
+in the actual computations of the transformer when gradient descent
+minimizes the error of next-token prediction.
+
+The cost of executing an operation and the cost of learning it play
+different roles. For an already formed feature, we establish
+when connecting a new receiver requires a smaller change of
+weights than learning the whole computation anew~(Proposition~\ref{c5:rr-C}).
+Even if it is cheaper to read a ready value than to compute
+it again, the error of transmitting this value may persist
+in the limit of training as well~(Proposition~\ref{ltint:p07:asym-64}).
+
+We establish under what conditions a change of weights directed
+at reducing the prediction error also contributes to reducing the error of
+composition~(Theorem~\ref{ltint:p07:asym-62}). The bound admits
+a temporary deterioration of accuracy at individual steps. When the
+conditions of the theorem hold, the composition error tends to zero for each
+sequence of operations of positive weight under consideration,
+on which the cost advantage of reuse
+is stably maintained~(Corollary~\ref{ltint:p07:asym-63}).
+
+\paragraph*{Main theorem on the accommodative homomorphism.}
+In Theorem~\ref{ltint:p07:main-accommodation}, both maps
+are considered together. The first preserves composition exactly
+in passing from expressions to semantic units. For the second,
+we establish how an asymptotically exact correspondence
+between operations on meanings and actions on their internal representations
+arises in the course of training.
+
+If training is consistent with the decrease of the composition error,
+and the saving from reuse that is minimal over the fixed catalog
+has an infinite sum over the training steps, then the composition
+error admits a nonincreasing upper bound tending
+to zero. The saving may decrease in the course of training.
+Under the conditions stated in the theorem for the verification of internal operations
+and the separation of semantic classes, this conclusion extends
+to each link of the computation, including the transfer of the result of one
+operation as an argument of the next. The correspondence becomes
+asymptotically exact, although the representations themselves and the ways of
+transforming them may continue to change.

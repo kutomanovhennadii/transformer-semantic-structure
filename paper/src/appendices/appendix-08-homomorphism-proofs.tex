@@ -1,0 +1,539 @@
+\section{Proofs for the Chapter on the Homomorphism}
+\label{p07:appendix}
+
+This appendix presents in detail the action on the joint mass, the descent of an actual relation and the composition of a history, the construction of a single learnable witness, the estimates along gradient training, and the example that bounds inference from the saving in execution. The general results of the preceding chapters are used without repeated proof.
+
+\subsection{Joint Mass and Preservation of Roles}
+\label{p07:joint-proof}
+
+Consider Proposition~\ref{ltint:p07:g2-02}. Let $x\in X_i$ contain all necessary roles, including the shared arguments of several subsequent constructors. For a given $G_i$, each row corresponds to exactly one output $y=G_i(x)$. Therefore
+\[
+ \sum_y B_i(y,x)=1.
+\]
+Summation of~\eqref{p07:mass-step} over $y$ preserves the total mass. For two successive operations, for $x\in X_1$ and $z\in X_3$,
+\begin{align*}
+ (B_2B_1)(z,x)
+ &=\sum_{y\in X_2}B_2(z,y)B_1(y,x)\\
+ &=\mathbf{1}_{\{z=G_2(G_1(x))\}}.
+\end{align*}
+Induction gives the formula for an arbitrary finite number of steps. In the stochastic case we replace the indicators by the declared nonnegative kernels with unit column sums; the same interchange of sums gives the composition of kernels. If a conditional observation is used, its likelihood and normalization on a positive mass are applied. Reuse of an observation does not mean repeated multiplication by a likelihood already accounted for.
+
+For a preserved role, denote by $r_i:X_i\to R$ and $r_{i+1}:X_{i+1}\to R$ its coordinates. If $r_{i+1}\circ G_i=r_i$, then for their images
+\[
+ (r_{i+1})_\#((G_i)_\#m_i)=(r_i)_\#m_i.
+\]
+Here $g_\#$ denotes the image of a measure under the map $g$. This is a special case of composition; equality of marginals does not replace the joint law.
+
+For example, the two binary joint masses
+\[
+ m_+=\frac{\delta_{00}+\delta_{11}}{2},
+ \qquad
+ m_-=\frac{\delta_{01}+\delta_{10}}{2}
+\]
+have the same individual marginals. Here $\delta_{ab}$ is the unit mass at the pair $(a,b)$. But the indicator of the difference of the two arguments sends $m_+$ to $\delta_0$ and $m_-$ to $\delta_1$. Similarly, for the operation $\operatorname{Path}$ of Theorem~\ref{p01:t13}: the middle names may coincide always or never for the same individual distributions. The mass of the undefined result differs. Therefore a shared role cannot be replaced by two independent copies of its marginal.
+
+For a directed acyclic graph, an admissible topological order is taken and the role is preserved until its last consumer. Two orders give the same image of the mass if they realize the same external operation. This is not a statement about the admissibility of arbitrary permutations of computations.
+
+\subsection{Descent of an Actual Relation and Closure of a History}
+\label{p07:history-proof}
+
+We make precise the formal core of Theorem~\ref{ltint:p07:g2-06}. Let $D$ be the domain of actual full inputs, $A$ the set of covered quotient tuples, and $\pi:D\to A$ a surjective projection. Let $S$ be the set of output semantic classes and $Y$ the space of actual outputs. For a defined result, the physical read $o:Y\to J$ assigns to an output a representation in the declared space $J$. Denote by $j:S\to J$ the verified representation of a class, and by $c$ the mathematical projection of the natural image onto the class. On the natural image $c(j(s))=s$; outside it such an interpretation is not required.
+
+We distinguish three outcomes of an actual $F$: failure, successful computation of a semantically undefined value, and successful computation of a defined output. The last two outcomes are admissible results of a test; the first is not a semantic result. In the formal core, two nested partial values are used (\texttt{Option (Option Y)}): the outer absence of a value means failure, and the inner one means semantic undefinedness.
+
+Let the external target on $D$ depend on $\pi(x)$ and equal $f(\pi(x))$. The output test requires that, for a defined target, the actual output have the read representation $j(f(\pi(x)))$, and for an undefined target, the computation successfully return the corresponding undefined value. Then the projection of the result onto the semantic class is single-valued. If $g$ and $g'$ agree with the actual output for all $x\in D$, then for any $a\in A$ we choose $x$ with $\pi(x)=a$. The test gives $g(a)=g'(a)$. This proves uniqueness on the covering; an arbitrary extension to uncovered tuples is not defined. It is precisely this step that is formalized in \texttt{covered\_record\_operation}.
+
+For the composition, denote by $x_i$ the full physical state after $i$ acts, and by $s_i$ the corresponding external joint configuration. Let $R_i(s_i,x_i)$ mean:
+\begin{enumerate}
+\item all live operands have correct traced representations;
+\item shared roles, the full remaining arguments, and admissibility are preserved;
+\item the next declared act is permitted in this reached state.
+\end{enumerate}
+The last condition is required only until the history is completed. The start satisfies $R_0(s_0,x_0)$. If from $R_i(s_i,x_i)$ the standard step gives a successful result $x_{i+1}$ and
+\[
+ R_{i+1}(G_i(s_i),x_{i+1}),
+\]
+then induction proves that the invariant holds at each step of a finite history. In the formalization \texttt{history\_run\_sound}, the initial condition is given by the hypothesis \texttt{h0}, the equalities $s_{i+1}=G_i(s_i)$ by the hypothesis \texttt{hsem}, and the success of the physical step and the preservation of the relation by the hypothesis \texttt{hstep}. For a marked graph, its topological order is chosen. For dependent operands, the external state includes the joint mass. The undefinedness $\bot$ is stored in the state, and a failure interrupts the execution.
+
+The local test and the actual transfer between locations are verified separately. In particular, the possibility of a correct answer under a change of the residual does not certify the output representation, as Lemma~\ref{ltint:p07:g2-07} shows. In the formal proof, the controlled reader is a single function of the probe and the representation; this requires an identical full residual in the physical interpretation. The proof of descent does not replace this verification.
+
+\subsection{A Single Finite Learnable Witness}
+\label{p07:witness-proof}
+
+For the positional signal and the general realization apparatus we use Proposition~\ref{ltint:p00:bos} and Theorems~\ref{ltint:p00:f16}, \ref{ltint:p00:src:a11:thm:bridge}. The proof below additionally controls the actual reading of operands, the joint masses and the mixed histories, as well as the learning of the unknown tables.
+
+We prove the constructive part of Theorem~\ref{ltint:p07:g2-09}. First we construct an exact arithmetic program, then we single out the unknown learnable tables, and finally we transfer the program to the normalized profile. The term length bound $M_{\rm term}$, the profile capacity $M_{\rm profile}$, and the space of all necessary working registers are fixed before the tables are chosen. In the construction of addresses below, for brevity we write $M=M_{\rm profile}$. This quantity includes the initial token and a sufficient reserve for the question, the answer, and, if necessary, the retention of the end-of-line symbol, as stated in Subsection~\ref{p07:existence}.
+
+\subsubsection{Addresses and Actual Reading}
+
+Let $0\leq i<M$ be a position, and let the positions $0,\ldots,i$ be allowed by the full causal mask. The unique initial token BOS has indicator $1$, and all other tokens have indicator $0$. With zero queries and keys, the similarity scores are equal to zero (including under RoPE). Taking the BOS indicator as the value, we obtain
+\[
+ a_i^{\mathrm{pos}}=\frac{1}{i+1}.
+\]
+The recovery of the absolute position from the initial token and the causal mask is proved in~\cite[Theorem~1, App.~C.1]{p07-kazemnejad2023} by the same construction: constant keys and a value equal to the indicator of the initial token. The inverse width of a selector with an initial token was computed earlier in~\cite[App.~B.1]{p07-weiss2021}; the device is also used in~\cite{p07-hayakawa2025}. The numbers $1,1/2,\ldots,1/M$ are distinct. Finite piecewise linear interpolation constructs from them the unit positional codes $e_i$; additional absolute positional embeddings are not required.
+
+For each working register $v_j$ with bounded coordinates we single out its marked copy $V_j$. It has $M$ blocks and is equal to zero outside the block $j$, in which $v_j$ is located. A local fully connected transformation constructs such a copy using the positional selector. In particular, for $0\leq u\leq C$ and $b\in\{0,1\}$ we have
+\[
+ \operatorname{ReLU}(u+C(b-1))=bu.
+\]
+Here $b$ is the indicator of the block choice and $C$ is a common bound on the coordinate. Signed coordinates are split into positive and negative parts.
+
+With uniform attention weights we obtain
+\begin{equation}\label{p07:marked-read}
+ a_i=\frac{1}{i+1}\sum_{j=0}^{i}V_j.
+\end{equation}
+Projection onto the block $j\leq i$ and multiplication by the known $i+1$ return $v_j$. The numerical core of this equality is formalized in \texttt{uniform\_marked\_read}. The factor and the address are chosen from a finite set of linear maps, and not by multiplying two unbounded variables. The positional code, the selectors, and the fresh registers make it possible to perform identical transformations at all positions with one architecture.
+
+A separate syntactic segment computes, from the postfix prefix, the type, the arity, and the numbers of the completions of the operands. This is a finite function of the raw prefix, independent of the unknown semantic tables. If necessary, it is constructed by the same reading of marked tokens and finite interpolation along a separating linear form. The semantic segment receives the addresses and types, but not the raw codes of the operands, which would bypass the working representations. Each phase of completing a node changes only the allocated fresh register; the previously formed representations of the operands are accessible through~\eqref{p07:marked-read}.
+
+As another realization of the exact reference one can use positional scores $h\log\xi_j$ with pairwise distinct positive $\xi_j$ and a finite number of heads. The output of a head has the form
+\[
+ z_{h,i}=\frac{\sum_{j=0}^i\xi_j^h v_j}
+                  {\sum_{j=0}^i\xi_j^h}.
+\]
+Multiplication by the known denominator and inversion of the Vandermonde matrix on the first $i+1$ heads recover $v_0,\ldots,v_i$. For the general normalized profile below, uniform attention~\eqref{p07:marked-read} suffices; a special positional score is not required.
+
+\subsubsection{Operations of the Whole Signature}
+
+We fix the joint typed states of Subsection~\ref{p07:joint-proof}, with zero padding of the registers to a common finite width. Pointwise classes are encoded by unit vectors $e_s$. For a tuple of arity $k\geq1$, the indicator of selecting the row $a=(a_1,\ldots,a_k)$ is computed as
+\[
+ \operatorname{ReLU}\left(\sum_{\nu=1}^k
+ e_{s_\nu}(a_\nu)-(k-1)\right).
+\]
+A nullary operation is given by the corresponding fixed column. A fully connected transformation applies the table $f^+$ to the selected row; for a formed joint mass, it reads precisely its coordinates and applies $B_i$. If the image of an already formed unnormalized mass is required, the operation remains linear. The arbitrary formation of a joint mass from independent marginals is not assumed here.
+
+In particular, all operations of Theorem~\ref{p01:t13} are covered: attachment of a sign relation, composition of relation words, formation of a proposition, of a one-element conjunction and of a union, the converse formulation, $\operatorname{Path}$, both sides of $\operatorname{UseLaw}$, and the description of a law. When the required shared names, types, or words do not match, precisely the declared domain of definition is taken into account; on a row that is type-admissible but semantically undefined, the result is $\bot$. The true law is an explicit operand of $\operatorname{UseLaw}$, and the description of a law does not establish its truth. All other declared finite operations are covered by the common deterministic kernel, and not by a separate physical hypothesis for each operation.
+
+Induction on the order of completions of the postfix nodes: the previously formed representations of the operands are read by actual attention, the representation of the result is formed in a new group, and the other live roles are preserved. For an admissible mixed history, the donor representation is replaced in the declared group, including the consistent physical copies; for a joint mass, the joint object is replaced. The same program works on the reached mixed state, and not only on the original natural trace. For an essential argument, two compatible substitutions that change the independent target change the actual output representation.
+
+Consider an explicit two-act example. In a world with names $A,A',B,C,D$, with the relation
+\[
+ E=\{(A,B),(A',B),(B,C),(C,D)\}
+\]
+and an admissible relation length of at least three, take the propositions $p=(A,E,B)$, $q=(B,E,C)$, $v=(C,E,D)$ and the donor $p'=(A',E,B)$. The first act $\operatorname{Path}(p,q)$ forms
+\[
+ s=(A,\operatorname{rel}(EE),C).
+\]
+The second reads precisely the representation $s$ and the representation $v$, obtaining
+\[
+ t=(A,\operatorname{rel}(EEE),D).
+\]
+The donor trace forms $s'=(A',\operatorname{rel}(EE),C)$; when only the corresponding representation and its consistent copies are replaced, the second act obtains
+\[
+ t'=(A',\operatorname{rel}(EEE),D).
+\]
+The common end $C$ is preserved, both results are true, but $t\ne t'$, and the probes of the language of the full signature distinguish them. If the middle name does not match, the result is $\bot$. If the true law $(r,EEE)$, where $E_r=E^3$, is then presented, $\operatorname{UseLaw}$ is applied, and not merely the description of a law. Thus two successive acts and the further use of the law have been verified. For a pointwise code, the centered representation is obtained by subtracting a fixed mean; replacement of the centered representation is equivalent to replacement of the unit code.
+
+For natural ambiguous inputs, before the tables are chosen, a finite catalog of manifestations with independent joint masses and probes is specified. For a normalized mass $m$, the probe of the coordinate $s$ may have the probability
+\[
+ p_s(m)=\frac14+\frac{m(s)}2.
+\]
+It distinguishes joint masses by the full set of coordinates. The initial recognizer of the catalog is fixed in advance. For an unnormalized mass, the scale is additionally preserved, which is not determined by a single normalized signature. This is a nonempty natural probabilistic interface; an arbitrary hidden posterior law is not derived from the NLL.
+
+\subsubsection{Learning the Tables}
+
+Let $H$ be the finite set of all tables of strict totalizations with the declared types; single-use terms fit within the bound $M_{\rm term}$. The value $\bot$ on a type-admissible row belongs to the set of unknown results. In each candidate the architecture, the syntactic selectors, the registers, and the initial recognizers are the same; the coefficients of the semantic tables change. By Proposition~\ref{p01:t51}, each row has a natural manifestation of positive mass and a text question about its result. The law of the input prefixes does not depend on $h\in H$. Denote by $h_*$ the table of the language.
+
+For $h\ne h_*$, denote by $r$ a nonmatching row, and by $t_r$ its single-use term. Let $u=h_*(r)$ and $v=h(r)$, $u\ne v$. The prefixes $t_r\,?_u$ and $t_r\,?_v$ are different and have positive masses. In the first case the conditional answer laws have the parameters $3/4$ and $1/4$, and in the second $1/4$ and $3/4$. For the relative entropy in the first case,
+\begin{align*}
+ \operatorname{KL}(\operatorname{Ber}(3/4)\Vert
+                    \operatorname{Ber}(1/4))
+ &=\frac34\log 3+\frac14\log(1/3)\\
+ &=\frac{\log 3}{2}.
+\end{align*}
+In the second case the relative entropy has the same value. If an equal mass $1-\lambda$ is distributed over the remaining tokens, their contributions are zero, and the contribution of each question is multiplied by $\lambda$. For $\lambda=1$ we obtain the original abstract law. Denote by $\mu(t\,?_s)$ the mass of a diagnostic prefix and by $\mu_{\min}$ the smallest of these positive masses over the full catalog. From the chain decomposition of the risk and the nonnegativity of the remaining summands we obtain
+\[
+ R(h)-R(h_*)\geq
+ \frac{\lambda\log 3}{2}
+ \sum_{r:\,h(r)\ne h_*(r)}
+ \bigl(\mu(t_r\,?_{h_*(r)})+\mu(t_r\,?_{h(r)})\bigr).
+\]
+Different rows correspond to different single-use terms, so the same diagnostic prefix is not repeated in the sum. For any incorrect table
+\[
+ R(h)-R(h_*)\geq\mu_{\min}\lambda\log 3=\delta.
+\]
+Additional natural probes of joint masses give nonnegative summands for the correct table and do not remove the lower bound, provided the positive weights of the original probes are preserved.
+
+Denote by $\ell(h;y)$ the sum of the negative logarithms of the probabilities of the predicted tokens of the text $y$. The risk and its empirical analogue are defined in the same units:
+\[
+ R(h)=\mathbb E\,\ell(h;Y),\qquad
+ R_n(h)=\frac1n\sum_{j=1}^n\ell(h;Y_j).
+\]
+If instead the common mean over all tokens of the sample is used, the denominator equals the total number of predicted tokens and does not depend on $h$. The empirical minimizer does not change, while the limiting risk, its gap, and the absolute tolerances are divided by the average number of predicted tokens in a text. The mean over texts of the already normalized losses of each text is a different objective function. For independent identically distributed texts of a finite catalog, the strong law gives simultaneous convergence of the frequencies. For finite logits the positive conditional probabilities on the catalog are bounded away from zero, so the finite losses are integrable. The finiteness of $H$ gives
+\[
+ \max_{h\in H}|R_n(h)-R(h)|\longrightarrow0
+ \quad\text{almost surely}.
+\]
+As soon as the maximum is less than $\delta/2$, any empirical minimizer equals $h_*$. For nonzero approximations of the risk, the corresponding positive gap is applied. This is a choice within a previously defined finite family, and not convergence of the gradient dynamics.
+
+\subsubsection{Normalization and Smooth Fully Connected Transformations}
+
+We now transfer the finite program to a sufficient causal profile with normalization before attention and before the fully connected transformation. We consider exact real arithmetic, a positive RMSNorm parameter $\varepsilon$, unit gains, a fixed RoPE, and an independent linear output. All reference working states lie in the declared compact domains, including the consistent mixed inputs.
+
+Let $x\in\mathbb R^d$ be a reference state and $X=\sigma x$ the rescaled state of the actual profile, $\sigma>0$. Then
+\begin{equation}\label{p07:rms-limit}
+ \frac{\sqrt{\varepsilon}}{\sigma}
+ \operatorname{RMSNorm}_\varepsilon(\sigma x)
+ =
+ \frac{x}{\sqrt{1+\sigma^2\|x\|^2/(d\varepsilon)}}.
+\end{equation}
+The right-hand side tends uniformly to $x$ on any fixed ball as $\sigma\to0$. The factor $\sqrt{\varepsilon}/\sigma$ is included in the input linear maps, and the output before the residual connection is multiplied by $\sigma$. Then in the rescaled coordinates the residual connection corresponds, in the limit, to the addition $x+F(x)$. Constants are realized by an admissible bias or by a preserved constant coordinate. For uniform heads $Q=K=0$, and RoPE does not change the zero scores. If there is a final RMSNorm, the same compensation is applied before the linear output.
+
+For $k>0$ we have the uniform estimate
+\[
+ \left|\frac{\operatorname{SiLU}(ku)}{k}
+       -\operatorname{ReLU}(u)\right|\leq\frac1k.
+\]
+Indeed, the modulus of the difference equals $|u|/(1+\exp(k|u|))$. For gated SiLU, a constant branch is taken, by means of a bias or a controlled constant coordinate; the deviation of the normalized coordinate is also taken into account. Therefore finite piecewise linear programs of interpolation and selection are approximated by smooth blocks on compact sets. For any fixed $\sigma>0$ and finite $k$, all the parameters used are finite.
+
+Let $T_j$ be the next continuous reference transformation and $\widehat T_j$ its approximation in the rescaled coordinates. On a compact neighborhood of the reached states,
+\[
+ \sup_x\|\widehat T_j(x)-T_j(x)\|\to0.
+\]
+If the preceding approximate states converge uniformly, then the uniform continuity of $T_j$ on the extended compact set gives convergence after the next step. Finite induction extends to the whole program, including the linear operations of substituting marked physical representations. The admissibility of mixed inputs is preserved by a separate contract; it does not follow from the smallness of the error without a margin.
+
+There is a finite number of phases, table candidates, and declared types, and the working domains are bounded. Therefore a single choice of a sufficient architecture, $\sigma$, and $k$ works simultaneously for all of them. For discrete messages, the minimal positive margin of the separating actual probes makes it possible to preserve the class and the distinguishable effect of the donor replacement. For a joint continuous mass, \eqref{p07:mass-error} follows from $\|B_i\|_{1\to1}=1$, if the local defect is measured on the actually reached admissible domain. Neither the exact equality of physical vectors nor the membership of an approximate representation in the exact natural image follows from this.
+
+For the output law, finite interpolation specifies the logits from the read working message and the syntactic question. The preceding tokens, the question, and EOS enter the ordinary NLL; their common law is realized independently of the unknown table. Zero probabilities of the external law are approximated by finite negative logits. On the positive support of the finite catalog the NLL is continuous. We choose an approximation for which
+\[
+ \max_{h\in H}|\widehat R(h)-R(h)|<\frac{\delta}{4}.
+\]
+Then for $h\ne h_*$
+\[
+ \widehat R(h)-\widehat R(h_*)>\frac{\delta}{2}.
+\]
+The convergence of the empirical risks for this fixed finite family is preserved. This completes the proof of the learning of the tables and of the stability of the discrete classes in one sufficient normalized profile. Exact causal isolation of bypass paths, arbitrary LayerNorm, and accuracy in machine arithmetic remain outside the conclusion.
+
+\subsection{Estimates Along Gradient Training}
+\label{p07:asym-training-proof}
+
+\paragraph{Proof of Theorem~\ref{ltint:p07:asym-60}.}
+For $L_t>0$, condition~\eqref{p07:asym-progress} and the Cauchy inequality give
+\[
+ L_t\leq-\langle\nabla R_t,u\rangle
+ \leq\|\nabla R_t\|\sqrt{K L_t},
+ \qquad \|\nabla R_t\|^2\geq L_t/K .
+\]
+By Lemma~\ref{p04:o4}
+\[
+ L_{t+1}\leq L_t-\frac{\eta}{2}\|\nabla R_t\|^2
+ \leq q L_t.
+\]
+If $L_t=0$ inside the domain of the lower bound of the risk, this point is locally minimal and the gradient is zero. For positive $L_t$, dividing the difference $L_t-L_{t+1}$ by the sum of the square roots gives
+\begin{equation}
+ \sqrt{L_t}-\sqrt{L_{t+1}}
+ \geq\frac{\eta\|\nabla R_t\|^2}{4\sqrt{L_t}}
+ \geq\frac{\|\theta_{t+1}-\theta_t\|}{4\sqrt K}.
+ \label{p07:asym-length}
+\end{equation}
+By assumption, the whole next step segment from the ball lies in the domain of the estimates. Summation of~\eqref{p07:asym-length} bounds the length of the path from $l$ to $T$ by $4\sqrt K(\sqrt{L_l}-\sqrt{L_T})$. Induction keeps the iterates in the closed ball of radius $4\sqrt{K L_l}$. Therefore the estimates hold for all steps, $L_T\leq q^{T-l}L_l$, and the series of lengths is finite. In a finite-dimensional parameter space the sequence converges. The limit lies inside the admissible domain and attains the risk $R_B+d$, the lower bound of the risk in the neighborhood. It is a local minimum, i.e., a trained configuration in the sense of Definition~\ref{p04:o5}.
+
+From the Lipschitz property of $V$ and the estimate of the path length,
+\[
+ \|V_T\|\leq\|V_l\|+
+       4\sqrt{K/J}(\sqrt{L_l}-\sqrt{L_T}).
+\]
+We apply~\eqref{p07:asym-natural} and $\sqrt{d+L_T}\leq\sqrt d+\sqrt{L_T}$, which gives~\eqref{p07:asym-growth}. The continuity of the natural law and of $V$ gives the convergence of $Y$ and $\mathcal C_T$. At the start $\|Y_l\|\geq\|X_l\|-\|V_l\|$, and in the limit $\|Y_\infty\|\leq F$. Under the positive gap from the statement, both bounds can be squared; subtraction gives~\eqref{p07:asym-strict}.
+
+Verification of~\eqref{p07:asym-progress} through logits: the convexity of the tabular risk $\mathcal R$ gives $D\mathcal R(Z)[Z^0-Z]\leq\mathcal R(Z^0)-\mathcal R(Z)=-L$. By the chain rule, the left-hand side is $DR[u]$. If $Z^0-Z$ belongs to the image of the differential, the norm of the minimal solution does not exceed $\|Z^0-Z\|/\sigma$; hence the stated estimate of $K$. The attainability of the finite table and the lower bound of the risk cannot be replaced by approximate invertibility on one arbitrary set of mixed rows.
+
+\paragraph{Proof of Theorem~\ref{ltint:p07:asym-62}.}
+By the definition of $B$ and $w$
+\[
+ g=A^*z=U^*Y+B^*Y+A^*w,\qquad \nabla D=2U^*Y .
+\]
+Denoting $v=\|U^*Y\|$, by the first condition of~\eqref{p07:asym-forms} we obtain
+\[
+ \langle\nabla D,g\rangle\geq 2(1-\rho)v^2-2b_t v
+ \geq(1-\rho)v^2-\frac{b_t^2}{1-\rho}.
+\]
+The second condition with $u=Y$ gives $v^2\geq mS_t$, since $\|Y_h\|^2=\mu_h e_t(h)$. By the descent lemma for $D$ along the actual step $-\eta g$
+\[
+ D_{t+1}\leq D_t-\eta\langle\nabla D,g\rangle+
+                  \frac{M\eta^2}{2}\|g_t\|^2 .
+\]
+The passage to $\mathcal C=1-D$ gives~\eqref{p07:asym-directed}--\eqref{p07:asym-remainder}. The first term of $r_t$ is summable by assumption, and the second by Lemma~\ref{p04:o4}. The condition on possible route changes requires their losses to be accounted for separately; the smooth estimate itself does not bound them.
+
+\paragraph{Proof of Corollary~\ref{ltint:p07:asym-63}.}
+The sequence $\mathcal C_t+\sum_{j<t}r_j$ is nondecreasing and bounded above by the number $1+\sum_jr_j$. Consequently, $\mathcal C_t$ converges. Summation of~\eqref{p07:asym-directed} gives the stated bound on $\sum_t S_t$. If $\liminf_tG_t(h)>0$, then for $\mu_h>0$ the series $\sum_t e_t(h)$ is finite on the tail, hence $e_t(h)\to0$. The total contribution of such histories to the complement to one of the limiting defect is at least their mass $p$, since the contributions of the others are nonnegative. A strict decrease of the defect follows from the same total estimate under the stated condition.
+
+Under the uniform lower bound $G_t(h)\geq g_0$ we have $S_t\geq g_0 D_t$. After decreasing $a$ we obtain $D_{t+1}\leq(1-ag_0)D_t+r_t$. Iteration gives~\eqref{p07:asym-geometric}. For $\beta=1-ag_0\in[0,1)$ the initial part tends to zero. In the convolution $\sum_{j<t}\beta^{t-1-j}r_j$ the finite initial sum tends to zero, and the tail does not exceed the tail of $\sum_j r_j$. Therefore the whole convolution tends to zero. For $\beta=0$ only the last term remains, with the usual convention $\beta^0=1$.
+
+\subsection{An Example of Different Transfer under the Same Trained Law}
+\label{p07:asym-obstruction-proof}
+
+We give the details of Proposition~\ref{ltint:p07:asym-64}. The construction refers to one finite profile with ordinary standard operations. It verifies the boundary of the universal conclusion, and not the frequency of mechanisms in an arbitrary profile.
+
+\paragraph{The language and the natural local minimum.}
+Let the auxiliary start $g$ be followed by three equiprobable symbols $a,b,c\in\{-1,1\}$, and then by one of $k\geq2$ questions $j$. The lower value $s=abc$ is needed before the question, and the upper result is $r_js$, where $r_j\in\{-1,1\}$. The questions have equal probabilities for any triple. Separate pairs of answer symbols may be chosen for the lower operation and for each question. All eight triples have positive equal masses on the compared uses.
+
+Let the vocabulary contain $m$ ordinary symbols and EOS, let $V_{\mathrm{ord}}=\{v\in\mathbb R^m:\sum_i v_i=0\}$, and let
+\[
+ Q(t,b_0)=\operatorname{softmax}(t_1,\ldots,t_m,b_0),
+ \qquad t\in V_{\mathrm{ord}}.
+\]
+Denote by $h$ the difference of the two unit coordinates of the answer symbols in $V_{\mathrm{ord}}$. We choose $t^*$ so that $Q(t^*,b_0)$ has probabilities $1/3$ on each of these symbols. On the marked rows we specify the natural law
+\begin{align}
+ p_{gabc}&=Q(t^*+\lambda s h,b_0),\notag\\
+ p_{gabcj}&=Q(t^*+\lambda r_j s h,b_0),\qquad \lambda>0 .
+ \label{p07:asym-ob-law}
+\end{align}
+Different questions may use different $t^*,h$. A change of sign interchanges the two answers and does not change the probabilities of the questions. The difference of the conditional laws of opposite values in total variation equals
+\[
+ \gamma=\frac{2\sinh\lambda}{1+2\cosh\lambda}>0.
+\]
+The required positive rows are compatible with one $b_0$: the equality
+\[
+ p_{\mathrm{EOS}}=e^{b_0}\left(\prod_{i=1}^m p_i\right)^{1/m}
+\]
+for a free pair of ordinary probabilities with a given residual sum $s_0$ determines their product. For a sufficiently large common $b_0$ it lies between zero and $s_0^2/4$; two positive roots give the required row. We take a sufficiently large finite vocabulary, in particular two free symbols and auxiliary branches with positive masses.
+
+Since EOS is mandatory at the last level of the finite language, exact learning of all conditional laws by a finite softmax is not required and is not assumed. We show the attainability of one and the same local minimum of the whole natural loss. On the other internal rows we specify $Q(t_x,b_0)$, where most of the unspecified rows have $t_x=0$. On separate auxiliary branches we choose $m$ reference rows with affinely independent $t_x$ in $V_{\mathrm{ord}}$ (zero and a basis). Let $e=Q(0,b_0)_{\mathrm{EOS}}$ and $n=(-1/m,\ldots,-1/m,1)$. At the last level $|x|=N-1$ we set the reference logits $t_x=0$, and on a separate auxiliary row $z_0$ with positive mass and $t_{z_0}=0$ we specify the law $Q(0,b_0)-\alpha n$, where
+\[
+ P(z_0)\alpha=(1-e)M_N,\qquad
+ M_N=\sum_{|x|=N-1}P(x).
+\]
+For fixed finite special rows, the mass $M_N(\alpha)$ is continuous in $\alpha\in[0,e/2]$ and tends uniformly to zero with $N$, since further on the continuation probability $1-e<1$ acts. For sufficiently large $N$, the stated equality has a positive solution on this interval by the intermediate value theorem. All internal rows are positive, and the finite law is normalized by the chain rule. It is fixed before the choice of starts.
+
+In a profile of width $d=m-1$ with an independent affine output head and an invertible ordinary centered part of this head, the coordinates of the natural table have the local form
+\[
+ q_x=Q(t'_x,\beta+\langle w,t'_x\rangle),
+ \qquad t'_x,w\in V_{\mathrm{ord}} .
+\]
+Indeed, after subtracting the mean of the ordinary logits, the last logit is an affine function of the first ones. At the reference point $t'_x=t_x$, $\beta=b_0$, $w=0$ (on the marked rows $t_x$ is specified by~\eqref{p07:asym-ob-law}). The errors $q_x-p_x$ are zero on all internal rows except $z_0$, and on $z_0$ and at the last level they equal $\alpha n$ and $-(1-e)n$, respectively. They are orthogonal to the ordinary centered logits; on these rows $t_x=0$. The derivative with respect to $\beta$ vanishes by the compensation equality. Consequently, the tabular expected risk has zero gradient.
+
+For the variations denote $U^2=\sum_x P(x)\|\delta t_x\|^2$, $B^2=|\delta\beta|^2+\|\delta w\|^2$. The Hessian of the cross-entropy in the logits is the variance of their increments. In the coordinates $V_{\mathrm{ord}}\times\mathbb R$ it is positive definite on each reference row. On the finite set of reference values used there is a common lower bound $\mu>0$, and the affine independence of the auxiliary rows gives
+$\sum_xP(x)|\delta\beta+\langle\delta w,t_x\rangle|^2\geq c_0B^2$, $c_0>0$. The only term of the second derivative that arises from the bilinearity of the last logit is bounded in modulus by $2UB\sqrt{P(z_0)\alpha^2+M_N(1-e)^2}$. Therefore
+\[
+ D^2R_{\mathrm{tab}}\geq
+ \mu(U^2+c_0B^2)-2UB\sqrt{P(z_0)\alpha^2+M_N(1-e)^2}.
+\]
+For sufficiently large finite $N$ this form is positive definite. A strict local minimum is obtained in the independent coordinates of the natural table, with exact marked predictions. A global minimum is not required here. The errors of the mandatory EOS and of the compensating row are kept the same in both mechanisms.
+
+\paragraph{Realization of the two ways in one profile.}
+We use the last two blocks of a smooth pre-norm decoder with a positive RMSNorm offset, ordinary attention with RoPE, residual connections, an FFN with SiLU, and an independent output head. We choose the width $d\geq6$ compatible with the positional rotation, enlarging the vocabulary if necessary. Before these blocks, the output residual branches at the reference point may be zero; all independent parameters remain free during training.
+
+We justify the possibility of a finite assignment of states. With constant query and key before rotation, the score at distance $j$ has the form $h_0\cos j$ on a rotated pair of frequency one. For different lengths, the BOS coefficients differ at $h_0=0$; for different rows of the same length with the same denominator, the numerator of the coefficient of at least one sign differs as an analytic function of $h_0$. Indeed, the difference is a nontrivial linear combination of exponentials with distinct exponents $\cos j$ for integer distances. Their independence follows from the Vandermonde matrix after differentiation. We choose $h_0$ outside the union of a finite number of equality conditions, and then the scalar values of the symbols outside a finite number of hyperplanes. Attention separates all required finite prefixes. The residual connection and the RMSNorm with a positive offset, smooth and invertible on its image, preserve distinguishability under a suitable choice of coordinates.
+
+For pairwise different inputs of the FFN we choose a separating linear form with ordered values $\xi_1<\dots<\xi_n$. In each gap $\xi_i<l_i<r_i<\xi_{i+1}$ we take the features
+\[
+ H_i(t)=
+ \frac{\operatorname{SiLU}(k_0(t-l_i))-
+       \operatorname{SiLU}(k_0(t-r_i))}{k_0(r_i-l_i)}.
+\]
+Together with the constant, the matrix of values at the nodes tends, as $k_0\to\infty$, to a nondegenerate step matrix. For finite sufficiently large $k_0$ the output matrix of the FFN assigns any required increments at these nodes and has full rank on the table. The increments can be assigned before the final normalization: its image contains the required rescaled preimages of the logits for a sufficient scale of the independent output head.
+
+In the penultimate block we thus assign at each prefix $x$ a residual state $z_x$ whose normalized image at the input of the last block equals
+\[
+ (\nu_{\mathrm{last}(x)},\,\zeta s_x,\,d_x,\,0,\,0,\ldots),
+ \qquad
+ s_x=\begin{cases}
+ abc,&x=gabc,\\
+ 0,&\text{otherwise},
+ \end{cases}
+ \qquad \zeta>0 .
+\]
+The first coordinate encodes the last symbol. The scales are chosen inside the ball of invertibility of the normalization. The third coordinates of the $z_x$ themselves are pairwise different; this can be achieved by choosing $d_x$, excluding a finite number of values. The last head does not read the third coordinate, but it is preserved in the residual connection of the current position. Constant queries and keys with positional rotation give positive weights. In the last cache, the first and, with a factor $\tau\in[0,1]$, the second coordinate of the value are written. Their weighted sums go into the fourth and fifth coordinates of the residual. The old third coordinates are not transmitted through the keys or values. For $\tau=0$ all variable parts of the live memory depend only on individual symbols and positions, although $s$ has already been computed in the previous residual. For $\tau=1$, a change of the sign representation of the previous position to the donor value changes the fifth coordinate of the next state at the same receiver. All natural inputs of the last FFN are separated by the third coordinate; the variants of donor substitution at one receiver are separated by the fifth coordinate.
+
+At both points the last FFN assigns the same natural table. For $\tau=1$ the law~\eqref{p07:asym-ob-law} with the donor value $s'$ is assigned at the additional donor nodes. This is an assignment of reference weights, and not the addition of mixed tests to the expected risk. We take the width of both points sufficient for the extended catalog.
+
+One can choose a single finite set of hidden features that has full rank on the natural nodes for all $\tau\in[0,1]$: local full-rank sets give an open cover of the compact interval, and we take the union of a finite subcover and the additional features of the mixed nodes at $\tau=1$. Let $H(\tau)$ be their matrix with the columns of natural features (with a constant), and $B(\tau)$ the required natural increments of the residual. If $V_1$ realizes the natural and mixed assignments at $\tau=1$, then
+\[
+ V(\tau)=V_1+
+ (B(\tau)-V_1 H(\tau))(H(\tau)^{\mathsf T}H(\tau))^{-1}
+                  H(\tau)^{\mathsf T}
+\]
+gives $V(\tau)H(\tau)=B(\tau)$ and $V(1)=V_1$. The profile is the same, all natural predictions are unchanged, and all points of the path are locally minimal with respect to the expected risk. The formula describes an available exchange, but not a training algorithm.
+
+\paragraph{Attainment of the local minima by ordinary descent.}
+The map $\mathcal G$ from all free parameters to the independent coordinates of the natural table has full row rank at both reference points: the ordinary rows change through the last FFN, and $\beta,w$ through the independent EOS row and its bias. Full rank is preserved in a neighborhood. The positive Hessian of the tabular risk and the lower singular bound $\sigma>0$ for $D\mathcal G^*$ give
+\[
+ \|\nabla R\|^2\geq 2\mu_0\sigma^2 (R-R_*),
+\]
+where $\mu_0>0$ is the lower bound of the tabular Hessian in a neighborhood of the minimum $R_*$. As in Theorem~\ref{c4:t37}, for a common sufficiently small constant step we choose open sets of starts with a small positive loss and a sufficient margin up to the boundary of the neighborhood. The estimate of the path length from~\eqref{p07:asym-length}, applied with the local level $R_*$ and the stated lower bound of the gradient, keeps all iterates in the neighborhood. The limit exists and has the same tabular natural loss and the same natural table. All parameters are trained simultaneously. For $\tau=0$, a change of the previous sign representation at the center does not change the upper answer; in a small neighborhood the influence is arbitrarily small by continuity. For $\tau=1$, the corresponding substitution at the center gives the donor answer. The strict gap $\gamma$ preserves the difference of the mechanisms in sufficiently small neighborhoods. Thus the difference is attained not only at the two separately assigned points.
+
+\paragraph{Strict comparison of the costs.}
+Take the full cache before the question as one group. Denote by $J_s$ the conditional semantic component of the sign representation, and by $R_x$ the centered residual, as in the resource contract of Chapter~\ref{c5:chapter}. We vary these arguments independently over the finite natural values with an added zero, keeping the common question. The cost equals
+\[
+ L_J\|J\|_2+L_R\|R\|_2,
+\]
+where the Lipschitz constants are the smallest ones for the stated product, and the norms of the arguments are root-mean-square over the triples. The vector of answers over the questions on the natural domain has the form $p_0+s v$, $a_0=\|v\|>0$.
+
+Let $Y^-$ be the response at $J=0$. By the definition of $J$, both conditional means $R_+,R_-$ at $s=\pm1$ are zero. For independent residuals of these two conditional laws,
+\begin{equation}
+ 2\|\mathbb E[sY^-]\|
+ \leq L_R\sqrt{\mathbb E\|R_+-R_-\|^2}
+ =\sqrt2 L_R\|R\|_2 .
+ \label{p07:asym-ob-price}
+\end{equation}
+Under a full bypass, the answer is preserved after zeroing, and its cost is at least $\sqrt2 a_0$. At the endpoint with $\tau=0$, the conditional means of the full live memory coincide, since each individual symbol has the same marginal at $s=\pm1$; consequently $J=0$. The lower bound applies also to any competitor of the full bypass with the same natural answers under the given contract.
+
+At the endpoint with transfer, the only component of the conditional mean of the cache that changes with $s$ equals $us$, $u\ne0$. For each natural residual and for the zero residual, we assign the answers $p_0+jv$ for the representation $ju$, $j=\pm1$, and for $j=0$ we take $p^*=Q(t^*,b_0)$. The last choice, unlike an arbitrary mean probabilistic row, lies in the image of the same affine head. The assignments are realizable by the same finite interpolation: for a natural residual the three values of the channel are separated by the fifth coordinate; for the zero residual, averaged single-symbol values are used at the former places. They are separated from the natural prefixes by the difference of the formal positional coefficients (half coefficients instead of unit ones); the same argument of independence of exponentials holds for rational coefficients. A sufficient width is chosen before training, and the third coordinates at the additional inputs can be separated from the others. The last attention distinguishes the three values of $j$. Thus there are no additional assignment conflicts.
+
+Then $L_R=0$ and $L_J\|u\|\leq a_0+\|p^*-p_0\|$. For $\lambda=\log(6/5)$ the probabilities of the two answers and the total mass of the remaining symbols after the shift equal $(36,25,30)/91$, with the first two interchanged when the sign changes; the proportions of the remaining symbols are preserved. Hence
+\[
+ a_0=\frac{11\sqrt2}{182},\qquad
+ \|p^*-p_0\|\leq\frac{\sqrt6}{546},\qquad
+ \frac{\|p^*-p_0\|}{a_0}\leq\frac{\sqrt3}{33}<0.1 .
+\]
+The same estimates hold in the norm over questions. The cost of the available reading is less than $1.1a_0$, and the cost of the full bypass is at least $\sqrt2 a_0$. The sizes of the matrices, the number of positions, and of dense operations do not change.
+
+To apply this to the tail of the trajectory, and not only to the two centers, in a sufficiently small neighborhood of the bypass endpoint the natural answers and the response to removal are close to the reference ones. By~\eqref{p07:asym-ob-price}, the cost of the actual nearly full bypass and the lower bound of the cost of the full bypass remain above $1.3a_0$ after shrinking the neighborhood. An economical competitor with the current natural table is obtained by taking the parameters of the last block from the economical point (including the included projection of value transfer) and adjusting the output matrix of the last FFN by a right inverse for the natural columns. The head is tuned to the current common $\beta,w$ and the ordinary logits. If necessary, we preserve the early weights of the current network itself, which are close to the common early weights of the two reference points. Full rank is an open condition, and the values of the natural residuals at the economical point are pairwise different and nonzero, and the representations $-u,0,u$ are different. Therefore the ratios of differences on the finite product are continuous in a small neighborhood, and the cost of the competitor remains below $1.2a_0$. The class of the full bypass with the current table is nonempty: we apply the right inverse at the reference endpoint with transfer switched off, without changing the single-symbol keys and values. We fix the tolerance of the reader with respect to the donor law to be less than a quarter of the gap $\gamma$. Thus comparability is preserved, and the difference of costs on the stated requirement is bounded below by a positive constant.
+
+At the same time, the donor replacement of the previous representation in a small neighborhood of the bypass endpoint is close to the zero intervention; the target laws of opposite values have the gap $\gamma$. At least one test of fixed positive weight has an error bounded away from zero on the whole tail. For the history containing the given operation and its questions, we obtain $\liminf_t S_t>0$. This is incompatible with the conclusion of Corollary~\ref{ltint:p07:asym-63} for any $a>0$ and summable $r_t$. This proves the boundary of Proposition~\ref{ltint:p07:asym-64}.
+
+
+\subsection{The Functional Factor and Actual Compositions}\label{p07:alg-factor-proof}
+In Theorem~\ref{p07:alg-A10}, two different external classes
+cannot be the label of one physical state:
+its sufficient observation under the same contract
+cannot equal two different signatures.
+Two states of one label have identical basic
+observations. For deterministic actions on saturated
+domains, induction over the declared finite context
+preserves the coincidence of definiteness, target label,
+and observations. Conversely, the basic sufficient signature
+distinguishes the classes. For the relation of alternative executions
+under the same conditions, the set of classes of normal results
+is one and the same singleton on
+a defined class and empty on a correctly undefined one.
+By Theorem~\ref{p03b:alg-rel-desc}, this descends
+to a partial action with an actual lift of compositions.
+Thus $\varphi_i$ is bijective on the covering;
+the label of the result is $f(\pi_i(z))$, which gives
+\eqref{p07:alg-A11}. Under full coverage, the equality
+of the external partial actions is equivalent to the equality of the
+induced ones, including their domains, by the bijectivity
+of $\varphi_i$. A random realization requires a commuting
+conditional kernel, and not an arbitrary choice of a representative.
+Causal conditions are necessary for attributing the result
+to the use of a previously formed operand.
+
+\subsection{Bounds on the Functional Defect}\label{p07:alg-bound-proof}
+
+For the comparison of full continuation laws, the general stepwise contract of Proposition~\ref{ltint:p00:f15} is applied; the targeted estimate given below uses the weights of the target prefixes and is not replaced by a uniform bound.
+For each comparable row,
+$\|q_h-p_h\|\leq\|q_n-p_n\|+r_h+s_h$.
+The triangle inequality in $L^2$ with the given weights and
+$\sum_h\omega_h\|q_n-p_n\|^2\leq2cL_N$ by Pinsker's inequality
+prove~\eqref{p07:alg-J2-eq}.
+The Jacobian of the softmax is the covariance of a categorical
+indicator and has norm at most one,
+so integration along a segment of logits gives
+the stated pairwise bound. This does not require the existence of
+a physical intermediate input on the segment of activations.
+For a naturally covered group we apply
+Proposition~\ref{p06:alg-E13}; for a contrast group, the
+proved estimates of Chapter~\ref{c4:chapter}; for a price group,
+\eqref{c5:alg-I11-eq} and the triangle inequality.
+Summation over disjoint groups gives
+\eqref{p07:alg-I18}. Additional nonzero residuals
+are included before the corresponding bound is squared.
+For the direct mosaic estimate, the spectral
+form of pairs on the residual space gives
+$\sum_h\mu_h\|R^h-R(y(h))\|^2\leq\kappa_R\|R\|_\mu^2$.
+Minkowski's inequality gives~\eqref{p07:alg-I20}; the joint price
+contract with the corresponding constants gives
+\eqref{p07:alg-I21}. No intermediate neutral
+operation, other than those required by the price contract itself,
+is introduced for the direct mosaic bound.
+
+In Theorem~\ref{p07:alg-J6} all losses are nonnegative,
+and each normalized loss is at most one.
+The verification of a sufficient block gives
+$w_Bd_B^2\leq D_F\leq\mathcal E$.
+Under~\eqref{p07:alg-J6-eq}, the distance to the true
+signature is strictly less than half the minimal gap;
+by the triangle inequality, the distance to any other signature
+is strictly greater than half the gap. The full contribution
+of any mandatory unknown or failed
+row (by the status check or by its own accounted weight)
+would exceed the threshold, so there are no such rows.
+On the declared comparable pairs with the corresponding
+gap, the sum of errors is less than the gap; we apply
+Proposition~\ref{p06:alg-A8} given the proved origin
+and admissibility. For each generator, the set of
+classes of actual normal results is now
+a singleton (or empty on a correctly undefined
+row). Given independently verified availability
+from each representative, the descent and the lift
+of Theorem~\ref{p03b:alg-rel-desc} apply.
+The composition is preserved on the actually reached
+intermediate states. The exactness of the discrete
+gauge does not mean equality of probabilities;
+without a gap the triangle inequality gives only an approximation.
+
+\subsection{Directedness of the Natural Block}\label{p07:alg-directed-proof}
+For~\eqref{p07:rr-P} we have $\nabla D=2U^*Y$, $g=CY+e$.
+Taylor's formula gives
+$D_{t+1}-D_t\leq-2\eta c\|U^*Y\|^2+
+2\eta b_t\|U^*Y\|+(M\eta^2/2)\|g_t\|^2$.
+We use $2b_t\|U^*Y\|\leq c\|U^*Y\|^2+b_t^2/c$
+and the lower bound on $\|U^*Y\|^2$.
+For closeness to a positively scaled map,
+$\langle U^*u,Cu\rangle\geq(\lambda-\delta)\|Cu\|^2$,
+$\|U^*u\|\leq(\lambda+\delta)\|Cu\|$,
+$\|U^*u\|\geq(\lambda-\delta)\|Cu\|$.
+For a natural block $U=LS_ZA_Z$;
+from $u=Lv$ and $L^*L=d^2I$ we obtain the stated expressions for $U^*u$ and $Cu$.
+The deviation of $S_Z$ from $(\mu+M)I/2$
+is at most $(M-\mu)/2$; we apply the upper
+and lower singular estimates of $A_Z^*$.
+Also $\|U^*u\|\geq d\sigma\mu\|u\|$.
+For $e=A_B^*z_B$ the scalar residual is estimated
+through $d^2\|S_Zv\|\|A_ZA_B^*z_B\|\leq b_t\|U^*u\|$.
+For a one-dimensional binary center with exact $Y=z/\sqrt2$,
+$T=\sqrt2 I$, and $\lambda_s=2q(1-q)$, the relative norm
+$\|(T^*A-U)^*u\|/\|U^*u\|=2/\lambda_s-1\geq3$
+excludes the norm condition with $\rho<1$,
+although the directions of the gradients are consistent.
+The scalar condition admits such a difference of scales.
+
+\subsection{From the Common Error to Individual Acts and Their Composition}
+\label{p07:main-accommodation-estimates}
+
+We complete the proof of Theorem~\ref{ltint:p07:main-accommodation}.
+We use its notation and the convergence obtained in the text,
+$\widehat D_t\to0$.
+
+\emph{From the mean error to each act.}
+Set $\omega_*=\min_{h,j}\omega_{hj}>0$.
+From~\eqref{p07:asym-individual} we obtain
+\[
+ \max_{h,j}\|y_{hj}(\theta_t)\|^2
+ \leq D_t/\omega_*\leq \widehat D_t/\omega_*\longrightarrow0 .
+\]
+As soon as $\widehat D_t<\omega_*$, a unit failure flag is impossible
+in any test. From this step on, all required records
+are traceable, the reads and transfers are admissible, and the statuses
+of definiteness are correct. For a direct check in the ports of the receiver,
+from the normalization of Subsection~\ref{p07:asymptotic} it follows that
+\[
+ \delta_{hj,t}^2\leq \frac{\widehat D_t}{\omega_*-\widehat D_t}.
+\]
+For a probabilistic check, the square of the Euclidean distance
+between the joint laws does not exceed $2\widehat D_t/\omega_*$.
+For an indirect check, the responses of the actual and the reference records
+converge to one target signature. The uniform stability
+of the reverse distinction on the admissible image gives the approach
+of the records themselves.
+
+\emph{Distinguishability and composition.}
+If at one place the representations of two different classes approached each other
+along some subsequence, then on a separating probe
+by uniform continuity the responses of the common
+reader would also approach each other. Meanwhile their distance is bounded away from zero, since
+the errors of both responses vanish and the gap between the targets is positive.
+Thus the classes remain distinguishable.
+
+Consider now two successive acts. In the test of the second
+act, its argument is the record actually obtained
+after the first act and transfer. The estimate in the ports of the receiver
+applies to this argument, and the estimate of the next output
+to the computation with this same argument. At each step the
+shared roles and the other necessary data have also been verified. Thus
+on the recursively reached states the limiting analogue of
+the composition step of Theorem~\ref{ltint:p07:g2-06} is proved. Repeating
+the argument along a finite history, we obtain~\eqref{p07:asym-hom}
+on all its reached states. In this way all the requirements of
+Definition~\ref{ltint:p07:asym-limit} are fulfilled.

@@ -1,0 +1,362 @@
+\subsection{Main Theorem on the Accommodative Homomorphism}
+\label{p07:main-accommodation}
+
+Let us return to the argument in which the conclusion of the first inference
+becomes a premise of the second. Having verified each inference separately,
+we do not yet know how they are connected in the computation of the transformer.
+For this we must trace what exactly is transmitted from one
+segment of the network to another and how the next segment uses
+the value received.
+
+In the composition of two maps~\eqref{p07:two-maps}, the passage
+from an expression to a semantic unit preserves operations exactly.
+In the course of training the transformer, both
+the internal representations and the operators acting on them change.
+The main theorem establishes under what conditions training
+for next-token prediction leads to an asymptotically
+exact reproduction of the semantic operations of the language
+and of their compositions.
+
+First we collect the conditions of the theorem into one definition. Three of them
+concern the catalog of tests and the internal representations,
+the fourth concerns the course of training. The condition on the saving in execution
+is part of the theorem itself.
+
+\begin{definition}[Conditions of accommodation]
+\label{ltint:p07:accommodation-conditions}
+For the language of Chapter~\ref{sec:p01}, let the types of semantic units
+and the partial operations $\bar f$ on their values be given. Consider
+the trajectory $\theta_t$ of full gradient descent on the expected risk in the sense of Definition~\ref{p04:o2}.
+Fix before training a nonempty finite catalog of tests
+of Subsection~\ref{p07:structural-score} with positive weights
+$\omega_{hj}=\mu_h\lambda_{hj}$. Denote by $D_t$
+the homomorphism defect of Definition~\ref{ltint:p07:asym-score},
+by $G_t(h)$ the saving in execution of
+Definition~\ref{ltint:p07:asym-economy} and, as in
+Subsection~\ref{p07:directed-growth}, put
+\[
+ S_t=\sum_{h\in H}\mu_hG_t(h)e_t(h).
+\]
+We say that the \emph{conditions of accommodation} hold if
+the following four conditions hold.
+
+\begin{enumerate}
+\item \emph{Coverage of operations.}
+For each history $h\in H$, all its acts are verified
+on the actually reached states, including consistent
+mixed substitutions. The catalog covers all declared
+constructors, admissible tuples of arguments and their representatives,
+as well as the cases of undefinedness. The semantic targets are given by the language.
+In the case of ambiguity, the joint law is verified with preservation of
+shared roles.
+
+\item \emph{Traceability of representations.}
+The rules for choosing the actual segments $F_{t,f}$, the places of writing,
+and the ways of reading are given before training. For each value
+and place, a rule for choosing the reference representation
+at step $t$ is given. The origin of a record, its
+actual use, and the admissibility of transfer are verified
+by the criteria of Chapters~\ref{c5:chapter} and~\ref{sec:ltint-semantic-invariants}.
+The absence of a necessary link, the impossibility of tracing a record,
+the non-execution of the required read or transfer, the inadmissibility of
+a substitution, and the violation of definiteness are accounted for by the failure
+rule of Subsection~\ref{p07:structural-score}.
+For each act, the writing of the result, its transmission
+to the ports of the receiver, and the preservation of the other necessary data are verified.
+If a record is verified by responses, then, as in
+Lemma~\ref{ltint:p07:g2-07}, it belongs to the admissible image.
+The catalog includes probes of the actual and the reference record at one
+reader with the same residual and with one target signature.
+On this image, the distance between records is bounded above by
+a function $\psi$ of the distance between their signatures, where
+$\psi$ does not depend on $t$, $\psi(0)=0$, and $\psi(r)\to0$
+as $r\downarrow0$.
+
+\item \emph{Separation of values.}
+For each pair of different classes of one type compared
+at one place, the catalog includes separating uses
+at a common receiver with identical other arguments.
+The distance between the target responses is bounded below
+by a positive constant. On the compared states, the readers
+of these probes have a modulus of continuity common in $t$
+with respect to the transmitted argument.
+
+\item \emph{Consistency of training.}
+From some step $t_0$ on, at every step without a route change
+the function $D=\|Y\|^2$ is differentiable on the segment of the step, its gradient
+is Lipschitz on it with a common constant $M$, and the gradients of the defect
+and of the risk are consistent:
+\begin{equation}
+ \langle\nabla D(\theta_t),\nabla R(\theta_t)\rangle
+ \geq\chi S_t-\varepsilon_t,
+ \qquad \chi>0,\quad \varepsilon_t\geq0,\quad
+ \sum_t\varepsilon_t<\infty .
+ \label{p07:training-consistency}
+\end{equation}
+At route-change steps, if there are any, the estimate
+$D_{t+1}\leq D_t-\eta\chi S_t+j_t$ with $j_t\geq0$
+and $\sum_tj_t<\infty$ is proved separately. The conditions of Lemma~\ref{p04:o4} hold.
+\end{enumerate}
+\end{definition}
+
+Condition~\eqref{p07:training-consistency} means that a step
+of gradient descent on the risk reduces the defect to first order
+by at least $\eta\chi S_t$, less a summable correction
+$\eta\varepsilon_t$. It refers only to the actually reached
+points $\theta_t$ and does not require estimates over all directions
+of the space of tests. Sufficient criteria for this condition
+are given after the proof of the theorem, and a diagram of its statement is shown in Fig.~\ref{fig:homomorphism}.
+
+\begin{theorem}[Accommodative homomorphism]
+\label{ltint:p07:main-accommodation}
+Let the conditions of accommodation of
+Definition~\ref{ltint:p07:accommodation-conditions} hold
+and let the sum over the training steps of the saving that is minimal
+over histories be infinite:
+\begin{equation}
+ \sum_{t}\min_{h\in H}G_t(h)=\infty .
+ \label{p07:economy-divergent}
+\end{equation}
+Then on the declared domain the composition is preserved under both
+passages~\eqref{p07:two-maps}.
+
+\begin{enumerate}
+\item The map $\bar d_q(x)=[d_q(x)]$ from the algebra of parses
+to the algebra of semantic classes is a homomorphism. For each admissible
+composition of expressions
+\[
+ \bar d_q(f_X(x_1,\ldots,x_k))=\bar f(s_1,\ldots,s_k),
+ \qquad s_i=\bar d_{q_i}(x_i).
+\]
+
+\item The matchings $\varphi_{t,q}$ of semantic classes
+with their local invariant representations form an
+\emph{accommodative homomorphism} in the sense of
+Definition~\ref{ltint:p07:asym-limit}. For each defined
+operation and each of its uses on the indicated domain
+\[
+ \begin{aligned}
+ d_{t,q}\bigl(&F_{t,f}(\varphi_{t,q_1}(s_1),\ldots,
+                            \varphi_{t,q_k}(s_k)),\\
+              &\varphi_{t,q}(\bar f(s_1,\ldots,s_k))\bigr)
+                   \longrightarrow 0 .
+ \end{aligned}
+\]
+The convergence is uniform over all acts of the finite catalog.
+From some step on, all mandatory links are executed,
+and on undefined rows the prescribed
+value $\bot$ is reproduced. The errors of joint probabilistic laws
+tend to zero.
+\end{enumerate}
+
+Moreover, from the step $t_0$ on, the defect admits a nonincreasing
+upper bound tending to zero. Put $a=\eta\chi$,
+\[
+ r_t=\eta\varepsilon_t+\frac{M\eta^2}{2}\|\nabla R(\theta_t)\|^2
+\]
+for the steps without a route change and $r_t=j_t$ for the route-change steps. Then
+\[
+ \widehat D_t=D_t+\sum_{k=t}^{\infty}r_k,\qquad
+ \widehat D_{t+1}\leq\widehat D_t-a\sum_{h\in H}\mu_hG_t(h)e_t(h).
+\]
+\end{theorem}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig-05-homomorphism.pdf}
+\caption{The second homomorphism: semantic units and invariants of internal representations. (a)~The square: the operation $\bar f$ on semantic units and the computation $F_{t,f}$ on invariants on computational slices; the discrepancy between the two paths, measured by $d_{t,q}$, is the composition error. Under the conditions of accommodation and $\sum_t\min_h G_t(h)=\infty$ the composition error and the homomorphism defect $D_t$ tend to zero. (b)~Two steps of reasoning: the representation of the conclusion of the first step is formed at the output boundary and is read by the second step.}
+\label{fig:homomorphism}
+\end{figure}
+
+\begin{proof}
+\emph{Composition in the language.}
+The contextual equivalence is compatible with the operations
+by Theorem~\ref{p01:t06}. Therefore the passage to classes
+gives the first equality by Proposition~\ref{ltint:p07:g2-01}.
+For the joint mass, Proposition~\ref{ltint:p07:g2-02} is applied.
+In particular, repeated use of one role preserves its
+value in each joint interpretation.
+
+\emph{Direction of the change of the error.}
+Let $t\geq t_0$ and let the route not change at step $t$. The actual
+step equals $\theta_{t+1}-\theta_t=-\eta\nabla R(\theta_t)$. By the descent
+lemma for a function with a Lipschitz gradient
+\[
+ D_{t+1}\leq D_t-\eta\langle\nabla D(\theta_t),\nabla R(\theta_t)\rangle
+ +\frac{M\eta^2}{2}\|\nabla R(\theta_t)\|^2 .
+\]
+Together with~\eqref{p07:training-consistency} this gives
+\[
+ D_{t+1}\leq D_t-aS_t+r_t .
+\]
+At route-change steps the same inequality is part of condition~4
+of Definition~\ref{ltint:p07:accommodation-conditions}. The series
+$\sum_tr_t$ converges: the series of $\varepsilon_t$ and $j_t$ converge
+by this condition, and $\sum_t\|\nabla R(\theta_t)\|^2<\infty$
+by Lemma~\ref{p04:o4}. Thus the
+estimate~\eqref{p07:asym-directed} holds. Adding to both sides the remainder
+of the series $\sum_{k=t+1}^{\infty}r_k$, we obtain the stated inequality
+for $\widehat D_t$.
+
+\emph{Convergence of the defect.}
+For $t\geq t_0$ the sequence $\widehat D_t$ is nonincreasing
+and nonnegative, hence convergent. The remainder of the series $\sum_{k\geq t}r_k$
+tends to zero; consequently, the limit
+$D_\infty=\lim_tD_t\geq0$ exists. Summation of the inequality
+for $\widehat D_t$ gives
+\[
+ a\sum_{t=t_0}^{\infty}S_t\leq\widehat D_{t_0}<\infty .
+\]
+Put $G^{\min}_t=\min_{h\in H}G_t(h)$. Since
+$D_t=\sum_h\mu_he_t(h)$, we have $S_t\geq G^{\min}_tD_t$.
+If $D_\infty>0$ held, then from some step on
+$D_t\geq D_\infty/2$ would hold, and by~\eqref{p07:economy-divergent} the series
+$\sum_tG^{\min}_tD_t$ would diverge, contrary to the finiteness of
+$\sum_tS_t$. Consequently, $D_t\to0$, and together with it
+$\widehat D_t\to0$. This argument is a deterministic special
+case of the theorem of Robbins and Siegmund on almost
+supermartingales~\cite{pci-robbins1971siegmund}.
+
+\emph{Individual acts and composition.}
+In a finite catalog all weights are positive, so from $D_t\to0$ it follows that
+the error of each act vanishes. In
+Appendix~\ref{p07:main-accommodation-estimates}, from this are derived
+the approach of the actual and the reference records, the convergence of joint laws to
+the target ones, the vanishing of failures, and the preservation of the distinguishability of classes. In
+verifying each successive act, the record actually obtained after
+the preceding acts and transfer is used. Successive application of the estimates to these
+records gives~\eqref{p07:asym-hom} on all reached states of the declared
+history. Thus the requirements of
+Definition~\ref{ltint:p07:asym-limit} hold.
+\end{proof}
+
+\paragraph*{Condition on the saving.}
+Condition~\eqref{p07:economy-divergent} holds, in particular,
+if the saving is stably positive: $\liminf_{t\to\infty}G_t(h)>0$
+for each history $h\in H$. Then, by the finiteness of $H$, there exist
+$t_1\geq t_0$ and $g_0>0$ such that $G_t(h)\geq g_0$ for all
+$t\geq t_1$ and $h\in H$, and the proof gives the stronger estimate
+$ag_0\sum_{t\geq t_1}D_t\leq\widehat D_{t_1}$.
+Condition~\eqref{p07:economy-divergent} is weaker. It admits a decreasing
+saving, for example $\min_hG_t(h)\geq c/(t+1)$ with $c>0$, and steps
+with zero saving, provided the sum over the remaining steps is infinite.
+If the series~\eqref{p07:economy-divergent} converges, the theorem
+does not assert the convergence of the defect to zero.
+
+\paragraph*{Sufficient criteria of the consistency of training.}
+Condition~\eqref{p07:training-consistency} follows from the estimates
+of Subsection~\ref{p07:directed-growth} if they are verified at $u=Y_t$.
+Under the conditions of Theorem~\ref{ltint:p07:asym-62}, its proof gives
+\[
+ \langle\nabla D,\nabla R\rangle
+ \geq(1-\rho)mS_t-\frac{b_t^2}{1-\rho},
+\]
+that is,~\eqref{p07:training-consistency} with $\chi=(1-\rho)m$
+and $\varepsilon_t=b_t^2/(1-\rho)$. For the directed contract of the same
+subsection, $\nabla D=2U^*Y$ and $\nabla R=CY+e$, hence
+\[
+ \begin{aligned}
+ \langle\nabla D,\nabla R\rangle
+ &=2\langle U^*Y,CY\rangle+2\langle U^*Y,e\rangle
+ \geq2c\|U^*Y\|^2-2b_t\|U^*Y\|\\
+ &\geq c\|U^*Y\|^2-\frac{b_t^2}{c}
+ \geq cmS_t-\frac{b_t^2}{c}.
+ \end{aligned}
+\]
+This is~\eqref{p07:training-consistency} with $\chi=cm$
+and $\varepsilon_t=b_t^2/c$. In both cases $\sum_tb_t^2<\infty$,
+and the constants $a$ and $r_t$ of the theorem coincide
+with~\eqref{p07:asym-remainder} and with the right-hand side of~\eqref{p07:rr-P}.
+The norm condition implies the directed one with $c=1-\rho$, so the second
+criterion is applicable more widely. For the binary softmax block
+of Subsection~\ref{p07:directed-growth}, the norm condition is violated,
+since the ratio of the norms equals $2/\lambda-1\geq3$, while the first
+inequality of the directed contract holds with $c=2/\lambda$.
+
+\paragraph*{Meaning of the estimate.}
+The quantity $\widehat D_t$ estimates the error taking into account the whole
+remaining course of training. Its computation requires an estimate of the tail of
+the series of losses. It does not enter the objective function. At an individual step
+the composition error may increase. The directedness of the change
+is expressed in the fact that the accumulated error, weighted by the
+saving from repeated use, is bounded:
+$a\sum_{t\geq t_0}S_t\leq\widehat D_{t_0}$.
+Under condition~\eqref{p07:economy-divergent} it follows that
+each mandatory link is eventually reproduced
+with arbitrarily high accuracy.
+
+\paragraph*{Scope of applicability.}
+A positive saving by itself does not ensure agreement
+of gradients. In Proposition~\ref{ltint:p07:asym-64}, training
+leads to a local minimum with a nonzero transfer error,
+although reading the ready value is cheaper. With partial coverage,
+Corollary~\ref{ltint:p07:asym-63} gives convergence for those histories
+on which the saving is stably positive. The remaining histories
+retain their weights in the total defect. The estimates of the acquisition cost
+from Theorem~\ref{ltint:p07:asym-60} and the probabilistic
+Corollary~\ref{ltint:p07:asym-61} make it possible to study
+a nonzero limiting error as well. Theorem~\ref{ltint:p07:g2-09}
+establishes the joint realizability of the operations of a finite
+semantic signature on a bounded horizon.
+The realization bridge of Theorem~\ref{ltint:p00:src:a11:thm:bridge}
+describes the class of causal architectures that admit such
+componentwise computations.
+
+The required resource depends on the complexity of the semantic operations of the language.
+By Proposition~\ref{c5:alg-C7}, the number of independently
+controllable corrections does not exceed the dimension of the space of
+parameter changes that preserve the already learned functions to first
+order. Proposition~\ref{c5:t166} indicates a sufficient reserve of
+coordinates for writing new values without violating the earlier
+linear reads. Theorem~\ref{c5:rr-H} relates the availability of
+corrections and the conditioning of training to the convergence of the error
+on the semantic sample even with a nonzero common excess risk.
+These estimates characterize the resource and training prerequisites
+of the class under consideration. The conditions of the main theorem are retained;
+a more detailed quantitative theory of the dependence on the capacity
+of the architecture and the complexity of the language lies beyond the scope of this work.
+
+In Theorem~\ref{p07:alg-A10}, an entire functional ensemble
+may serve as the carrier of an action. Under its conditions, the same
+action on semantic classes admits different physical
+realizations. Conditions of accuracy on discrete classes at nonzero
+error of probabilistic observations are given by Theorem~\ref{p07:alg-J6}.
+
+\paragraph*{Coverage and the limit of training.}
+The probabilistic Corollary~\ref{ltint:p07:asym-61} estimates
+the probability of improvement relative to the start under a prespecified
+law of starts. In Theorem~\ref{ltint:p07:main-accommodation},
+the accuracy of operations is considered along one trajectory
+on a fixed catalog. Full coverage of the declared operations
+is specified by this catalog. The possibility of exactly reproducing
+the probabilistic targets of the catalog requires a separate check.
+
+Let the catalog include a test of weight $\omega>0$ with a target law
+concentrated on EOS. If the output mask is fixed, admits
+at least one more token, and the logits converge to finite values,
+the limiting probability $q_{\infty,\mathrm{EOS}}$ is strictly less than
+one. Then the normalization of Subsection~\ref{p07:asymptotic} gives
+\[
+ \liminf_{t\to\infty}D_t
+ \geq \frac{\omega}{2}(1-q_{\infty,\mathrm{EOS}})^2>0 .
+\]
+Therefore convergence to zero in this case excludes a finite
+limit of the logits under such a mask. If the mask leaves only EOS,
+the pointwise law is attainable already at finite logits.
+
+\paragraph*{Limiting network.}
+If, under the conditions of Subsection~\ref{p07:asymptotic}, there additionally
+exists an admissible limiting configuration, the operations
+and extractions are continuous in passing to it, and the domain,
+the distinguishability of classes, and the physical conditions of reading and transfer
+are preserved, then the limiting equality gives the exact internal
+homomorphism~\eqref{p07:internal-eq} by
+Theorem~\ref{ltint:p07:g2-06}. From the convergence of $D_t$
+to zero alone, neither the convergence of parameters nor the existence of a perfectly
+trained transformer follows.
+
+In the example with two inferences, the network forms a representation
+of the conclusion of the first inference and uses it as a premise of the second.
+Under the conditions of the main theorem, this connection becomes asymptotically
+exact, although the representations themselves and the ways of transforming them
+may continue to change.

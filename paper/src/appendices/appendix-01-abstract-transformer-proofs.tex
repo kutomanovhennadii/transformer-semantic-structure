@@ -1,0 +1,262 @@
+\section{Proofs of the Constructive Results of the Abstract Model}
+\label{ltint:p00:app}
+
+\subsection{Finite Interpolation}
+\label{ltint:p00:app:interpolation}
+
+We prove Theorem~\ref{ltint:p00:f16}. First we estimate the accumulation of the local error in a single working representation, and then we construct a finite separating code and an interpolating update.
+
+\begin{lemma}[Uniform composition]
+\label{ltint:p00:src:a11:lem:composition}
+Let the reference operations $P_1,\ldots,P_L$ have Lipschitz constants $K_\ell$ in the indicated norm on the cube of radius $R$. The reference trajectories lie in the cube of radius $R_0<R$. Denote by $E_\ell$ the error after $\ell$ operations, that is, the distance in the norm $\|\cdot\|_{\max}$ between the decoded actual and the reference working states. Let the initial error satisfy $E_0\le e_0$, and let the realized operations satisfy the local estimate C3 with error $\delta$. We introduce
+\begin{align*}
+ A_0&=1,& A_\ell&=K_\ell A_{\ell-1} &&\text{--- multiplier of the initial error $e_0$},\\
+ B_0&=0,& B_\ell&=1+K_\ell B_{\ell-1} &&\text{--- multiplier of the local error $\delta$}.
+\end{align*}
+If $\delta B_\ell+e_0 A_\ell<R-R_0$ for all $\ell=0,\ldots,L$, then
+\[
+ E_\ell\le\delta B_\ell+e_0 A_\ell .
+\]
+All constants are independent of the length, provided that the $K_\ell$ are independent of it.
+\end{lemma}
+\begin{proof}
+For the actual working state $v$ and the reference state $u$ before the operation $\ell$ we have
+\[
+ \|G_\ell(v)-P_\ell(u)\|
+ \le\|G_\ell(v)-P_\ell(v)\|+\|P_\ell(v)-P_\ell(u)\|
+ \le\delta+K_\ell E_{\ell-1}.
+\]
+Here $G_\ell$ is the decoded realized operation. Induction gives the stated estimate and, simultaneously, the membership of the actual trajectory in the cube on which C3 is applied. In particular, for an exact initialization
+\[
+ B_\ell=\sum_{j=1}^{\ell}\prod_{r=j+1}^{\ell}K_r.
+\]
+For finite $L$ the choice of a sufficiently small $\delta$ ensures an arbitrarily small final error uniformly over the lengths.
+\end{proof}
+
+\subsubsection{Separating Code of Finite Prefixes}
+\label{ltint:p00:src:a11:code}
+
+Constructions with causal means, an initial symbol, and normalized counters are known~\cite[Sections 3.4, 3.5.1, 5.1.2]{p00-yang2025cookbook}\cite[Lemma 5.4, Theorem 5.7]{p00-yang2024counting}. In a problem with a finite set of exceptions it suffices to single out those positions at which the given prefixes are compared. The code must preserve this distinction as the full length of the word increases.
+
+Let $q=|\mathcal A|$ and $k\ge1$. The first operation C1 writes the mean of the BOS indicator (see also Proposition~\ref{ltint:p00:bos}):
+\[
+ \nu_i=\frac{1}{i+1}.
+\]
+For $1\le j\le k$ and $a\in\mathcal A$ we introduce
+\begin{align*}
+ \sigma_j&=\frac{1}{(j+1)(j+2)} &&\text{--- radius of the selector},\\
+ c_j&=2+\nu_j &&\text{--- center of the selector},\\
+ x_{i,a}&=\nu_i+2t_{i,a} &&\text{--- argument of the selector}.
+\end{align*}
+Here $t_{i,a}$ equals one if the token of position $i$ equals $a$, and zero otherwise.
+
+\begin{lemma}[Finite position-token selectors]
+\label{ltint:p00:src:a11:lem:selectors}
+The local functions
+\[
+ H_{j,a}(u_i)=
+ \frac{(x_{i,a}-c_j+\sigma_j)_+-2(x_{i,a}-c_j)_+
+ +(x_{i,a}-c_j-\sigma_j)_+}{\sigma_j}
+\]
+equal $\mathbf1_{\{i=j,\ a_i=a\}}$ on the reference input. All of them are computed by a single operation C2 with $3kq$ scalar elements.
+\end{lemma}
+\begin{proof}
+The triangular function equals one at the center $c_j$ and zero outside the interval of radius $\sigma_j$. For $a_i=a$ the center is attained only at position $j$. For $i>j$ the difference $\nu_j-\nu_i$ is not less than $\nu_j-\nu_{j+1}=\sigma_j$; for $i<j$ the difference $\nu_i-\nu_j$ is not less than $\nu_{j-1}-\nu_j>\sigma_j$. For another token $x_{i,a}\le1$, whereas $c_j>2$, so the function is also zero. All the forms are affine in the already available coordinates and are combined in a single local update.
+\end{proof}
+
+After the positions have been singled out, the information about them is still distributed over the prefix. The next mean combines it in the representation of the last position. For a word $w=(a_1,\ldots,a_m)$ we obtain
+\begin{equation}
+ b_{j,a}(w)=\frac{1}{m+1}\sum_{i=0}^{m}H_{j,a}(u_i)
+ =\frac{\mathbf1_{\{j\le m,\ a_j=a\}}}{m+1}.
+ \label{ltint:p00:src:a11:eq:code}
+\end{equation}
+The vector $b(w)$ has $kq$ coordinates. The formula also applies for $m>k$.
+
+\begin{lemma}[Separation of a finite domain]
+\label{ltint:p00:src:a11:lem:separation}
+For distinct words $w,w'$ of length at most $k$
+\[
+ \|b(w)-b(w')\|_\infty\ge\frac1{k+1}.
+\]
+In particular, the code is injective. If each code is computed with an error of at most $\xi<1/(2(k+1))$, the computed vectors are also distinct.
+\end{lemma}
+\begin{proof}
+If the lengths differ, there is a row of the code that is nonzero only for the longer word. If the lengths are equal, there is a position with a different token, and the corresponding coordinate is positive for only one word. The positive value is not less than $1/(k+1)$. For approximate codes, the two deviations reduce the gap by at most $2\xi$.
+\end{proof}
+
+\begin{lemma}[Scalar separation of a finite set]
+\label{ltint:p00:src:a11:lem:projection}
+Let $P$ consist of $r$ distinct words of length at most $k$, and let $p=kq$. There exists an integer $t$ in the range from $0$ to $(p-1)r(r-1)/2$ inclusive for which the linear form
+\[
+ \ell(b)=\sum_{h=0}^{p-1}t^h b_h
+\]
+is injective on the codes of $P$ (for $h=0$ the coefficient equals one).
+\end{lemma}
+\begin{proof}
+For each pair of distinct codes, equality of the values means that $t$ is a root of a nonzero polynomial of degree at most $p-1$. In total there are at most $(p-1)r(r-1)/2$ forbidden values. In the indicated integer range there is one more value. For $r\le1$ there is no need to distinguish pairs.
+\end{proof}
+
+If $|P|\ge2$, denote by $\Delta>0$ the minimal gap between the distinct scalar codes of $P$, and by $\|\ell\|_1$ the sum of the absolute values of the coefficients of the linear form. For an error of the vector code of at most $\xi$ it suffices that $2\xi\|\ell\|_1<\Delta$. For $|P|\le1$ no separation is required. This condition is not a statement about the uniform separation of all words by a single scalar code.
+
+\subsubsection{Interpolating Update}
+\label{ltint:p00:src:a11:interpolation}
+
+Distinguishable representations of prefixes allow different outputs to be assigned to them by one local transformation. In finite interpolation this reduces the problem to matching values on a finite set of codes. Finite interpolation by transformers has been studied, in particular, in~\cite[Theorems 17, 20, 21]{p00-madden2025next}\cite[Theorem 4.1]{p00-yu2025memorization}. In the next-token setting with permutation-invariant aggregation and a fixed input length, Kajitsuka and Sato~\cite[Theorem 4.1]{p00-kajitsuka2025optimal} construct memorization of $N$ sequences with $\tilde O(\sqrt N)$ parameters; there too a finite set of sequences is mapped to scalar identifiers~\cite[Definition 4.1]{p00-kajitsuka2025optimal}. Here a sufficient chain of the component operations of Definition~\ref{ltint:p00:src:a11:def:components} is constructed for prefixes of different lengths, without any assumption of injectivity of the whole network. The width $|P|$ of the last local update makes no claim to optimality.
+
+Proof of Theorem~\ref{ltint:p00:f16} for a finite table.
+\begin{proof}
+An empty table imposes no constraints. For a nonempty table set $k=\max_{w\in P}|w|$ and use the code and the linear form of the preceding subsection. We order the $r=|P|$ distinct scalar codes:
+\[
+ x_1<\cdots<x_r,\qquad v_j=v(w_j),\qquad x_j=\ell(b(w_j)).
+\]
+For $r\ge2$ set
+\[
+ d_j=\frac{v_{j+1}-v_j}{x_{j+1}-x_j},\qquad 1\le j<r.
+\]
+The vector piecewise affine function
+\[
+ V(x)=v_1+d_1(x-x_1)_+
+ +\sum_{j=2}^{r-1}(d_j-d_{j-1})(x-x_j)_+
+\]
+has the value $v_1$ at $x_1$ and the slope $d_j$ on each interval $[x_j,x_{j+1}]$. Consequently $V(x_j)=v_j$ for all $j$. For $r=1$ the constant $v_1$ is used.
+
+The function $V(\ell(b))$ is realized by the fourth operation C2 with $r$ scalar elements, including the constant. The previous three operations construct the code. All coefficients are finite, the reference trajectories are bounded on the required domain; in particular, the range of $\ell$ is bounded on the cube of codes, and the spline is continuous. The Lipschitz constants are finite. Lemma~\ref{ltint:p00:src:a11:lem:composition} and the strong readout give an arbitrary common numerical accuracy. For a strict selection it suffices to take $v(w)=e_{f(w)}$, where $e_y$ is the unit vector of the output coordinate $y$. The reference margin equals one and is preserved by the estimate after Lemma~\ref{ltint:p00:src:a11:lem:composition}.
+\end{proof}
+
+For a finite domain a maximal context length $C\ge k+1$ suffices. The exact result refers to the reference program; for a real profile, numerical approximation or an exact discrete solution is proved. Exact realization of arbitrary real logits by a real profile, or a prescribed behavior outside $P$, is not claimed.
+
+
+\subsection{Modern Profile}
+\label{ltint:p00:app:realization}
+
+We prove Theorem~\ref{ltint:p00:src:a11:thm:bridge}. The notation of Subsection~\ref{ltint:p00:realization-profile} is used; $D$ is the number of working coordinates, and $R$ is the radius of the bounded cube from the conditions C3 and C4, and not the notation for the readout from the preceding chapters.
+
+\begin{proof}
+Let $d=D+1$ and $0<s\le1$. The working state is represented by the physical vector
+\[
+ I_s(u)=(1,su).
+\]
+The first coordinate is preserved by all residual updates. We choose unit RMSNorm coefficients and zero biases, and set
+\begin{align*}
+ \chi_s(u)&=\sqrt{\varepsilon+(1+s^2\|u\|_2^2)/d} &&\text{--- the denominator of RMSNorm on the vector $I_s(u)$},\\
+ \chi_0&=\sqrt{\varepsilon+1/d} &&\text{--- its value at $u=0$},\\
+ \zeta_s(u)&=\chi_0/\chi_s(u) &&\text{--- the normalization multiplier}.
+\end{align*}
+After the normalization and the linear restoration of the scale we obtain $\zeta_s(u)(1,u)$. For $\|u\|_\infty\le R$
+\[
+ 0<\zeta_s(u)\le1,\qquad
+ 1-\zeta_s(u)\le C_Rs^2,\qquad
+ C_R=\frac{DR^2}{d\chi_0^2}.
+\]
+The estimate follows by rationalizing the difference of the roots. Therefore any affine form $h(u)$ can be read out by a linear form of the normalized state as $\zeta_s(u)h(u)$, using the constant coordinate.
+
+\paragraph{The mean.}
+In the attention head we set $Q=K=0$, and the positional corrections and biases are zero. RoPE preserves zeros; the weights at the admissible positions are exactly $1/(i+1)$. The value projection computes $\zeta_s(u)V(u)$, and the output projection writes the $s$-fold update only to the selected working coordinates. After the inverse readout the error of the mean is not greater than
+\[
+ C_Rs^2\sup_{\|u\|_\infty\le R}\|V(u)\|_\infty.
+\]
+The constant does not depend on the number of summands. The unused fully connected branch has a zero output projection.
+
+\paragraph{Local operations.}
+For $t\ge1$ we define
+\[
+ \psi_t(x)=\frac{\operatorname{SiLU}(tx)}{t},\qquad
+ \operatorname{SiLU}(x)=\frac{x}{1+\exp(-x)}.
+\]
+For all $x$ we have
+\[
+ |\psi_t(x)-x_+|=\frac{|x|}{1+\exp(t|x|)}\le1/t.
+\]
+For each $h_j$ the first branch of SwiGLU receives $t\zeta_sh_j(u)$, and the second receives $\zeta_s$ from the constant coordinate. The output coefficients equal $sc_j/t$. Therefore in the working coordinates the actual update equals
+\[
+ \sum_j c_j\zeta_s(u)\psi_t(\zeta_s(u)h_j(u)).
+\]
+The positive part is homogeneous for a positive scale. The error of each summand does not exceed
+\[
+ \|c_j\|_\infty\left(\frac1t+2C_Rs^2
+               \sup_{\|u\|_\infty\le R}|h_j(u)|\right).
+\]
+The unused attention branch has a zero output projection. The preservation of the first coordinate and of the untouched working coordinates is ensured by the residual connections. The same $I_s$ is used for all blocks. The choice $t=s^{-1}$ for sufficiently small $s$ gives any required local accuracy; Lemma~\ref{ltint:p00:src:a11:lem:composition} transfers it to the whole program.
+
+\paragraph{The readout.}
+The final RMSNorm and an independent linear projection with the coefficient $\chi_0/s$ give
+\[
+ z_y=\zeta_s(u)u_y,\qquad
+ \lambda_*=\frac{\chi_0}{\sqrt{\chi_0^2+s^2DR^2/d}}>0.
+\]
+On the same cube $|z_y-u_y|\le C_Rs^2R$. Thus a single choice of $s$ ensures both the local and the output accuracy. Multiplying all output scores by a common positive coefficient preserves a strict selection; this conclusion does not carry over automatically to tied input and output matrices.
+
+\paragraph{Smoothness and consistency.}
+For a fixed context length the normalization is smooth because $\varepsilon>0$, the denominator of the softmax is positive, and SiLU is smooth. Composing these maps with affine operations and the product of branches gives joint smoothness in the states and the parameters, including the parameters of the queries and keys. For unit RMSNorm coefficients and $\chi=\sqrt{\varepsilon+\|x\|_2^2/d}$ its derivative equals
+\[
+ DN(x)=I/\chi-xx^{\mathsf T}/(d\chi^3),
+ \qquad \|DN(x)\|_2\le\varepsilon^{-1/2}.
+\]
+The eigenvalues transverse to $x$ equal $1/\chi$, and along $x$ equal $\varepsilon/\chi^3$. Local maps with finite weights have bounded derivatives on bounded cubes. For a fixed profile and finite parameters, the uniform boundedness of the states over the length for bounded inputs follows by induction: the local maps are bounded on a bounded input, the mean preserves the bound on the values, and the number of residual updates is finite. In the constructed witness the attention weights do not depend on the input states; on bounded cubes the composition has finite Lipschitz constants in the norm $\|\cdot\|_{\max}$ that are independent of the length, since the mean has norm at most one and the local operators act by positions. The local maps, values, and readout are the same at all positions. The full mask and a fixed positional rule ensure prefix consistency of all restrictions. Consequently, the profile is positionally homogeneous (the local interfaces do not depend on the position number, except for the declared causal mask and the relative positional action) and admits the indicated extension. The homogeneity property of the local interfaces also applies to raw homogeneous inputs without BOS; the unique BOS is a condition of a particular task, and not an absolute positional embedding.
+\end{proof}
+
+\subsection{Auxiliary Proofs of Operator and Probabilistic Results}
+\label{ltint:p00:app:aux}
+
+\paragraph{To Statement~\ref{ltint:p00:src:a08:prop:rms}.}\label{ltint:p00:src:a08:prop:rms:proof}
+\begin{proof}
+For $\varepsilon>0$, differentiation at zero gives $C=C'$, since $Dn_\varepsilon(0)=\varepsilon^{-1/2}I$. Cancelling the nonzero vector $Cx$ gives $\|Cx\|=\|x\|$ for all $x\ne0$, that is, orthogonality. For $\varepsilon=0$ the map $(C')^{-1}C$ sends every nonzero $x$ to a positive scalar multiple of $x$. Linearity, applied to the basis vectors and their pairwise sums, gives one common positive multiplier $\lambda$ (for $d=1$ the statement is immediate). Substitution gives $\|C'x\|=\|x\|$. The converse statements are verified directly.
+\end{proof}
+
+\paragraph{To Statement~\ref{ltint:p00:src:a08:prop:ln}.}\label{ltint:p00:src:a08:prop:ln:proof}
+\begin{proof}
+For positive $\varepsilon$ the derivative at zero gives $PC=C'P$. This equality implies that $L$ is preserved by the map $C$ and $E$ by the map $C'$. Cancelling the nonzero numerator gives the preservation of the norm on $E$; conversely, substitution suffices. For zero $\varepsilon$ the preservation of the domain implies $C(L)=L$, and the image of the normalized vectors generates $E$, whence $C'(E)=E$. On $E$ we apply the preceding criterion to $PC|_E$ and $C'|_E$ with the same denominator $\sqrt{\|x\|^2/d}$. The converse follows by decomposing $x$ into the components in $E$ and $L$.
+\end{proof}
+
+\paragraph{To Statement~\ref{ltint:p00:src:a01:thm:causal-jacobian}.}\label{ltint:p00:src:a01:thm:causal-jacobian:proof}
+\begin{proof}
+For $j\notin\mathcal J(i)$ and $v\in E_j$ the curve $t\mapsto(x+t\iota_jv,\theta)$ remains in $U$ in a neighborhood of zero and preserves $P_i$. The output $\pi_iF$ is constant on it. Its derivative at zero equals $J_{ij}v$, whence~\eqref{ltint:p00:src:a01:eq:forbidden-zero}.
+
+The coordinate projection $P_i$ is open. In a neighborhood of each point of its image a local section with the remaining coordinates fixed is chosen, lying in $U$. On such a neighborhood $f_i$ equals the composition of $\pi_iF$ with this affine section. Hence $f_i$ is of class $C^1$, and the formula for the derivative follows from the chain rule.
+
+For the converse inference we restrict $\pi_iF$ to the section with fixed $P_i$. The derivative of the restriction with respect to all free coordinates is zero. On an open section this implies local constancy, and connectedness implies constancy on the whole section. We apply Proposition~\ref{ltint:p00:f02}.
+\end{proof}
+
+\paragraph{To Statement~\ref{ltint:p00:src:a01:prop:jacobian-paths}.}\label{ltint:p00:src:a01:prop:jacobian-paths:proof}
+\begin{proof}
+We successively apply the formula for block multiplication; all products have consistent types of the intermediate spaces. By~\eqref{ltint:p00:src:a01:eq:forbidden-zero} a forbidden edge annihilates the corresponding summand.
+\end{proof}
+
+\paragraph{To Statement~\ref{ltint:p00:src:a06:thm:mobius}.}\label{ltint:p00:src:a06:thm:mobius:proof}
+\begin{proof}
+Substituting~\eqref{ltint:p00:src:a06:eq:mobius} into the right-hand side of~\eqref{ltint:p00:src:a06:eq:reconstruction} and interchanging the finite sums gives
+\[
+ \sum_{T\subseteq S}\mu(T)
+ =\sum_{U\subseteq S}f(U)
+       \sum_{U\subseteq T\subseteq S}(-1)^{|T\setminus U|},
+\]
+where the inner sum equals $(1-1)^{|S\setminus U|}$, that is, one for $U=S$ and zero otherwise. Uniqueness follows by induction on $|S|$ from the equality $\mu(S)=f(S)-\sum_{T\subsetneq S}\mu(T)$. The formulas of orders zero, one, and two are obtained by substitution. If $\mu(T)=0$ for $|T|\ge2$, the reconstruction gives the additive form. Conversely, for the additive form the family with zero terms of order at least two recovers $f$ and by uniqueness coincides with~\eqref{ltint:p00:src:a06:eq:mobius}.
+\end{proof}
+
+\paragraph{To Statement~\ref{ltint:p00:src:a09:thm:mincard}.}\label{ltint:p00:src:a09:thm:mincard:proof}
+\begin{proof}
+By the two conditions of the theorem, $S$ satisfies the predicate if and only if $\pi_*S$ satisfies the corresponding predicate. The inverse map is induced by $\pi^{-1}$. A bijection preserves the cardinality of each set, as well as the inclusion relation in both directions. Hence follow the equality of the sets of cardinalities, the equality of the minima with the convention~\eqref{ltint:p00:src:a09:eq:mincard}, and the correspondence of both minimalities. The restriction of the bijection to families of fixed cardinality gives the equality of their numbers.
+\end{proof}
+
+\paragraph{To Statement~\ref{ltint:p00:f14}.}\label{ltint:p00:f14:proof}
+\begin{proof}
+The normalization of a finite product follows by successive summation of the last transitions~\cite[Proposition C.2, formula (28)]{ltint-training-du2023}; for a zero horizon the empty path of mass one remains. The same summation proves the statement about prefixes. Measurability follows from finite products and sums. Formula~\eqref{ltint:p00:src:a10:eq:joint-path} defines the measure as a finite sum of measures on slices: for each $y$ the measure with density $q_z(y)$ with respect to $\mu$ is taken. This proves existence, uniqueness for given $\mu,\kappa$ almost everywhere, and the statements about the marginals. A violation of the protocol makes at least one factor zero. The measurability of the extraction of the length and the status follows from the finiteness of the paths and the measurability of $c$.
+\end{proof}
+
+\paragraph{To Statement~\ref{ltint:p00:src:a10:thm:posterior}.}\label{ltint:p00:src:a10:thm:posterior:proof}
+\begin{proof}
+The mass of $U\times\{h\}$ is obtained by integrating $b_h$ over $U$, and the mass of the next prefix by integrating $b_h k(z,h,a)$. Division by the positive mass gives~\eqref{ltint:p00:src:a10:eq:posterior} and the update formula. The product of the marginal transitions on positive prefixes telescopes to the mass of the path. At the first zero prefix the corresponding factor is zero; all its continuations also have zero mass.
+\end{proof}
+
+\paragraph{To Statement~\ref{ltint:p00:f15}.}\label{ltint:p00:f15:proof}
+\begin{proof}
+Let $P^h,Q^h$ be the continuation laws after the history $h$. For a symbol $a$ and masses $x=k(h,a)$, $y=l(h,a)$ we decompose $xP^{ha}-yQ^{ha}=y(P^{ha}-Q^{ha})+(x-y)P^{ha}$ for $x\geq y$ and symmetrically for $x<y$. Summing the absolute values gives
+\[
+ \sum_w|xP^{ha}(w)-yQ^{ha}(w)|\leq\min\{x,y\}\cdot2\operatorname{TV}(P^{ha},Q^{ha})+|x-y|.
+\]
+Since $\sum_a\min\{k(h,a),l(h,a)\}=1-\operatorname{TV}(k(h),l(h))$, summation over $a$ gives
+\[
+ \operatorname{TV}(P^h,Q^h)\leq(1-\tau_t)\max_a\operatorname{TV}(P^{ha},Q^{ha})+\tau_t
+\]
+for $|h|=t$, since the right-hand side is monotone in the total variation of the step. Induction over the remaining horizon proves the first inequality. The second follows from the inequality $\prod_t(1-\tau_t)\geq1-\sum_t\tau_t$.
+\end{proof}

@@ -1,0 +1,384 @@
+\medskip\noindent\textbf{Part III. Witnesses.} The third part shows that the notions of Parts I and II are realized together on explicitly specified languages. Subsection~\ref{p01:witness} constructs a constructive multilevel verbal class with unique canonical expressibility. Subsection~\ref{p01:pwitness} specifies on its words probabilistic laws in which the continuation law depends on the new content of the composition, as well as two general families: the cyclic one and the language of the full signature for an arbitrary finite algebra. The subsequent sections use these languages as witnesses: the constructions and laws are specified here, and the statements about the model there.
+
+\subsection{A Constructive Multilevel Verbal Class}
+\label{p01:witness}
+The first witness is a finite class of structured contents and a language in which each such content has a unique canonical form. The example includes nested object expressions, relations, propositions, conjunctions, and law descriptions. The boundedness of the class allows us to study architectural realizability in the subsequent sections without assuming a solution of the problem for an arbitrary natural language.
+
+\subsubsection{Carriers and Worlds}
+\label{p01:b01}
+Let $U$ be a finite set of objects, $|U|\ge4$, and let $B$ be a finite nonempty set of names of basic binary relations with a distinguished name $E\in B$ (immediate succession). We introduce an additional name $r\notin B$ and three integer bounds $J,K,D\ge3$: the depth of an object description, the length of a composition of relations, and the number of distinct members of a conjunction, respectively. We set
+\begin{align*}
+ B_\pm&=B\times\{+,-\},\\
+ T&=U\times B_\pm^{\le J},\\
+ R&=B\sqcup\{r\}\sqcup B^{2..K},\\
+ P&=T\times R\times T,\\
+ C&=\{A\subseteq P:1\le |A|\le D\},\\
+ L&=\{r\}\times B^{2..K}.
+\end{align*}
+Here:
+\begin{itemize}
+\item $T$ --- object descriptions;
+\item $R$ --- names and formal composite relations;
+\item $P$ --- propositions;
+\item $C$ --- conjunctions;
+\item $L$ --- law descriptions.
+\end{itemize}
+The superscripts $\le J$ and $2..K$ denote words of the corresponding lengths. All unions of types are tagged; the semantic carrier is $S=T\sqcup R\sqcup P\sqcup C\sqcup L$. A named object $a$ is represented by the pair $(a,\varepsilon)$, where $\varepsilon$ is the empty word. For a nonempty $w\in B^{1..K}$ we denote by $\operatorname{rel}(w)$ the basic name for $|w|=1$ and the tagged formal composite object for $|w|\ge2$. The name $r$ is not identified with $\operatorname{rel}(w)$.
+
+A world $W$ specifies relations $E_b\subseteq U\times U$ for all $b\in B$ and $E_r\subseteq U\times U$. For $w=b_1\cdots b_k$ we set
+\[
+ E_w=E_{b_1};\cdots;E_{b_k}.
+\]
+For the basic witness $B=\{E\}$ suffices. In the basic family of worlds $E_r=E_E^g$, where $g\in\{2,3\}$; the true $g$ does not enter the lexical rules. The notation $E$ is used below also for the interpretation of the distinguished name when the world is fixed. An extended family $E_r=E_w$ for $w\in B^{2..K}$ is admissible, but it is not required for the basic witness.
+
+The denotations of object descriptions are specified recursively:
+\begin{align*}
+ \operatorname{den}_W(a,\varepsilon)&=\{a\},\\
+ \operatorname{den}_W(a,w(b,+))&=\{v:\exists u\in\operatorname{den}_W(a,w),\
+ E_b(u,v)\},\\
+ \operatorname{den}_W(a,w(b,-))&=\{v:\exists u\in\operatorname{den}_W(a,w),\
+ E_b(v,u)\}.
+\end{align*}
+That is, each successive operator applies the direct or inverse image of a relation to the already formed object description. A denotation may contain several objects or be empty. For $R$ the denotations of the basic names, of the name $r$, and of the formal words are the corresponding relations. Truth is specified by the formulas
+\begin{align*}
+ \operatorname{True}_W(t,\rho,t')&\Longleftrightarrow
+ \exists u\in\operatorname{den}_W(t),\
+ \exists v\in\operatorname{den}_W(t'):\
+ (u,v)\in\operatorname{den}_W(\rho),\\
+ \operatorname{True}_W(A)&\Longleftrightarrow
+ \forall p\in A,\ \operatorname{True}_W(p),\\
+ \operatorname{True}_W(r,w)&\Longleftrightarrow E_r=E_w.
+\end{align*}
+Here $t,t'\in T$, $\rho\in R$, $A\in C$, $(r,w)\in L$. The content does not depend on truth. Distinct triples and formal words are not identified by the coincidence of denotations in one world. In a general model other kinds of object attributes are admissible as well: for example, ``red book'' and ``book of red color'' may express one object--attribute structure. Introducing an additional grammar for this example is not required.
+
+\subsubsection{Grammar and Semantic Correctness}
+\label{p01:b02}
+For each $a\in U$ a canonical one-word lexeme $n_a$ and an unambiguous alias $n'_a$ are chosen. A special lexeme $n_*$ denotes exactly two distinct names $A,D$. For $b\in B$ a one-word lexeme $l_b$ is chosen, and for $r$ the lexeme $l_r$. The lexemes of names and relations are distinct from one another and do not coincide with the service words; the only ambiguous lexeme of names is the indicated special lexeme. The alphabet $\Sigma$ is their finite union. Each word of the fixed phrases is a separate terminal.
+
+The grammar uses synthesized attributes (cf. \cite{knuth1968}): the mathematical content of a parent node is determined by the rule and the attributes of its children. The complete list of rules is given in Appendix~\ref{app:p01:grammar}. The auxiliary nonterminals NAME, BASE, UNKNOWN, WORD represent names and words of relations. The final types NP, REL, PROP, CONJ, LAW correspond to $T,R,P,C,L$. There are no empty productions. The unary rules between nonterminals form an acyclic graph. The input is an ordinary sequence of words without a ready-made tree and without the boundaries of internal constituents.
+
+The expected type of a complete segment is fixed by the speech act: for example, an observation segment has the type CONJ, an atom query the type PROP, and a law query the type LAW. This is part of the external context from Definition~\ref{p01:d07}, and not a hint of the content. A PROP and a one-element CONJ may have one expression of different types. A separate finite bound $N$ on the length of a segment is introduced: the limit $D$ bounds the number of distinct members of a conjunction, but not the number of repetitions. $N$ is chosen not smaller than the upper bound on the length of the canonical expressions obtained below. A common limit on the totality of segments and answers is not specified here.
+
+\begin{theorem}[Semantic correctness of the grammar]\label{p01:t09}
+Each admissible rule tree has a unique root attribute that belongs to the corresponding carrier. Its denotation satisfies the local semantic rules. For each syntactic constructor the condition of compositional semantics of Definition~\ref{p01:d07} holds.
+\end{theorem}
+\begin{proof}
+Induction on the tree. The rules NAME, BASE, and UNKNOWN give a declared object or a relation symbol. The rule NP adds one image operator with depth at most $J$; the denotation corresponds to the definition of the direct or inverse image. WORD adds a label on the left; REL sends a word to $\operatorname{rel}(w)$ preserving the order. PROP forms a triple, permuting the arguments in the inverse form. Its denotation is the required existential proposition. CONJ forms a one-element set or a union: the truth of a union is equivalent to the truth of both sets of members. LAW forms a pair with the interpretation of the equality of relations. The restrictions $J,K,D$ are built into the rules. To each rule a fixed function of the attributes of the children is assigned, so the attribute of a chosen tree is unique. Ambiguity is possible owing to the choice of a tree or of a lexical rule, and not owing to ambiguity of the function for a fixed tree.
+\end{proof}
+Grammatical correctness does not mean the truth of the text.
+
+\begin{theorem}[Finiteness of the semantic class]\label{p01:t10}
+All semantic carriers are finite; their cardinalities are
+\begin{align*}
+ |T|&=|U|\sum_{j=0}^J(2|B|)^j,\\
+ |R|&=|B|+1+\sum_{k=2}^K|B|^k,\\
+ |P|&=|T|^2|R|,\\
+ |C|&=\sum_{d=1}^{\min(D,|P|)}\binom{|P|}{d},\\
+ |L|&=\sum_{k=2}^K|B|^k.
+\end{align*}
+The grammar is finite, and for a fixed $N$ the set of admissible strings is finite. Even without the bound $N$, a particular nonempty string admits only a finite number of parse trees.
+\end{theorem}
+\begin{proof}
+Bounded words over a finite alphabet form a finite union of finite powers. The formulas follow from the cardinalities of products, tagged unions, and subsets of given sizes. The auxiliary attributes are also finite, so the rule schemes unfold into a finite list. The bound $N$ gives a finite number of strings.
+
+For a fixed nonempty string of length $n$ the original tree has $n$ terminal leaves, since there are no empty productions. After suppressing the chains of vertices with a single descendant, the number of branching vertices does not exceed $n-1$: the sum of the numbers of descendants minus one over the branching vertices equals $n-1$. The length of each chain of unary rules between nonterminals is bounded by the number of vertices of the finite acyclic graph of these rules (Appendix~\ref{app:p01:grammar}); a terminal rule may end the chain. Consequently, the number of vertices of the tree is bounded. The sets of labels and rules are finite, so the number of such trees is finite.
+\end{proof}
+
+\subsubsection{Unique Expressibility}
+\label{p01:verbal}
+\begin{theorem}[Canonical expressibility]\label{p01:t11}
+For each final type
+\[
+ q\in\{\mathrm{NP},\mathrm{REL},\mathrm{PROP},\mathrm{CONJ},\mathrm{LAW}\}
+\]
+and each content $s$ of its carrier there exists a canonical string $\operatorname{verb}_q(s)$ for which
+\[
+ \operatorname{Sem}_q(\operatorname{verb}_q(s))=\{s\}.
+\]
+The number of words in the canonical forms is bounded, respectively, by
+\begin{align*}
+ M_{\mathrm{NP}}&=1+4J,\\
+ M_{\mathrm{REL}}&=2K+2,\\
+ M_{\mathrm{PROP}}&=11+8J+2K,\\
+ M_{\mathrm{CONJ}}&=D(12+8J+2K)-1,\\
+ M_{\mathrm{LAW}}&=2K+3.
+\end{align*}
+For $N\ge\max_q M_q$ all these forms belong to the bounded language.
+\end{theorem}
+The proof and the explicit construction are given in Appendix~\ref{app:p01:canonical}. Uniqueness of the content does not require uniqueness of the tree. For $J=K=D=3$ the value $N=125$ suffices. For the fixed grammar B2 with these parameters and $B=\{E\}$ the number 125 is also the exact bound of complete coverage of the semantic class (Appendix~\ref{app:p01:canonical}); it is not a universal lower bound for other languages or for the context of a transformer. The result establishes the existence of linguistic expressions, but not the way in which a transformer computes them internally.
+
+\subsubsection{Semantic Operations and the Use of a Law}
+\label{p01:closure}
+\begin{theorem}[Closure and correctness of the semantic operations]\label{p01:t13}
+On the introduced carriers the following partial operations are defined:
+\begin{enumerate}
+\item $\operatorname{append}_{b,\pm}(a,w)=(a,w(b,\pm))$ for $|w|<J$. The denotation of the result is the corresponding image.
+\item $\operatorname{rel\_comp}(\operatorname{rel}(v),\operatorname{rel}(w))=\operatorname{rel}(vw)$ for nonempty words with $|v|+|w|\le K$. The name $r$ is not an operand of this operation. The denotation of the result equals $E_v;E_w$.
+\item The triple of a proposition, a one-element conjunction, and a union are given by the formulas
+\begin{align*}
+ \operatorname{Prop}(t,\rho,t')&=(t,\rho,t'),\\
+ \operatorname{Singleton}(p)&=\{p\},\\
+ \operatorname{join}(A,A')&=A\cup A'\qquad(|A\cup A'|\le D).
+\end{align*}
+The inverse formulation swaps the arguments. These operations have declared denotational contracts.
+\item For named propositions with a common middle name and nonempty words of total length at most $K$ the operation
+\[
+ \operatorname{Path}((a,\operatorname{rel}(v),b),(b,\operatorname{rel}(w),c))
+       =(a,\operatorname{rel}(vw),c).
+\]
+is defined. If both premises are true, the result is true.
+\item For a presented true law $\ell=(r,w)$ and a true named proposition with the matching word, the operation
+\[
+ \operatorname{UseLaw}(\ell,(a,\operatorname{rel}(w),c))=(a,r,c)
+\]
+is permitted, together with the inverse replacement of $r$ by $\operatorname{rel}(w)$ for a matching named proposition. If the law and the proposition are true, the result is true.
+\item For $2\le|w|\le K$ a law description $(r,w)$ is formed from a formal word. Its denotational contract is the assertion of the equality of relations, and not the establishment of this equality.
+\end{enumerate}
+Each defined result lies in the corresponding carrier and has a unique canonical expression. Repeated application of $\operatorname{Path}$ to a sequence of true named edges with consistent names and total length $k\le K$ gives a true proposition with the relation $\operatorname{rel}(b_1\cdots b_k)$.
+\end{theorem}
+\begin{proof}
+Closure follows from the domains of definition. For images, a triple, a one-element set, a union, and a law description the denotational contracts are given directly. The equality of the denotation of a composition of relations follows from Lemma~\ref{p01:t08} by induction on the length of $w$. For $\operatorname{Path}$ the common name provides a single witness, so the truth of the result follows from the same lemma. If the name, the type, the word, or the resource do not match, the operation is not defined even when the conclusion is true by chance. For $\operatorname{UseLaw}$ a true law gives the equality $E_r=E_w$, which preserves truth under both replacements. The expressibility of all results follows from Theorem~\ref{p01:t11}. Repeated composition of a path is proved by induction on the number of edges: the base is one true atom; at the next step a compatible $\operatorname{Path}$ with the next true edge is used. Conversely, each element of $E_w$ has a chain of witnesses of length $|w|$ by the definition of composition; this does not mean that these edges were presented in the speech.
+\end{proof}
+A law is an explicit operand, and not a hidden parameter of the operation. Before the law is established, no ready-made true description is supplied. For $B=\{E\}$ and $K\ge3$ the results $E^2,E^3$ may be used further, and, for a true law, replaced by the name $r$.
+
+\subsubsection{Joint Verification of the Properties}
+\label{p01:example}
+Consider four objects with the names $A,B,C,D$. In this example the set of basic relations $B$ equals $\{E\}$; we set $J=K=D=3$. In formulas with the names, $B$ and $D$ denote objects, whereas in the formulas for the carriers and bounds they denote the set of relations and the numerical limit, respectively. The relation of immediate succession in the world equals
+\[
+ E=\{(A,B),(B,C),(C,D)\}.
+\]
+Two possible worlds have $E_r=E^2=\{(A,C),(B,D)\}$ and $E_r=E^3=\{(A,D)\}$, respectively, with one and the same grammar.
+
+The nested description ``successors by E of successors by E of A'' has the denotation $\{C\}$. The next operator gives $\{D\}$. The inverse image after the direct one returns $\{A\}$, but is structurally different from the name $A$. Thus a composite description is indeed an operand of the next level.
+
+The strings ``A immediately precedes B'' and ``B follows immediately after A'' have one content $(A,E,B)$. On the contrary, the two true propositions $(A,E,B)$ and $(B,E,C)$ are structurally distinct. The lexeme $n_*$ in the first argument gives two alternatives $(A,E,B)$ and $(D,E,B)$ independently of their truth. For such a segment the asserted sets of the two parses are $\{(A,E,B)\}$ and $\{(D,E,B)\}$, and by the intersection rule of Definition~\ref{p01:d07} there are no unconditionally asserted propositions: the two alternatives cannot automatically be regarded as asserted facts.
+
+Three distinct propositions joined by the word ``and'' admit two binary bracketings with the same set of members. The differences between the trees remain. Four distinct members exceed $D$, and a repetition of one member may exceed the separate limit $N$.
+
+Two applications of $\operatorname{Path}$ to three edges give successively:
+\begin{align*}
+ &(A,\operatorname{rel}(EE),C),\\
+ &(A,\operatorname{rel}(EEE),D).
+\end{align*}
+These results are not the original atoms. The first has, for example, the canonical form ``some of A connected by path by E then E to with some of C''. For a true two-step law we obtain $(A,r,C)$, for a true three-step law $(A,r,D)$ from the corresponding path. If the middle names do not match, $\operatorname{Path}$ is not defined. Both law descriptions are formulable independently of which law is true.
+
+For a complete CONJ segment with a unique content $A_0$ the set of asserted propositions equals $A_0$; for an explicitly permitted PROP segment it equals a one-element set. For the other types, without a speech act of assertion, it is empty. In the case of ambiguity the intersection from Definition~\ref{p01:d07} is used, and an incomplete substring is not an independent segment.
+
+Finally, the schemes $E(A,x)$ and $E(y,C)$ with $x,y\in\{B,D\}$ and the common role $x=y$ admit only two joint assignments instead of four in the independent product. This is a count of substitutions, and not of true facts in the chosen world. By Theorems~\ref{p01:t15}--\ref{p01:t16}, the projection of the joint relation of the two links onto the extreme variables gives $E^2$, which can be joined with the next link up to $E^3$. The formal words $EE$ and $EEE$ are distinguished here even in a world with empty relations, in which both laws are true. A law template with a parameter from these words differs from the two concrete descriptions and from their truth in the world. An arbitrary such template need not have an expression in the given grammar.
+
+\subsection{Probabilistic Witnesses}
+\label{p01:pwitness}
+This subsection specifies finite probabilistic languages (Definition~\ref{p01:d17}) on the words of the verbal class of Subsection~\ref{p01:witness} and two general families. The world B04 gives two successive constructors whose results are joint contrasts (Definition~\ref{p01:d27}). The law T01 makes these contrasts observable in the continuation law, the law T01$(\varepsilon)$ separates the equality of the attribute from the equality of the continuation laws, the cyclic family generalizes the example to $k$ classes, and the language of the full signature makes all constructors of an arbitrary finite algebra observable. All laws are specified independently of any model.
+
+\subsubsection{The World B04}
+\label{p01:b03}
+Take $U=\{0,1,2,3\}$ with canonical names $n_0,\ldots,n_3$, one basic relation $B=\{E\}$, and a world in which $E$ is an oriented cycle:
+\[
+ E=\{(0,1),(1,2),(2,3),(3,0)\},\qquad E_r=E^2 .
+\]
+The relation $E_r$ is not used in this witness. The roles $u,v,w$ take the values $\pm1$. We set
+\[
+ a(+1)=0,\quad a(-1)=2,\qquad a'(+1)=2,\quad a'(-1)=0 ,
+\]
+where $a(u)$ is the initial name and $a'(w)$ is the final one. The first constructor forms the object description
+\[
+ t(u,v)=\operatorname{append}_{E,v}\bigl((a(u),\varepsilon)\bigr),
+\]
+that is, ``successors by $l_E$ of $n_{a(u)}$'' for $v=+1$ and ``predecessors by $l_E$ of $n_{a(u)}$'' for $v=-1$. The second constructor forms the proposition
+\[
+ p(u,v,w)=\operatorname{Prop}\bigl(t(u,v),E,(a'(w),\varepsilon)\bigr)
+\]
+with the canonical form ``some of $t(u,v)$ connected by $l_E$ with some of $n_{a'(w)}$''. We denote
+\begin{align*}
+ \chi&=uv &&\text{--- the joint sign of the roles of the first constructor},\\
+ \tau&=\chi w=uvw &&\text{--- the joint sign of the roles of the second constructor}.
+\end{align*}
+
+\begin{proposition}[Joint contrasts of the world B04]\label{p01:t47}
+\begin{enumerate}
+\item $\operatorname{den}(t(u,v))=\{a(u)+v\bmod4\}=\{2-\chi\}$: the description denotes the object $1$ for $\chi=+1$ and the object $3$ for $\chi=-1$.
+\item The proposition $p(u,v,w)$ is true in the world B04 if and only if $w=\chi$; its truth sign, equal to $+1$ for a true and $-1$ for a false proposition, equals $\tau$.
+\item Let $u,v,w$ be independent and equiprobable. Then $\chi$ lies in the space of joint contrasts $H_0$ of the roles $u$ and $v$ of the first constructor, $\tau$ lies in the space of joint contrasts of the roles $\chi$ and $w$ of the second constructor, and $\tau$ is orthogonal to all functions of the pair $(u,v)$ and to all functions of $w$.
+\item The description $t(u,v)$ has formation order $1$, the proposition $p(u,v,w)$ has order $2$; the interaction degrees of $\chi$ and $\tau$ as functions of the roles $u,v,w$ equal $2$ and $3$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Item~1: in the cycle the direct image of a point $a$ equals $\{a+1\}$, and the inverse image equals $\{a-1\}$ modulo $4$. Enumerating the pairs $(u,v)=(+1,+1),(+1,-1),(-1,+1),(-1,-1)$ gives the objects $1,3,3,1$ for $\chi=+1,-1,-1,+1$.
+
+Item~2: by the definition of truth the proposition is true if and only if $(2-\chi,a'(w))\in E$. Of the pairs in $E$ with first element $1$ or $3$ only $(1,2)$ and $(3,0)$ occur. Therefore for $\chi=+1$ we need $a'(w)=2$, that is, $w=+1$, and for $\chi=-1$ we need $a'(w)=0$, that is, $w=-1$.
+
+Item~3: $\mathbb E[\chi\mid u]=u\,\mathbb Ev=0$ and $\mathbb E[\chi\mid v]=0$, so $\chi\in H_0$ by Proposition~\ref{p01:t44}. The quantities $\chi$ and $w$ are independent and equiprobable, and the same argument gives $\tau=\chi w\in H_0$ for the roles $\chi$ and $w$. Finally, $\mathbb E[\tau\mid u,v]=uv\,\mathbb Ew=0$ and $\mathbb E[\tau\mid w]=w\,\mathbb E[uv]=0$; hence $\mathbb E[\tau\,g(u,v)]=0$ and $\mathbb E[\tau\,h(w)]=0$ for all functions $g$ and $h$.
+
+Item~4: names are generators of order $0$; the description is obtained by one constructor from a name, and the proposition by one constructor from a description and a name (Definition~\ref{p01:d13}). The functions $uv$ and $uvw$ are products of independent equiprobable signs; their conditional expectations for any set of roles that does not contain all the factors are zero. Therefore the decompositions of Definition~\ref{p01:d27} consist of a single component on the sets $\{u,v\}$ and $\{u,v,w\}$.
+\end{proof}
+The quantity $\chi$ determines the denotation of the description, but not its whole content: the four descriptions $t(u,v)$ are distinct, whereas they have two denotations. For the observation of the denotation the factor $\chi$ suffices. It is precisely this factor that is used in the probabilistic law below.
+
+It should not be identified with the class of contextual equivalence of the full signature (Theorem~\ref{p01:t06}). In particular, for a union of conjunctions the definedness of the operation depends on the number of distinct formal propositions, and not only on their truth. Two descriptions of one denotation may therefore be distinguished in a context in which the limiting number of members of a conjunction is reached. The general factor structure of the verbal class does not change. For the contrast observed here, the example realizes item~4 of Proposition~\ref{p01:t44}: the function $(uv)w$ is formed by two constructors and has interaction degree $3$.
+
+\subsubsection{The Law T01}
+\label{p01:b04}
+We specify on the words of the verbal class a finite probabilistic language in which the next symbol depends on the joint contrasts $\chi$ and $\tau$. Let $u,v,w$ be independent and equiprobable, and let
+\[
+ \pi(+1)=\tfrac34,\qquad \pi(-1)=\tfrac14 .
+\]
+The text is generated as follows.
+\begin{enumerate}
+\item The prefix $x_1(u,v)$ is the string ``some of'' $t(u,v)$ ``connected'', where the description $t(u,v)$ is written in canonical form.
+\item The next symbol is ``by'' with probability $\pi(\chi)$ and ``back'' with probability $1-\pi(\chi)$; after ``back'' comes ``by''.
+\item In the direct branch the text continues with the words $l_E$ ``with some of'' $n_{a'(w)}$. The resulting prefix $x_2(u,v,w)$ is the complete proposition $p(u,v,w)$.
+\item After $x_2(u,v,w)$ comes ``and'' with probability $\pi(\tau)$, then the fixed proposition ``$n_0$ immediately precedes $n_1$'' and the symbol $\mathrm{EOS}$; with probability $1-\pi(\tau)$ comes $\mathrm{EOS}$.
+\item In the inverse branch the text ends with the words $l_E$ ``with some of'' $n_0$ and the symbol $\mathrm{EOS}$.
+\end{enumerate}
+All texts are grammatical (Appendix~\ref{app:p01:grammar}). The roles $u,v,w$ and the choice of branches belong to the labeled realization. In the inverse branch the role $w$ does not appear in the string, so different values of this role give the same manifestation $Y$. This is admissible by Definition~\ref{p01:d17}; the probabilities of strings are computed by summing the masses of their realizations.
+
+\begin{proposition}[The law T01]\label{p01:t48}
+\begin{enumerate}
+\item $P(x_1(u,v))=1/4$ and
+\[
+ \frac{1}{\ln3}\ln\frac{P_{x_1}(\text{``by''})}{P_{x_1}(\text{``back''})}=\chi(u,v).
+\]
+\item $P(x_2(u,v,w))=\pi(\chi)/8\ge1/32$ and
+\[
+ \frac{1}{\ln3}\ln\frac{P_{x_2}(\text{``and''})}{P_{x_2}(\mathrm{EOS})}=\tau(u,v,w).
+\]
+\item Let the prefixes $x_1(u,v)$ be equiprobable, and let $Y_1$ be the symbol following them. Then $Y_1$ does not depend on $u$ or on $v$ separately, whereas the conditional relevance of the joint contrast given one known role (Definition~\ref{p01:d28}) is positive:
+\begin{align*}
+ I(u;Y_1)&=I(v;Y_1)=0,\\
+ I(\chi;Y_1\mid u)&=I(\chi;Y_1\mid v)=\tfrac34\ln3-\ln2>0 .
+\end{align*}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Item~1: all texts begin with $x_1(u,v)$ for an equiprobable pair $(u,v)$, and $\ln\bigl(\pi(\chi)/(1-\pi(\chi))\bigr)=\chi\ln3$. Item~2: $P(x_2)=\frac14\cdot\pi(\chi)\cdot\frac12$, since $w$ is equiprobable and does not depend on the choice of branch; the ratio of the probabilities of ``and'' and $\mathrm{EOS}$ equals $\pi(\tau)/(1-\pi(\tau))=3^{\tau}$. Item~3: for a given $u$ the quantity $\chi=uv$ is equiprobable, hence
+\[
+ P(Y_1=\text{``by''}\mid u)=\tfrac12\bigl(\tfrac34+\tfrac14\bigr)=\tfrac12,
+\]
+and $Y_1$ does not depend on $u$; likewise for $v$. For given $u$ and $\chi$ the symbol $Y_1$ has a Bernoulli law with parameter $\pi(\chi)$, hence
+\[
+ I(\chi;Y_1\mid u)=H(Y_1\mid u)-H(Y_1\mid u,\chi)=\ln2-h(\tfrac34),
+\]
+where $h(\tfrac34)=-\tfrac34\ln\tfrac34-\tfrac14\ln\tfrac14=2\ln2-\tfrac34\ln3$ is the entropy of a Bernoulli law with parameter $\tfrac34$. Likewise for $v$.
+\end{proof}
+The law is specified without any model and without labels of internal constituents: the words ``by'' and ``back'', ``and'' and $\mathrm{EOS}$ are ordinary branchings of the grammar. The normalized logarithms of the probability ratios in items~1 and~2 equal the joint contrasts of the first and second constructors (Proposition~\ref{p01:t47}). Therefore the continuation law depends on the new content of the composition, and not on the individual roles, and item~4 of Proposition~\ref{p01:t45} is not applicable here: the individual roles have no conditional relevance, whereas their composition does.
+
+\subsubsection{The Law T01\texorpdfstring{$(\varepsilon)$}{(ε)} with an Alias}
+\label{p01:b05}
+We modify the law T01 only in the choice of the final name of the direct branch. Let $0<\varepsilon<1$. After the words ``with some of'' comes the canonical name $n_{a'(w)}$ with probability $\varepsilon$ and its unambiguous alias $n'_{a'(w)}$ with probability $1-\varepsilon$. After the canonical name the continuation is the same as in the law T01, and after the alias the text ends with the symbol $\mathrm{EOS}$. We denote the resulting prefixes by $x_2^{\mathrm{can}}(u,v,w)$ and $x_2^{\mathrm{al}}(u,v,w)$.
+
+\begin{proposition}[The law T01$(\varepsilon)$]\label{p01:t49}
+\begin{enumerate}
+\item The prefixes $x_2^{\mathrm{can}}(u,v,w)$ and $x_2^{\mathrm{al}}(u,v,w)$ have one content $p(u,v,w)$ and masses
+\begin{align*}
+ P\bigl(x_2^{\mathrm{can}}(u,v,w)\bigr)&=\varepsilon\,\pi(\chi)/8,\\
+ P\bigl(x_2^{\mathrm{al}}(u,v,w)\bigr)&=(1-\varepsilon)\,\pi(\chi)/8 .
+\end{align*}
+\item $P_{x_2^{\mathrm{can}}}(\text{``and''})=\pi(\tau)>0$, whereas $P_{x_2^{\mathrm{al}}}(\text{``and''})=0$. Therefore, for a family of text contexts containing the empty context, $x_2^{\mathrm{can}}\equiv_{\mathrm{attr}}x_2^{\mathrm{al}}$, but $x_2^{\mathrm{can}}\not\equiv_{\mathrm{law}}x_2^{\mathrm{al}}$ (Proposition~\ref{p01:t37}).
+\item The one-step laws after the prefixes $x_1(u,v)$ are the same as in the law T01, and the equality of item~1 of Proposition~\ref{p01:t48} is preserved; for the prefixes $x_2^{\mathrm{can}}$ the equality of item~2 is preserved as well. The complete continuation laws after $x_1(u,v)$ for $0<\varepsilon<1$ differ: in the new law the continuations with the alternative form of the name have positive mass.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The alias is unambiguous (Subsection~\ref{p01:b02}), so the rule NAME gives the same attribute $(a'(w),\varepsilon)$, and the propositions coincide. The masses are obtained by multiplying the mass $P(x_1)=1/4$ by the probabilities of the branch, of the value of $w$, and of the choice of the name. The rest follows from the definition of the law.
+\end{proof}
+The law T01$(\varepsilon)$ is a witness for item~4 of Proposition~\ref{p01:t37}. For small $\varepsilon$ the canonical form is rare, but only it carries the regularity of item~2 of Proposition~\ref{p01:t48}. Equality of attributes does not replace equality of continuation laws, and the frequency of a form does not determine its functional role.
+
+\subsubsection{The Cyclic Family}
+\label{p01:b06}
+The following family generalizes the world B04 to $k$ classes and does not use the grammar of the verbal class. Let $k\ge2$ and $d>0$, and let the world be the group $\mathbb Z/k\mathbb Z$ with the shift relations
+\[
+ R_v=\{(x,x+v):x\in\mathbb Z/k\mathbb Z\},\qquad v\in\mathbb Z/k\mathbb Z .
+\]
+The alphabet consists of the names $n_0,\ldots,n_{k-1}$, the shift lexemes $\rho_0,\ldots,\rho_{k-1}$, two markers $\mu_1,\mu_2$, and the symbol $\mathrm{EOS}$. The text has the form
+\[
+ n_u\,\rho_v\,\mu_1\,y_1\,\rho_c\,\mu_2\,y_2\,\mathrm{EOS},
+\]
+where $u,v,c\in\mathbb Z/k\mathbb Z$ are independent and equiprobable, and $y_1,y_2$ are names. The first constructor forms the image of the name $u$ under the relation $R_v$, the second the image of the obtained result under the relation $R_c$; their denotations equal
+\begin{align*}
+ S&=u+v\pmod k &&\text{--- the class of the result of the first constructor},\\
+ S+c&\pmod k &&\text{--- the class of the result of the second constructor}.
+\end{align*}
+The answer names are chosen by a law that prefers the name of the current denotation:
+\begin{align*}
+ P(y_1=n_s\mid u,v,c)&=\frac{e^{d\,\mathbf 1\{s=S\}}}{e^d+k-1},\\
+ P(y_2=n_s\mid u,v,c,y_1)&=\frac{e^{d\,\mathbf 1\{s=S+c\}}}{e^d+k-1}.
+\end{align*}
+We denote the probabilities of the preferred name and of each other name by
+\[
+ \alpha=\frac{e^d}{e^d+k-1},\qquad \beta=\frac{1}{e^d+k-1},\qquad \frac{\alpha}{\beta}=e^d .
+\]
+The symbol $y_1$ does not depend on $c$, so its law is already determined by the prefix $x_1(u,v)=n_u\rho_v\mu_1$. We set $x_2=x_1\,y_1\,\rho_c\,\mu_2$.
+
+\begin{proposition}[The cyclic family]\label{p01:t50}
+\begin{enumerate}
+\item $P(x_1(u,v))=1/k^2$, and the law of the next symbol after $x_1(u,v)$ depends on $(u,v)$ only through $S=u+v$. For $S\ne S'$ the total variation distance between these laws equals $\alpha-\beta>0$. Therefore the continuation law after $x_1$ is in one-to-one correspondence with the class $S$.
+\item The law of the next symbol after $x_2$ depends only on $S+c$. For each fixed answer $y_1$ and each $c$ the text context $y_1\rho_c\mu_2$, continued after $x_1$, has positive mass for all $S$ and distinguishes the classes $S$ by the law of the next symbol.
+\item For equiprobable independent $u,v$ the subspace
+\[
+ H_S=\Bigl\{g(u+v):\ \sum_{s\in\mathbb Z/k\mathbb Z}g(s)=0\Bigr\}
+\]
+lies in the space of joint contrasts $H_0$ of the roles $u$ and $v$ (Definition~\ref{p01:d27}) and has dimension $k-1$. For $k\ge3$ the function
+\[
+ \xi=\sqrt2\cos\frac{2\pi(u+v)}{k}
+\]
+lies in $H_S$ and has unit norm. For $k=2$ the space $H_S$ is generated by the function $(-1)^{u+v}=(-1)^u(-1)^v$, that is, by the joint sign $\chi$ when the roles are encoded by the signs $(-1)^u$ and $(-1)^v$.
+\item The functions $g(S+c)$ with $\sum_sg(s)=0$ for equiprobable independent $S$ and $c$ likewise lie in the space of joint contrasts of the roles $S$ and $c$ of the second constructor.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Item~1: the pair $(u,v)$ is equiprobable, and the law of $y_1$ is specified through $S$. The laws for $S\ne S'$ differ only at the names $n_S$ and $n_{S'}$, where the differences of probabilities equal $\pm(\alpha-\beta)$, so the half-sum of the absolute values of the differences equals $\alpha-\beta$. Item~2: $S+c\ne S'+c$ for $S\ne S'$, and the argument of item~1 is repeated. Item~3: for a given $u$ the quantity $u+v$ is equiprobable on $\mathbb Z/k\mathbb Z$, hence $\mathbb E[g(u+v)\mid u]=k^{-1}\sum_sg(s)=0$; likewise for $v$, and by Proposition~\ref{p01:t44} $g(u+v)\in H_0$. The map $g\mapsto g(u+v)$ is injective, since $u+v$ takes all values, so $\dim H_S=k-1$. For $k\ge3$
+\begin{align*}
+ \sum_s\cos\frac{2\pi s}{k}&=0,\\
+ \frac1k\sum_s2\cos^2\frac{2\pi s}{k}&=1+\frac1k\sum_s\cos\frac{4\pi s}{k}=1,
+\end{align*}
+since $e^{2\pi i/k}$ and $e^{4\pi i/k}$ are roots of unity different from $1$. For $k=2$ the space $H_S$ is one-dimensional and contains the nonzero function $(-1)^{u+v}$. Item~4 is proved as item~3 with the pair $(u,v)$ replaced by the pair $(S,c)$: the quantity $S$ is equiprobable and does not depend on $c$.
+\end{proof}
+For $k\ge3$ the subspace $H_S$ makes up only a part of the space $H_0$, whose dimension is $(k-1)^2$ (Proposition~\ref{p01:t44}): the continuation law depends not on an arbitrary joint contrast, but on the class of the result of the first constructor. Every centered function of this class is orthogonal to the functions of the individual roles, and its best additive approximation by such functions is zero. In this sense the class $S$ is the new content of the composition.
+
+\subsubsection{The Language of the Full Signature}
+\label{p01:b07}
+The last witness shows that every finite algebra admits a functionally complete language in which its structure is relevant. Let $A=\bigl((C_q)_{q\in Q},F\bigr)$ be a typed partial algebra with a finite set of types $Q$, carriers $C_q$, and a set of constructors $F$. The alphabet of the language consists of
+\begin{itemize}
+\item the names $n_a$ for all $a\in C_q$ and all $q$ --- symbols of arity $0$ and type $q$;
+\item the symbols $\sigma_f$ for the constructors $f:C_{q_1}\times\cdots\times C_{q_m}\rightharpoonup C_q$ --- symbols of arity $m$ with input types $q_1,\ldots,q_m$ and output type $q$;
+\item the question symbols $?_s$ for all $s\in C_q\cup\{\bot_q\}$ and all $q$;
+\item the answers ``yes'' and ``no'' and the symbol $\mathrm{EOS}$.
+\end{itemize}
+A \emph{term} of type $q$ is written in postfix notation: a name $n_a$ with $a\in C_q$ is a term of type $q$, and if $t_1,\ldots,t_m$ are terms of types $q_1,\ldots,q_m$ and the symbol $\sigma_f$ has these input types and the output type $q$, then $t_1\cdots t_m\sigma_f$ is a term of type $q$. The value of a term is given by the strict totalization of Definition~\ref{p01:d08}:
+\begin{align*}
+ \operatorname{val}(n_a)&=a,\\
+ \operatorname{val}(t_1\cdots t_m\sigma_f)&=f^+\bigl(\operatorname{val}(t_1),\ldots,\operatorname{val}(t_m)\bigr).
+\end{align*}
+Let $M\ge1+\max_{f\in F}\operatorname{ar}(f)$, and let $\mathcal T_M$ be the finite set of terms of length at most $M$. A text of the language has the form
+\[
+ t\ ?_s\ y\ \mathrm{EOS},
+\]
+where the term $t\in\mathcal T_M$ is chosen equiprobably, $s$ is chosen equiprobably in $C_q\cup\{\bot_q\}$ for the type $q$ of the term $t$, and the answer $y$ equals ``yes'' with probability $3/4$ if $\operatorname{val}(t)=s$ and with probability $1/4$ if $\operatorname{val}(t)\ne s$. The ratio of the probabilities of the answers ``yes'' and ``no'' equals $3$ in the first case and $1/3$ in the second.
+
+\begin{proposition}[The language of the full signature]\label{p01:t51}
+\leavevmode
+\begin{enumerate}
+\item Each text of the language decomposes uniquely into a term, a question, an answer, and the symbol $\mathrm{EOS}$, and the term has a unique parse tree. Therefore the content of a text is determined by the text itself.
+\item For each term $t\in\mathcal T_M$ of type $q$ and each $s\in C_q\cup\{\bot_q\}$
+\[
+ P\bigl(\text{``yes''}\bigm|t\,?_s\bigr)=\begin{cases}3/4,&\operatorname{val}(t)=s,\\ 1/4,&\operatorname{val}(t)\ne s,\end{cases}
+\]
+and the value $\operatorname{val}(t)$, including undefinedness, is uniquely determined by the continuation laws in the text contexts $?_s$.
+\item The language is functionally complete for $A$ (Definition~\ref{p01:d29}): for each constructor $f$ and each tuple $a$ of its input types the prefix $n_{a_1}\cdots n_{a_m}\sigma_f$ has positive mass, the class of the result $f^+(a)$ is determined by the continuation laws by item~2, and the term of the result has the same type and the same uses within terms as the names of the elements of this type.
+\item The structure is relevant for the language: for distinct $a,b\in C_q$ the context $?_a$ distinguishes the manifestations $n_a$ and $n_b$, since
+\[
+ P\bigl(\text{``yes''}\bigm|n_a\,?_a\bigr)=\tfrac34\ne\tfrac14=P\bigl(\text{``yes''}\bigm|n_b\,?_a\bigr).
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Item~1: the question symbols, the answers, and $\mathrm{EOS}$ do not enter terms, so a term ends before the first question symbol. The uniqueness of the parse tree of a term is Lemma~\ref{p01:t52} of Appendix~\ref{app:p01:postfix}. Item~2: $P(t\,?_s)>0$ for all such pairs, and the equality follows from the definition of the law; the value $\operatorname{val}(t)$ is the unique $s$ for which $P(\text{``yes''}\mid t\,?_s)=3/4$. Item~3: the term $n_{a_1}\cdots n_{a_m}\sigma_f$ has length $m+1\le M$ and therefore positive mass; its value equals $f^+(a)$ and is determined by item~2. A term of type $q$ may take the place of a name of this type if, after the substitution, the length of the enclosing term does not exceed $M$. Here $M$ bounds only the length of the term, and not the length of the complete string with the question, the answer, and the symbol $\mathrm{EOS}$. Item~4 is a particular case of item~2.
+\end{proof}
+The language of the full signature is a general witness for Definition~\ref{p01:d29}: for any finite algebra all constructors and their definedness are observable simultaneously, and the system of text contexts $\{?_s\}$ contains $\sum_q(|C_q|+1)$ contexts. The continuation laws after names distinguish all elements, and not only the classes. Therefore the language makes the quotient structure of the algebra relevant for any declared observations.
+
+\paragraph{Limits of the result.}
+The constructed languages define multilevel semantic objects, conditions for the preservation of roles, criteria of sufficient abstraction, the expressibility of a closed bounded class, and probabilistic laws in which the continuation law depends on the new content of the composition. The hierarchy of history, the inclusion of sets of manifestations, and the order of observational factors are not identified. For the subsequent sections these languages provide input and output objects and continuation laws. The internal recognition of patterns and the construction of representations by a transformer, the causal use, the choice of an unknown law, and the existence of a single fixed set of weights remain tasks of the subsequent sections. Neither a universal model of natural language nor the strict fractality of language is asserted here.
+
+\paragraph{Boundary of formal verification.} For the original edition the formal verification was carried out in Lean~4 with the library Mathlib. In the present edition the estimates of Proposition~\ref{p01:t25}, Theorem~\ref{p01:t35}, and Lemma~\ref{p01:t42} are strengthened, and Corollary~\ref{p01:t27}, Proposition~\ref{p01:t46}, and its relation to Proposition~\ref{p01:t37} are refined. These changes are accompanied by analytic proofs; the earlier results of formal verification are not a verification of the new formulations. Individual algebraic statements and finite checks of the verbal class have been verified in the accepted formalization of the chapter. In the original edition Theorem~\ref{p01:t26} and Corollary~\ref{p01:t27}, statements~\ref{p01:t21}--\ref{p01:t25}, all statements of Subsections~\ref{p01:law}--\ref{p01:demand}, Proposition~\ref{p01:t51}, and Lemma~\ref{p01:t52} were verified in separate modules. These modules reuse the declarations of the accepted formalization: the signature of a partial algebra, contexts and observations, the rank of a history, worlds, and the grammar of the verbal class. All theorems of these modules rely only on the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+The formal versions differ from the text in the following places. The assignments to variables in Theorem~\ref{p01:t26}, Corollary~\ref{p01:t27}, and Subsection~\ref{p01:masses} are represented globally: the variables form one finite set, and an assignment to a set of variables is a function on this set, of which only the values on the set are used. In the original formalization of the linear estimate of Lemma~\ref{p01:t42} the maximum $\max_u D_j(u)$ is replaced by arbitrary nonnegative bounds $d_j$ that majorize $D_j(u)$ on histories of positive probability under both laws. In items~1 and~3 of Proposition~\ref{p01:t36} the space of laws is assumed to be nonempty. The parse tree in Lemma~\ref{p01:t52} is represented by a derivation, and its uniqueness by the coincidence of all derivations of one string. In Proposition~\ref{p01:t51} the value $\bot_q$ is represented by a separate value not belonging to $C_q$. Item~4 of Proposition~\ref{p01:t37} was verified on its own small examples, and not on the law T01$(\varepsilon)$.
+
+Propositions~\ref{p01:t47}--\ref{p01:t50} refer to concrete numerical witnesses; they have been verified by direct computation in the proofs and have not been formally verified. The analytic parts of the proofs of the accepted formalization, in particular the existence of the rank of a finite acyclic graph and the unique canonical expressibility, should not be identified with verified formal declarations.

@@ -1,0 +1,80 @@
+We continue the argument begun in the previous chapter. Let the conclusion
+obtained there serve as one of the premises of a new inference. We could
+verify each of the two steps separately, presenting the transformer with
+all the necessary premises. But then we would disregard
+precisely what connects the two steps. Does the first step form
+an internal representation of the conclusion, and does the transformer use it
+at the second?
+
+In the second chapter we established that to each rule for constructing
+a complex expression from simpler ones there corresponds an operation
+that determines the meaning of the whole from the meanings of the parts. This defines the
+algebra of semantic units. The first of the two homomorphisms that we study maps
+linguistic expressions into it, and the transformer carries it out by forming
+semantic units while processing the text. Under what conditions does the
+second homomorphism arise, the one that connects the semantic units
+with the invariants of the internal representations of the transformer?
+
+In our example we can derive the conclusion from the premises and determine
+how it is represented in the network. Will the transformer itself obtain a representation
+of the same conclusion by operating on the internal representations of the premises?
+
+Suppose that for each of the operations under consideration it has been established that the network
+actually reads its arguments, forms the representation of the result
+prescribed by the rules of the language, and passes it on to the next operation,
+preserving the other necessary data. The theorem on the internal
+homomorphism shows that the correspondence is then preserved
+along the entire sequence of computations.
+
+The same content may be represented differently at different stages of the
+computation. Transforming it sometimes requires
+the joint action of several functional ensembles. We establish
+under what conditions the algebra of actions on the semantic ensembles of the language
+is isomorphic to the algebra of joint actions of the functional ensembles of the
+transformer on the corresponding classes of states. One of these conditions is~---
+full coverage of the generating operations and their compositions.
+
+How accurately does the transformer reproduce this algebraic
+structure? After a finite number of training steps the correspondence may
+be approximate. However, if the error is sufficiently small compared with
+the distance between the discrete semantic classes, then the composition of
+operations on these classes can be preserved exactly, even though the network still makes errors
+in estimating the probabilities of individual interpretations.
+
+The composition error does not enter the training objective. Why then
+can it decrease when we train the transformer to predict
+the next token?
+
+Here we again turn to the economics of learning. When the same
+value is required in many computations, its reuse
+can yield a substantial saving of resources. This saving by itself
+does not yet determine which method of computation the transformer will acquire.
+What also matters is which weight changes each of the two methods will require.
+In one case the network has to learn to use a ready-made
+result in a new situation; in the other,~--- to recompute it
+from the original data.
+
+We establish under what conditions gradient descent, while reducing
+the prediction error, also contributes to reducing the composition error.
+Under these conditions, for each of the sequences of operations under consideration
+in which reuse retains a stable
+economic advantage, the composition error tends to zero.
+At individual training steps it may also increase.
+
+Studying the \emph{accommodative homomorphism}, we will see that the
+correspondence between the semantic operations of the language and the computations of the
+transformer can become asymptotically exact, even though both the
+internal representations of the semantic units and the ways in which they are
+transformed continue to change.
+
+Let us return to the two steps of our argument. With separate verification
+we would have presented the transformer with the conclusion of the first inference among the
+premises of the second. When the conditions of the theorem on the internal
+homomorphism hold, this connection can be traced in the computation itself.
+The transformer obtains the conclusion and then uses its internal
+representation as an argument of the next operation.
+
+In the second chapter we constructed the algebra of semantic operations, proceeding
+solely from the properties of the language. Now we arrive at the same
+algebra again, studying the internal structure of a trained transformer.
+This time its operations are performed by the network itself.
