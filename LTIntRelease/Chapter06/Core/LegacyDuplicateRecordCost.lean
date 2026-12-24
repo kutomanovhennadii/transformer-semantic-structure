@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 379. -/
+In the paper: Section 6.8.
+Related paper statements: Proposition 658. -/
 import LTIntRelease.Chapter06.Core.LegacyResourceRegularizedReader
 
 namespace LTIntRelease.LTInt.P05
@@ -38,7 +39,7 @@ def duplicateRecordReader (A : Matrix O I ℝ) (eps : ℝ) (he : 0<eps)
     (lam : ℝ) (z : (P→ℝ)×(I→ℝ)) : O→ℝ :=
   resourceGramReader A eps he (lam⁻¹ • z.2)
 
-/- Paper statement 379 (partial). -/
+/- Paper: Proposition 658 "Linear accessibility of the record" (Section 6.8). -/
 theorem duplicate_record_reader_exact (A : Matrix O I ℝ) (D : Matrix P I ℝ)
     (eps lam : ℝ) (he : 0<eps) (hl : 0<lam) (h : I→ℝ) :
     duplicateRecordReader A eps he lam
@@ -47,7 +48,7 @@ theorem duplicate_record_reader_exact (A : Matrix O I ℝ) (D : Matrix P I ℝ)
   simp only [smul_smul,inv_mul_cancel₀ hl.ne',one_smul]
   exact resource_gram_reader_exact A eps he h
 
-/- Paper statement 379 (partial). -/
+/- Paper: Proposition 658 "Linear accessibility of the record" (Section 6.8). -/
 theorem duplicate_record_reader_bound (A : Matrix O I ℝ) (eps lam : ℝ)
     (he : 0<eps) (hl : 0<lam) (x : P→ℝ) (z : I→ℝ) :
     resourceVectorNorm (duplicateRecordReader A eps he lam (x,z))≤
@@ -57,7 +58,7 @@ theorem duplicate_record_reader_bound (A : Matrix O I ℝ) (eps lam : ℝ)
   rw [resource_vector_scale_norm,abs_of_pos (inv_pos.mpr hl)]
   exact mul_le_mul_of_nonneg_left (resource_pair_norm_right x z) (inv_nonneg.mpr hl.le)
 
-/- Paper statement 379 (partial). -/
+/- Paper: Proposition 658 "Linear accessibility of the record" (Section 6.8). -/
 theorem duplicate_record_natural_energy (A : Matrix O I ℝ) (D : Matrix P I ℝ)
     (eps lam : ℝ) (mu : X→ℝ) (h : X→I→ℝ)
     (ho : ∀ i j,∑ x,mu x*h x i*h x j=if i=j then 1 else 0) :
@@ -77,7 +78,7 @@ theorem duplicate_record_natural_energy (A : Matrix O I ℝ) (D : Matrix P I ℝ
     resource_gram_root_matrix_energy]
   ring
 
-/- Paper statement 379 (partial). -/
+/- Paper: Proposition 658 "Linear accessibility of the record" (Section 6.8). -/
 theorem duplicate_record_price_identity (a r d eps lam : ℝ)
     (ha : 0≤a) (hr : 0≤r) (hd : 0≤d) (hl : 0<lam) :
     lam⁻¹*Real.sqrt (d^2+lam^2*(a^2+eps^2*r))=
@@ -91,7 +92,7 @@ theorem duplicate_record_price_identity (a r d eps lam : ℝ)
     ring
   exact (sq_eq_sq₀ (by positivity) (Real.sqrt_nonneg _)).mp he
 
-/- Paper statement 379 (partial). -/
+/- Paper: Proposition 658 "Linear accessibility of the record" (Section 6.8). -/
 theorem duplicate_copy_metric {J : Type*} [Fintype J] (lam : ℝ) (x : J→ℝ) :
     Real.sqrt (resourceVectorSq x+resourceVectorSq (lam • x))=
       Real.sqrt (1+lam^2)*resourceVectorNorm x := by
@@ -99,14 +100,14 @@ theorem duplicate_copy_metric {J : Type*} [Fintype J] (lam : ℝ) (x : J→ℝ) 
     (1+lam^2)*resourceVectorSq x by ring,Real.sqrt_mul (by positivity)]
   rfl
 
-/- Paper statement 379 (partial). -/
+/- Paper: Proposition 658 "Linear accessibility of the record" (Section 6.8). -/
 theorem duplicate_copy_price_cancel (lam L R : ℝ) :
     (L/Real.sqrt (1+lam^2))*(Real.sqrt (1+lam^2)*R)=L*R := by
   have h : Real.sqrt (1+lam^2)≠0 := (Real.sqrt_pos.2 (by positivity)).ne'
   field_simp [h]
   ring
 
-/- Paper statement 379 (partial). -/
+/- Paper: Proposition 658 "Linear accessibility of the record" (Section 6.8). -/
 theorem duplicate_general_old_price_bound (L R gmin grms L' R' : ℝ)
     (hL : 0≤L') (hR : 0≤R) (hmin : 0<gmin) (hgrms : 0≤grms)
     (h1 : L'≤L/gmin) (h2 : R'≤grms*R) :
@@ -119,7 +120,7 @@ theorem duplicate_general_old_price_bound (L R gmin grms L' R' : ℝ)
 -- For one orthonormal direction, the inverse on its nonzero image
 -- has slope |a|/|d|, and the RMS of the record is |d|.
 
-/- Paper statement 379 (partial). -/
+/- Paper: Proposition 658 "Linear accessibility of the record" (Section 6.8). -/
 theorem duplicate_rank_one_exact_price (a d : ℝ) (hd : d≠0) :
     (|a|/|d|)*|d|=|a| := div_mul_cancel₀ _ (abs_ne_zero.mpr hd)
 

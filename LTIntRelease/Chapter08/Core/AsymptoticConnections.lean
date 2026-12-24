@@ -1,5 +1,8 @@
 /- Language and internal semantic homomorphisms.
-Related numbered paper statements: 438, 440, 441, 442, 443, 446, 447, 448, 449, 450, 451. -/
+In the paper: Sections 8.6, 8.7, 8.8, 8.9, 8.10, 8.11, 8.12, 8.13, 8.14.
+Related paper statements: Definition 765, Definition 771, Proposition 775, Theorem 777,
+  Corollary 780, Theorem 788, Corollary 789, Proposition 793, Definition 794, Definition 800,
+  Theorem 801. -/
 import LTIntRelease.Chapter08.Core.Asymptotic
 import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
 import Mathlib.Analysis.InnerProductSpace.Calculus
@@ -17,7 +20,7 @@ section Natural
 variable {W : Type*} [Fintype W]
 
 -- (43.3): normalized squared Euclidean law error is bounded by KL.
-/- Paper statement 441 (partial). -/
+/- Paper: Proposition 775 "Estimate of the defect along the trajectory" (Section 8.8). -/
 theorem squared_law_error_le_KL (p q : W → ℝ)
     (hp : ∀ w, 0 ≤ p w) (hq : ∀ w, 0 < q w)
     (hp1 : ∑ w, p w = 1) (hq1 : ∑ w, q w = 1) :
@@ -158,7 +161,7 @@ section ActualTraining
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
 
 -- 60: the contraction follows from the independently available tangent.
-/- Paper statement 442 (partial). -/
+/- Paper: Theorem 777 "Gradient training under a comparison of the cost of acquisition" (Section 8.9). -/
 theorem acquisition_one_step (L Lnext K eta : ℝ) (g : E)
     (hL : 0 ≤ L) (hLn : 0 ≤ Lnext) (hK : 0 < K) (he : 0 < eta)
     (hdec : Lnext ≤ L-eta/2*‖g‖^2)
@@ -183,7 +186,7 @@ theorem acquisition_one_step (L Lnext K eta : ℝ) (g : E)
       (norm_nonneg _) hgrad hdec
 
 -- A local minimum is a consequence of the attained local lower bound.
-/- Paper statement 442 (partial). -/
+/- Paper: Theorem 777 "Gradient training under a comparison of the cost of acquisition" (Section 8.9). -/
 theorem acquired_local_minimum (R : E → ℝ) (theta : ℕ → E) (thetaStar : E)
     (d : ℝ) (hθ : Tendsto theta atTop (𝓝 thetaStar))
     (hR : ContinuousAt R thetaStar) (hlim : Tendsto (fun n => R (theta n)) atTop (𝓝 d))
@@ -196,7 +199,7 @@ theorem acquired_local_minimum (R : E → ℝ) (theta : ℕ → E) (thetaStar : 
 
 -- Actual all-parameter path: the regional estimates hold on the next
 -- segment from every point in the trapping ball (not an optimizer on D).
-/- Paper statement 442 (partial). -/
+/- Paper: Theorem 777 "Gradient training under a comparison of the cost of acquisition" (Section 8.9). -/
 theorem acquisition_actual_path (R : E → ℝ) (theta g : ℕ → E)
     (L : ℕ → ℝ) (d K eta : ℝ)
     (hK : 0 < K) (he : 0 < eta) (hq : 0 ≤ 1-eta/(2*K))
@@ -252,7 +255,7 @@ variable {Ω : Type*} [MeasurableSpace Ω]
 
 -- 61 for arbitrary probability laws. V and X are nonnegative squared
 -- errors, v and x are their positive finite thresholds (v^2,x^2 in paper).
-/- Paper statement 443 (partial). -/
+/- Paper: Corollary 780 "Probabilistic estimate of the decrease of the defect" (Section 8.10). -/
 theorem general_markov_union (nu : Measure Ω) (bad : Set Ω)
     (V X : Ω → ℝ≥0∞) (v x mV mX delta0 : ℝ≥0∞)
     (hv : v ≠ 0) (hvf : v ≠ ∞) (hx : x ≠ 0) (hxf : x ≠ ∞)
@@ -270,7 +273,7 @@ theorem general_markov_union (nu : Measure Ω) (bad : Set Ω)
       add_le_add (add_le_add hbad (h1.trans (by gcongr)))
         (h2.trans (by gcongr))
 
-/- Paper statement 443 (partial). -/
+/- Paper: Corollary 780 "Probabilistic estimate of the decrease of the defect" (Section 8.10). -/
 theorem general_success_probability (nu : Measure Ω) [IsProbabilityMeasure nu]
     (bad : Set Ω) (delta : ℝ≥0∞) (hm : MeasurableSet bad)
     (h : nu bad ≤ delta) :
@@ -286,7 +289,7 @@ variable {E F V : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Compl
   [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V]
 
 -- Gradient of D=‖Y‖², from the actual differential U=DY.
-/- Paper statement 446 (partial). -/
+/- Paper: Theorem 788 "Differential condition for the decrease of the defect" (Section 8.11). -/
 theorem testing_gradient (Y : E → V) (U : E →L[ℝ] V) (theta : E)
     (hU : HasFDerivAt Y U theta) :
     HasGradientAt (fun z => ‖Y z‖^2) ((2:ℝ) • U.adjoint (Y theta)) theta := by
@@ -297,7 +300,7 @@ theorem testing_gradient (Y : E → V) (U : E →L[ℝ] V) (theta : E)
     ContinuousLinearMap.adjoint_inner_left]
 
 -- B = T* A - U and w = z - TY imply the exact gradient decomposition.
-/- Paper statement 446 (partial). -/
+/- Paper: Theorem 788 "Differential condition for the decrease of the defect" (Section 8.11). -/
 theorem natural_gradient_decomposition (A : E →L[ℝ] F) (T : V →L[ℝ] F)
     (U : E →L[ℝ] V) (z : F) (Y : V) :
     A.adjoint z =
@@ -309,7 +312,7 @@ theorem natural_gradient_decomposition (A : E →L[ℝ] F) (T : V →L[ℝ] F)
 
 -- Direct connection between (43.13), the actual natural gradient and
 -- the differential of the test defect. This is not training on tests.
-/- Paper statement 446 (partial). -/
+/- Paper: Theorem 788 "Differential condition for the decrease of the defect" (Section 8.11). -/
 theorem directed_alignment_operators (A : E →L[ℝ] F) (T : V →L[ℝ] F)
     (U : E →L[ℝ] V) (z : F) (Y : V) (rho m S b : ℝ)
     (hr : 0 ≤ rho) (hr1 : rho < 1) (hm : 0 ≤ m) (hS : 0 ≤ S)
@@ -322,7 +325,7 @@ theorem directed_alignment_operators (A : E →L[ℝ] F) (T : V →L[ℝ] F)
     (A.adjoint (z-T Y)) (A.adjoint z) rho m S b hr hr1 hm hS hB hw hco
     (natural_gradient_decomposition A T U z Y)
 
-/- Paper statement 446 (partial). -/
+/- Paper: Theorem 788 "Differential condition for the decrease of the defect" (Section 8.11). -/
 theorem remainder_summable (b g : ℕ → ℝ) (eta rho M : ℝ)
     (hb : Summable (fun n => (b n)^2))
     (hg : Summable (fun n => (g n)^2)) :
@@ -337,7 +340,8 @@ variable {E F : Type*} [PseudoMetricSpace E] [PseudoMetricSpace F]
 
 -- Uniform continuity of actual controlled readers and the positive
 -- independent target gap prevent merging distinct physical records.
-/- Paper statements 449 (partial), 451 (partial). -/
+/- Paper: Definition 794 "Accommodation homomorphism" (Section 8.13);
+   Theorem 801 "Accommodative homomorphism" (Section 8.14). -/
 theorem separation_under_uniform_reading (u v : ℕ → E)
     (read : ℕ → E → F) (p q : F) (gamma : ℝ)
     (hgamma : 0 < gamma) (hgap : gamma ≤ dist p q)
@@ -360,7 +364,7 @@ end PhysicalLimit
 
 section Closing
 
-/- Paper statement 449 (partial). -/
+/- Paper: Definition 794 "Accommodation homomorphism" (Section 8.13). -/
 theorem normalized_error_reflects_distance (r : ℕ → ℝ)
     (hr : ∀ n, 0 ≤ r n)
     (he : Tendsto (fun n => (r n)^2/(1+(r n)^2)) atTop (𝓝 0)) :
@@ -380,7 +384,7 @@ theorem normalized_error_reflects_distance (r : ℕ → ℝ)
     nlinarith [mul_nonneg (sub_nonneg.mpr hge) (add_nonneg hep.le (hr n))]
   nlinarith
 
-/- Paper statement 449 (partial). -/
+/- Paper: Definition 794 "Accommodation homomorphism" (Section 8.13). -/
 theorem unit_failure_eventually_absent (e : ℕ → ℝ) (failed : ℕ → Prop)
     (he : Tendsto e atTop (𝓝 0)) (hf : ∀ n, failed n → e n = 1) :
     ∀ᶠ n in atTop, ¬ failed n := by
@@ -389,14 +393,14 @@ theorem unit_failure_eventually_absent (e : ℕ → ℝ) (failed : ℕ → Prop)
   intro h
   linarith [hf n h]
 
-/- Paper statement 449 (partial). -/
+/- Paper: Definition 794 "Accommodation homomorphism" (Section 8.13). -/
 theorem limit_records_equal {V : Type*} [MetricSpace V] (x y : ℕ → V) (a b : V)
     (hx : Tendsto x atTop (𝓝 a)) (hy : Tendsto y atTop (𝓝 b))
     (hd : Tendsto (fun n => dist (x n) (y n)) atTop (𝓝 0)) :
     a = b := by
   exact dist_eq_zero.mp (tendsto_nhds_unique (hx.dist hy) hd)
 
-/- Paper statement 447 (partial). -/
+/- Paper: Corollary 789 "Limiting defect under directed decrease" (Section 8.11). -/
 theorem directed_total_gain (C S r : ℕ → ℝ) (a c : ℝ)
     (hs : Summable S) (hr : Summable r) (hc : Tendsto C atTop (𝓝 c))
     (h : ∀ n, C (n+1)-C n ≥ a*S n-r n) :
@@ -413,7 +417,7 @@ theorem directed_total_gain (C S r : ℕ → ℝ) (a c : ℝ)
 
 variable {H : Type*} [Fintype H]
 
-/- Paper statement 447 (partial). -/
+/- Paper: Corollary 789 "Limiting defect under directed decrease" (Section 8.11). -/
 theorem covered_history_from_advantage (mu : H → ℝ) (G e : ℕ → H → ℝ)
     (hm : ∀ h, 0 ≤ mu h) (hg : ∀ n h, 0 ≤ G n h) (he : ∀ n h, 0 ≤ e n h)
     (h : H) (g0 : ℝ) (hw : 0 < mu h) (hg0 : 0 < g0)
@@ -430,7 +434,7 @@ theorem covered_history_from_advantage (mu : H → ℝ) (G e : ℕ → H → ℝ
     _ ≤ _ := Finset.single_le_sum (f := fun j => mu j*G n j*e n j)
       (fun j _ => mul_nonneg (mul_nonneg (hm j) (hg n j)) (he n j)) (mem_univ h)
 
-/- Paper statement 447 (partial). -/
+/- Paper: Corollary 789 "Limiting defect under directed decrease" (Section 8.11). -/
 theorem covered_mass_limit (mu : H → ℝ) (e : ℕ → H → ℝ) (A : Finset H)
     (hm : ∀ h, 0 ≤ mu h) (he : ∀ n h, e n h ≤ 1)
     (hzero : ∀ h ∈ A, Tendsto (fun n => e n h) atTop (𝓝 0))
@@ -452,7 +456,8 @@ theorem covered_mass_limit (mu : H → ℝ) (e : ℕ → H → ℝ) (A : Finset 
   exact Eventually.of_forall (fun n => Finset.sum_le_sum_of_subset_of_nonneg
     (subset_univ A) (fun h _ _ => mul_nonneg (hm h) (sub_nonneg.mpr (he n h))))
 
-/- Paper statements 447 (partial), 451 (partial). -/
+/- Paper: Corollary 789 "Limiting defect under directed decrease" (Section 8.11);
+   Theorem 801 "Accommodative homomorphism" (Section 8.14). -/
 theorem uniform_advantage_controls_defect (mu G e : H → ℝ) (g0 : ℝ)
     (hm : ∀ h, 0 ≤ mu h) (he : ∀ h, 0 ≤ e h) (hg : ∀ h, g0 ≤ G h) :
     g0*(∑ h, mu h*e h) ≤ ∑ h, mu h*G h*e h := by
@@ -471,7 +476,7 @@ variable {I J E V : Type*} [Fintype I] [Fintype J]
   [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/- Paper statement 448 (partial). -/
+/- Paper: Proposition 793 "The saving at execution does not determine the trajectory" (Section 8.12). -/
 theorem centered_independent_energy (p : I → ℝ) (q : J → ℝ)
     (u : I → E) (v : J → E)
     (hp : ∑ i, p i = 1) (hq : ∑ j, q j = 1)
@@ -516,7 +521,7 @@ theorem centered_independent_energy (p : I → ℝ) (q : J → ℝ)
       simp_rw [mul_add]
       rw [Finset.sum_add_distrib,← Finset.sum_mul,hp,one_mul]
 
-/- Paper statement 448 (partial). -/
+/- Paper: Proposition 793 "The saving at execution does not determine the trajectory" (Section 8.12). -/
 theorem weighted_mean_norm_le_rms (w : I → ℝ) (z : I → V)
     (hw : ∀ i, 0 ≤ w i) (hs : ∑ i, w i = 1) :
     ‖∑ i, w i • z i‖ ≤ Real.sqrt (∑ i, w i*‖z i‖^2) := by
@@ -545,7 +550,7 @@ theorem weighted_mean_norm_le_rms (w : I → ℝ) (z : I → V)
       rw [norm_smul,Real.norm_eq_abs,abs_of_nonneg (hw i)]
     _ ≤ _ := Real.le_sqrt_of_sq_le hcs
 
-/- Paper statement 448 (partial). -/
+/- Paper: Proposition 793 "The saving at execution does not determine the trajectory" (Section 8.12). -/
 theorem coupled_reader_bound (w : I → ℝ) (u v : I → E) (read : E → V)
     (L : ℝ) (hL : 0 ≤ L) (hw : ∀ i, 0 ≤ w i) (hs : ∑ i, w i = 1)
     (hread : ∀ i, ‖read (u i)-read (v i)‖ ≤ L*‖u i-v i‖) :
@@ -571,18 +576,18 @@ section EconomicStructure
 
 variable {H I : Type*} [Fintype H] [Fintype I]
 
-/- Paper statement 440 (partial). -/
+/- Paper: Definition 771 "Saving at execution" (Section 8.7). -/
 /-- Execution saving, for independently comparable feasible costs.
     It is not the acquisition cost of a parameter displacement. -/
 def executionAdvantage (recompute read : ℝ) : ℝ :=
   max (recompute-read) 0
 
-/- Paper statement 440 (partial). -/
+/- Paper: Definition 771 "Saving at execution" (Section 8.7). -/
 theorem executionAdvantage_nonneg (recompute read : ℝ) :
     0 ≤ executionAdvantage recompute read := by
   exact le_max_right _ _
 
-/- Paper statement 450 (partial). -/
+/- Paper: Definition 800 "Conditions of accommodation" (Section 8.14). -/
 def economicDefect (mu : H → ℝ) (lam err : H → I → ℝ)
     (recompute read : H → ℝ) : ℝ :=
   ∑ h, mu h * executionAdvantage (recompute h) (read h) *
@@ -592,7 +597,7 @@ def approximateInternalHom (mu : H → ℝ) (lam err : H → I → ℝ)
     (eps : ℝ) : Prop :=
   structuralDefect mu lam err ≤ eps
 
-/- Paper statement 450 (partial). -/
+/- Paper: Definition 800 "Conditions of accommodation" (Section 8.14). -/
 theorem economicDefect_nonneg (mu : H → ℝ) (lam err : H → I → ℝ)
     (recompute read : H → ℝ) (hm : ∀ h, 0 ≤ mu h)
     (hl : ∀ h i, 0 ≤ lam h i) (hls : ∀ h, ∑ i, lam h i = 1)
@@ -603,7 +608,7 @@ theorem economicDefect_nonneg (mu : H → ℝ) (lam err : H → I → ℝ)
     mul_nonneg (mul_nonneg (hm h) (executionAdvantage_nonneg _ _))
       (historyDefect_bounds lam err hl hls he h).1)
 
-/- Paper statement 447 (partial). -/
+/- Paper: Corollary 789 "Limiting defect under directed decrease" (Section 8.11). -/
 /-- The actual named execution prices enter the directed growth law.
     Positive saving must persist on the history whose error is controlled. -/
 theorem economic_covered_history (mu : H → ℝ) (lam : H → I → ℝ)
@@ -647,7 +652,8 @@ theorem economic_covered_history (mu : H → ℝ) (lam : H → I → ℝ)
   exact (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hn (hm h))
     (historyDefect_bounds lam (err n) hl hls (he n) h).1).trans hterm
 
-/- Paper statements 447 (partial), 451 (partial). -/
+/- Paper: Corollary 789 "Limiting defect under directed decrease" (Section 8.11);
+   Theorem 801 "Accommodative homomorphism" (Section 8.14). -/
 /-- Full finite coverage and persistent positive savings imply vanishing
     aggregate structural error, not just a bound on an unconnected scalar. -/
 theorem economic_full_cover (mu : H → ℝ) (lam : H → I → ℝ)
@@ -689,13 +695,14 @@ section HomomorphismTests
 
 variable {H I : Type*} [Fintype H] [Fintype I]
 
-/- Paper statements 438 (partial), 449 (partial). -/
+/- Paper: Definition 765 "Homomorphism defect" (Section 8.6);
+   Definition 794 "Accommodation homomorphism" (Section 8.13). -/
 /-- Direct physical discrepancy, with a maximal penalty for failure.
     A correctly observed semantic bottom is a valid trial, not a failure. -/
 def physicalTrialDefect (valid : Bool) (d : ℝ) : ℝ :=
   if valid = true then d^2/(1+d^2) else 1
 
-/- Paper statement 438 (partial). -/
+/- Paper: Definition 765 "Homomorphism defect" (Section 8.6). -/
 theorem physicalTrialDefect_bounds (valid : Bool) (d : ℝ) :
     0 ≤ physicalTrialDefect valid d ∧ physicalTrialDefect valid d ≤ 1 := by
   unfold physicalTrialDefect
@@ -705,7 +712,7 @@ theorem physicalTrialDefect_bounds (valid : Bool) (d : ℝ) :
       (div_le_iff₀ hp).2 (by linarith)⟩
   · norm_num
 
-/- Paper statement 451 (partial). -/
+/- Paper: Theorem 801 "Accommodative homomorphism" (Section 8.14). -/
 theorem physicalTrialDefect_limit (valid : ℕ → Bool) (d : ℕ → ℝ)
     (hd : ∀ n, 0 ≤ d n)
     (ht : Tendsto (fun n => physicalTrialDefect (valid n) (d n)) atTop (𝓝 0)) :
@@ -732,7 +739,7 @@ theorem physicalTrialDefect_limit (valid : ℕ → Bool) (d : ℕ → ℝ)
     simp only [physicalTrialDefect, ho, if_true] at hn
     exact (not_lt_of_ge hnorm) hn
 
-/- Paper statement 449 (partial). -/
+/- Paper: Definition 794 "Accommodation homomorphism" (Section 8.13). -/
 /-- The typed finite catalogue is represented by rows in a common metric
     realization. F is the actual operator on recursively reached inputs;
     target is the independent language target at the receiving port.
@@ -745,7 +752,8 @@ def asymptoticTestHom {A E : Type*} [MetricSpace E]
     Tendsto (fun n => dist (F n h i (input n h i)) (target n h i))
       atTop (𝓝 0)
 
-/- Paper statements 449 (partial), 451 (partial). -/
+/- Paper: Definition 794 "Accommodation homomorphism" (Section 8.13);
+   Theorem 801 "Accommodative homomorphism" (Section 8.14). -/
 /-- Aggregate convergence gives actual commutation in distance, including
     eventual absence of failed transfers. The fixed positive weights and
     the independently specified physical tests are essential. -/
@@ -770,7 +778,7 @@ theorem catalogue_limit_implies_asymptotic_test_hom {A E : Type*} [MetricSpace E
   exact physicalTrialDefect_limit (fun n => valid n h i) _
     (fun n => dist_nonneg) hphys
 
-/- Paper statement 451 (partial). -/
+/- Paper: Theorem 801 "Accommodative homomorphism" (Section 8.14). -/
 /-- Joint economic and physical statement, retaining every hypothesis.
     The smallest saving over the histories may decay; its sum over the
     steps diverges. Independent separation of the classes is additionally
@@ -824,7 +832,8 @@ theorem economic_full_cover_asymptotic_test_hom {A E : Type*} [MetricSpace E]
     target valid hm hl (fun n h i => (he n h i).1) htest hd, ?_⟩
   simpa [composition] using tendsto_const_nhds.sub hd
 
-/- Paper statements 449 (partial), 451 (partial). -/
+/- Paper: Definition 794 "Accommodation homomorphism" (Section 8.13);
+   Theorem 801 "Accommodative homomorphism" (Section 8.14). -/
 /-- If the actual and target records converge, vanishing commutation
     defect yields equality at the limit. Existence of these limits,
     continuity of the operators and the physical contracts are separate. -/

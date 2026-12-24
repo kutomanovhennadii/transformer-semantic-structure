@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 285, 287, 484. -/
+In the paper: Section 5.5; Appendix G.4.
+Related paper statements: Theorem 498, Proposition 501, Proposition 837. -/
 import LTIntRelease.Chapter05.Core.LadderTraining
 import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 import Mathlib.Analysis.Convex.Jensen
@@ -168,8 +169,9 @@ section Swap
 variable {H Y : Type*} [Fintype H] [Fintype Y] [Nonempty H]
 
 -- KL telescoping through a third normalized law, including zero p.
--- q and r positive, as in T157's common positive continuation support.
-/- Paper statements 285 (partial), 287 (partial). -/
+-- q and r positive, as in the common positive continuation support.
+/- Paper: Theorem 498 "Price of insensitivity to a joint group" (Section 5.5);
+   Proposition 501 "Directionality of the natural logit contrast" (Section 5.5). -/
 theorem KL_insert_intermediate (p q r : Y→ℝ)
     (hq : ∀ y,0<q y) (hr : ∀ y,0<r y)
     (hpq : ∑ y,p y=∑ y,q y) (hpr : ∑ y,p y=∑ y,r y) :
@@ -181,10 +183,10 @@ theorem KL_insert_intermediate (p q r : Y→ℝ)
   intro y hy
   ring
 
--- T157.2 conditional on one B=b: the weights for the natural H and
+-- The statement conditional on one B=b: the weights for the natural H and
 -- donor H' are the same law, and the draws are independent given B.
 -- The mixture is defined by these very weights; no arbitrary p_B.
-/- Paper statement 484 (partial). -/
+/- Paper: Proposition 837 "Cost of substitution in logarithmic risk" (Appendix G.4). -/
 theorem natural_swap_KL (w : H→ℝ) (p : H→Y→ℝ)
     (hw : ∀ h,0<w h) (hw1 : ∑ h,w h=1)
     (hp : ∀ h y,0<p h y) (hp1 : ∀ h,∑ y,p h y=1) :
@@ -233,9 +235,10 @@ theorem natural_swap_KL (w : H→ℝ) (p : H→Y→ℝ)
   simp_rw [hins,mul_add,Finset.sum_add_distrib]
   rw [hleft,hright]
 
--- T157.1: loss without the external lower factor minus loss with it
+-- Loss without the external lower factor minus loss with it
 -- equals expected KL against the genuine mixture.
-/- Paper statements 285 (partial), 484 (partial). -/
+/- Paper: Theorem 498 "Price of insensitivity to a joint group" (Section 5.5);
+   Proposition 837 "Cost of substitution in logarithmic risk" (Appendix G.4). -/
 theorem lower_factor_risk_gap (w : H→ℝ) (p : H→Y→ℝ)
     (hw : ∀ h,0<w h) (hw1 : ∑ h,w h=1)
     (hp : ∀ h y,0<p h y) (hp1 : ∀ h,∑ y,p h y=1) :
@@ -266,7 +269,7 @@ theorem lower_factor_risk_gap (w : H→ℝ) (p : H→Y→ℝ)
 -- Actual matched donor law yields the same excess NLL as the KL
 -- formula. Group replacement equality is an independent physical
 -- contract, and is not inferred from prediction accuracy.
-/- Paper statement 484 (partial). -/
+/- Paper: Proposition 837 "Cost of substitution in logarithmic risk" (Appendix G.4). -/
 theorem natural_donor_risk_identity (w : H→ℝ) (p : H→Y→ℝ)
     (actual : H→H→Y→ℝ)
     (hactual : ∀ h k,actual h k=p k)

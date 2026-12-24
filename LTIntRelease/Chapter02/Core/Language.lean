@@ -1,5 +1,7 @@
 /- Language and semantic patterns.
-Related numbered paper statements: 83, 97, 99, 142, 143, 145. -/
+In the paper: Sections 2.5, 2.8, 2.16.
+Related paper statements: Definition 128, Definition 154, Definition 157, Theorem 217,
+  Theorem 218, Theorem 221. -/
 import LTIntRelease.Chapter02.Core.Patterns
 
 import LTIntRelease.Chapter02.Core.Relations
@@ -10,18 +12,18 @@ open Set
 
 -- General language interface, independent of any concrete witness.
 
-/- Paper statement 83 (partial). -/
+/- Paper: Definition 128 "Expression, content, and denotation" (Section 2.5). -/
 structure LanguageInterface (Q : Type*) (Tok : Type*) (X S : Q → Type*) where
   content : ∀ q, X q → S q
   surface : ∀ q, X q → List Tok
 
-/- Paper statement 83 (partial). -/
+/- Paper: Definition 128 "Expression, content, and denotation" (Section 2.5). -/
 def meanings {Q Tok : Type*} {X S : Q → Type*}
     (L : LanguageInterface Q Tok X S) (q : Q)
     (allowed : Set (X q)) (text : List Tok) : Set (S q) :=
   {s | ∃ x ∈ allowed, L.surface q x = text ∧ L.content q x = s}
 
-/- Paper statement 83 (partial). -/
+/- Paper: Definition 128 "Expression, content, and denotation" (Section 2.5). -/
 def languageOf {Q Tok : Type*} {X S : Q → Type*}
     (L : LanguageInterface Q Tok X S) (q : Q)
     (allowed : Set (X q)) (s : S q) : Set (List Tok) :=
@@ -60,7 +62,7 @@ structure Atom (U B : Type*) (J K : Nat) where
 abbrev Conj (U B : Type*) (J K D : Nat) :=
   {s : Finset (Atom U B J K) // s.Nonempty ∧ s.card ≤ D}
 
-/- Paper statement 99 (partial). -/
+/- Paper: Definition 157 "Description of a law" (Section 2.8). -/
 abbrev Law (B : Type*) (K : Nat) := LongWord B K
 
 inductive Content (U B : Type*) (J K D : Nat)
@@ -85,7 +87,7 @@ def applyStep (W : World U B) (S : Set U) (step : B × Bool) : Set U :=
   if step.2 then {v | ∃ u ∈ S, W.base step.1 u v}
   else {v | ∃ u ∈ S, W.base step.1 v u}
 
-/- Paper statement 83 (partial). -/
+/- Paper: Definition 128 "Expression, content, and denotation" (Section 2.5). -/
 def denObj (W : World U B) (t : ObjExpr U B J) : Set U :=
   t.2.val.foldl (applyStep W) {t.1}
 
@@ -105,7 +107,7 @@ theorem relComp_id_right (R : U → U → Prop) :
   apply propext
   simp [relComp]
 
-/- Paper statement 145 (partial). -/
+/- Paper: Theorem 221 "Closure and correctness of the semantic operations" (Section 2.16). -/
 theorem wordDen_append (W : World U B) (v w : List B) :
     wordDen W (v ++ w) = relComp (wordDen W v) (wordDen W w) := by
   induction v with
@@ -113,38 +115,41 @@ theorem wordDen_append (W : World U B) (v w : List B) :
   | cons b v ih =>
     simp only [List.cons_append,wordDen,ih,relComp_assoc]
 
-/- Paper statement 83 (partial). -/
+/- Paper: Definition 128 "Expression, content, and denotation" (Section 2.5). -/
 def denRel (W : World U B) : RelExpr B K → U → U → Prop
   | .base b => W.base b
   | .unknown => W.unknown
   | .composite w => wordDen W w.val
 
-/- Paper statements 83 (partial), 97 (partial). -/
+/- Paper: Definition 128 "Expression, content, and denotation" (Section 2.5);
+   Definition 154 "Semantic operation and correctness of inference" (Section 2.8). -/
 def TrueAtom (W : World U B) (p : Atom U B J K) : Prop :=
   ∃ u ∈ denObj W p.src, ∃ v ∈ denObj W p.dst, denRel W p.rel u v
 
 def TrueConj (W : World U B) (s : Conj U B J K D) : Prop :=
   ∀ p ∈ s.val, TrueAtom W p
 
-/- Paper statements 97 (partial), 99 (partial). -/
+/- Paper: Definition 154 "Semantic operation and correctness of inference" (Section 2.8);
+   Definition 157 "Description of a law" (Section 2.8). -/
 def TrueLaw (W : World U B) (l : Law B K) : Prop :=
   W.unknown = wordDen W l.val
 
 def BaseWorld (W : World U B) (E : B) (g : Nat) : Prop :=
   (g = 2 ∨ g = 3) ∧ W.unknown = wordDen W (List.replicate g E)
 
-/- Paper statement 142 (partial). -/
+/- Paper: Theorem 217 "Semantic correctness of the grammar" (Section 2.16). -/
 theorem trueNamed_iff (W : World U B) (a b : U) (r : RelExpr B K) :
     TrueAtom W (namedAtom (J:=J) a r b) ↔ denRel W r a b := by
   simp [TrueAtom,namedAtom,namedObj,denObj]
 
-/- Paper statement 145 (partial). -/
+/- Paper: Theorem 221 "Closure and correctness of the semantic operations" (Section 2.16). -/
 def appendObj (t : ObjExpr U B J) (s : B × Bool) : Option (ObjExpr U B J) :=
   if h : (t.2.val ++ [s]).length ≤ J then
     some (t.1,⟨t.2.val ++ [s],h⟩)
   else none
 
-/- Paper statements 142 (partial), 145 (partial). -/
+/- Paper: Theorem 217 "Semantic correctness of the grammar" (Section 2.16);
+   Theorem 221 "Closure and correctness of the semantic operations" (Section 2.16). -/
 theorem append_denote (W : World U B) (t out : ObjExpr U B J)
     (s : B × Bool) (h : appendObj t s = some out) :
     denObj W out = applyStep W (denObj W t) s := by
@@ -161,7 +166,7 @@ def relOfWord : Word B K → RelExpr B K
   | ⟨[b],_⟩ => .base b
   | ⟨b::c::w,h⟩ => .composite ⟨b::c::w,⟨by simp,h.2⟩⟩
 
-/- Paper statement 142 (partial). -/
+/- Paper: Theorem 217 "Semantic correctness of the grammar" (Section 2.16). -/
 theorem denRel_relOfWord (W : World U B) (w : Word B K) :
     denRel W (relOfWord w) = wordDen W w.val := by
   rcases w with ⟨w,hw⟩
@@ -187,25 +192,25 @@ def wordCat (v w : Word B K) : Option (Word B K) :=
     simp only [List.length_append] at h ⊢
     omega⟩ else none
 
-/- Paper statement 145 (partial). -/
+/- Paper: Theorem 221 "Closure and correctness of the semantic operations" (Section 2.16). -/
 def relCompPartial (hK : 1 ≤ K) (r s : RelExpr B K) : Option (RelExpr B K) := do
   let v ← relWord hK r
   let w ← relWord hK s
   let z ← wordCat v w
   pure (relOfWord z)
 
-/- Paper statement 145 (partial). -/
+/- Paper: Theorem 221 "Closure and correctness of the semantic operations" (Section 2.16). -/
 theorem relword_comp_denote (W : World U B) (v w z : Word B K)
     (h : z.val = v.val ++ w.val) :
     denRel W (relOfWord z) =
       relComp (denRel W (relOfWord v)) (denRel W (relOfWord w)) := by
   simp only [denRel_relOfWord,h,wordDen_append]
 
-/- Paper statement 145 (partial). -/
+/- Paper: Theorem 221 "Closure and correctness of the semantic operations" (Section 2.16). -/
 def singletonConj (hD : 1 ≤ D) (p : Atom U B J K) : Conj U B J K D :=
   ⟨{p},by simp [hD]⟩
 
-/- Paper statement 145 (partial). -/
+/- Paper: Theorem 221 "Closure and correctness of the semantic operations" (Section 2.16). -/
 def joinConj [DecidableEq U] [DecidableEq B] (s t : Conj U B J K D) :
     Option (Conj U B J K D) :=
   if h : (s.val ∪ t.val).card ≤ D then
@@ -214,7 +219,8 @@ def joinConj [DecidableEq U] [DecidableEq B] (s t : Conj U B J K D) :
       exact ⟨p,Finset.mem_union_left _ hp⟩,h⟩⟩
   else none
 
-/- Paper statements 142 (partial), 145 (partial). -/
+/- Paper: Theorem 217 "Semantic correctness of the grammar" (Section 2.16);
+   Theorem 221 "Closure and correctness of the semantic operations" (Section 2.16). -/
 theorem conj_true_iff [DecidableEq U] [DecidableEq B] (W : World U B)
     (s t z : Conj U B J K D) (h : z.val = s.val ∪ t.val) :
     TrueConj W z ↔ TrueConj W s ∧ TrueConj W t := by
@@ -228,7 +234,7 @@ theorem conj_true_iff [DecidableEq U] [DecidableEq B] (W : World U B)
 
 def isNamed (t : ObjExpr U B J) : Prop := t.2.val.length = 0
 
-/- Paper statement 145 (partial). -/
+/- Paper: Theorem 221 "Closure and correctness of the semantic operations" (Section 2.16). -/
 def path [DecidableEq U] (hK : 1 ≤ K) (p q : Atom U B J K) :
     Option (Atom U B J K) :=
   if p.src.2.val.length = 0 ∧ p.dst.2.val.length = 0 ∧
@@ -238,7 +244,8 @@ def path [DecidableEq U] (hK : 1 ≤ K) (p q : Atom U B J K) :
     | none => none
   else none
 
-/- Paper statements 97 (partial), 145 (partial). -/
+/- Paper: Definition 154 "Semantic operation and correctness of inference" (Section 2.8);
+   Theorem 221 "Closure and correctness of the semantic operations" (Section 2.16). -/
 theorem path_sound (W : World U B) (a b c : U) (v w z : Word B K)
     (h : z.val = v.val ++ w.val)
     (hp : TrueAtom W (namedAtom (J:=J) a (relOfWord v) b))
@@ -249,7 +256,7 @@ theorem path_sound (W : World U B) (a b c : U) (v w z : Word B K)
   exact relComp_intro ((trueNamed_iff W a b _).mp hp)
     ((trueNamed_iff W b c _).mp hq)
 
-/- Paper statement 145 (partial). -/
+/- Paper: Theorem 221 "Closure and correctness of the semantic operations" (Section 2.16). -/
 def useLaw [DecidableEq B] (l : Law B K) (p : Atom U B J K) :
     Option (Atom U B J K) :=
   if p.src.2.val.length = 0 ∧ p.dst.2.val.length = 0 then
@@ -258,7 +265,8 @@ def useLaw [DecidableEq B] (l : Law B K) (p : Atom U B J K) :
     else none
   else none
 
-/- Paper statements 97 (partial), 145 (partial). -/
+/- Paper: Definition 154 "Semantic operation and correctness of inference" (Section 2.8);
+   Theorem 221 "Closure and correctness of the semantic operations" (Section 2.16). -/
 theorem useLaw_sound (W : World U B) (l : Law B K) (a b : U)
     (hl : TrueLaw W l) :
     TrueAtom W (namedAtom (J:=J) a (.composite l) b) ↔
@@ -266,11 +274,12 @@ theorem useLaw_sound (W : World U B) (l : Law B K) (a b : U)
   simp only [trueNamed_iff,denRel,TrueLaw] at *
   rw [hl]
 
-/- Paper statements 99 (partial), 145 (partial). -/
+/- Paper: Definition 157 "Description of a law" (Section 2.8);
+   Theorem 221 "Closure and correctness of the semantic operations" (Section 2.16). -/
 def describeLaw (w : Word B K) : Option (Law B K) :=
   if h : 2 ≤ w.val.length then some ⟨w.val,⟨h,w.property.2⟩⟩ else none
 
-/- Paper statement 145 (partial). -/
+/- Paper: Theorem 221 "Closure and correctness of the semantic operations" (Section 2.16). -/
 theorem describeLaw_typed (w : Word B K) (l : Law B K)
     (h : describeLaw w = some l) : l.val = w.val := by
   unfold describeLaw at h
@@ -305,7 +314,7 @@ theorem list_get_injective {A : Type*} (a b : List A)
       have he : as = bs := ih bs (fun n => by simpa using h (n+1))
       rw [he]
 
-/- Paper statement 143 (partial). -/
+/- Paper: Theorem 218 "Finiteness of the semantic class" (Section 2.16). -/
 theorem finite_bounded_list (A : Type*) [Finite A] (n : Nat) :
     Finite {w : List A // w.length ≤ n} := by
   classical
@@ -321,7 +330,7 @@ theorem finite_bounded_list (A : Type*) [Finite A] (n : Nat) :
   · rw [list_get_none_after _ _ (by have ha := a.property; omega),
         list_get_none_after _ _ (by have hb := b.property; omega)]
 
-/- Paper statement 143 (partial). -/
+/- Paper: Theorem 218 "Finiteness of the semantic class" (Section 2.16). -/
 theorem finite_word (B : Type*) [Finite B] (K : Nat) : Finite (Word B K) := by
   letI := finite_bounded_list B K
   exact Finite.of_injective (fun w : Word B K =>
@@ -329,7 +338,7 @@ theorem finite_word (B : Type*) [Finite B] (K : Nat) : Finite (Word B K) := by
       intro a b h
       exact Subtype.ext (congrArg (fun w : {w : List B // w.length ≤ K} => w.val) h))
 
-/- Paper statement 143 (partial). -/
+/- Paper: Theorem 218 "Finiteness of the semantic class" (Section 2.16). -/
 theorem finite_long_word (B : Type*) [Finite B] (K : Nat) :
     Finite (LongWord B K) := by
   letI := finite_bounded_list B K
@@ -338,13 +347,13 @@ theorem finite_long_word (B : Type*) [Finite B] (K : Nat) :
       intro a b h
       exact Subtype.ext (congrArg (fun w : {w : List B // w.length ≤ K} => w.val) h))
 
-/- Paper statement 143 (partial). -/
+/- Paper: Theorem 218 "Finiteness of the semantic class" (Section 2.16). -/
 theorem finite_obj (U B : Type*) [Finite U] [Finite B] (J : Nat) :
     Finite (ObjExpr U B J) := by
   letI := finite_bounded_list (B × Bool) J
   infer_instance
 
-/- Paper statement 143 (partial). -/
+/- Paper: Theorem 218 "Finiteness of the semantic class" (Section 2.16). -/
 theorem finite_rel (B : Type*) [Finite B] (K : Nat) : Finite (RelExpr B K) := by
   letI := finite_long_word B K
   let enc : RelExpr B K → Sum B (Sum Unit (LongWord B K))
@@ -355,7 +364,7 @@ theorem finite_rel (B : Type*) [Finite B] (K : Nat) : Finite (RelExpr B K) := by
     intro a b h
     cases a <;> cases b <;> simp_all [enc])
 
-/- Paper statement 143 (partial). -/
+/- Paper: Theorem 218 "Finiteness of the semantic class" (Section 2.16). -/
 theorem finite_atom (U B : Type*) [Finite U] [Finite B] (J K : Nat) :
     Finite (Atom U B J K) := by
   letI := finite_obj U B J
@@ -366,7 +375,7 @@ theorem finite_atom (U B : Type*) [Finite U] [Finite B] (J K : Nat) :
     cases b
     simp_all)
 
-/- Paper statement 143 (partial). -/
+/- Paper: Theorem 218 "Finiteness of the semantic class" (Section 2.16). -/
 theorem finite_conj (U B : Type*) [Finite U] [Finite B] (J K D : Nat) :
     Finite (Conj U B J K D) := by
   classical
@@ -374,7 +383,7 @@ theorem finite_conj (U B : Type*) [Finite U] [Finite B] (J K D : Nat) :
   letI := Fintype.ofFinite (Atom U B J K)
   infer_instance
 
-/- Paper statement 143 (partial). -/
+/- Paper: Theorem 218 "Finiteness of the semantic class" (Section 2.16). -/
 theorem finite_semantic_carriers (U B : Type*) [Finite U] [Finite B] (J K D : Nat) :
     Finite (Content U B J K D) := by
   letI := finite_obj U B J
@@ -394,7 +403,7 @@ theorem finite_semantic_carriers (U B : Type*) [Finite U] [Finite B] (J K D : Na
     intro a b h
     cases a <;> cases b <;> simp_all [enc])
 
-/- Paper statement 143 (partial). -/
+/- Paper: Theorem 218 "Finiteness of the semantic class" (Section 2.16). -/
 theorem finite_bounded_strings (T : Type*) [Finite T] (N : Nat) :
     Finite {xs : List T // xs.length ≤ N} := finite_bounded_list T N
 

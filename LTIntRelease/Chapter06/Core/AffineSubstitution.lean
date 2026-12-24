@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 371. -/
+In the paper: Section 6.7.
+Related paper statements: Theorem 649. -/
 import LTIntRelease.Chapter06.Core.OptimalSubstitution
 
 namespace LTIntRelease.LTInt.P05
@@ -100,7 +101,7 @@ theorem lawRMS_neg (p : S→ℝ) (q : S→D→ℝ) (nu : C→ℝ)
     simp
   nlinarith [lawRMS_nonneg p q nu F,lawRMS_nonneg p q nu (fun s d c=>-F s d c)]
 
--- P4: apply P3 only to the nonlinear remainder.
+-- Apply the substitution bound only to the nonlinear remainder.
 
 theorem substitution_P4_W2 (p : S→ℝ) (q : D→ℝ) (r : S→D→ℝ)
     (nu : C→ℝ)
@@ -189,7 +190,7 @@ theorem actual_residual_centered_laws
     intro x _
     by_cases he : sigma x=s <;> simp [he,residualIndex]
 
-/- Paper statement 371 (partial). -/
+/- Paper: Theorem 649 "Substitution for an individual recipient" (Section 6.7). -/
 theorem actual_P4_W2 {sigma : X→S}
     (M : MarkedMix (C:=C) (E:=E) (H:=H) sigma)
     (mu : X→ℝ) (nu : C→ℝ) (target : S→C→H)

@@ -1,5 +1,8 @@
 /- Language and semantic patterns.
-Related numbered paper statements: 106, 107, 108, 109, 110, 111, 112, 113, 428, 436, 469. -/
+In the paper: Sections 2.10, 8.1, 8.4; Appendix G.3.
+Related paper statements: Theorem 170, Proposition 171, Definition 172, Proposition 174,
+  Definition 175, Proposition 177, Definition 178, Theorem 179, Proposition 743, Theorem 758,
+  Proposition 822. -/
 import LTIntRelease.Chapter02.Revised.Semiring
 import LTIntRelease.Chapter02.Revised.Graded
 
@@ -23,7 +26,7 @@ variable {α : Type*} [Fintype α] [DecidableEq α] {X : α → Type*}
   [∀ x, Fintype (X x)] [∀ x, DecidableEq (X x)]
 variable {K : Type*} [CommSemiring K]
 
-/- Paper statement 106 (full). -/
+/- Paper: Theorem 170 "Factorization of the law through the block mass" (Section 2.10). -/
 /-- The sum of the unnormalized law over the assignments with `v(Y_B) = y` equals
 `Σ_i m_A(i) k_c(i, y)`; here `m_A = sumOut (V_A \ I_A) Ψ_A`, `k_c = sumOut (V_B \ (I_A ∪ {Y_B})) Ψ_B`,
 and the sum over `i ∈ Val(I_A)` is the sum over the assignments that coincide with `o` outside `I_A`. -/
@@ -103,7 +106,7 @@ theorem block_factorization (VA VB IA : Finset α) (yB : α)
     forall_eq] at h
   exact h
 
-/- Paper statement 106 (full). -/
+/- Paper: Theorem 170 "Factorization of the law through the block mass" (Section 2.10). -/
 /-- Continuation law: normalization of both parts over the values of `Y_B`. -/
 theorem block_continuation_law (VA VB IA : Finset α) (yB : α)
     (hcover : ∀ x, x ∈ VA ∨ x ∈ VB) (hIA : IA ⊆ VA) (hshare : VA ∩ VB ⊆ IA)
@@ -123,7 +126,8 @@ theorem block_continuation_law (VA VB IA : Finset α) (yB : α)
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/- Paper statements 107 (full), 469 (full). -/
+/- Paper: Proposition 171 "Composition of blocks" (Section 2.10);
+   Proposition 822 "Composition of normalized messages" (Appendix G.3). -/
 /-- The mass of the merged block is the sum of the product of the masses of the parts over the variables
 `V' = ⋃ I_{A_l}` outside the interface `I_A`. -/
 theorem block_composition (V I : ι → Finset α) (IA : Finset α)
@@ -134,7 +138,8 @@ theorem block_composition (V I : ι → Finset α) (IA : Finset α)
       ∑ u' ∈ fiber ((univ.biUnion I) \ IA) u, ∏ l, sumOut (V l \ I l) (Ψ l) u' :=
   variable_elimination_gen V I IA hIV hIO hIshare Ψ hΨ u
 
-/- Paper statements 107 (full), 111 (full). -/
+/- Paper: Proposition 171 "Composition of blocks" (Section 2.10);
+   Proposition 177 "Linear form of constructors" (Section 2.10). -/
 /-- Special case: blocks with roles `s_l` at the input of a constructor given by the
 factor `F` of `t, s_1, …, s_m`; the blocks have no other common variables. -/
 theorem constructor_mass {κ : Type*} [Fintype κ] [DecidableEq κ]
@@ -234,11 +239,11 @@ section Fragments
 open Matrix
 variable {S T U : Type*} [Fintype S] [Fintype T] [Fintype U]
 
-/- Paper statement 108 (partial). -/
+/- Paper: Definition 172 "Kernel of a fragment and its operator" (Section 2.10). -/
 /-- Total mass of a vector. -/
 def tot {T : Type*} [Fintype T] (v : T → ℝ) : ℝ := ∑ t, v t
 
-/- Paper statement 108 (partial). -/
+/- Paper: Definition 172 "Kernel of a fragment and its operator" (Section 2.10). -/
 /-- Fragment operator `Φ_K(π) = πK / (πK𝟏)`. -/
 def fragOp (K : Matrix S T ℝ) (π : S → ℝ) : T → ℝ := (tot (π ᵥ* K))⁻¹ • (π ᵥ* K)
 
@@ -253,7 +258,9 @@ theorem vecMul_smul_right (v : S → ℝ) (c : ℝ) (M : Matrix S T ℝ) :
     Finset.mul_sum]
   exact Finset.sum_congr rfl (fun s _ => by ring)
 
-/- Paper statements 109 (full), 428 (partial), 469 (full). -/
+/- Paper: Proposition 174 "Fragment operators" (Section 2.10);
+   Proposition 743 "Composition of joint semantic operations" (Section 8.1);
+   Proposition 822 "Composition of normalized messages" (Appendix G.3). -/
 /-- Item 1: sequential composition of fragment operators. -/
 theorem fragOp_comp (K : Matrix S T ℝ) (L : Matrix T U ℝ) (π : S → ℝ)
     (hK : 0 < tot (π ᵥ* K)) (hKL : 0 < tot (π ᵥ* (K * L))) :
@@ -268,7 +275,7 @@ theorem fragOp_comp (K : Matrix S T ℝ) (L : Matrix T U ℝ) (π : S → ℝ)
     field_simp
     ring
 
-/- Paper statement 109 (full). -/
+/- Paper: Proposition 174 "Fragment operators" (Section 2.10). -/
 /-- Item 2: the composition is well defined on projective objects. -/
 theorem fragOp_projective (K : Matrix S T ℝ) (π : S → ℝ) {c : ℝ} (hc : 0 < c) :
     (c • π) ᵥ* K = c • (π ᵥ* K) ∧ fragOp (c • K) π = fragOp K π := by
@@ -280,7 +287,7 @@ theorem fragOp_projective (K : Matrix S T ℝ) (π : S → ℝ) {c : ℝ} (hc : 
   · congr 1
     field_simp
 
-/- Paper statement 109 (full). -/
+/- Paper: Proposition 174 "Fragment operators" (Section 2.10). -/
 /-- Item 3: the sum of alternatives is not defined on projective objects. -/
 theorem projective_sum_undefined :
     (![1, 1] + ![1, 2] : Fin 2 → ℝ) = ![2, 3] ∧ ((2 : ℝ) • ![1, 1] + ![1, 2] : Fin 2 → ℝ) = ![3, 4] ∧
@@ -301,21 +308,25 @@ end Fragments
 section Graph
 variable {A B C : Type*} [Fintype A] [DecidableEq B] [DecidableEq C]
 
-/- Paper statement 110 (full). -/
+/- Paper: Definition 175 "Deterministic kernel" (Section 2.10). -/
 /-- Matrix of the graph of the strict totalization `f⁺ : A → B ∪ {⊥}`. -/
 def graphMat (fp : A → Option B) (b : Option B) (a : A) : ℝ := if fp a = b then 1 else 0
 
-/- Paper statements 110 (full), 112 (partial). -/
+/- Paper: Definition 175 "Deterministic kernel" (Section 2.10);
+   Definition 178 "Mass algebra" (Section 2.10). -/
 /-- Action of a constructor on masses. -/
 def massAct (fp : A → Option B) (m : A → ℝ) (b : Option B) : ℝ := ∑ a, graphMat fp b a * m a
 
-/- Paper statements 111 (full), 428 (partial), 436 (partial). -/
+/- Paper: Proposition 177 "Linear form of constructors" (Section 2.10);
+   Proposition 743 "Composition of joint semantic operations" (Section 8.1);
+   Theorem 758 "Existence and learning of the operations of the full signature" (Section 8.4). -/
 /-- Item 1: a point mass is mapped to the point mass of the value. -/
 theorem massAct_point [DecidableEq A] (fp : A → Option B) (a0 : A) (b : Option B) :
     massAct fp (fun a => if a = a0 then 1 else 0) b = if fp a0 = b then 1 else 0 := by
   simp [massAct, graphMat]
 
-/- Paper statements 111 (full), 428 (partial). -/
+/- Paper: Proposition 177 "Linear form of constructors" (Section 2.10);
+   Proposition 743 "Composition of joint semantic operations" (Section 8.1). -/
 /-- Item 2: the mass is preserved. -/
 theorem massAct_total [Fintype B] (fp : A → Option B) (m : A → ℝ) :
     ∑ b, massAct fp m b = ∑ a, m a := by
@@ -326,12 +337,12 @@ theorem massAct_total [Fintype B] (fp : A → Option B) (m : A → ℝ) :
   rw [Finset.sum_ite_eq]
   simp
 
-/- Paper statement 111 (full). -/
+/- Paper: Proposition 177 "Linear form of constructors" (Section 2.10). -/
 /-- Boolean version of the action: disjunction over the tuples of the set `D`. -/
 def massActBool (fp : A → Option B) (D : A → Prop) (b : Option B) : Prop := ∃ a, D a ∧ fp a = b
 
 omit [Fintype A] [DecidableEq B] in
-/- Paper statement 111 (full). -/
+/- Paper: Proposition 177 "Linear form of constructors" (Section 2.10). -/
 /-- Item 3: the image of an indicator is the indicator of the image, with `⊥` added
 if `D` does not lie in the domain of definition. -/
 theorem massActBool_spec (fp : A → Option B) (D : A → Prop) :
@@ -349,7 +360,9 @@ theorem massActBool_spec (fp : A → Option B) (D : A → Prop) :
     obtain ⟨a, hD, ha⟩ := h
     exact ⟨a, hD, by simpa using ha⟩
 
-/- Paper statements 111 (full), 428 (partial), 436 (partial). -/
+/- Paper: Proposition 177 "Linear form of constructors" (Section 2.10);
+   Proposition 743 "Composition of joint semantic operations" (Section 8.1);
+   Theorem 758 "Existence and learning of the operations of the full signature" (Section 8.4). -/
 /-- Item 4: composition of unary constructors. -/
 theorem massAct_comp [Fintype B] (fp : A → Option B) (gp : Option B → Option C) (m : A → ℝ) :
     massAct gp (massAct fp m) = massAct (gp ∘ fp) m := by
@@ -365,7 +378,7 @@ theorem massAct_comp [Fintype B] (fp : A → Option B) (gp : Option B → Option
   · intro h
     exact absurd (mem_univ _) h
 
-/- Paper statement 111 (full). -/
+/- Paper: Proposition 177 "Linear form of constructors" (Section 2.10). -/
 /-- Item 5: independent operands. -/
 theorem massAct_indep {k : ℕ} {Ai : Fin k → Type*} [∀ i, Fintype (Ai i)] [∀ i, DecidableEq (Ai i)]
     (fp : (∀ i, Ai i) → Option B) (mi : ∀ i, Ai i → ℝ) (b : Option B) :
@@ -383,12 +396,12 @@ end Graph
 section MassAlgebra
 variable {Q : Type*} (Sx : Q → Type*) [∀ q, Fintype (Sx q)]
 
-/- Paper statement 112 (partial). -/
+/- Paper: Definition 178 "Mass algebra" (Section 2.10). -/
 /-- Carrier of an interface type: nonnegative masses. -/
 abbrev Mass (q : Q) : Type _ := Sx q → NNReal
 
 open Classical in
-/- Paper statement 112 (partial). -/
+/- Paper: Definition 178 "Mass algebra" (Section 2.10). -/
 /-- Observation: the normalized law; zero mass is observed as a separate value `none`. -/
 def massObs (q : Q) (m : Sx q → NNReal) : Option (Sx q → NNReal) :=
   if m = 0 then none else some (fun s => (∑ s', m s')⁻¹ * m s)
@@ -450,11 +463,11 @@ theorem massObs_eq_iff {q} (m m' : Sx q → NNReal) :
     · rfl
     · exact (massObs_smul m hc).symm
 
-/- Paper statement 112 (partial). -/
+/- Paper: Definition 178 "Mass algebra" (Section 2.10). -/
 /-- Multiplication of a mass by a number. -/
 def scaleMass {q : Q} (c : NNReal) (m : Sx q → NNReal) : Sx q → NNReal := fun s => c * m s
 
-/- Paper statement 112 (partial). -/
+/- Paper: Definition 178 "Mass algebra" (Section 2.10). -/
 /-- The operations of the subsignature are positively homogeneous of degree one in each argument. -/
 def Homogeneous (S : Signature Q (Mass Sx)) : Prop :=
   ∀ q (f : S.Op q) (a : ∀ i, Mass Sx (S.arg f i)) (j : Fin (S.arity f)) (c : NNReal), 0 < c →
@@ -479,7 +492,7 @@ theorem context_smul (S : Signature Q (Mass Sx)) (hS : Homogeneous S) {q r}
       show S.run f (replaceArg a j (scaleMass c b)) = (S.run f (replaceArg a j b)).map (scaleMass c)
       exact hS _ f a j c hc b
 
-/- Paper statement 113 (full). -/
+/- Paper: Theorem 179 "Congruence of the mass algebra" (Section 2.10). -/
 /-- Item 1: for homogeneous operations, `m ≈ m'` if and only if the masses
 are proportional with a positive factor or both are zero. -/
 theorem mass_congruence_homogeneous (S : Signature Q (Mass Sx)) (hS : Homogeneous S) {q}
@@ -503,17 +516,20 @@ theorem mass_congruence_homogeneous (S : Signature Q (Mass Sx)) (hS : Homogeneou
       exact (massObs_smul y hc).symm
 
 open Matrix in
-/- Paper statements 112 (partial), 113 (full). -/
+/- Paper: Definition 178 "Mass algebra" (Section 2.10);
+   Theorem 179 "Congruence of the mass algebra" (Section 2.10). -/
 /-- Homogeneity of the application of a kernel. -/
 theorem kernel_homogeneous {S' T' : Type*} [Fintype S'] (K : Matrix S' T' NNReal) (c : NNReal)
     (m : S' → NNReal) : (c • m) ᵥ* K = c • (m ᵥ* K) := Matrix.vecMul_smul K c m
 
-/- Paper statements 112 (partial), 113 (full). -/
+/- Paper: Definition 178 "Mass algebra" (Section 2.10);
+   Theorem 179 "Congruence of the mass algebra" (Section 2.10). -/
 /-- Homogeneity of multiplication by a likelihood. -/
 theorem likelihood_homogeneous {S' : Type*} (e : S' → NNReal) (c : NNReal) (m : S' → NNReal) :
     (c • m) * e = c • (m * e) := smul_mul_assoc c m e
 
-/- Paper statements 112 (partial), 113 (full). -/
+/- Paper: Definition 178 "Mass algebra" (Section 2.10);
+   Theorem 179 "Congruence of the mass algebra" (Section 2.10). -/
 /-- Homogeneity of multilinear composition in each argument. -/
 theorem multilinear_homogeneous {I' J' T' : Type*} [Fintype I'] [Fintype J']
     (L : T' → I' → J' → NNReal) (c : NNReal) (mA : I' → NNReal) (mB : J' → NNReal) :
@@ -525,7 +541,7 @@ theorem multilinear_homogeneous {I' J' T' : Type*} [Fintype I'] [Fintype J']
     simp only [Pi.smul_apply, smul_eq_mul, Finset.mul_sum] <;>
     exact Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => by ring))
 
-/- Paper statement 113 (full). -/
+/- Paper: Theorem 179 "Congruence of the mass algebra" (Section 2.10). -/
 /-- Key of item 2: the context `− + n` distinguishes `m` and `λm` for `λ ≠ 1`, if the masses
 `m` and `n` are linearly independent. -/
 theorem sum_separates {q} (m n : Sx q → NNReal) (hm : m ≠ 0)
@@ -553,7 +569,7 @@ theorem sum_separates {q} (m n : Sx q → NNReal) (hm : m ≠ 0)
     have : (c : ℝ) = 1 := by linarith
     exact_mod_cast this
 
-/- Paper statement 113 (full). -/
+/- Paper: Theorem 179 "Congruence of the mass algebra" (Section 2.10). -/
 /-- Item 2: if the contexts `− + n` are available for all masses `n` of type `q`
 (the sum of alternatives in the subsignature and all masses as constants) and the type has at least two
 elements, then contextual equivalence on this type is equality. -/

@@ -99,7 +99,7 @@ theorem covariance_diagonal_split (s : Finset I) (X : I → Ω → ℝ)
 noncomputable def upperCov [LinearOrder I] (s : Finset I) (X : I → Ω → ℝ) : ℝ :=
   ∑ i ∈ s, ∑ j ∈ s, (if i < j then cov μ (X i) (X j) else 0)
 
--- M-135, the usual unordered-pair identity; no independence hypothesis.
+-- The usual unordered-pair identity; no independence hypothesis.
 theorem covariance_pair_identity [LinearOrder I] (s : Finset I) (X : I → Ω → ℝ)
     (h : ∀ i ∈ s, MemLp (X i) 2 μ) :
     variance (∑ i ∈ s, X i) μ =

@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 347, 391. -/
+In the paper: Sections 6.4, 7.2.
+Related paper statements: Definition 602, Definition 686. -/
 import LTIntRelease.Chapter06.Core.KernelResource
 import LTIntRelease.Chapter06.Core.ResourceConsequences
 import LTIntRelease.Chapter06.Core.ActualTransport
@@ -16,7 +17,8 @@ variable {X I H : Type*} [Fintype X] [Fintype I] [DecidableEq I]
 def basisCoeff (mu : X→ℝ) (h : I→X→ℝ) (f : X→H) (i : I) : H :=
   weightedMean (fun x=>mu x*h i x) f
 
-/- Paper statements 347 (partial), 391 (partial). -/
+/- Paper: Definition 602 "Two differences" (Section 6.4);
+   Definition 686 "Projection of a record" (Section 7.2). -/
 def basisProject (mu : X→ℝ) (h : I→X→ℝ) (f : X→H) (x : X) : H :=
   ∑ i,h i x • basisCoeff mu h f i
 
@@ -130,9 +132,9 @@ theorem pair_energy_variance (mu : X→ℝ) (hmu : ∀ x,0≤ mu x)
   rw [pair_energy_identity, hmu1]
   linarith
 
--- T164a core: the nonnegative slack is zero on the diagonal. The
+-- The nonnegative slack is zero on the diagonal. The
 -- signed kernel need NOT be nonnegative. It is only bounded above off
--- diagonal, exactly as in the approved proof.
+-- diagonal, exactly as in the proof in the paper.
 theorem kernel_slack_physical_bound
     (mu : X→ℝ) (h : I→X→ℝ) (hmu : ∀ x,0≤ mu x) (hmu1 : ∑ x,mu x=1)
     (hc : ∀ i,∑ x,mu x*h i x=0)

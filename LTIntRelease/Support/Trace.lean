@@ -70,7 +70,7 @@ theorem runUntil_of_follows {T : Type} (p : Predictor T)
       simp [ht, hstop, hr]
 
 -- Contract of the converse direction for arbitrary fuel.
--- To be proved by induction on fuel before S2 is closed.
+-- Proved below by induction on fuel (run_soundness_contract).
 def RunSoundness : Prop :=
   ∀ (T : Type) (p : Predictor T) (stop : T → Bool)
     (fuel : Nat) (s ys : List T),
@@ -141,7 +141,7 @@ def MaxAttained : Prop :=
 theorem boundary_not_strict (τ : ℝ) :
     τ^2 ≤ τ^2 ∧ ¬ τ^2 < τ^2 := by simp
 
--- M-136: an abstract finite weighted ensemble of inputs.
+-- An abstract finite weighted ensemble of inputs.
 -- w is the mass of an input; for a probability, separately 0≤w and ∑w=1.
 noncomputable def mass {I : Type} [Fintype I] (w : I → ℝ)
     (P : I → Prop) : ℝ := by
@@ -227,7 +227,7 @@ theorem orthonormal_normSq {d q : Nat}
   rw [h]
   ring
 
--- (12) additionally requires that the chosen max-vector
+-- The bound additionally requires that the chosen max-vector
 -- actually lie in the span of the directions; this is an explicit contract.
 def HasErrorCoordinates {d q : Nat} (v : Vec d)
     (w : Fin q → Vec d) (E : Fin q → ℝ) : Prop :=
@@ -305,7 +305,7 @@ theorem traceMax_attained {T : Type} (e : List T → ℝ)
       · exact ⟨x, List.mem_cons_of_mem _ hx, 
           (max_eq_right (le_of_not_ge h)).trans he⟩
 
--- M-010/M-011: we connect the abstract trace theorem with the architecture.
+-- We connect the abstract trace theorem with the architecture.
 theorem model_exact_iff {T : Type} {d : Nat}
     (F : ModelFamily T d) (decode : Vec d → T)
     (ideal eff : F.Param) (τ : ℝ) (s ys : List T)
@@ -355,7 +355,7 @@ theorem same_family_different_hidden_trace :
     dsimp only [simpleFamily] <;>
     norm_num
 
--- M-083: invariant of the reference prefix for an arbitrary length.
+-- Invariant of the reference prefix for an arbitrary length.
 theorem generate_length {T : Type} (p : Predictor T)
     (n : Nat) (s : List T) : (generate p n s).length = n := by
   induction n generalizing s with
@@ -377,7 +377,7 @@ theorem ideal_prefix_exact {T : Type} (p : Predictor T)
     s ++ generate p ys.length s = s ++ ys := by
   rw [(generate_eq_iff p s ys).mpr h]
 
--- M-011/M-136: the mass of the event of full success is derived from A2
+-- The mass of the event of full success is derived from A2On
 -- without an assumption of independence over tokens or queries.
 theorem mass_congr {I : Type} [Fintype I] (w : I → ℝ)
     (P Q : I → Prop) (h : ∀ i, P i ↔ Q i) :
@@ -427,7 +427,7 @@ theorem terminated_accuracy_mass {I T : Type} [Fintype I]
   intro i
   exact runUntil_correct_iff ideal eff stop e τ (s i) (ys i) (hi i) (ha i) (hv i)
 
--- (18): extraction of ANSWER is separated from the whole hidden trajectory.
+-- Extraction of ANSWER is separated from the whole hidden trajectory.
 -- The condition FaithfulExtraction is necessary for transferring iff from the full
 -- token trace to the event that the extracted answer matches.
 def FaithfulExtraction {T U : Type} (extract : List T → Option (List U))
@@ -453,7 +453,7 @@ theorem extraction_counterexample :
   decide
 
 -- From the full trace, the extracted answer can be correct even with
--- a wrong intermediate token. This limits the scope of (11).
+-- a wrong intermediate token. This limits the scope of the equivalence.
 theorem faithful_extraction_not_universal :
     ¬ FaithfulExtraction (fun xs : List Nat => some (xs.drop 1)) [1,7] [7] := by
   intro h

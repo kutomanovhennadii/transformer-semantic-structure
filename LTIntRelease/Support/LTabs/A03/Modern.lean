@@ -1,5 +1,6 @@
 /- Shared formal support for the paper results.
-Related numbered paper statements: 7. -/
+In the paper: Section 1.2.
+Related paper statements: Proposition 21. -/
 import LTIntRelease.Support.LTabs.A03.Homogeneity
 import LTIntRelease.Support.LTabs.A03.RoPE
 
@@ -119,7 +120,7 @@ theorem witness_aggregate {n d : ℕ} (hn : 0<n) (bos scratch : Fin d)
     _ = T.A 0 i z := by simp [Finset.mem_Iic.mpr hz]
     _ = _ := witness_weight bos scratch eps he a i z hz
 
-/- Paper statement 7 (partial). -/
+/- Paper: Proposition 21 "Positional signal of the start token" (Section 1.2). -/
 theorem actual_bos_scratch {n d : ℕ} (hn : 0<n) (bos scratch : Fin d)
     (eps : ℝ) (he : 0<eps) (a : Fin n → Fin d)
     (ha : ∀ j,a j=bos ↔ j.val=0) (hs : ∀ j,a j≠scratch) (i : Fin n) :
@@ -144,7 +145,7 @@ theorem actual_bos_scratch {n d : ℕ} (hn : 0<n) (bos scratch : Fin d)
   rw [hz,zero_add,hagg]
   simp [basisVec]
 
-/- Paper statement 7 (partial). -/
+/- Paper: Proposition 21 "Positional signal of the start token" (Section 1.2). -/
 theorem actual_bos_distinguishes {n d : ℕ} (hn : 0<n) (bos scratch : Fin d)
     (eps : ℝ) (he : 0<eps) (a : Fin n → Fin d)
     (ha : ∀ j,a j=bos ↔ j.val=0) (hs : ∀ j,a j≠scratch) :

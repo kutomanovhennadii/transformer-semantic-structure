@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 486, 491. -/
+In the paper: Appendix G.5.
+Related paper statements: Lemma 839, Proposition 844. -/
 import LTIntRelease.Chapter06.Core.LegacyIndexWitnessRiskBridge
 
 namespace LTIntRelease.LTInt.P05
@@ -16,7 +17,7 @@ noncomputable section
 
 def indexUniformPortEps (gamma L : ℝ) : ℝ := gamma/(8*(1+L))
 
-/- Paper statement 486 (partial). -/
+/- Paper: Lemma 839 "What must be transmitted across the memory boundary" (Appendix G.5). -/
 theorem index_uniform_port_eps_strict (gamma L : ℝ) (hg : 0<gamma) (hL : 0≤L) :
     0< indexUniformPortEps gamma L ∧
       2*L*(2*indexUniformPortEps gamma L)<gamma := by
@@ -120,7 +121,8 @@ def indexWitnessPortCost (eta gamma : ℝ) (n : ℕ)
     Real.log (1+2*indexWitnessPortRadius eta n j/
       indexUniformPortEps gamma (indexCertifiedLip eta n))/Real.log 2
 
-/- Paper statements 486 (partial), 491 (partial). -/
+/- Paper: Lemma 839 "What must be transmitted across the memory boundary" (Appendix G.5);
+   Proposition 844 "Two attention blocks" (Appendix G.5). -/
 theorem index_witness_resource_envelope (eta gamma : ℝ) (he : 0<eta) (hg : 0<gamma) :
     ∃ A B:ℝ,0≤A ∧ 0≤B ∧ ∀ n≥2,
       indexPortBudget n (Fintype.card (DenseIndexPortIndex (indexCertifiedLayers eta n) 2))

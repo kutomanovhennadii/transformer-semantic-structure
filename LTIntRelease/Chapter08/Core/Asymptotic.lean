@@ -1,5 +1,8 @@
 /- Language and internal semantic homomorphisms.
-Related numbered paper statements: 438, 439, 441, 442, 443, 445, 446, 447, 448, 449, 450, 451. -/
+In the paper: Sections 8.6, 8.8, 8.9, 8.10, 8.11, 8.12, 8.13, 8.14.
+Related paper statements: Definition 765, Definition 768, Proposition 775, Theorem 777,
+  Corollary 780, Theorem 787, Theorem 788, Corollary 789, Proposition 793, Definition 794,
+  Definition 800, Theorem 801. -/
 import LTIntRelease.Chapter05.Core.LadderTraining
 import LTIntRelease.Chapter08.Core.Core
 
@@ -14,19 +17,21 @@ noncomputable section
 section Catalogue
 variable {H I : Type*} [Fintype H] [Fintype I]
 
-/- Paper statements 438 (partial), 439 (partial). -/
+/- Paper: Definition 765 "Homomorphism defect" (Section 8.6);
+   Definition 768 "Functional defect" (Section 8.6). -/
 def historyDefect (lam : H → I → ℝ) (err : H → I → ℝ) (h : H) : ℝ :=
   ∑ i, lam h i * err h i
 
-/- Paper statements 438 (partial), 439 (partial). -/
+/- Paper: Definition 765 "Homomorphism defect" (Section 8.6);
+   Definition 768 "Functional defect" (Section 8.6). -/
 def structuralDefect (mu : H → ℝ) (lam err : H → I → ℝ) : ℝ :=
   ∑ h, mu h * historyDefect lam err h
 
-/- Paper statement 438 (partial). -/
+/- Paper: Definition 765 "Homomorphism defect" (Section 8.6). -/
 def composition (mu : H → ℝ) (lam err : H → I → ℝ) : ℝ :=
   1 - structuralDefect mu lam err
 
-/- Paper statement 438 (partial). -/
+/- Paper: Definition 765 "Homomorphism defect" (Section 8.6). -/
 theorem historyDefect_bounds (lam err : H → I → ℝ)
     (hl : ∀ h i, 0 ≤ lam h i) (hls : ∀ h, ∑ i, lam h i = 1)
     (he : ∀ h i, 0 ≤ err h i ∧ err h i ≤ 1) (h : H) :
@@ -40,7 +45,7 @@ theorem historyDefect_bounds (lam err : H → I → ℝ)
         simpa using mul_le_mul_of_nonneg_left (he h i).2 (hl h i))
       _ = 1 := hls h
 
-/- Paper statement 438 (partial). -/
+/- Paper: Definition 765 "Homomorphism defect" (Section 8.6). -/
 theorem structuralDefect_bounds (mu : H → ℝ) (lam err : H → I → ℝ)
     (hm : ∀ h, 0 ≤ mu h) (hms : ∑ h, mu h = 1)
     (hl : ∀ h i, 0 ≤ lam h i) (hls : ∀ h, ∑ i, lam h i = 1)
@@ -57,7 +62,7 @@ theorem structuralDefect_bounds (mu : H → ℝ) (lam err : H → I → ℝ)
           (historyDefect_bounds lam err hl hls he h).2 (hm h))
       _ = 1 := hms
 
-/- Paper statement 438 (partial). -/
+/- Paper: Definition 765 "Homomorphism defect" (Section 8.6). -/
 theorem individual_error_le (mu : H → ℝ) (lam err : H → I → ℝ)
     (hm : ∀ h, 0 ≤ mu h) (hl : ∀ h i, 0 ≤ lam h i)
     (he : ∀ h i, 0 ≤ err h i) (h : H) (i : I)
@@ -79,7 +84,7 @@ theorem individual_error_le (mu : H → ℝ) (lam err : H → I → ℝ)
     _ ≤ mu h * historyDefect lam err h := mul_le_mul_of_nonneg_left h1 (hm h)
     _ ≤ _ := h2
 
-/- Paper statement 438 (partial). -/
+/- Paper: Definition 765 "Homomorphism defect" (Section 8.6). -/
 theorem bad_history_mass_le (mu e : H → ℝ) (u : ℝ) (hu : 0 < u)
     (hm : ∀ h, 0 ≤ mu h) (he : ∀ h, 0 ≤ e h) :
     (∑ h ∈ univ.filter (fun h => u ≤ e h), mu h) ≤ (∑ h, mu h * e h) / u := by
@@ -93,7 +98,7 @@ theorem bad_history_mass_le (mu e : H → ℝ) (u : ℝ) (hu : 0 < u)
     _ ≤ ∑ h, mu h * e h := Finset.sum_le_sum_of_subset_of_nonneg
       (Finset.filter_subset _ _) (fun h _ _ => mul_nonneg (hm h) (he h))
 
-/- Paper statement 441 (partial). -/
+/- Paper: Proposition 775 "Estimate of the defect along the trajectory" (Section 8.8). -/
 theorem natural_weighted_bound {X : Type*} [Fintype X]
     (w p err kl : X → ℝ) (kappa : ℝ)
     (hw : ∀ x, 0 ≤ w x) (hk : ∀ x, 0 ≤ kl x)
@@ -107,7 +112,7 @@ theorem natural_weighted_bound {X : Type*} [Fintype X]
     _ ≤ (kappa * p x) * kl x := mul_le_mul_of_nonneg_right (hwp x) (hk x)
     _ = _ := by ring
 
-/- Paper statement 449 (partial). -/
+/- Paper: Definition 794 "Accommodation homomorphism" (Section 8.13). -/
 theorem individual_error_tends_zero (mu : H → ℝ) (lam : H → I → ℝ)
     (err : ℕ → H → I → ℝ) (hm : ∀ h, 0 ≤ mu h)
     (hl : ∀ h i, 0 ≤ lam h i) (he : ∀ n h i, 0 ≤ err n h i)
@@ -127,7 +132,7 @@ variable {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 -- 59: exact finite path bound, with jumps and the actual risk-energy budget.
-/- Paper statement 441 (partial). -/
+/- Paper: Proposition 775 "Estimate of the defect along the trajectory" (Section 8.8). -/
 theorem step_energy (Delta : ℕ → ℝ) (theta : ℕ → E) (eta : ℝ)
     (h : ∀ n, ‖theta (n+1) - theta n‖^2 ≤ 2*eta*(Delta n-Delta (n+1)))
     (N : ℕ) :
@@ -138,7 +143,7 @@ theorem step_energy (Delta : ℕ → ℝ) (theta : ℕ → E) (eta : ℝ)
       rw [Finset.sum_range_succ]
       linarith [h n]
 
-/- Paper statement 441 (partial). -/
+/- Paper: Proposition 775 "Estimate of the defect along the trajectory" (Section 8.8). -/
 theorem path_error (theta : ℕ → E) (X Vres : ℕ → V)
     (Delta b jump : ℕ → ℝ) (eta kappa : ℝ)
     (he : 0 < eta) (hk : 0 ≤ kappa) (hd : ∀ n, 0 ≤ Delta n)
@@ -177,8 +182,8 @@ theorem path_error (theta : ℕ → E) (X Vres : ℕ → V)
   have hn := Real.le_sqrt_of_sq_le (hx N)
   linarith [norm_add_le (X N) (Vres N), hlen N]
 
--- Link to the actual full gradient step and the previously checked O4 bound.
-/- Paper statement 441 (partial). -/
+-- Link to the actual full gradient step and the previously proved descent bound.
+/- Paper: Proposition 775 "Estimate of the defect along the trajectory" (Section 8.8). -/
 theorem gradient_step_energy (theta g : ℕ → E) (Delta : ℕ → ℝ) (eta : ℝ)
     (he : 0 < eta)
     (hs : ∀ n, theta (n+1) = theta n-eta • g n)
@@ -196,7 +201,7 @@ section Acquisition
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 -- 60: the price of an admissible tangent improvement implies a gradient bound.
-/- Paper statement 442 (partial). -/
+/- Paper: Theorem 777 "Gradient training under a comparison of the cost of acquisition" (Section 8.9). -/
 theorem acquisition_gradient_bound (g u : E) (L K : ℝ)
     (hL : 0 < L) (hK : 0 < K)
     (hdir : @inner ℝ E _ g u ≤ -L) (hcost : ‖u‖^2 ≤ K*L) :
@@ -211,7 +216,7 @@ theorem acquisition_gradient_bound (g u : E) (L K : ℝ)
   have h' : L*L ≤ L*(K*‖g‖^2) := by nlinarith
   exact (mul_le_mul_left hL).mp h'
 
-/- Paper statement 442 (partial). -/
+/- Paper: Theorem 777 "Gradient training under a comparison of the cost of acquisition" (Section 8.9). -/
 theorem acquisition_geometric (L : ℕ → ℝ) (q : ℝ)
     (hq : 0 ≤ q) (h : ∀ n, L (n+1) ≤ q*L n) (n : ℕ) :
     L n ≤ q^n*L 0 := by
@@ -223,7 +228,7 @@ theorem acquisition_geometric (L : ℕ → ℝ) (q : ℝ)
         _ ≤ q*(q^n*L 0) := mul_le_mul_of_nonneg_left ih hq
         _ = q^(n+1)*L 0 := by rw [pow_succ]; ring
 
-/- Paper statement 442 (partial). -/
+/- Paper: Theorem 777 "Gradient training under a comparison of the cost of acquisition" (Section 8.9). -/
 theorem acquisition_risk_tends_zero (L : ℕ → ℝ) (q : ℝ)
     (hq : 0 ≤ q) (hq1 : q < 1) (hn : ∀ n, 0 ≤ L n)
     (h : ∀ n, L (n+1) ≤ q*L n) :
@@ -234,7 +239,7 @@ theorem acquisition_risk_tends_zero (L : ℕ → ℝ) (q : ℝ)
     (acquisition_geometric L q hq h)
 
 -- (43.9) in multiplied form. No division by the zero gradient.
-/- Paper statement 442 (partial). -/
+/- Paper: Theorem 777 "Gradient training under a comparison of the cost of acquisition" (Section 8.9). -/
 theorem acquisition_length_step (L Lnext K eta gn : ℝ)
     (hL : 0 ≤ L) (hLn : 0 ≤ Lnext) (hK : 0 < K) (he : 0 < eta)
     (hg : 0 ≤ gn) (hprice : L ≤ K*gn^2)
@@ -269,7 +274,7 @@ theorem acquisition_length_step (L Lnext K eta gn : ℝ)
   apply (mul_le_mul_right hgp).mp
   convert h3 using 1 <;> ring
 
-/- Paper statement 442 (partial). -/
+/- Paper: Theorem 777 "Gradient training under a comparison of the cost of acquisition" (Section 8.9). -/
 theorem acquisition_distance_bound (theta : ℕ → E) (L : ℕ → ℝ) (K : ℝ)
     (h : ∀ n, dist (theta n) (theta (n+1)) ≤
       4*Real.sqrt K*(Real.sqrt (L n)-Real.sqrt (L (n+1)))) :
@@ -282,7 +287,7 @@ theorem acquisition_distance_bound (theta : ℕ → E) (L : ℕ → ℝ) (K : �
       have ht := dist_triangle (theta 0) (theta n) (theta (n+1))
       linarith [h n]
 
-/- Paper statement 442 (partial). -/
+/- Paper: Theorem 777 "Gradient training under a comparison of the cost of acquisition" (Section 8.9). -/
 theorem acquisition_stays_in_ball (theta : ℕ → E) (L : ℕ → ℝ) (K : ℝ)
     (hK : 0 ≤ K)
     (h : ∀ n, dist (theta 0) (theta n) ≤ 4*Real.sqrt K*Real.sqrt (L 0) →
@@ -300,7 +305,7 @@ theorem acquisition_stays_in_ball (theta : ℕ → E) (L : ℕ → ℝ) (K : ℝ
       have ht := dist_triangle (theta 0) (theta n) (theta (n+1))
       linarith [h n hb]
 
-/- Paper statement 442 (partial). -/
+/- Paper: Theorem 777 "Gradient training under a comparison of the cost of acquisition" (Section 8.9). -/
 theorem acquisition_converges [CompleteSpace E] (theta : ℕ → E) (L : ℕ → ℝ)
     (K : ℝ)
     (h : ∀ n, dist (theta n) (theta (n+1)) ≤
@@ -325,7 +330,7 @@ theorem acquisition_converges [CompleteSpace E] (theta : ℕ → E) (L : ℕ →
 
 -- The bound (43.7), using a price-controlled displacement, not a premise of
 -- correct mixed computation. X,V refer to independently specified tests.
-/- Paper statement 442 (partial). -/
+/- Paper: Theorem 777 "Gradient training under a comparison of the cost of acquisition" (Section 8.9). -/
 theorem acquisition_composition_bound {V : Type*} [NormedAddCommGroup V]
     (X Vr Vl : V) (kappa d L0 Lt s : ℝ)
     (hk : 0 ≤ kappa) (hd : 0 ≤ d) (hL : 0 ≤ Lt)
@@ -345,7 +350,7 @@ theorem acquisition_composition_bound {V : Type*} [NormedAddCommGroup V]
   rw [Real.sqrt_mul hk]
   linarith [norm_add_le X Vr]
 
-/- Paper statement 442 (partial). -/
+/- Paper: Theorem 777 "Gradient training under a comparison of the cost of acquisition" (Section 8.9). -/
 theorem strict_composition_gain (initial final lower upper : ℝ)
     (hi : 0 ≤ initial) (hf : 0 ≤ final)
     (hl : lower ≤ initial) (hu : final ≤ upper)
@@ -368,13 +373,13 @@ variable {Ω : Type*} [Fintype Ω] [DecidableEq Ω]
 
 -- 61: finite-law Markov and union bound; the continuous-law bridge uses
 -- the same moment bounds with the measure-theoretic Markov inequality.
-/- Paper statement 443 (partial). -/
+/- Paper: Corollary 780 "Probabilistic estimate of the decrease of the defect" (Section 8.10). -/
 theorem finite_markov (p f : Ω → ℝ) (v : ℝ) (hv : 0 < v)
     (hp : ∀ x, 0 ≤ p x) (hf : ∀ x, 0 ≤ f x) :
     ∑ x ∈ univ.filter (fun x => v ≤ f x), p x ≤ (∑ x, p x*f x)/v :=
   bad_history_mass_le p f v hv hp hf
 
-/- Paper statement 443 (partial). -/
+/- Paper: Corollary 780 "Probabilistic estimate of the decrease of the defect" (Section 8.10). -/
 theorem finite_union_bound (p : Ω → ℝ) (A B : Finset Ω)
     (hp : ∀ x, 0 ≤ p x) :
     ∑ x ∈ A ∪ B, p x ≤ (∑ x ∈ A, p x)+(∑ x ∈ B, p x) := by
@@ -383,7 +388,7 @@ theorem finite_union_bound (p : Ω → ℝ) (A B : Finset Ω)
   have h : 0 ≤ ∑ x ∈ A ∩ B, p x := Finset.sum_nonneg (fun x _ => hp x)
   linarith
 
-/- Paper statement 443 (partial). -/
+/- Paper: Corollary 780 "Probabilistic estimate of the decrease of the defect" (Section 8.10). -/
 theorem probability_gain_bound (initial final X0 v x F0 B0 : ℝ)
     (hi : 0 ≤ initial) (hf : 0 ≤ final) (hv : 0 ≤ v) (hx : 0 ≤ x)
     (hF : 0 ≤ F0) (hB : B0 = X0-x-v) (hinit : X0-x-v ≤ initial)
@@ -402,7 +407,7 @@ section Direction
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 -- 62: alignment of the natural gradient and the testing gradient.
-/- Paper statement 446 (partial). -/
+/- Paper: Theorem 788 "Differential condition for the decrease of the defect" (Section 8.11). -/
 theorem directional_alignment (a b w g : E) (rho m S bound : ℝ)
     (hr : 0 ≤ rho) (hr1 : rho < 1) (hm : 0 ≤ m) (hS : 0 ≤ S)
     (hb : ‖b‖ ≤ rho*‖a‖) (hw : ‖w‖ ≤ bound)
@@ -429,8 +434,8 @@ theorem directional_alignment (a b w g : E) (rho m S bound : ℝ)
   linarith
 
 -- Directional descent with a general direction, not gradient descent on
--- the test loss. Adapted from the already checked O4 segment proof.
-/- Paper statement 446 (partial). -/
+-- the test loss. Adapted from the already proved descent lemma on a segment.
+/- Paper: Theorem 788 "Differential condition for the decrease of the defect" (Section 8.11). -/
 theorem directional_descent [CompleteSpace E] (D : E → ℝ) (d : E → E) (x g : E)
     (eta M : ℝ) (he : 0 < eta) (hM : 0 ≤ M)
     (hgrad : ∀ t ∈ Icc (0:ℝ) eta, HasGradientAt D (d (x-t • g)) (x-t • g))
@@ -483,7 +488,9 @@ theorem directional_descent [CompleteSpace E] (D : E → ℝ) (d : E → E) (x g
   simp only [zero_smul, sub_zero, zero_mul, zero_pow (by decide : 2 ≠ 0), add_zero] at h
   linarith
 
-/- Paper statements 446 (partial), 450 (partial), 451 (partial). -/
+/- Paper: Theorem 788 "Differential condition for the decrease of the defect" (Section 8.11);
+   Definition 800 "Conditions of accommodation" (Section 8.14);
+   Theorem 801 "Accommodative homomorphism" (Section 8.14). -/
 theorem directed_growth_step (D Dnext eta rho m S bound M gn innerDG : ℝ)
     (he : 0 < eta) (halign : (1-rho)*m*S-bound^2/(1-rho) ≤ innerDG)
     (htaylor : Dnext ≤ D-eta*innerDG+M/2*eta^2*gn^2) :
@@ -502,7 +509,7 @@ end Direction
 section Limit
 
 -- 63: summation and convergence with summable nonnegative defects.
-/- Paper statement 447 (partial). -/
+/- Paper: Corollary 789 "Limiting defect under directed decrease" (Section 8.11). -/
 theorem directed_sum_bound (C S r : ℕ → ℝ) (a : ℝ)
     (ha : 0 < a) (hC : ∀ n, C n ≤ 1)
     (h : ∀ n, C (n+1)-C n ≥ a*S n-r n) (N : ℕ) :
@@ -517,7 +524,7 @@ theorem directed_sum_bound (C S r : ℕ → ℝ) (a : ℝ)
   apply (le_div_iff₀ ha).2
   linarith [hs N,hC N]
 
-/- Paper statement 447 (partial). -/
+/- Paper: Corollary 789 "Limiting defect under directed decrease" (Section 8.11). -/
 theorem directed_summable (C S r : ℕ → ℝ) (a : ℝ)
     (ha : 0 < a) (hC : ∀ n, C n ≤ 1) (hS : ∀ n, 0 ≤ S n)
     (hr : ∀ n, 0 ≤ r n) (hrs : Summable r)
@@ -530,7 +537,7 @@ theorem directed_summable (C S r : ℕ → ℝ) (a : ℝ)
   exact (directed_sum_bound C S r a ha hC h N).trans
     (div_le_div_of_nonneg_right (by linarith) ha.le)
 
-/- Paper statement 447 (partial). -/
+/- Paper: Corollary 789 "Limiting defect under directed decrease" (Section 8.11). -/
 theorem directed_composition_converges (C S r : ℕ → ℝ) (a : ℝ)
     (ha : 0 < a) (hC : ∀ n, C n ≤ 1) (hS : ∀ n, 0 ≤ S n)
     (hr : ∀ n, 0 ≤ r n) (hrs : Summable r)
@@ -557,7 +564,7 @@ theorem directed_composition_converges (C S r : ℕ → ℝ) (a : ℝ)
   ext n
   simp [f]
 
-/- Paper statement 447 (partial). -/
+/- Paper: Corollary 789 "Limiting defect under directed decrease" (Section 8.11). -/
 theorem covered_history_tends_zero (S e : ℕ → ℝ) (c : ℝ)
     (hc : 0 < c) (hs : Tendsto S atTop (𝓝 0)) (he : ∀ n, 0 ≤ e n)
     (h : ∀ᶠ n in atTop, c*e n ≤ S n) :
@@ -569,7 +576,7 @@ theorem covered_history_tends_zero (S e : ℕ → ℝ) (c : ℝ)
   filter_upwards [h] with n hn
   exact (le_div_iff₀ hc).2 (by simpa [mul_comm] using hn)
 
-/- Paper statement 447 (partial). -/
+/- Paper: Corollary 789 "Limiting defect under directed decrease" (Section 8.11). -/
 theorem contraction_convolution (D r : ℕ → ℝ) (beta : ℝ)
     (hb : 0 ≤ beta) (h : ∀ n, D (n+1) ≤ beta*D n+r n) (n : ℕ) :
     D n ≤ beta^n*D 0+∑ j ∈ range n, beta^(n-1-j)*r j := by
@@ -595,7 +602,7 @@ theorem contraction_convolution (D r : ℕ → ℝ) (beta : ℝ)
           rw [hz,pow_zero,one_mul]
           ring
 
-/- Paper statement 447 (partial). -/
+/- Paper: Corollary 789 "Limiting defect under directed decrease" (Section 8.11). -/
 theorem contraction_tends_zero (D r : ℕ → ℝ) (beta : ℝ)
     (hb : 0 ≤ beta) (hb1 : beta < 1) (hD : ∀ n, 0 ≤ D n)
     (hr : ∀ n, 0 ≤ r n) (hrs : Summable r)
@@ -619,7 +626,7 @@ theorem contraction_tends_zero (D r : ℕ → ℝ) (beta : ℝ)
   exact hsum.tendsto_atTop_zero
 
 -- 64: a persistent error at positive execution advantage contradicts (43.12).
-/- Paper statement 448 (partial). -/
+/- Paper: Proposition 793 "The saving at execution does not determine the trajectory" (Section 8.12). -/
 theorem persistent_error_obstruction (C S r : ℕ → ℝ) (a c : ℝ)
     (ha : 0 < a) (hc : 0 < c) (hC : ∀ n, C n ≤ 1)
     (hS : ∀ n, 0 ≤ S n) (hr : ∀ n, 0 ≤ r n) (hrs : Summable r)
@@ -635,7 +642,7 @@ theorem persistent_error_obstruction (C S r : ℕ → ℝ) (a c : ℝ)
   exact hN N le_rfl
 
 -- The price comparison is on the declared complete-group budget, not FLOPs.
-/- Paper statement 448 (partial). -/
+/- Paper: Proposition 793 "The saving at execution does not determine the trajectory" (Section 8.12). -/
 theorem bypass_price_gap (a0 LR Rnorm readPrice : ℝ)
     (ha : 0 < a0) (hLR : 0 ≤ LR) (hR : 0 ≤ Rnorm)
     (hbound : 2*a0 ≤ Real.sqrt 2*LR*Rnorm)
@@ -660,7 +667,8 @@ theorem bypass_price_gap (a0 LR Rnorm readPrice : ℝ)
   · nlinarith [mul_pos (sub_pos.mpr hs) ha]
 
 -- A wrong common response cannot approximate two separated target laws.
-/- Paper statements 445 (partial), 448 (partial). -/
+/- Paper: Theorem 787 "Exact discrete functional factor at a nonzero error" (Section 8.10);
+   Proposition 793 "The saving at execution does not determine the trajectory" (Section 8.12). -/
 theorem separation_from_common_response {V : Type*} [PseudoMetricSpace V]
     (p q z : V) (gamma : ℝ) (h : gamma ≤ dist p q) :
     gamma/2 ≤ max (dist p z) (dist q z) := by
@@ -671,7 +679,7 @@ theorem separation_from_common_response {V : Type*} [PseudoMetricSpace V]
 -- Divergent saving: if the defect decreases by a times the weighted saving up to
 -- a summable remainder, and the smallest saving g has a divergent sum, the defect
 -- tends to zero (the deterministic case of the Robbins-Siegmund argument).
-/- Paper statement 451 (partial). -/
+/- Paper: Theorem 801 "Accommodative homomorphism" (Section 8.14). -/
 theorem divergent_saving_defect_tends_zero (D S g r : ℕ → ℝ) (a : ℝ)
     (ha : 0 < a) (hD : ∀ n, 0 ≤ D n) (hg : ∀ n, 0 ≤ g n)
     (hgS : ∀ n, g n*D n ≤ S n) (hr : ∀ n, 0 ≤ r n) (hrs : Summable r)

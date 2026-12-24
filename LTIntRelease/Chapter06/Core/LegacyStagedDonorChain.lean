@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 484. -/
+In the paper: Appendix G.4.
+Related paper statements: Proposition 837. -/
 import LTIntRelease.Chapter06.Core.LegacyStagedDonorLaw
 
 namespace LTIntRelease.LTInt.P05
@@ -151,7 +152,7 @@ def contextualStageCost (j : ℕ) : ℝ :=
 def contextualStageInfo (j : ℕ) : ℝ :=
   ∑ b,mu b*stagedInformation (g b j) (w b) (p b (j+1))
 
-/- Paper statement 484 (partial). -/
+/- Paper: Proposition 837 "Cost of substitution in logarithmic risk" (Appendix G.4). -/
 theorem contextual_full_refinement_chain (k : ℕ)
     (hw : ∀ b h,0<w b h) (hw1 : ∀ b,∑ h,w b h=1)
     (hp : ∀ b j h c,0<p b j h c) (hp1 : ∀ b j h,∑ c,p b j h c=1)
@@ -174,7 +175,7 @@ theorem contextual_full_refinement_chain (k : ℕ)
 -- Conditional mutual information in the source is the difference of
 -- true optimum entropies, not the error of a distinct learned reader.
 
-/- Paper statement 484 (partial). -/
+/- Paper: Proposition 837 "Cost of substitution in logarithmic risk" (Appendix G.4). -/
 theorem contextual_factor_information_entropy (k : ℕ)
     (hw : ∀ b h,0<w b h) (hw1 : ∀ b,∑ h,w b h=1)
     (hp : ∀ b h c,0<p b k h c) (hp1 : ∀ b h,∑ c,p b k h c=1) :
@@ -185,7 +186,7 @@ theorem contextual_factor_information_entropy (k : ℕ)
   rw [lower_factor_risk_gap (w b) (p b k) (hw b) (hw1 b) (hp b) (hp1 b)]
   rfl
 
-/- Paper statement 484 (partial). -/
+/- Paper: Proposition 837 "Cost of substitution in logarithmic risk" (Appendix G.4). -/
 theorem contextual_positive_natural_pair (j : ℕ)
     (actual : ∀ b,H b→H b→C b (j+1)→ℝ)
     (hactual : ∀ b h k,actual b h k=p b (j+1) k)

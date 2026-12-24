@@ -1,5 +1,6 @@
 /- Language and semantic patterns.
-Related numbered paper statements: 125, 475. -/
+In the paper: Section 2.12; Appendix G.3.
+Related paper statements: Lemma 193, Proposition 828. -/
 import Mathlib
 
 /- Late contrast. A law on strings of length H over finite alphabet α is given by weights Q : List α → ℝ; other lengths are irrelevant. Sums over strings of length n are recursive in the first symbol. The proof inducts on H using the total-variation chain inequality, an analytic counterpart of maximal coupling. The nonnegative bounds d j majorize the one-step distances D_j(u) on histories of positive probability under both laws. -/
@@ -200,7 +201,7 @@ theorem sum_bound (m m' X : α → ℝ) (S : ℝ) (hS : 0 ≤ S) (hm1 : ∑ a, m
 
 /- TV(Q, Q') ≤ Σ_{j=1}^H max_u D_j(u), where the maxima are over histories of positive probability under both laws; d j are any nonnegative upper bounds for D_{j+1}(u) on histories of length j. -/
 
-/- Paper statement 125 (partial). -/
+/- Paper: Lemma 193 "Late contrast" (Section 2.12). -/
 theorem late_contrast : ∀ (H : ℕ) (Q Q' : List α → ℝ), (∀ w, 0 ≤ Q w) → (∀ w, 0 ≤ Q' w) →
     wsum H Q = 1 → wsum H Q' = 1 → ∀ d : ℕ → ℝ, (∀ j, 0 ≤ d j) →
     (∀ u : List α, u.length < H → 0 < pmass H Q u → 0 < pmass H Q' u →
@@ -272,7 +273,8 @@ theorem late_contrast : ∀ (H : ℕ) (Q Q' : List α → ℝ), (∀ w, 0 ≤ Q 
 
 /- If TV(Q,Q') ≥ d, there is a step j ≤ H and a length-(j − 1) history u of positive probability under both laws with D_j(u) ≥ d/H. For d ≤ 0 the empty history suffices. -/
 
-/- Paper statements 125 (partial), 475 (partial). -/
+/- Paper: Lemma 193 "Late contrast" (Section 2.12);
+   Proposition 828 "At which step the responses diverge" (Appendix G.3). -/
 theorem late_contrast_exists (H : ℕ) (hH : 1 ≤ H) (Q Q' : List α → ℝ) (hQ : ∀ w, 0 ≤ Q w)
     (hQ' : ∀ w, 0 ≤ Q' w) (h1 : wsum H Q = 1) (h1' : wsum H Q' = 1) {dd : ℝ}
     (hTV : dd ≤ tvW H Q Q') :
@@ -300,7 +302,8 @@ theorem late_contrast_exists (H : ℕ) (hH : 1 ≤ H) (Q Q' : List α → ℝ) (
 
 /- If first-symbol laws agree and H > 1, there is a history of length at least one with D_j(u) ≥ d/(H − 1). -/
 
-/- Paper statements 125 (partial), 475 (partial). -/
+/- Paper: Lemma 193 "Late contrast" (Section 2.12);
+   Proposition 828 "At which step the responses diverge" (Appendix G.3). -/
 theorem late_contrast_exists_late (H : ℕ) (hH : 2 ≤ H) (Q Q' : List α → ℝ) (hQ : ∀ w, 0 ≤ Q w)
     (hQ' : ∀ w, 0 ≤ Q' w) (h1 : wsum H Q = 1) (h1' : wsum H Q' = 1)
     (hfirst : cond1 H Q [] = cond1 H Q' []) {dd : ℝ} (hdd : 0 < dd) (hTV : dd ≤ tvW H Q Q') :

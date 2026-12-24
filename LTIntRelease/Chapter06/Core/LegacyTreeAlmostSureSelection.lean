@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 436, 492. -/
+In the paper: Section 8.4; Appendix G.5.
+Related paper statements: Theorem 758, Proposition 845. -/
 import LTIntRelease.Chapter06.Core.LegacyTreeDeterministicConsistency
 
 import Mathlib.Probability.StrongLaw
@@ -47,7 +48,8 @@ theorem tree_frequency_indicator_expectation (mu : Measure Ω)
 -- Pairwise independence and identical distribution of the texts
 -- imply the same properties for each indicator, without latent labels.
 
-/- Paper statements 436 (partial), 492 (partial). -/
+/- Paper: Theorem 758 "Existence and learning of the operations of the full signature" (Section 8.4);
+   Proposition 845 "Training in a finite class of trees" (Appendix G.5). -/
 theorem tree_empirical_frequencies_ae (mu : Measure Ω) [IsProbabilityMeasure mu]
     (sample : ℕ→Ω→X) (hmeas : ∀ i,Measurable (sample i))
     (hind : Pairwise ((IndepFun · · mu) on sample))
@@ -94,7 +96,7 @@ variable [MeasurableSpace (TreeCommonText N m)] [MeasurableSingletonClass (TreeC
 -- The returned program family is constructed independently of the
 -- population parameter, and empirical minimization uses actual NLL.
 
-/- Paper statement 492 (partial). -/
+/- Paper: Proposition 845 "Training in a finite class of trees" (Appendix G.5). -/
 theorem tree_token_only_ae_selection
     (fs : TreeGridPrograms trees R hR)
     (happrox : ∀ n k x,|treeActualGridLoss N trees counts m hm R hR fs n k x-

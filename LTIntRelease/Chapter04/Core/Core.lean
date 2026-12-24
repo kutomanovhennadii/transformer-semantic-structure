@@ -1,5 +1,9 @@
 /- Operational factorization and semantic capacity.
-Related numbered paper statements: 153, 156, 158, 160, 183, 184, 185, 186, 195, 196, 197, 198, 200, 208, 217, 220, 223, 232, 233, 240, 276, 305. -/
+In the paper: Sections 3.2, 3.3, 3.4, 3.6, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 5.4, 5.8.
+Related paper statements: Definition 244, Lemma 251, Lemma 254, Definition 257, Definition 292,
+  Theorem 293, Proposition 294, Corollary 295, Definition 307, Theorem 312, Theorem 315,
+  Proposition 317, Theorem 323, Theorem 347, Proposition 364, Theorem 368, Theorem 376,
+  Definition 396, Theorem 399, Theorem 418, Proposition 481, Corollary 535. -/
 import Mathlib.LinearAlgebra.Dimension.Free
 import Mathlib.LinearAlgebra.Dimension.RankNullity
 import Mathlib.LinearAlgebra.Basis.VectorSpace
@@ -8,11 +12,15 @@ import Mathlib.Tactic
 namespace LTIntRelease.LTInt.P03
 noncomputable section
 
-/- Paper statements 153 (partial), 195 (full). -/
+/- Paper: Definition 244 "Function spaces and the distinguishability relation" (Section 3.2);
+   Definition 307 "Observation factor" (Section 4.1). -/
 def SameFibers {O X Y : Type*} (x : O → X) (y : O → Y) : Prop :=
   ∀ a b, x a = x b ↔ y a = y b
 
-/- Paper statements 156 (full), 196 (full), 198 (partial), 276 (partial). -/
+/- Paper: Lemma 251 "Completeness of the invariant of reached bijections" (Section 3.2);
+   Theorem 312 "Common factor" (Section 4.1);
+   Proposition 317 "Canonicity under compatibility with the graph" (Section 4.1);
+   Proposition 481 "When computational contexts preserve operations" (Section 5.4). -/
 theorem rangeEquiv_iff {O X Y : Type*} (x : O → X) (y : O → Y) :
     SameFibers x y ↔ ∃ e : Set.range x ≃ Set.range y,
       ∀ a, e ⟨x a, ⟨a,rfl⟩⟩ = ⟨y a, ⟨a,rfl⟩⟩ := by
@@ -49,7 +57,7 @@ theorem rangeEquiv_iff {O X Y : Type*} (x : O → X) (y : O → Y) :
       have he' : e ⟨x a,⟨a,rfl⟩⟩ = e ⟨x b,⟨b,rfl⟩⟩ := by rw [he a,he b]; exact h'
       exact congrArg Subtype.val (e.injective he')
 
-/- Paper statement 208 (partial). -/
+/- Paper: Theorem 347 "Composition and loss of distinctions" (Section 4.3). -/
 theorem prefix_agreement {O X X' Y Y' : Type*}
     (x : O → X) (y : O → Y) (p : X → X') (q : Y → Y')
     (c : X → Y) (c' : X' → Y')
@@ -59,7 +67,9 @@ theorem prefix_agreement {O X X' Y Y' : Type*}
   rintro z ⟨a,rfl⟩
   rw [h a,h' a]
 
-/- Paper statements 158 (full), 198 (partial), 305 (partial). -/
+/- Paper: Lemma 254 "Alignment of the reading" (Section 3.3);
+   Proposition 317 "Canonicity under compatibility with the graph" (Section 4.1);
+   Corollary 535 "External criterion" (Section 5.8). -/
 theorem reader_iff {O X Y Z : Type*} (x : O → X) (c : X → Y)
     (r : X → Z) (s : Y → Z) :
     (∀ z ∈ Set.range x, s (c z) = r z) ↔
@@ -68,18 +78,22 @@ theorem reader_iff {O X Y Z : Type*} (x : O → X) (c : X → Y)
   · intro h a; exact h _ ⟨a,rfl⟩
   · rintro h z ⟨a,rfl⟩; exact h a
 
-/- Paper statements 153 (partial), 183 (full), 195 (full). -/
+/- Paper: Definition 244 "Function spaces and the distinguishability relation" (Section 3.2);
+   Definition 292 "Quotient spaces" (Section 3.6);
+   Definition 307 "Observation factor" (Section 4.1). -/
 def fiberSpace {O X : Type*} (x : O → X) : Submodule ℝ (O → ℝ) where
   carrier := {f | ∀ a b, x a = x b → f a = f b}
   zero_mem' := by intro a b h; rfl
   add_mem' := by intro f g hf hg a b h; exact congrArg₂ (· + ·) (hf a b h) (hg a b h)
   smul_mem' := by intro c f hf a b h; exact congrArg (fun t => c * t) (hf a b h)
 
-/- Paper statement 153 (partial). -/
+/- Paper: Definition 244 "Function spaces and the distinguishability relation" (Section 3.2). -/
 def coordinates {O J : Type*} (x : O → J → ℝ) : Set (O → ℝ) :=
   Set.range (fun j => fun a => x a j)
 
-/- Paper statements 153 (partial), 160 (full), 183 (full). -/
+/- Paper: Definition 244 "Function spaces and the distinguishability relation" (Section 3.2);
+   Definition 257 "Relative affine structure of adjacent boundaries" (Section 3.4);
+   Definition 292 "Quotient spaces" (Section 3.6). -/
 def affineSpace {O J : Type*} (x : O → J → ℝ) : Submodule ℝ (O → ℝ) :=
   Submodule.span ℝ (coordinates x ∪ {1})
 
@@ -99,7 +113,9 @@ theorem affine_le_fiber_iff {O J Y : Type*} (x : O → J → ℝ) (y : O → Y) 
       subst f
       intro a b hab; rfl
 
-/- Paper statements 196 (full), 200 (partial), 208 (partial). -/
+/- Paper: Theorem 312 "Common factor" (Section 4.1);
+   Theorem 323 "Joint reading" (Section 4.2);
+   Theorem 347 "Composition and loss of distinctions" (Section 4.3). -/
 theorem fiber_le_iff {O X Y : Type*} (x : O → X) (y : O → Y) :
     fiberSpace x ≤ fiberSpace y ↔ ∀ a b, y a = y b → x a = x b := by
   classical
@@ -113,7 +129,8 @@ theorem fiber_le_iff {O X Y : Type*} (x : O → X) (y : O → Y) :
     simp [f,Ne.symm hn] at he
   · intro h f hf a b hab; exact hf a b (h a b hab)
 
-/- Paper statements 156 (full), 186 (partial). -/
+/- Paper: Lemma 251 "Completeness of the invariant of reached bijections" (Section 3.2);
+   Corollary 295 "Limit of a broad bijective comparison" (Section 3.6). -/
 theorem fiber_eq_iff {O X Y : Type*} (x : O → X) (y : O → Y) :
     fiberSpace x = fiberSpace y ↔ SameFibers x y := by
   constructor
@@ -127,7 +144,9 @@ theorem fiber_eq_iff {O X Y : Type*} (x : O → X) (y : O → Y) :
 theorem affine_le_fiber {O J : Type*} (x : O → J → ℝ) : affineSpace x ≤ fiberSpace x :=
   (affine_le_fiber_iff x x).2 fun _ _ h => h
 
-/- Paper statements 217 (partial), 220 (partial), 223 (partial). -/
+/- Paper: Proposition 364 "Relative module and sufficiency of evaluation" (Section 4.3);
+   Theorem 368 "Formation criterion and transport of the denominator" (Section 4.4);
+   Theorem 376 "Overlap and independent accessibility of coordinate supports" (Section 4.4). -/
 theorem quotientImage_zero_iff {H : Type*} [AddCommGroup H] [Module ℝ H]
     (B U : Submodule ℝ H) : U.map B.mkQ = ⊥ ↔ U ≤ B := by
   constructor
@@ -144,7 +163,10 @@ theorem quotientImage_zero_iff {H : Type*} [AddCommGroup H] [Module ℝ H]
     have hk : u ∈ LinearMap.ker B.mkQ := by simpa only [Submodule.ker_mkQ] using h hu
     exact hk
 
-/- Paper statements 184 (partial), 217 (partial), 232 (partial), 240 (partial). -/
+/- Paper: Theorem 293 "Completeness and nontriviality of the quotient spaces" (Section 3.6);
+   Proposition 364 "Relative module and sufficiency of evaluation" (Section 4.3);
+   Definition 396 "Metric representation of a relative class" (Section 4.5);
+   Theorem 418 "Natural remainder and definability of the response" (Section 4.6). -/
 theorem quotientImage_complete {H : Type*} [AddCommGroup H] [Module ℝ H]
     (B U V : Submodule ℝ H) (hU : B ≤ U) (hV : B ≤ V) :
     U.map B.mkQ = V.map B.mkQ ↔ U = V := by
@@ -154,13 +176,13 @@ theorem quotientImage_complete {H : Type*} [AddCommGroup H] [Module ℝ H]
     simpa only [Submodule.comap_map_mkQ,sup_eq_right.mpr hU,sup_eq_right.mpr hV] using he
   · intro h; rw [h]
 
-/- Paper statement 184 (partial). -/
+/- Paper: Theorem 293 "Completeness and nontriviality of the quotient spaces" (Section 3.6). -/
 theorem relative_zero_iff {O J Y : Type*} (x : O → J → ℝ) (y : O → Y) :
     (affineSpace x).map (fiberSpace y).mkQ = ⊥ ↔
       (fiberSpace x).map (fiberSpace y).mkQ = ⊥ := by
   rw [quotientImage_zero_iff,quotientImage_zero_iff,affine_le_fiber_iff,fiber_le_iff]
 
-/- Paper statement 184 (partial). -/
+/- Paper: Theorem 293 "Completeness and nontriviality of the quotient spaces" (Section 3.6). -/
 theorem relative_nonzero_iff {O J Y : Type*} (x : O → J → ℝ) (y : O → Y) :
     (affineSpace x).map (fiberSpace y).mkQ ≠ ⊥ ↔ ∃ a b, y a = y b ∧ x a ≠ x b := by
   classical
@@ -174,7 +196,10 @@ def contrast {O Y : Type*} (y : O → Y) :
   map_add' f g := by funext p; simp <;> ring
   map_smul' c f := by funext p; simp <;> ring
 
-/- Paper statements 184 (partial), 185 (partial), 197 (partial), 240 (partial). -/
+/- Paper: Theorem 293 "Completeness and nontriviality of the quotient spaces" (Section 3.6);
+   Proposition 294 "Contrast operator" (Section 3.6);
+   Theorem 315 "Finite form of the common factor and selection of a given class" (Section 4.1);
+   Theorem 418 "Natural remainder and definability of the response" (Section 4.6). -/
 theorem contrast_kernel {O Y : Type*} (y : O → Y) :
     LinearMap.ker (contrast y) = fiberSpace y := by
   ext f
@@ -188,7 +213,10 @@ theorem contrast_kernel {O Y : Type*} (y : O → Y) :
     funext p
     exact sub_eq_zero.mpr (h _ _ p.property)
 
-/- Paper statements 217 (partial), 223 (partial), 232 (partial), 233 (partial). -/
+/- Paper: Proposition 364 "Relative module and sufficiency of evaluation" (Section 4.3);
+   Theorem 376 "Overlap and independent accessibility of coordinate supports" (Section 4.4);
+   Definition 396 "Metric representation of a relative class" (Section 4.5);
+   Theorem 399 "Stability of the relative space" (Section 4.5). -/
 theorem probe_criterion {H T : Type*} [AddCommGroup H] [Module ℝ H]
     [AddCommGroup T] [Module ℝ T] (U W : Submodule ℝ H)
     (e : H →ₗ[ℝ] T) (hUW : U ≤ W) :

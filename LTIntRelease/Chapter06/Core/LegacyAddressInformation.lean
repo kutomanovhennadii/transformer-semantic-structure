@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 489, 490. -/
+In the paper: Appendix G.5.
+Related paper statements: Proposition 842, Proposition 843. -/
 import LTIntRelease.Chapter06.Core.LegacyVariableRole
 
 namespace LTIntRelease.LTInt.P05
@@ -16,7 +17,7 @@ variable {U V C : Type*} [Fintype U] [Fintype V] [Fintype C] [DecidableEq C]
 
 -- A binary additive table cannot vary along both independent roles.
 
-/- Paper statement 490 (partial). -/
+/- Paper: Proposition 843 "Merging of addresses" (Appendix G.5). -/
 theorem additive_indicator_one_role (u0 : U) (v0 : V)
     (f : U→V→ℝ) (a : U→ℝ) (b : V→ℝ)
     (hf : ∀ u v,f u v=a u+b v)
@@ -49,7 +50,7 @@ def addressIndicator (pi : U→V→C) (s : C) (u : U) (v : V) : ℝ :=
 -- A partition into nonempty row/column cylinders must use only one
 -- orientation: cylinders in opposite orientations intersect.
 
-/- Paper statement 490 (partial). -/
+/- Paper: Proposition 843 "Merging of addresses" (Appendix G.5). -/
 theorem all_additive_indicators_role_bound
     (u0 : U) (v0 : V) (pi : U→V→C)
     (hsurj : ∀ s,∃ u v,pi u v=s)
@@ -109,7 +110,7 @@ def uniformMixedIndicator (pi : U→V→C) (s : C) (u : U) (v : V) : ℝ :=
   (∑ u',∑ v',addressIndicator pi s u' v')/
     ((Fintype.card U:ℝ)*Fintype.card V)
 
-/- Paper statement 490 (partial). -/
+/- Paper: Proposition 843 "Merging of addresses" (Appendix G.5). -/
 theorem excess_address_classes_joint_indicator
     (u0 : U) (v0 : V) (pi : U→V→C)
     (hsurj : ∀ s,∃ u v,pi u v=s)
@@ -143,7 +144,7 @@ include hmu h1
 -- Entropy cannot increase under an exact finite code. Kernel inclusion
 -- suffices, including a non-surjective code alphabet.
 
-/- Paper statement 489 (partial). -/
+/- Paper: Proposition 842 "How many queries must be distinguished" (Appendix G.5). -/
 theorem exact_code_entropy {K : Type*} [Fintype K] [DecidableEq K] [Nonempty K]
     (X : Ω→A) (code : Ω→K)
     (hker : ∀ w v,code w=code v→X w=X v) :
@@ -161,7 +162,7 @@ theorem exact_code_entropy {K : Type*} [Fintype K] [DecidableEq K] [Nonempty K]
 -- for each of the k natural addresses. Queries are determined by the
 -- same earlier common response and all earlier tables.
 
-/- Paper statement 490 (partial). -/
+/- Paper: Proposition 843 "Merging of addresses" (Appendix G.5). -/
 theorem later_address_round_entropy (k l : ℕ) (common : Ω→A)
     (S : ℕ→Ω→Fin k→R) {Q : Type*}
     (q : Fin k→A→(Fin l→Fin k→R)→Q)
@@ -205,11 +206,11 @@ theorem later_address_round_entropy (k l : ℕ) (common : Ω→A)
   rw [← Finset.sum_mul,sum_prb,h1,one_mul] at H
   exact H
 
--- F3 in nats before division by ln 2. The exact current response is
+-- The bound in nats before division by ln 2. The exact current response is
 -- common on the class; all later replies and the actual output follow
 -- No independence assumption on bits on this reached history.
 
-/- Paper statement 490 (partial). -/
+/- Paper: Proposition 843 "Merging of addresses" (Appendix G.5). -/
 theorem actual_F3 (k J : ℕ)
     (B : ℕ→Ω→Bool) (current : Ω→Fin k→A) (common : Ω→A)
     (hcommon : ∀ w x,current w x=common w)

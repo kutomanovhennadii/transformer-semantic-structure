@@ -8,7 +8,7 @@ open Classical
 open LTIntRelease.Literature.CausalPrediction.Resources
 noncomputable section
 
--- Reuse only the scalar verified moving-mean and exponential lemmas of S5.
+-- Reuse only the scalar verified moving-mean and exponential lemmas.
 -- No Vec2, Block, ResourceModel, periodic positions or learned-model assumption.
 -- A value vector is indexed by arbitrary finite I, using coordinate bounds.
 def headCoord (S : Finset ℕ) (score val : ℕ→ℝ) : ℝ :=

@@ -1,5 +1,6 @@
 /- Shared formal support for the paper results.
-Related numbered paper statements: 62. -/
+In the paper: Section 1.6.
+Related paper statements: Proposition 92. -/
 import LTIntRelease.Support.LTabs.A10.Compare
 
 /-! Accumulation of differences along finite autoregressive generation.
@@ -199,7 +200,7 @@ theorem letter_bound {Y : Type*} [Fintype Y] (x y : ℝ) (P Q : Y → ℝ) (hx :
       _ = x * ∑ w, |P w - Q w| + -(x - y) := by
           rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum, hQ.2, mul_one]
 
-/- Paper statement 62 (full). -/
+/- Paper: Proposition 92 "Total variation through stepwise differences" (Section 1.6). -/
 /-- **Product bound for the total variation of path laws** (finite alphabet, direct recursion). -/
 theorem path_tv_product {A : Type u} [Fintype A] (p q : Kernel A)
     (hp : NormalKernel p) (hq : NormalKernel q) (τ : ℕ → ℝ) (hτ : ∀ t, τ t ≤ 1)

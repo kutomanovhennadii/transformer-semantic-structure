@@ -1,7 +1,7 @@
 /- Shared formal support for the paper results. -/
 import LTIntRelease.Support.LTabs.A04.FinalBridges
 
-/-! Finite estimate with the sharp factor (theorem `ltabs:a04:thm:finite`, edition v5).
+/-! Finite estimate with the sharp factor.
 
 The total variation bound `TV ≤ tanh (osc / 4)` for two positive rows is
 Cohen–Fausti, arXiv:2309.02413, Theorem 5.1; the proof below follows
@@ -190,7 +190,7 @@ theorem soft_l1_tanh (J : Finset I) (hJ : J.Nonempty) (u h : I → ℝ) :
   rw [Finset.sum_congr rfl he]
   exact H
 
-/-- First inequality of `ltabs:a04:eq:finite`. -/
+/-- First inequality of the finite estimate. -/
 theorem finite_weight_tanh (J : Finset I) (hJ : J.Nonempty)
     (u h : I → ℝ) (v : I → F) (D : ℝ) (hD : DiameterBound J v D) :
     ‖attend J (fun j => u j + h j) v - attend J u v‖ ≤
@@ -207,14 +207,14 @@ theorem finite_weight_tanh (J : Finset I) (hJ : J.Nonempty)
   have h2 := mul_le_mul_of_nonneg_left (soft_l1_tanh J hJ u h) hD.1
   linarith
 
-/-- Second inequality of `ltabs:a04:eq:finite`. -/
+/-- Second inequality of the finite estimate. -/
 theorem finite_tanh_le_min (J : Finset I) (hJ : J.Nonempty) (h : I → ℝ) (D : ℝ) (hD : 0 ≤ D) :
     D * Real.tanh (LTIntRelease.LTabs.A03.oscillation J hJ h / 4) ≤
       D * min 1 (LTIntRelease.LTabs.A03.oscillation J hJ h / 4) :=
   mul_le_mul_of_nonneg_left
     (tanh_le_min _ (div_nonneg (oscillation_nonneg' J hJ h) (by norm_num))) hD
 
-/-- `ltabs:a04:eq:finite-joint`. -/
+/-- Finite estimate for a joint change of scores and values. -/
 theorem finite_joint_tanh (J : Finset I) (hJ : J.Nonempty)
     (u h : I → ℝ) (v v' : I → F) (D D' B : ℝ)
     (hD : DiameterBound J v D) (hD' : DiameterBound J v' D')

@@ -17,7 +17,11 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
-\emergencystretch=1em
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{plain}
+\emergencystretch=4em
+\input{sections/lean-refs.tex}
 \begin{document}
 \NewCommandCopy{\LTIntCite}{\cite}
 \ExplSyntaxOn
@@ -52,6 +56,7 @@
 \phantomsection
 \addcontentsline{toc}{section}{Abbreviations}
 \input{sections/abbreviations.tex}
+\input{sections/notation.tex}
 \clearpage
 \phantomsection
 \addcontentsline{toc}{section}{Introduction}
@@ -89,7 +94,7 @@
 \input{sections/conclusion.tex}
 
 \phantomsection
-\addcontentsline{toc}{section}{Acknowledgments}
+\addcontentsline{toc}{section}{Acknowledgements}
 \input{sections/acknowledgments.tex}
 \input{sections/declarations.tex}
 \clearpage

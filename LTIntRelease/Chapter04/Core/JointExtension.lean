@@ -1,5 +1,6 @@
 /- Operational factorization and semantic capacity.
-Related numbered paper statements: 159. -/
+In the paper: Section 3.3.
+Related paper statements: Theorem 256. -/
 import LTIntRelease.Chapter04.Core.Flag
 import Mathlib.LinearAlgebra.Projection
 import Mathlib.LinearAlgebra.Dimension.Constructions
@@ -11,7 +12,7 @@ open Module
 variable {W Y : Type*} [AddCommGroup W] [Module ℝ W]
   [FiniteDimensional ℝ W] [AddCommGroup Y] [Module ℝ Y]
 
--- E22: after quotienting by the observed image of a partial domain,
+-- After quotienting by the observed image of a partial domain,
 -- its complementary domain produces exactly the entire quotient image.
 theorem complement_read_range (r : W →ₗ[ℝ] Y)
     (T U : Submodule ℝ W) (hc : IsCompl T U) (D : Submodule ℝ Y)
@@ -45,9 +46,9 @@ theorem reader_range_lift (r : W →ₗ[ℝ] Y) :
     r (l z) = (r.quotKerEquivRange (K.mkQ (l z)) : Y) := rfl
     _ = (z : Y) := by rw [hq,LinearEquiv.apply_symm_apply]
 
--- E22: the actual read-preserving extension lemma used at EACH flag step.
+-- The actual read-preserving extension lemma used at EACH flag step.
 -- Extends the prescribed partial isomorphism itself, not merely its orbit.
-/- Paper statement 159 (full). -/
+/- Paper: Theorem 256 "Complete marked flag invariant" (Section 3.3). -/
 theorem extend_reader_equiv (r s : W →ₗ[ℝ] Y) (T T' : Submodule ℝ W)
     (c : T ≃ₗ[ℝ] T') (hr : LinearMap.range r = LinearMap.range s)
     (hc : ∀ t : T, s ((c t : T') : W) = r (t : W)) :

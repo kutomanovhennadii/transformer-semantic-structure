@@ -1,5 +1,7 @@
 /- Semantic invariants and carriers.
-Related numbered paper statements: 387, 389, 397, 398, 399, 406, 431, 432, 437. -/
+In the paper: Sections 7.1, 7.2, 7.3, 8.3, 8.5.
+Related paper statements: Definition 673, Proposition 680, Corollary 697, Definition 698,
+  Remark 699, Proposition 711, Definition 749, Theorem 752, Theorem 760. -/
 import LTIntRelease.Chapter07.Core.Localization
 import LTIntRelease.Chapter04.Core.OperationalFactor
 import LTIntRelease.Chapter02.Revised.Masses
@@ -7,9 +9,10 @@ import LTIntRelease.Chapter02.Revised.Masses
 namespace LTIntRelease.LTInt.P06
 noncomputable section
 
--- N2: the multiplicative identity must come from the actual causal law,
+-- The multiplicative identity must come from the actual causal law,
 -- with the same event and the same normalization on both sides.
-/- Paper statements 389 (partial), 437 (partial). -/
+/- Paper: Proposition 680 "Refinement by the continuation law" (Section 7.1);
+   Theorem 760 "Autoregressive correspondence" (Section 8.5). -/
 theorem conditional_update_exact {A W Z : Type*}
     (step : Z → A → Z) (mass : Z → A → ℝ)
     (joint : Z → A → W → ℝ) (tail : Z → W → ℝ)
@@ -19,7 +22,8 @@ theorem conditional_update_exact {A W Z : Type*}
   rw [h z a w]
   field_simp
 
-/- Paper statements 389 (partial), 437 (partial). -/
+/- Paper: Proposition 680 "Refinement by the continuation law" (Section 7.1);
+   Theorem 760 "Autoregressive correspondence" (Section 8.5). -/
 theorem conditional_update_factors {A W Z : Type*}
     (step : Z → A → Z) (mass : Z → A → ℝ)
     (joint : Z → A → W → ℝ) (tail : Z → W → ℝ)
@@ -62,7 +66,8 @@ theorem reaction_restriction_exact {O R S : Type*}
 -- Recorded value must be read in an actual intervention
 -- at one fixed marked interface. Target is an independently given
 -- table, not a decoder fitted from the responses.
-/- Paper statements 397 (partial), 431 (partial). -/
+/- Paper: Corollary 697 "Uniqueness of a traced record" (Section 7.2);
+   Definition 749 "Representations of a semantic unit at sites" (Section 8.3). -/
 theorem record_identifies_iff {X P J C Y : Type*}
     (p : X → P) (record : X → J)
     (F : C → J → Option Y) (target : X → C → Y)
@@ -85,13 +90,16 @@ theorem record_identifies_iff {X P J C Y : Type*}
 -- Output-record experiment, with explicit distinction between
 -- physical refusal (outer none) and undefined language operation
 -- (some none). Target class is fixed before any actual evaluation.
-/- Paper statements 387 (partial), 398 (partial), 432 (partial). -/
+/- Paper: Definition 673 "External signature" (Section 7.1);
+   Definition 698 "Trial of a record" (Section 7.2);
+   Theorem 752 "Internal homomorphism on sites" (Section 8.3). -/
 def RecordTest {X Y S J : Type*}
     (F : X → Option (Option Y)) (out : Y → J)
     (record : S → J) (target : X → Option S) (D : Set X) : Prop :=
   ∀ x ∈ D,(F x).map (fun r => r.map out) = some ((target x).map record)
 
-/- Paper statements 398 (partial), 432 (partial). -/
+/- Paper: Definition 698 "Trial of a record" (Section 7.2);
+   Theorem 752 "Internal homomorphism on sites" (Section 8.3). -/
 theorem record_test_defined {X Y S J : Type*}
     (F : X → Option (Option Y)) (out : Y → J)
     (record : S → J) (target : X → Option S) (D : Set X)
@@ -109,7 +117,8 @@ theorem record_test_defined {X Y S J : Type*}
           refine ⟨y,by simp [hf,hr],?_⟩
           simpa [hf,hr] using he
 
-/- Paper statements 398 (partial), 432 (partial). -/
+/- Paper: Definition 698 "Trial of a record" (Section 7.2);
+   Theorem 752 "Internal homomorphism on sites" (Section 8.3). -/
 theorem record_test_undefined {X Y S J : Type*}
     (F : X → Option (Option Y)) (out : Y → J)
     (record : S → J) (target : X → Option S) (D : Set X)
@@ -125,9 +134,10 @@ theorem record_test_undefined {X Y S J : Type*}
       | none => simp
       | some y => simp [hf,hr] at he
 
--- N4 specialization: actual output record used as the observed value.
+-- Actual output record used as the observed value.
 -- Outer none retains its physical-refusal meaning.
-/- Paper statements 398 (partial), 406 (partial). -/
+/- Paper: Definition 698 "Trial of a record" (Section 7.2);
+   Proposition 711 "Finite certificate of a mandatory profile" (Section 7.3). -/
 theorem record_n4_exact {I B Y S J : Type*} [Fintype I] [DecidableEq I]
     {V : I → Type*}
     (F : B → (∀ i,V i) → Option (Option Y))
@@ -142,7 +152,8 @@ theorem record_n4_exact {I B Y S J : Type*} [Fintype I] [DecidableEq I]
 -- Transfer between two marked boundaries, with distinct code spaces.
 -- The actual second continuation is evaluated only on certified output
 -- values and separately checked admissibility; no arbitrary bijection.
-/- Paper statements 398 (partial), 432 (partial). -/
+/- Paper: Definition 698 "Trial of a record" (Section 7.2);
+   Theorem 752 "Internal homomorphism on sites" (Section 8.3). -/
 theorem record_transfer_chain {S A B C : Type*}
     (ja : S → A) (jb : S → B) (jc : S → C)
     (F : A → Option B) (G : B → Option C)
@@ -155,8 +166,9 @@ theorem record_transfer_chain {S A B C : Type*}
   rw [hF s hs]
   exact hG s hs (hA s hs)
 
--- Counterexample Z4: correct sign does not imply exact code.
-/- Paper statements 398 (partial), 399 (full). -/
+-- Counterexample: correct sign does not imply exact code.
+/- Paper: Definition 698 "Trial of a record" (Section 7.2);
+   Remark 699 (Section 7.2). -/
 theorem record_reaction_counterexample :
     let h : ℝ := -1
     let uv : ℝ := 1

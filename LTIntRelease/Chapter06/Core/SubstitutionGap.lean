@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 370, 371. -/
+In the paper: Section 6.7.
+Related paper statements: Lemma 647, Theorem 649. -/
 import LTIntRelease.Chapter06.Core.AffineSubstitution
 
 namespace LTIntRelease.LTInt.P05
@@ -71,7 +72,7 @@ def actualAffineRemainder {sigma : X→S}
     (b c+L c (M.z0+M.value (some s)+d.val))
 
 -- Exact identification with the natural and mixed squared errors.
--- The same law identities as in P1 apply to the actual remainder table.
+-- The same law identities as above apply to the actual remainder table.
 
 theorem actual_remainder_norms {sigma : X→S}
     (M : MarkedMix (C:=C) (E:=E) (H:=H) sigma)
@@ -175,7 +176,7 @@ theorem product_signature_gap (q : D→ℝ) (nu : C→ℝ)
   rw [← weightedL2_sub,← weightedL2_sub]
   exact weightedRMS_const q hq hq1 (weightedL2 nu (fun c=>f c-g c))
 
--- P6 on the whole response, not on a fitted reader or a projection.
+-- The gap on the whole response, not on a fitted reader or a projection.
 
 theorem substitution_P6 (p : S→ℝ) (q : D→ℝ) (nu : C→ℝ)
     (hp : ∀ s,0≤p s) (hq : ∀ d,0≤q d) (hq1 : ∑ d,q d=1)
@@ -217,7 +218,8 @@ variable {X S C E H : Type*} [Fintype X] [Fintype S] [DecidableEq S] [Fintype C]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [DecidableEq E]
   [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
-/- Paper statements 370 (full), 371 (partial). -/
+/- Paper: Lemma 647 "Common affine approximation" (Section 6.7);
+   Theorem 649 "Substitution for an individual recipient" (Section 6.7). -/
 theorem actual_P6_value_injective {sigma : X→S}
     (M : MarkedMix (C:=C) (E:=E) (H:=H) sigma)
     (mu : X→ℝ) (nu : C→ℝ) (target : S→C→H)

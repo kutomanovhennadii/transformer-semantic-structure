@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 364, 366, 482, 483. -/
+In the paper: Section 6.7; Appendix G.4.
+Related paper statements: Theorem 639, Proposition 642, Proposition 835, Remark 836. -/
 import LTIntRelease.Chapter06.Core.MomentRegeneration
 
 namespace LTIntRelease.LTInt.P05
@@ -79,7 +80,7 @@ def globalCovarianceCoord (mu : X→ℝ)
     (coord (r y) j-weightedMean mu (fun z=>coord (r z) j))*
     (coord (r y) l-weightedMean mu (fun z=>coord (r z) l)))
 
-/- Paper statement 366 (full). -/
+/- Paper: Proposition 642 "Which moments are preserved" (Section 6.7). -/
 theorem full_class_covariance_identity
     (sigma : X→S) (mu : X→ℝ) (k : I→S→ℝ)
     (hp1 : ∑ s,classMass sigma mu s=1)
@@ -127,12 +128,12 @@ theorem t156_posterior_positive (s : Bool) :
     0<t156Posterior s ∧ t156Posterior s<1 := by
   cases s <;> norm_num [t156Posterior,t156Sign]
 
-/- Paper statement 482 (partial). -/
+/- Paper: Proposition 835 "Recovery of the joint distribution" (Appendix G.4). -/
 theorem t156_deleted_class_mean (s j : Bool) :
     t156Avg (fun t=>t156ResidualCoord s t j)=0 := by
   cases s <;> cases j <;> norm_num [t156Avg,t156ResidualCoord,t156Sign,t156Scale]
 
-/- Paper statement 482 (partial). -/
+/- Paper: Proposition 835 "Recovery of the joint distribution" (Appendix G.4). -/
 theorem t156_covariance_contrast (s j l : Bool) :
     t156Avg (fun t=>t156ResidualCoord s t j*t156ResidualCoord s t l)-
       t156Avg (fun u=>t156Avg (fun t=>t156ResidualCoord u t j*t156ResidualCoord u t l))=
@@ -140,24 +141,28 @@ theorem t156_covariance_contrast (s j l : Bool) :
   cases s <;> cases j <;> cases l <;>
     norm_num [t156Avg,t156ResidualCoord,t156Sign,t156Scale]
 
-/- Paper statements 482 (partial), 483 (partial). -/
+/- Paper: Proposition 835 "Recovery of the joint distribution" (Appendix G.4);
+   Remark 836 "Exact prediction with different remainders" (Appendix G.4). -/
 theorem t156_natural_response (a : ℝ) (s t c : Bool) :
     t156Read a c (t156NaturalState s t)=t156Sign c*t156Sign s := by
   cases s <;> cases t <;> cases c <;>
     norm_num [t156Read,t156NaturalState,t156Posterior,t156Sign,t156Scale] <;> ring
 
-/- Paper statements 482 (partial), 483 (partial). -/
+/- Paper: Proposition 835 "Recovery of the joint distribution" (Appendix G.4);
+   Remark 836 "Exact prediction with different remainders" (Appendix G.4). -/
 theorem t156_deleted_response (a : ℝ) (s t c : Bool) :
     t156Read a c (t156DeletedState s t)=a*t156Sign c*t156Sign s := by
   cases s <;> cases t <;> cases c <;>
     norm_num [t156Read,t156DeletedState,t156Sign,t156Scale] <;> ring
 
-/- Paper statement 482 (partial). -/
+/- Paper: Proposition 835 "Recovery of the joint distribution" (Appendix G.4). -/
 theorem t156_hessian_contraction (a : ℝ) (s c : Bool) :
     (1/2:ℝ)*((4*a/3)*t156Sign c)*((3/2)*t156Sign s)=
       a*t156Sign c*t156Sign s := by ring
 
-/- Paper statements 364 (partial), 482 (partial), 483 (partial). -/
+/- Paper: Theorem 639 "Repeated recognition after deletion" (Section 6.7);
+   Proposition 835 "Recovery of the joint distribution" (Appendix G.4);
+   Remark 836 "Exact prediction with different remainders" (Appendix G.4). -/
 theorem t156_directional_scores (a : ℝ) :
     t156Score (fun s t c=>t156Read a c (t156NaturalState s t))=1 ∧
     t156Score (fun s t c=>t156Read a c (t156DeletedState s t))=a := by
@@ -167,7 +172,9 @@ theorem t156_directional_scores (a : ℝ) :
   · simp_rw [t156_deleted_response]
     norm_num [t156Score,t156Avg,t156Sign] <;> ring
 
-/- Paper statements 364 (partial), 482 (partial), 483 (partial). -/
+/- Paper: Theorem 639 "Repeated recognition after deletion" (Section 6.7);
+   Proposition 835 "Recovery of the joint distribution" (Appendix G.4);
+   Remark 836 "Exact prediction with different remainders" (Appendix G.4). -/
 theorem t156_three_signs :
     (0:ℝ)<t156Score (fun s t c=>t156Read 0 c (t156NaturalState s t))-
       t156Score (fun s t c=>t156Read 0 c (t156DeletedState s t)) ∧

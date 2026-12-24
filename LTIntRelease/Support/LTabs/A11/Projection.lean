@@ -1,5 +1,6 @@
 /- Shared formal support for the paper results.
-Related numbered paper statements: 455. -/
+In the paper: Appendix A.1.
+Related paper statements: Lemma 808. -/
 import LTIntRelease.Support.LTabs.A11.PrimitiveBounds
 import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.Algebra.Polynomial.BigOperators
@@ -9,7 +10,7 @@ noncomputable section
 open scoped BigOperators Polynomial
 open Classical Polynomial
 
-/- Paper statement 455 (full). -/
+/- Paper: Lemma 808 "Scalar separation of a finite set" (Appendix A.1). -/
 def linearProjection {d : ℕ} (t : ℝ) (u : Work d) : ℝ :=
   ∑ j : Fin d, t^j.val*u j
 
@@ -120,7 +121,7 @@ theorem separatingPoly_degree {d r : ℕ} (u : Fin r → Work d) :
     _ = _ := by
       rw [Finset.sum_const,Finset.card_univ,lowerPair_card,smul_eq_mul,Nat.mul_comm]
 
-/- Paper statement 455 (full). -/
+/- Paper: Lemma 808 "Scalar separation of a finite set" (Appendix A.1). -/
 theorem bounded_projection {d r : ℕ} (u : Fin r → Work d)
     (hu : Function.Injective u) :
     ∃ t : ℕ, t ≤ (d-1)*(r*(r-1)/2) ∧
@@ -151,7 +152,7 @@ theorem bounded_projection {d r : ℕ} (u : Fin r → Work d)
     linarith
 
 -- The scalar projection has a finite row norm. Its separation must be
--- preserved by the same E3 used for the vector code, not by another model.
+-- preserved by the same error bound used for the vector code, not by another model.
 theorem projection_close {d : ℕ} (t : ℝ) (u v : Work d) (e : ℝ)
     (h : ∀ j, |u j-v j|≤e) :
     |linearProjection t u-linearProjection t v|≤

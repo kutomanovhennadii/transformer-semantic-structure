@@ -167,7 +167,6 @@ def actualScheduledLogit (n : ℕ) (hn : 0<n) (B : IndexBits n)
         (scheduledIndexState n hn B u v b) i)) t
 
 -- Use the existing RMS evaluation of the packed final state.
--- At a later stage reconcile definitional equality of evalMap rms and normPack.
 
 theorem scheduled_physical_logit_factor (n : ℕ) (hn : 0<n) (B : IndexBits n)
     (u v : Fin n) (b : Bool) (A lam eps s M : ℝ) (he : 0<eps)

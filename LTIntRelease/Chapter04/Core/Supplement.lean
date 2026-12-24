@@ -1,5 +1,8 @@
 /- Operational factorization and semantic capacity.
-Related numbered paper statements: 159, 166, 169, 171, 172, 176, 179, 182, 198, 203, 205, 229, 234, 236, 241, 243. -/
+In the paper: Sections 3.3, 3.4, 3.5, 4.1, 4.2, 4.4, 4.5, 4.6.
+Related paper statements: Theorem 256, Theorem 269, Proposition 274, Lemma 276, Theorem 278,
+  Theorem 283, Theorem 288, Theorem 291, Proposition 317, Theorem 337, Theorem 343, Theorem 390,
+  Theorem 401, Theorem 408, Theorem 421, Theorem 426. -/
 import LTIntRelease.Chapter04.Core.Operator
 import Mathlib.Topology.Maps.Basic
 import Mathlib.Topology.Homeomorph.Defs
@@ -10,9 +13,10 @@ namespace LTIntRelease.LTInt.P03
 open Topology
 noncomputable section
 
--- E22: necessity of the simultaneous flags and product (full sufficiency:
+-- Necessity of the simultaneous flags and product (full sufficiency:
 -- the compatible extension and gluing argument in the scientific text).
-/- Paper statements 159 (full), 205 (partial). -/
+/- Paper: Theorem 256 "Complete marked flag invariant" (Section 3.3);
+   Theorem 343 "Classification of accessible invariant structures" (Section 4.2). -/
 theorem joint_reader_flags {U W Y : Type*}
     [AddCommGroup U] [Module ℝ U] [AddCommGroup W] [Module ℝ W]
     [AddCommGroup Y] [Module ℝ Y]
@@ -36,8 +40,10 @@ theorem joint_reader_flags {U W Y : Type*}
     change r (v u) = r' (v' u)
     rw [hv,hr]
 
--- E281: the exact simultaneous translation orbit, not its coordinate projections.
-/- Paper statements 166 (partial), 169 (partial), 203 (partial). -/
+-- The exact simultaneous translation orbit, not its coordinate projections.
+/- Paper: Theorem 269 "The group of causal shifts and its complete invariant" (Section 3.4);
+   Proposition 274 "Saturation under a causal linear action" (Section 3.4);
+   Theorem 337 "Orbit factor of an actual reading" (Section 4.2). -/
 theorem joint_shift_orbit {W : Type*} [AddCommGroup W] [Module ℝ W]
     (L : Submodule ℝ W) (x y : W) :
     (∃ z ∈ L, y = x + z) ↔ L.mkQ y = L.mkQ x := by
@@ -49,15 +55,16 @@ theorem joint_shift_orbit {W : Type*} [AddCommGroup W] [Module ℝ W]
     refine ⟨y-x,(sub_mem_iff_quot_eq L _ _).2 h,?_⟩
     abel
 
--- E28: conjugation of a translation by a linear coordinate change.
-/- Paper statement 169 (partial). -/
+-- Conjugation of a translation by a linear coordinate change.
+/- Paper: Proposition 274 "Saturation under a causal linear action" (Section 3.4). -/
 theorem translation_conjugate {W : Type*} [AddCommGroup W] [Module ℝ W]
     (e : W ≃ₗ[ℝ] W) (x z : W) :
     e (e.symm x + z) = x + e z := by
   rw [map_add,e.apply_symm_apply]
 
--- E72: equality of fibers classifies quotient maps up to homeomorphism.
-/- Paper statements 172 (partial), 205 (partial). -/
+-- Equality of fibers classifies quotient maps up to homeomorphism.
+/- Paper: Theorem 278 "Complete topological invariant of a prefix computation" (Section 3.5);
+   Theorem 343 "Classification of accessible invariant structures" (Section 4.2). -/
 theorem quotient_homeomorph_iff {O X Y : Type*}
     [TopologicalSpace O] [TopologicalSpace X] [TopologicalSpace Y]
     (p : O → X) (q : O → Y) (hp : IsQuotientMap p) (hq : IsQuotientMap q) :
@@ -99,8 +106,10 @@ theorem quotient_homeomorph_iff {O X Y : Type*}
       apply e.injective
       rw [he a,he b,h]
 
--- E73: cancellation on the entire next interface, not just on selected traces.
-/- Paper statements 172 (partial), 182 (partial), 198 (partial). -/
+-- Cancellation on the entire next interface, not just on selected traces.
+/- Paper: Theorem 278 "Complete topological invariant of a prefix computation" (Section 3.5);
+   Theorem 291 "Condition of actual integration" (Section 3.5);
+   Proposition 317 "Canonicity under compatibility with the graph" (Section 4.1). -/
 theorem full_diagram_cancel {O X X' Y Y' : Type*}
     (p : O → X) (q : O → X') (f : X → Y) (g : X' → Y')
     (c : X → X') (d : Y → Y') (hp : Function.Surjective p)
@@ -110,8 +119,8 @@ theorem full_diagram_cancel {O X X' Y Y' : Type*}
   obtain ⟨a,rfl⟩ := hp x
   rw [hc,hd]
 
--- E12: every continuous invariant is constant on an orbit closure.
-/- Paper statement 171 (full). -/
+-- Every continuous invariant is constant on an orbit closure.
+/- Paper: Lemma 276 "Obstruction to a continuous complete classification" (Section 3.5). -/
 theorem continuous_constant_on_closure {X Y : Type*}
     [TopologicalSpace X] [TopologicalSpace Y] [T1Space Y]
     (S : Set X) (f : X → Y) (y : Y) (hf : Continuous f)
@@ -120,8 +129,8 @@ theorem continuous_constant_on_closure {X Y : Type*}
   have hcl : IsClosed (f ⁻¹' {y}) := isClosed_singleton.preimage hf
   exact closure_minimal hsub hcl hx
 
--- E97: coordinate factorization in both directions yields inverse maps.
-/- Paper statement 176 (partial). -/
+-- Coordinate factorization in both directions yields inverse maps.
+/- Paper: Theorem 283 "Functional criterion of regularity" (Section 3.5). -/
 theorem mutual_factor_inverse {O X Y : Type*}
     (p : O → X) (q : O → Y) (c : X → Y) (d : Y → X)
     (hp : Function.Surjective p) (hq : Function.Surjective q)
@@ -131,8 +140,8 @@ theorem mutual_factor_inverse {O X Y : Type*}
   · intro x; obtain ⟨a,rfl⟩ := hp x; rw [hc,hd]
   · intro y; obtain ⟨a,rfl⟩ := hq y; rw [hd,hc]
 
--- E278: equality of ideals from the two actual factorization certificates.
-/- Paper statement 179 (partial). -/
+-- Equality of ideals from the two actual factorization certificates.
+/- Paper: Theorem 288 "Double filtration of smooth invariants" (Section 3.5). -/
 theorem fiber_ideal_transport {R J K : Type*} [CommRing R]
     (p : J → R) (q : K → R)
     (hp : ∀ i,p i ∈ Ideal.span (Set.range q))
@@ -146,8 +155,8 @@ theorem fiber_ideal_transport {R J K : Type*} [CommRing R]
     rintro _ ⟨i,rfl⟩
     exact hq i
 
--- E279: a formal polynomial certificate of unequal local multiplicities.
-/- Paper statement 179 (partial). -/
+-- A formal polynomial certificate of unequal local multiplicities.
+/- Paper: Theorem 288 "Double filtration of smooth invariants" (Section 3.5). -/
 theorem cubic_ninth_ideals_ne :
     Ideal.span ({(Polynomial.X : Polynomial ℝ)^3} : Set (Polynomial ℝ)) ≠
     Ideal.span ({(Polynomial.X : Polynomial ℝ)^9} : Set (Polynomial ℝ)) := by
@@ -161,9 +170,12 @@ theorem cubic_ninth_ideals_ne :
   have hdeg := Polynomial.natDegree_le_of_dvd hd hn
   norm_num [Polynomial.natDegree_X_pow] at hdeg
 
--- E126: quotienting the first-derivative image removes the coordinate
+-- Quotienting the first-derivative image removes the coordinate
 -- acceleration in the second chain rule.
-/- Paper statements 179 (partial), 229 (partial), 234 (partial), 243 (partial). -/
+/- Paper: Theorem 288 "Double filtration of smooth invariants" (Section 3.5);
+   Theorem 390 "Identification of linear factors from quadratic responses" (Section 4.4);
+   Theorem 401 "Functional sensitivity and transport of forms" (Section 4.5);
+   Theorem 426 "Finite and tangent mixed response" (Section 4.6). -/
 theorem intrinsic_second_transport {E E' Y Y' : Type*}
     [AddCommGroup E] [Module ℝ E] [AddCommGroup E'] [Module ℝ E']
     [AddCommGroup Y] [Module ℝ Y] [AddCommGroup Y'] [Module ℝ Y']
@@ -180,12 +192,12 @@ theorem intrinsic_second_transport {E E' Y Y' : Type*}
   rw [map_neg,← hchain]
   abel
 
--- E195: the entire tied affine parameter family is preserved iff its
+-- The entire tied affine parameter family is preserved iff its
 -- translation space and the translated base point are preserved.
 def affineCoset {W : Type*} [AddCommGroup W] [Module ℝ W]
     (V : Submodule ℝ W) (p : W) : Set W := {x | x-p ∈ V}
 
-/- Paper statement 205 (partial). -/
+/- Paper: Theorem 343 "Classification of accessible invariant structures" (Section 4.2). -/
 theorem tied_affine_family_iff {W : Type*} [AddCommGroup W] [Module ℝ W]
     (V : Submodule ℝ W) (p t : W) (e : W ≃ₗ[ℝ] W) :
     (fun x => e x + t) '' affineCoset V p = affineCoset V p ↔
@@ -251,7 +263,7 @@ theorem tied_affine_family_iff {W : Type*} [AddCommGroup W] [Module ℝ W]
         rw [map_add,he]
         abel
 
--- E211: simultaneous base and fiber compatibility for arbitrary skew products.
+-- Simultaneous base and fiber compatibility for arbitrary skew products.
 theorem skew_product_iff {A A' K K' : Type*} [Add K] [Add K'] [Nonempty K]
     (f : A → A) (g : A' → A') (b : A → K) (b' : A' → K')
     (c d : A → A') (ψ χ : A → K → K') :
@@ -266,8 +278,9 @@ theorem skew_product_iff {A A' K K' : Type*} [Add K] [Add K'] [Nonempty K]
   · rintro ⟨h1,h2⟩ a z
     exact Prod.ext (h1 a) (h2 a z)
 
--- E103: exact residual space after removing an idempotent projection.
-/- Paper statements 236 (partial), 241 (partial). -/
+-- Exact residual space after removing an idempotent projection.
+/- Paper: Theorem 408 "Observational transport and diagram defect" (Section 4.5);
+   Theorem 421 "Consistent removal and mixed contrasts" (Section 4.6). -/
 theorem projected_removal_exact {W : Type*} [AddCommGroup W] [Module ℝ W]
     (B : Submodule ℝ W) (P : W →ₗ[ℝ] W)
     (hP : ∀ x, P (P x) = P x) (hB : ∀ x ∈ B, P x ∈ B) :
@@ -280,9 +293,13 @@ theorem projected_removal_exact {W : Type*} [AddCommGroup W] [Module ℝ W]
     have hk : P x=0 := hx.2
     exact ⟨x,hx.1,by change x-P x=x; rw [hk,sub_zero]⟩
 
--- E110: the actual linearized response is unchanged under a jointly
+-- The actual linearized response is unchanged under a jointly
 -- compensated invertible change of state coordinates.
-/- Paper statements 229 (partial), 234 (partial), 236 (partial), 241 (partial), 243 (partial). -/
+/- Paper: Theorem 390 "Identification of linear factors from quadratic responses" (Section 4.4);
+   Theorem 401 "Functional sensitivity and transport of forms" (Section 4.5);
+   Theorem 408 "Observational transport and diagram defect" (Section 4.5);
+   Theorem 421 "Consistent removal and mixed contrasts" (Section 4.6);
+   Theorem 426 "Finite and tangent mixed response" (Section 4.6). -/
 theorem reader_response_transport {H W W' Y : Type*}
     [AddCommGroup H] [Module ℝ H] [AddCommGroup W] [Module ℝ W]
     [AddCommGroup W'] [Module ℝ W'] [AddCommGroup Y] [Module ℝ Y]

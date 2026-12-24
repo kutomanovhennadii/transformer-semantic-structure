@@ -8,7 +8,7 @@ open LTIntRelease.LTabs.A01 LTIntRelease.LTabs.A02
 open scoped BigOperators Topology Interval
 noncomputable section
 
--- R01: an ordinary coordinate change is not an error in the state.
+-- An ordinary coordinate change is not an error in the state.
 theorem R01_coordinate_not_error :
     (2:ℝ)-1 ≠ 0 ∧ (2:ℝ)-2*1=0 := by norm_num
 
@@ -157,8 +157,8 @@ theorem R05_exp_finite_not_tangent :
   simp [paramIncrement,Real.exp_zero]
   linarith
 
--- The original scalar C¹ remainder counterexample is reused from the accepted
--- audit.  The following shear additionally supplies an explicit C¹
+-- The original scalar C¹ remainder counterexample is reused from
+-- the module A01.Audit.  The following shear additionally supplies an explicit C¹
 -- diffeomorphism and its exact inverse, without invoking a local inverse theorem.
 def c1Shear : Reparam (ℝ×ℝ) (ℝ×ℝ) where
   source := Set.univ

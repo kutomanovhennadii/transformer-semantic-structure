@@ -1,5 +1,7 @@
 /- Language and internal semantic homomorphisms.
-Related numbered paper statements: 428, 429, 430, 432, 433, 434, 435, 436, 445. -/
+In the paper: Sections 8.1, 8.2, 8.3, 8.4, 8.10.
+Related paper statements: Proposition 743, Theorem 747, Corollary 748, Theorem 752, Lemma 754,
+  Lemma 756, Theorem 757, Theorem 758, Theorem 787. -/
 import LTIntRelease.Chapter07.Core.SemanticInterface
 import LTIntRelease.Chapter02.Revised.Law
 import Mathlib
@@ -10,7 +12,7 @@ open scoped BigOperators
 noncomputable section
 
 -- The complete joint state, not a product of marginal laws, is transported.
-/- Paper statement 428 (partial). -/
+/- Paper: Proposition 743 "Composition of joint semantic operations" (Section 8.1). -/
 theorem live_roles_push {X Y R : Type*} [Fintype X] [Fintype Y]
     [DecidableEq Y] [DecidableEq R]
     (G : X → Y) (before : X → R) (after : Y → R)
@@ -20,7 +22,8 @@ theorem live_roles_push {X Y R : Type*} [Fintype X] [Fintype Y]
 
 -- Mathematical projection of independently certified outputs, not a
 -- new physical reader. Outer none = refusal, inner none = undefined.
-/- Paper statements 432 (partial), 435 (partial). -/
+/- Paper: Theorem 752 "Internal homomorphism on sites" (Section 8.3);
+   Theorem 757 "Exact correspondence of functional actions" (Section 8.3). -/
 theorem covered_record_operation {X A Y S J : Type*}
     (D : Set X) (q : D → A) (F : X → Option (Option Y))
     (out : Y → J) (record : S → J) (classOf : J → Option S)
@@ -55,7 +58,10 @@ def runHistory {X : Type*} (step : ℕ → X → Option X) (x0 : X) : ℕ → Op
   | 0 => some x0
   | n+1 => (runHistory step x0 n).bind (step n)
 
-/- Paper statements 432 (partial), 435 (partial), 436 (partial), 445 (partial). -/
+/- Paper: Theorem 752 "Internal homomorphism on sites" (Section 8.3);
+   Theorem 757 "Exact correspondence of functional actions" (Section 8.3);
+   Theorem 758 "Existence and learning of the operations of the full signature" (Section 8.4);
+   Theorem 787 "Exact discrete functional factor at a nonzero error" (Section 8.10). -/
 theorem history_run_sound {X S : Type*}
     (n : ℕ) (step : ℕ → X → Option X) (external : ℕ → S → S)
     (sem : ℕ → S) (x0 : X) (R : ℕ → S → X → Prop)
@@ -78,7 +84,8 @@ theorem history_run_sound {X S : Type*}
         exact hry
 
 -- A fixes the entire recipient and residual state at each c.
-/- Paper statements 433 (full), 434 (partial). -/
+/- Paper: Lemma 754 "Controlled response and output representation" (Section 8.3);
+   Lemma 756 "Economic condition for the output trial" (Section 8.3). -/
 theorem controlled_record_exact {S J C O : Type*}
     (record : S → J) (P : S → C → O) (A : C → J → O)
     (sstar : S) (w : J)
@@ -93,7 +100,8 @@ theorem controlled_record_exact {S J C O : Type*}
     exact (hactual c s).symm.trans (hswap c)
   exact congrArg record (hsep he)
 
-/- Paper statements 429 (partial), 430 (partial). -/
+/- Paper: Theorem 747 "Correspondence of observable responses" (Section 8.2);
+   Corollary 748 "Distinguishability at nonzero risk" (Section 8.2). -/
 theorem diagnostic_row_le {D : Type*} [Fintype D]
     (mu kl : D → ℝ) (hm : ∀ d, 0 ≤ mu d)
     (hk : ∀ d, 0 ≤ kl d) (d : D) :
@@ -103,7 +111,7 @@ theorem diagnostic_row_le {D : Type*} [Fintype D]
     (f := fun e => mu e * kl e)
     (fun e _ => mul_nonneg (hm e) (hk e)) (Finset.mem_univ d)
 
-/- Paper statement 436 (partial). -/
+/- Paper: Theorem 758 "Existence and learning of the operations of the full signature" (Section 8.4). -/
 theorem diagnostic_gap {D : Type*} [Fintype D]
     (mu kl : D → ℝ) (muMin c : ℝ)
     (hm : ∀ d, 0 ≤ mu d) (hk : ∀ d, 0 ≤ kl d) (hc : 0 ≤ c)
@@ -115,7 +123,7 @@ theorem diagnostic_gap {D : Type*} [Fintype D]
     _ ≤ mu d * kl d := mul_le_mul_of_nonneg_left hd' (hm d)
     _ ≤ _ := diagnostic_row_le mu kl hm hk d
 
-/- Paper statement 436 (partial). -/
+/- Paper: Theorem 758 "Existence and learning of the operations of the full signature" (Section 8.4). -/
 theorem finite_gap_select {H : Type*}
     (R A : H → ℝ) (hstar a : H) (delta : ℝ)
     (hgap : ∀ h, h ≠ hstar → delta ≤ R h - R hstar)
@@ -128,7 +136,7 @@ theorem finite_gap_select {H : Type*}
   linarith
 
 -- Numeric kernel for marked slots; actual softmax/FFN bridge remains analytic.
-/- Paper statement 436 (partial). -/
+/- Paper: Theorem 758 "Existence and learning of the operations of the full signature" (Section 8.4). -/
 theorem uniform_marked_read (v : ℕ → ℝ) (i j : ℕ) (hj : j ≤ i) :
     ((i : ℝ)+1) *
       ((∑ l ∈ range (i+1), if l = j then v l else 0) / ((i : ℝ)+1)) =

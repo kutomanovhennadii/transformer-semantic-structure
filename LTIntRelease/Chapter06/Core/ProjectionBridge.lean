@@ -69,7 +69,7 @@ theorem weightedCenter_context_eval (p : S→ℝ) (F : S→C→H) (s : S) (c : C
   simp only [weightedCenter,Pi.sub_apply,weightedMean_context_eval]
 
 -- The class/context expression rawQ and the weighted L2 class-table
--- projection in SC1 are the SAME coordinates, not two independently
+-- projection in ReuseBounds are the SAME coordinates, not two independently
 -- selected projections. This is the exact tensor representation bridge.
 theorem rawQ_weighted_class_table (sigma : X→S) (mu : X→ℝ) (nu : C→ℝ)
     (F : X→C→H) (s : S) :

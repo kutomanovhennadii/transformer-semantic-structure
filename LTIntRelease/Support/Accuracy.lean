@@ -237,7 +237,7 @@ theorem gammaCDF_tail_ratio {s : ℝ} (hs : 0 < s) :
   have h : tailLead s x ≠ 0 := by unfold tailLead; positivity
   field_simp [h, (Real.Gamma_pos_of_pos hs).ne'] <;> ring
 
--- (1), (28) and A4: a conditional model, not an architectural theorem.
+-- The variance law of A4 is a conditional model, not an architectural theorem.
 noncomputable def varianceLaw (sigma alpha c : ℝ) : ℝ := sigma^2*c^(2*alpha)
 noncomputable def scaleR (q sigma tau : ℝ) : ℝ := q*sigma^2/tau^2
 noncomputable def threshold (q r alpha c : ℝ) : ℝ := q/(2*r*c^(2*alpha))
@@ -343,7 +343,7 @@ theorem accuracy_small_ratio {q r alpha : ℝ} (hq : 0 < q) (hr : 0 < r) (hα : 
       (tailLead (q/2) (threshold q r alpha c)/Real.Gamma (q/2))) (𝓝[>] 0) (𝓝 1) :=
   (gammaCDF_tail_ratio (show 0 < q/2 by positivity)).comp (threshold_small hq hr hα)
 
--- P-003: the power printed in §2.5 is not the one in (29).
+-- The exponents -alpha*q and -2*alpha*q differ.
 theorem exponents_differ {q alpha : ℝ} (hq : 0 < q) (ha : 0 < alpha) :
     -alpha*q ≠ -2*alpha*q := by nlinarith [mul_pos ha hq]
 

@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 492. -/
+In the paper: Appendix G.5.
+Related paper statements: Proposition 845. -/
 import LTIntRelease.Chapter06.Core.LegacyTreeOrderedPath
 
 namespace LTIntRelease.LTInt.P05
@@ -111,7 +112,7 @@ theorem learned_down_external_strict (t : LearnedTree) {m : ℕ} (rho u v : ℝ)
           (tree_psi_range rho v a ⟨hr.1.le,hr.2⟩ hv ha)
           (tree_psi_strict_external rho u v a hr hu hv ha huv) _ _
 
-/- Paper statement 492 (partial). -/
+/- Paper: Proposition 845 "Training in a finite class of trees" (Appendix G.5). -/
 theorem learned_operational_causal_law (t : LearnedTree) (m : ℕ) (hm : 0< m)
     (rho : ℝ) (hr : 0≤rho ∧ rho<1) (j : Fin (learnedLeafCount t))
     (x : LearnedText t m) (a : LearnedToken m) :

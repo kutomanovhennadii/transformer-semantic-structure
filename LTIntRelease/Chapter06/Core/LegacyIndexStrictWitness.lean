@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 488, 491. -/
+In the paper: Appendix G.5.
+Related paper statements: Corollary 841, Proposition 844. -/
 import LTIntRelease.Chapter06.Core.LegacyIndexResourceEnvelope
 
 namespace LTIntRelease.LTInt.P05
@@ -76,7 +77,7 @@ theorem index_witness_quantizers (n : ℕ) (h2 : 2≤n) (eta gamma : ℝ)
   rw [div_mul_cancel₀ _ h2']
   exact hcost j
 
-/- Paper statement 488 (partial). -/
+/- Paper: Corollary 841 "Joint distinction" (Appendix G.5). -/
 theorem index_witness_T97_at_size (n : ℕ) (hn : 0<n) (h2 : 2≤n)
     (eta gamma : ℝ) (he : 0<eta) (hg : 0<gamma) (hg3 : gamma<Real.log 3)
     (heta : eta< indexMarginPrice gamma/4)
@@ -105,7 +106,7 @@ theorem index_witness_T97_at_size (n : ℕ) (hn : 0<n) (h2 : 2≤n)
 -- A fixed positive margin threshold and eta suffice. The same
 -- original model at each n has finite parameters and ordinary NLL.
 
-/- Paper statement 488 (partial). -/
+/- Paper: Corollary 841 "Joint distinction" (Appendix G.5). -/
 theorem index_witness_T97_eventual (gamma eta : ℝ)
     (hg : 0<gamma) (hg3 : gamma<Real.log 3) (he : 0<eta)
     (heta : eta< indexMarginPrice gamma/4) :
@@ -125,7 +126,7 @@ theorem index_witness_T97_eventual (gamma eta : ℝ)
 -- declared common resource class. The bound hbudget is obtained
 -- uniformly from packet 118, not from the competitor's risk.
 
-/- Paper statement 491 (partial). -/
+/- Paper: Proposition 844 "Two attention blocks" (Appendix G.5). -/
 theorem index_T98_strict_separate_comparison {n J : ℕ} {Y : Fin J→Type*}
     [∀ j,NormedAddCommGroup (Y j)] (hn : 0<n) (u0 : Fin n)
     (H : (Fin n×Fin n)→(∀ j,Y j)→IndexFullToken n→ℝ)

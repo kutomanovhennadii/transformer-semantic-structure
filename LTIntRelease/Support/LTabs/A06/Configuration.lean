@@ -1,5 +1,6 @@
 /- Shared formal support for the paper results.
-Related numbered paper statements: 42, 43. -/
+In the paper: Section 1.5.
+Related paper statements: Definition 67, Theorem 69. -/
 import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
 import Mathlib
 
@@ -9,14 +10,14 @@ noncomputable section
 variable {E Y : Type*} [DecidableEq E] [AddCommGroup Y] [Module ℝ Y]
 
 -- Finite configurations, no assumption about model linearity.
-/- Paper statement 43 (full). -/
+/- Paper: Theorem 69 "Finite inversion and additivity" (Section 1.5). -/
 def interaction (f : Finset E → Y) (T : Finset E) : Y :=
   ∑ U ∈ T.powerset, ((-1:ℝ)^(T.card-U.card)) • f U
 
 def deltaSlot (f : Finset E → Y) (a : E) (U : Finset E) : Y :=
   f (insert a U)-f U
 
-/- Paper statement 43 (full). -/
+/- Paper: Theorem 69 "Finite inversion and additivity" (Section 1.5). -/
 theorem interaction_empty (f : Finset E → Y) :
     interaction f ∅ = f ∅ := by simp [interaction]
 
@@ -40,7 +41,7 @@ theorem interaction_insert (f : Finset E → Y) (T : Finset E)
   simp only [deltaSlot, mul_neg, mul_one, neg_smul, smul_sub]
   abel
 
-/- Paper statement 43 (full). -/
+/- Paper: Theorem 69 "Finite inversion and additivity" (Section 1.5). -/
 theorem interaction_reconstruct (f : Finset E → Y) (S : Finset E) :
     (∑ T ∈ S.powerset, interaction f T) = f S := by
   classical
@@ -57,13 +58,13 @@ theorem interaction_reconstruct (f : Finset E → Y) (S : Finset E) :
     simp only [deltaSlot]
     abel
 
-/- Paper statement 43 (full). -/
+/- Paper: Theorem 69 "Finite inversion and additivity" (Section 1.5). -/
 theorem interaction_singleton (f : Finset E → Y) (a : E) :
     interaction f {a} = f {a}-f ∅ := by
   have h := interaction_insert f ∅ a (by simp)
   simpa [interaction_empty,deltaSlot] using h
 
-/- Paper statement 43 (full). -/
+/- Paper: Theorem 69 "Finite inversion and additivity" (Section 1.5). -/
 theorem interaction_pair (f : Finset E → Y) (a b : E) (hab : a ≠ b) :
     interaction f {a,b} = f {a,b}-f {a}-f {b}+f ∅ := by
   rw [interaction_insert f {b} a (by simpa using hab)]
@@ -100,7 +101,7 @@ theorem powerset_coeff_unique (f g : Finset E → Y)
   rw [hrest,h S,← hg] at hf
   exact add_left_cancel hf
 
-/- Paper statement 43 (full). -/
+/- Paper: Theorem 69 "Finite inversion and additivity" (Section 1.5). -/
 theorem interaction_unique (f c : Finset E → Y)
     (h : ∀ S, (∑ T ∈ S.powerset, c T)=f S) :
     c=interaction f := by
@@ -109,7 +110,7 @@ theorem interaction_unique (f c : Finset E → Y)
   rw [h,interaction_reconstruct]
 
 -- True partial function; every evaluation in the cube has a proof of admissibility.
-/- Paper statement 42 (partial). -/
+/- Paper: Definition 67 "Admissible configuration function" (Section 1.5). -/
 def partialCube {D : Set (Finset E)} (f : D → Y) (base J : Finset E)
     (h : ∀ T ⊆ J, base ∪ T ∈ D) (T : Finset E) (ht : T ⊆ J) : Y :=
   f ⟨base ∪ T,h T ht⟩
@@ -157,7 +158,7 @@ theorem interaction_const (v : Y) (T : Finset E) (h : T.Nonempty) :
     simp [deltaSlot]
   rw [he,interaction_zero]
 
-/- Paper statement 43 (full). -/
+/- Paper: Theorem 69 "Finite inversion and additivity" (Section 1.5). -/
 theorem interaction_additive_iff (f : Finset E → Y) :
     (∀ T : Finset E, 2≤T.card → interaction f T=0) ↔
     (∀ S : Finset E,f S=f ∅+∑ a ∈ S,(f {a}-f ∅)) := by
@@ -249,7 +250,7 @@ theorem cubeLift_subset (J : Finset E) (T : Finset (cubeLabels J)) :
   obtain ⟨b,hb,rfl⟩ := Finset.mem_map.mp ha
   exact b.property
 
-/- Paper statement 42 (partial). -/
+/- Paper: Definition 67 "Admissible configuration function" (Section 1.5). -/
 def admissibleObservation {D : Set (Finset E)} (f : D → Y)
     (base J : Finset E) (h : ∀ T ⊆ J,base∪T ∈ D)
     (T : Finset (cubeLabels J)) : Y :=

@@ -79,7 +79,7 @@ theorem weighted_history_entropy (mu : Ω→ℝ) (hmu : ∀ w,0≤ mu w)
   simp_rw [h,Finset.sum_add_distrib]
   ring
 
--- F1/F2 conditional upper budget: the actual per-history support code
+-- Conditional upper budget: the actual per-history support code
 -- determines X, but need not have the same codomain at each history.
 
 theorem history_entropy_card_bound (mu : Ω→ℝ) (hmu : ∀ w,0≤ mu w)

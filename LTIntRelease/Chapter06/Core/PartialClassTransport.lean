@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 482. -/
+In the paper: Appendix G.4.
+Related paper statements: Proposition 835. -/
 import LTIntRelease.Chapter06.Core.DirectionalProjection
 
 namespace LTIntRelease.LTInt.P05
@@ -170,7 +171,7 @@ variable {X S I C D E H : Type*}
 
 -- R for partial U: cancel using P_U r=0 BEFORE using the full-class
 -- contraction. E[r|S]=0 is neither needed nor inferred.
-/- Paper statement 482 (partial). -/
+/- Paper: Proposition 835 "Recovery of the joint distribution" (Appendix G.4). -/
 theorem partialU_transport_corrected
     (sigma : X→S) (mu : X→ℝ) (nu : C→ℝ) (k : I→S→ℝ)
     (hmu : ∀ x,0≤ mu x) (hmu1 : ∑ x,mu x=1)

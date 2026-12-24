@@ -1,5 +1,6 @@
 /- Shared formal support for the paper results.
-Related numbered paper statements: 58, 59, 60. -/
+In the paper: Section 1.6.
+Related paper statements: Definition 87, Definition 88, Theorem 89. -/
 import LTIntRelease.Support.LTabs.A10.Paths
 import LTIntRelease.Support.LTabs.A01.Algebra
 
@@ -10,7 +11,7 @@ open Classical
 open LTIntRelease.Literature.ModernCausal.Stochastic
 noncomputable section
 
-/- Paper statement 58 (partial). -/
+/- Paper: Definition 87 "Joint record of the computation" (Section 1.6). -/
 def randomRun {Ω : Type*} {X : ℕ → Type*}
     (step : ∀ l, Ω × X l → X (l+1)) (init : Ω → X 0) :
     ∀ l, Ω → X l
@@ -34,7 +35,7 @@ theorem randomRun_measurable {Ω : Type*} [MeasurableSpace Ω]
   | zero => exact hi
   | succ n ih => exact (hs n).comp (measurable_id.prodMk ih)
 
-/- Paper statement 58 (partial). -/
+/- Paper: Definition 87 "Joint record of the computation" (Section 1.6). -/
 theorem trace_measurable {Ω : Type*} [MeasurableSpace Ω]
     {X : ℕ → Type*} [∀ l, MeasurableSpace (X l)]
     (step : ∀ l, Ω × X l → X (l+1)) (init : Ω → X 0)
@@ -100,21 +101,21 @@ variable (μ : Measure Z) [IsProbabilityMeasure μ]
 variable (k : Z → Kernel A) (hk : ∀ z, NormalKernel (k z))
 variable (hm : ∀ h a, Measurable (fun z => k z h a))
 
-/- Paper statement 60 (full). -/
+/- Paper: Theorem 89 "Joint measure of a finite autoregression" (Section 1.6). -/
 def pathJoint (n : ℕ) [MeasurableSpace (Path A n)] [MeasurableSingletonClass (Path A n)] :
     Measure (Z × Path A n) :=
   joint μ (fun z => pathMass (k z) n [])
     (fun z => pathMass_normalized (k z) (hk z) n [])
     (fun y => pathMass_measurable k hm n [] y)
 
-/- Paper statement 60 (full). -/
+/- Paper: Theorem 89 "Joint measure of a finite autoregression" (Section 1.6). -/
 instance pathJoint_probability (n : ℕ) [MeasurableSpace (Path A n)]
     [MeasurableSingletonClass (Path A n)] :
     IsProbabilityMeasure (pathJoint μ k hk hm n) := by
   unfold pathJoint
   infer_instance
 
-/- Paper statement 60 (full). -/
+/- Paper: Theorem 89 "Joint measure of a finite autoregression" (Section 1.6). -/
 theorem pathJoint_first (n : ℕ) [MeasurableSpace (Path A n)]
     [MeasurableSingletonClass (Path A n)] :
     (pathJoint μ k hk hm n).fst = μ := by
@@ -129,7 +130,7 @@ theorem pathJoint_mass (n : ℕ) [MeasurableSpace (Path A n)]
   rw [joint_marginal_mass]
   simp [mixture, prefixProb, prefixWeight, pathMass_histMass]
 
-/- Paper statement 60 (full). -/
+/- Paper: Theorem 89 "Joint measure of a finite autoregression" (Section 1.6). -/
 theorem pathJoint_rectangle (n : ℕ) [MeasurableSpace (Path A n)]
     [MeasurableSingletonClass (Path A n)] (U : Set Z) (hU : MeasurableSet U)
     (y : Path A n) :
@@ -176,7 +177,7 @@ theorem posterior_rectangle_identity (n : ℕ) [MeasurableSpace (Path A n)]
 
 end JointPath
 
-/- Paper statement 59 (partial). -/
+/- Paper: Definition 88 "Finite generation protocol" (Section 1.6). -/
 def protocolActive {Z A : Type*} (cap : Z → ℕ) (eos : A → Prop)
     (z : Z) (h : List (Option A)) : Prop :=
   h.length < cap z ∧ ∀ a ∈ h, ∃ b : A, a = some b ∧ ¬ eos b

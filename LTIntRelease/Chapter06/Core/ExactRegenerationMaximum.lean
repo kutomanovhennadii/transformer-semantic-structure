@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 364, 367, 368. -/
+In the paper: Section 6.7.
+Related paper statements: Theorem 639, Theorem 643, Proposition 644. -/
 import LTIntRelease.Chapter06.Core.SharpRegeneration
 
 namespace LTIntRelease.LTInt.P05
@@ -113,8 +114,9 @@ def oneDirectionResponseSet (mu : X→ℝ) (f : X→ℝ) (nu : C→ℝ)
         (fun x c=>F c ⟨e (R x),he (R x)⟩))}
 
 -- Exact supremum, in fact maximum, over the agreed mathematical class.
--- The affine cancellation hypothesis is the same P_U R=0 as in R-N.
-/- Paper statements 367 (full), 368 (partial). -/
+-- The affine cancellation hypothesis is the same P_U R=0 as in the estimate by directions.
+/- Paper: Theorem 643 "When no continuation distinguishes the classes" (Section 6.7);
+   Proposition 644 "Estimate by directions" (Section 6.7). -/
 theorem one_direction_exact_omega_maximum
     (mu : X→ℝ) (f : X→ℝ) (hmu : ∀ x,0≤ mu x)
     (hf0 : ∑ x,mu x*f x=0) (hf1 : ∑ x,mu x*(f x)^2=1)
@@ -153,7 +155,8 @@ theorem one_direction_exact_omega_maximum
     rw [heq] at hb
     exact hb.trans (by simpa [mul_comm] using mul_le_mul_of_nonneg_left hbudget hK)
 
-/- Paper statements 364 (partial), 367 (full). -/
+/- Paper: Theorem 639 "Repeated recognition after deletion" (Section 6.7);
+   Theorem 643 "When no continuation distinguishes the classes" (Section 6.7). -/
 theorem X3_exact_binary_omega_maximum
     (sigma : X→Bool) (mu : X→ℝ) (hmu : ∀ x,0≤ mu x)
     (hmu1 : ∑ x,mu x=1) (hm : ∀ s,0<classMass sigma mu s)

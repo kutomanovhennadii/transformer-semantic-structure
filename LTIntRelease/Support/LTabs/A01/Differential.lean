@@ -1,5 +1,6 @@
 /- Shared formal support for the paper results.
-Related numbered paper statements: 25, 26, 27, 28. -/
+In the paper: Section 1.4.
+Related paper statements: Definition 45, Theorem 46, Theorem 47, Proposition 48. -/
 import LTIntRelease.Support.LTabs.A01.Algebra
 import LTIntRelease.Support.LTabs.A01.Norms
 
@@ -14,21 +15,22 @@ variable [∀ i, NormedAddCommGroup (E i)] [∀ i, NormedSpace ℝ (E i)]
 variable [∀ i, NormedAddCommGroup (F i)] [∀ i, NormedSpace ℝ (F i)]
 variable [NormedAddCommGroup Θ] [NormedSpace ℝ Θ]
 
-/- Paper statement 25 (full). -/
+/- Paper: Definition 45 "Partial derivatives" (Section 1.4). -/
 def jacobianState (f : State E × Θ → State F) (z : State E × Θ) :
     State E →L[ℝ] State F :=
   (fderiv ℝ f z).comp (ContinuousLinearMap.inl ℝ (State E) Θ)
 
-/- Paper statement 25 (full). -/
+/- Paper: Definition 45 "Partial derivatives" (Section 1.4). -/
 def jacobianParam (f : State E × Θ → State F) (z : State E × Θ) :
     Θ →L[ℝ] State F :=
   (fderiv ℝ f z).comp (ContinuousLinearMap.inr ℝ (State E) Θ)
 
-/- Paper statements 25 (full), 26 (partial). -/
+/- Paper: Definition 45 "Partial derivatives" (Section 1.4);
+   Theorem 46 "Causality of the derivative" (Section 1.4). -/
 def derivativeBlock (f : State E × Θ → State F) (z : State E × Θ)
     (i j : Fin n) : E j →L[ℝ] F i := block (jacobianState f z) i j
 
-/- Paper statement 26 (partial). -/
+/- Paper: Theorem 46 "Causality of the derivative" (Section 1.4). -/
 theorem forbidden_block_zero (R : Fin n → Fin n → Prop)
     (U : Set (State E × Θ)) (f : State E × Θ → State F)
     (ho : IsOpen U) (hc : DependsOnOn R U f)
@@ -115,18 +117,18 @@ variable {X : ℕ → Type*} {Θ : Type*}
 variable [∀ l, NormedAddCommGroup (X l)] [∀ l, NormedSpace ℝ (X l)]
 variable [NormedAddCommGroup Θ] [NormedSpace ℝ Θ]
 
-/- Paper statement 27 (partial). -/
+/- Paper: Theorem 47 "Derivative of a multilayer computation" (Section 1.4). -/
 def differentialStep (f : ParamStep X Θ) (l : ℕ) (z : X l × Θ) :
     (X l × Θ) →L[ℝ] (X (l+1) × Θ) :=
   (fderiv ℝ (f l) z).prod (ContinuousLinearMap.snd ℝ (X l) Θ)
 
-/- Paper statement 27 (partial). -/
+/- Paper: Theorem 47 "Derivative of a multilayer computation" (Section 1.4). -/
 def diffRun (f : ParamStep X Θ) (z : X 0 × Θ) :
     (l : ℕ) → (X 0 × Θ) →L[ℝ] (X l × Θ)
   | 0 => ContinuousLinearMap.id ℝ _
   | l+1 => (differentialStep f l (runOn f l z)).comp (diffRun f z l)
 
-/- Paper statement 27 (partial). -/
+/- Paper: Theorem 47 "Derivative of a multilayer computation" (Section 1.4). -/
 theorem derivative_run (f : ParamStep X Θ) (z : X 0 × Θ) (L : ℕ)
     (h : ∀ l < L, DifferentiableAt ℝ (f l) (runOn f l z)) :
     HasFDerivAt (runOn f L) (diffRun f z L) z := by
@@ -138,7 +140,7 @@ theorem derivative_run (f : ParamStep X Θ) (z : X 0 × Θ) (L : ℕ)
       ((h l (by omega)).hasFDerivAt).prodMk hasFDerivAt_snd
     exact hstep.comp z (ih (fun k hk => h k (by omega)))
 
-/- Paper statement 27 (partial). -/
+/- Paper: Theorem 47 "Derivative of a multilayer computation" (Section 1.4). -/
 theorem differentialStep_apply (f : ParamStep X Θ) (l : ℕ)
     (z : X l × Θ) (v : X l) (η : Θ) :
     differentialStep f l z (v,η) =
@@ -150,7 +152,8 @@ theorem differentialStep_apply (f : ParamStep X Θ) (l : ℕ)
     ext <;> simp
   · rfl
 
-/- Paper statements 27 (partial), 28 (partial). -/
+/- Paper: Theorem 47 "Derivative of a multilayer computation" (Section 1.4);
+   Proposition 48 "Decomposition of blocks over paths" (Section 1.4). -/
 def linProp (B : (l : ℕ) → X l →L[ℝ] X (l+1)) :
     (l : ℕ) → X 0 →L[ℝ] X l
   | 0 => ContinuousLinearMap.id ℝ _
@@ -167,14 +170,14 @@ section Paths
 variable {n : ℕ} {E : ℕ → Fin n → Type*}
 variable [∀ l i, NormedAddCommGroup (E l i)] [∀ l i, NormedSpace ℝ (E l i)]
 
-/- Paper statement 28 (partial). -/
+/- Paper: Proposition 48 "Decomposition of blocks over paths" (Section 1.4). -/
 /-- Recursive finite sum over position paths, preserving each intermediate type. -/
 def pathBlock (B : (l : ℕ) → State (E l) →L[ℝ] State (E (l+1))) :
     (l : ℕ) → (i j : Fin n) → E 0 j → E l i
   | 0,i,j,v => injectCoord j v i
   | l+1,i,j,v => ∑ k : Fin n, block (B l) i k (pathBlock B l k j v)
 
-/- Paper statement 28 (partial). -/
+/- Paper: Proposition 48 "Decomposition of blocks over paths" (Section 1.4). -/
 theorem block_linProp_path_sum
     (B : (l : ℕ) → State (E l) →L[ℝ] State (E (l+1))) (L : ℕ) :
     ∀ i j (v : E 0 j), block (linProp B L) i j v = pathBlock B L i j v := by
@@ -185,7 +188,7 @@ theorem block_linProp_path_sum
     rw [linProp_succ,block_comp]
     simp only [pathBlock,ih]
 
-/- Paper statement 28 (partial). -/
+/- Paper: Proposition 48 "Decomposition of blocks over paths" (Section 1.4). -/
 theorem forbidden_path_block_zero
     (B : (l : ℕ) → State (E l) →L[ℝ] State (E (l+1)))
     (R : ℕ → Fin n → Fin n → Prop)
@@ -263,7 +266,7 @@ theorem fillSelected_contDiff (R : Fin n → Fin n → Prop) (i : Fin n)
         (contDiff_const : ContDiff ℝ 1 (fun _ : Selected E R i × Θ => z.1 j))
   · exact contDiff_snd
 
-/- Paper statement 26 (partial). -/
+/- Paper: Theorem 46 "Causality of the derivative" (Section 1.4). -/
 theorem selected_image_open (R : Fin n → Fin n → Prop) (i : Fin n)
     (U : Set (State E × Θ)) (ho : IsOpen U) :
     IsOpen (selectInput R i '' U) := by
@@ -277,14 +280,14 @@ theorem selected_image_open (R : Fin n → Fin n → Prop) (i : Fin n)
   filter_upwards [hloc] with w hw
   exact ⟨fillSelected R i z w,hw,fillSelected_right R i z w⟩
 
-/- Paper statement 26 (partial). -/
+/- Paper: Theorem 46 "Causality of the derivative" (Section 1.4). -/
 def causalFactor (R : Fin n → Fin n → Prop) (i : Fin n)
     (U : Set (State E × Θ)) (f : State E × Θ → State F)
     (w : Selected E R i × Θ) : F i := by
   classical
   exact if hw : w ∈ selectInput R i '' U then f (Classical.choose hw) i else 0
 
-/- Paper statement 26 (partial). -/
+/- Paper: Theorem 46 "Causality of the derivative" (Section 1.4). -/
 theorem causalFactor_eval (R : Fin n → Fin n → Prop) (i : Fin n)
     (U : Set (State E × Θ)) (f : State E × Θ → State F)
     (hc : DependsOnOn R U f) (z : State E × Θ) (hz : z ∈ U) :
@@ -298,7 +301,7 @@ theorem causalFactor_eval (R : Fin n → Fin n → Prop) (i : Fin n)
   intro j hj
   exact congrFun (congrArg Prod.fst hspec.2) ⟨j,hj⟩
 
-/- Paper statement 26 (partial). -/
+/- Paper: Theorem 46 "Causality of the derivative" (Section 1.4). -/
 theorem causal_factor_contDiffOn (R : Fin n → Fin n → Prop) (i : Fin n)
     (U : Set (State E × Θ)) (f : State E × Θ → State F)
     (ho : IsOpen U) (hc : DependsOnOn R U f) (hf : ContDiffOn ℝ 1 f U) :
@@ -360,7 +363,7 @@ theorem hasFDerivAt_fillForbidden (R : Fin n → Fin n → Prop) (i : Fin n)
   exact ((forbiddenInjection (E := E) R i).hasFDerivAt.const_add
       (forbiddenBase R i z.1)).prodMk (hasFDerivAt_const z.2 q)
 
-/- Paper statement 26 (partial). -/
+/- Paper: Theorem 46 "Causality of the derivative" (Section 1.4). -/
 theorem zero_blocks_imply_depends_connected (R : Fin n → Fin n → Prop)
     (U : Set (State E × Θ)) (f : State E × Θ → State F)
     (ho : IsOpen U) (hf : ContDiffOn ℝ 1 f U)

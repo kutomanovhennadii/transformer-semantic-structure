@@ -74,7 +74,7 @@ theorem no_bos_two_lengths {d : ℕ} (M : Model A O d)
   rw [h a 1 b, h a 1 c] at hc
   exact lt_asymm hb hc
 
--- Preserve the sharp elementary bound used in S4, now for generic output types.
+-- Preserve the sharp elementary bound, now for generic output types.
 theorem softmax_margin_bound (z : O → ℝ) (a : O) (β : ℝ)
     (h : Margin z a β) :
     1 / (1 + ((Fintype.card O - 1 : ℕ) : ℝ) * Real.exp (-β))

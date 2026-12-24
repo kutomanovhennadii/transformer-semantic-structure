@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 492. -/
+In the paper: Appendix G.5.
+Related paper statements: Proposition 845. -/
 import LTIntRelease.Chapter06.Core.LegacyTreeExactPadding
 
 namespace LTIntRelease.LTInt.P05
@@ -31,7 +32,7 @@ theorem tree_prefix_embed_bank (N a b : ℕ) (h : a≤b) (k : Fin 3) (j : Fin N)
   apply Fin.ext
   rfl
 
-/- Paper statement 492 (partial). -/
+/- Paper: Proposition 845 "Training in a finite class of trees" (Appendix G.5). -/
 theorem tree_prefix_raw_restrict (N a b : ℕ) (h : a≤b) (k : Fin N)
     (y : State (TreePrefixDim N b)) (x : State (TreePrefixDim N a))
     (hy : ∀ i,treeRestrictVector (treePrefixEmbed N a b h) (y i)=x i)

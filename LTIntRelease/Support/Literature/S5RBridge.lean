@@ -8,7 +8,7 @@ open Classical Hardy DenseHeads DenseDecoder LocalMaps AnchorSimulation
   ReferenceBlocks ProgramSimulation FiniteIdeal Stochastic
 noncomputable section
 
--- Position-sensitive specialization of the accepted S6 certificate.
+-- Position-sensitive specialization of the general bound.
 def positionFactor (L j i : ℕ) : ℝ :=
   (1 + Real.log (N i / N j))^(L-1) / N i
 

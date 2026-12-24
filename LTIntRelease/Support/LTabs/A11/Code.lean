@@ -1,5 +1,6 @@
 /- Shared formal support for the paper results.
-Related numbered paper statements: 454. -/
+In the paper: Appendix A.1.
+Related paper statements: Lemma 807. -/
 import LTIntRelease.Support.LTabs.A11.ReferenceProgram
 
 namespace LTIntRelease.LTabs.A11
@@ -9,7 +10,7 @@ open LTIntRelease.Literature.ModernCausal
 open FiniteReference BOSCode
 
 -- A finite vector of normalized position-token indicators.
-/- Paper statement 454 (full). -/
+/- Paper: Lemma 807 "Separation of a finite domain" (Appendix A.1). -/
 def wordCode {A : Type} [DecidableEq A] (k : ℕ)
     (p : List A) (j : Fin k) (a : A) : ℝ :=
   if p[j.val]? = some a then 1/((p.length:ℝ)+1) else 0
@@ -56,7 +57,7 @@ theorem options_agree_implies_word {A : Type} (k : ℕ) (p q : List A)
   rw [List.getElem?_eq_getElem hj,List.getElem?_eq_getElem hj'] at hh
   exact Option.some.inj hh
 
-/- Paper statement 454 (full). -/
+/- Paper: Lemma 807 "Separation of a finite domain" (Appendix A.1). -/
 theorem code_separated {A : Type} [DecidableEq A] (k : ℕ)
     (p q : List A) (hp : p.length ≤ k) (hq : q.length ≤ k) (hne : p ≠ q) :
     ∃ j : Fin k, ∃ a : A,
@@ -77,7 +78,7 @@ theorem code_separated {A : Type} [DecidableEq A] (k : ℕ)
     refine ⟨j,a,?_⟩
     exact code_positive_gap k p q hp j a hp' (fun hq' => hj (hp'.trans hq'.symm))
 
-/- Paper statement 454 (full). -/
+/- Paper: Lemma 807 "Separation of a finite domain" (Appendix A.1). -/
 theorem code_injective {A : Type} [DecidableEq A] (k : ℕ)
     (p q : List A) (hp : p.length ≤ k) (hq : q.length ≤ k)
     (h : ∀ j a, wordCode k p j a = wordCode k q j a) : p=q := by
@@ -120,7 +121,7 @@ theorem code_from_program {A O : Type} [Fintype A] [Fintype O]
 
 -- Robustness of the finite coordinate code under independent
 -- approximations of both words (not a claim about all lengths).
-/- Paper statement 454 (full). -/
+/- Paper: Lemma 807 "Separation of a finite domain" (Appendix A.1). -/
 theorem approximate_code_separated {A : Type} [DecidableEq A]
     (k : ℕ) (p q : List A) (hp : p.length ≤ k) (hq : q.length ≤ k)
     (hne : p ≠ q) (u v : Fin k → A → ℝ) (e : ℝ)

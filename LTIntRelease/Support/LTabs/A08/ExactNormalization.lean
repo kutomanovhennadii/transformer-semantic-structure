@@ -1,5 +1,6 @@
 /- Shared formal support for the paper results.
-Related numbered paper statements: 23, 24. -/
+In the paper: Section 1.3.
+Related paper statements: Proposition 37, Proposition 38. -/
 import LTIntRelease.Support.LTabs.A08.Complements
 import Mathlib
 
@@ -7,7 +8,7 @@ namespace LTIntRelease.LTabs.A08
 noncomputable section
 variable {E : Type*} [AddCommGroup E] [Module ℝ E]
 
-/- Paper statement 23 (partial). -/
+/- Paper: Proposition 37 "Exact pairs for RMS normalization" (Section 1.3). -/
 theorem rms_zero_iff (q : E → ℝ) (C D : E ≃ₗ[ℝ] E)
     (hne : ∃ x : E, x ≠ 0) (hq : ∀ x, 0 ≤ q x) (hp : ∀ x, x ≠ 0 → 0 < q x)
     (hhom : ∀ (t : ℝ) x, q (t • x) = t^2 * q x) :
@@ -35,7 +36,7 @@ theorem projection_transport (P : E →ₗ[ℝ] E) (C D : E ≃ₗ[ℝ] E)
     · rintro ⟨x,rfl⟩
       exact ⟨a⁻¹ • C x,by rw [map_smul,h,inv_smul_smul₀ ha.ne']⟩
 
-/- Paper statement 24 (full). -/
+/- Paper: Proposition 38 "Exact pairs for normalization with centering" (Section 1.3). -/
 theorem centered_positive_iff (P : E →ₗ[ℝ] E) (C D : E ≃ₗ[ℝ] E)
     (q : E → ℝ) (ε : ℝ) (he : 0 < ε) (hq : ∀ x, 0 ≤ q x)
     (h2 : ∀ x, q ((2:ℝ) • x) = 4*q x) :
@@ -56,7 +57,7 @@ theorem centered_positive_iff (P : E →ₗ[ℝ] E) (C D : E ≃ₗ[ℝ] E)
     change q (P (C x)) = _
     rw [h]; exact hm _ ⟨x,rfl⟩
 
-/- Paper statement 24 (full). -/
+/- Paper: Proposition 38 "Exact pairs for normalization with centering" (Section 1.3). -/
 theorem centered_zero_iff (P : E →ₗ[ℝ] E) (C D : E ≃ₗ[ℝ] E)
     (proj : ∀ x, P (P x) = P x) (hne : ∃ y : LinearMap.range P, y ≠ 0)
     (q : E → ℝ) (hq : ∀ x, 0 ≤ q x) (hp : ∀ x, x ≠ 0 → 0 < q x)
@@ -124,16 +125,16 @@ theorem centered_empty_domain (P : E →ₗ[ℝ] E) (h : ∀ x, P x = 0) :
     {x | P x ≠ 0} = ∅ := by ext x; simp [h]
 
 
-/- Paper statement 24 (full). -/
+/- Paper: Proposition 38 "Exact pairs for normalization with centering" (Section 1.3). -/
 def centerProjection (d : ℕ) : (Fin d → ℝ) →ₗ[ℝ] (Fin d → ℝ) where
   toFun x i := x i - (∑ j, x j) / d
   map_add' x y := by ext; simp [Finset.sum_add_distrib]; ring
   map_smul' a x := by ext; simp [← Finset.mul_sum]; ring
 
-/- Paper statement 24 (full). -/
+/- Paper: Proposition 38 "Exact pairs for normalization with centering" (Section 1.3). -/
 def meanSquare {d : ℕ} (x : Fin d → ℝ) := (∑ j, x j ^ 2) / d
 
-/- Paper statement 24 (full). -/
+/- Paper: Proposition 38 "Exact pairs for normalization with centering" (Section 1.3). -/
 theorem mean_square_properties {d : ℕ} (hd : 0 < d) :
     (∀ x : Fin d → ℝ, 0 ≤ meanSquare x) ∧
     (∀ x : Fin d → ℝ, x ≠ 0 → 0 < meanSquare x) ∧
@@ -146,7 +147,7 @@ theorem mean_square_properties {d : ℕ} (hd : 0 < d) :
   · intro a x
     simp [meanSquare,mul_pow,← Finset.mul_sum,mul_div_assoc]
 
-/- Paper statement 24 (full). -/
+/- Paper: Proposition 38 "Exact pairs for normalization with centering" (Section 1.3). -/
 theorem center_idempotent {d : ℕ} (hd : 0 < d) (x : Fin d → ℝ) :
     centerProjection d (centerProjection d x) = centerProjection d x := by
   have hd' : (d:ℝ) ≠ 0 := by positivity
@@ -156,7 +157,7 @@ theorem center_idempotent {d : ℕ} (hd : 0 < d) (x : Fin d → ℝ) :
   change centerProjection d x i - (∑ j, centerProjection d x j)/d = _
   rw [he,zero_div,sub_zero]
 
-/- Paper statement 24 (full). -/
+/- Paper: Proposition 38 "Exact pairs for normalization with centering" (Section 1.3). -/
 theorem centered_nontrivial {d : ℕ} (hd : 2 ≤ d) :
     ∃ y : LinearMap.range (centerProjection d), y ≠ 0 := by
   let i : Fin d := ⟨0,by omega⟩
@@ -172,7 +173,7 @@ theorem centered_nontrivial {d : ℕ} (hd : 2 ≤ d) :
   rw [h0] at e
   norm_num at e
 
-/- Paper statement 24 (full). -/
+/- Paper: Proposition 38 "Exact pairs for normalization with centering" (Section 1.3). -/
 theorem centered_one_empty :
     {x | centerProjection 1 x ≠ 0} = ∅ := by
   apply centered_empty_domain

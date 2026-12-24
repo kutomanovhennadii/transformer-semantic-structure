@@ -1,5 +1,6 @@
 /- Shared formal support for the paper results.
-Related numbered paper statements: 5. -/
+In the paper: Section 1.2.
+Related paper statements: Definition 13. -/
 import LTIntRelease.Support.LTabs.A04.FiniteTanh
 
 /-! Normalizers of general form: arbitrary maps from scores to probability rows.
@@ -10,7 +11,7 @@ open scoped BigOperators Topology
 open Finset Filter
 noncomputable section
 
-/- Paper statement 5 (partial). -/
+/- Paper: Definition 13 "Normalization and aggregation of attention" (Section 1.2). -/
 structure Normalizer (J : Type*) [Fintype J] where
   row : (J → ℝ) → J → ℝ
   nonneg : ∀ s j, 0 ≤ row s j
@@ -19,7 +20,7 @@ structure Normalizer (J : Type*) [Fintype J] where
 namespace Normalizer
 variable {J : Type*} [Fintype J] [DecidableEq J]
 
-/- Paper statement 5 (partial). -/
+/- Paper: Definition 13 "Normalization and aggregation of attention" (Section 1.2). -/
 /-- Permuting the candidates permutes the weights. -/
 def Symmetric (N : Normalizer J) : Prop :=
   ∀ (π : Equiv.Perm J) (s : J → ℝ) (j : J), N.row (s ∘ π) j = N.row s (π j)

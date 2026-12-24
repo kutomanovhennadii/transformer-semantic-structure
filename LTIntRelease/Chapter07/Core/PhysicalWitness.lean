@@ -1,5 +1,6 @@
 /- Semantic invariants and carriers.
-Related numbered paper statements: 418. -/
+In the paper: Section 7.5.
+Related paper statements: Theorem 727. -/
 import LTIntRelease.Chapter07.Core.DuplicateWitness
 
 import LTIntRelease.Chapter06.Core.LegacyCausalSlots
@@ -62,7 +63,7 @@ theorem sign_dot_other (v z : J → Bool) (h : v ≠ z) :
   rw [hneg] at hsplit
   linarith
 
-/- Paper statement 418 (partial). -/
+/- Paper: Theorem 727 "Realization of prescribed compatibilities by a causal block" (Section 7.5). -/
 theorem sign_hinge_eval (v z : J → Bool) :
     (signHinge v).eval (signVec z) = if v=z then 1 else 0 := by
   classical
@@ -84,7 +85,7 @@ def signedFF (c : J) (F : (J → Bool) → ℝ) : LocalMap J J :=
     sum (fun v : J → Bool => scale (F v - signVal (v c)) (signHinge v))
     else constant 0
 
-/- Paper statement 418 (partial). -/
+/- Paper: Theorem 727 "Realization of prescribed compatibilities by a causal block" (Section 7.5). -/
 theorem signed_ff_eval (c : J) (F : (J → Bool) → ℝ)
     (z : J → Bool) :
     evalMap (signedFF c F) (signVec z) c = F z - signVal (z c) := by
@@ -161,7 +162,7 @@ theorem duplicate_raw_value (e : Fin d ≃ Fin m × Bool)
   have hp : (0:ℝ) < (m+1:ℕ) := by positivity
   field_simp
 
-/- Paper statement 418 (partial). -/
+/- Paper: Theorem 727 "Realization of prescribed compatibilities by a causal block" (Section 7.5). -/
 theorem duplicate_head_output (e : Fin d ≃ Fin m × Bool)
     (t : Fin m → Bool) (c k : Fin d) :
     headEval (duplicateHead e c) (signInput e t) m k =
@@ -189,7 +190,7 @@ def mixedHeads (e : Fin d ≃ Fin m × Bool) (g : Finset (Fin d))
     if c∈g then headEval (duplicateHead e c) (signInput e a) m k
     else headEval (duplicateHead e c) (signInput e v) m k
 
-/- Paper statement 418 (partial). -/
+/- Paper: Theorem 727 "Realization of prescribed compatibilities by a causal block" (Section 7.5). -/
 theorem mixed_heads_exact (e : Fin d ≃ Fin m × Bool)
     (g : Finset (Fin d)) (a v : Fin m → Bool) :
     mixedHeads e g a v = signVec
@@ -212,7 +213,7 @@ theorem physical_post_exact (e : Fin d ≃ Fin m × Bool) (c : Fin d)
   unfold signVec
   ring
 
-/- Paper statement 418 (partial). -/
+/- Paper: Theorem 727 "Realization of prescribed compatibilities by a causal block" (Section 7.5). -/
 theorem physical_mixed_reader_exact (e : Fin d ≃ Fin m × Bool) (c : Fin d)
     (K : Set (Finset (Fin m))) (g : Finset (Fin d)) (a v : Fin m → Bool) :
     evalMap (postMap (physicalBlock e c K))
@@ -226,7 +227,7 @@ def physicalModel (e : Fin d ≃ Fin m × Bool) (c : Fin d)
   ⟨1,fun _=>physicalBlock e c K,signEmbedding e,fun _=>0,0,le_rfl,
     (fun _ j=>by simp),fun b=>if b then coord c else constant 0⟩
 
-/- Paper statement 418 (partial). -/
+/- Paper: Theorem 727 "Realization of prescribed compatibilities by a causal block" (Section 7.5). -/
 theorem physical_natural_block (e : Fin d ≃ Fin m × Bool) (c : Fin d)
     (K : Set (Finset (Fin m))) (t : Fin m → Bool) :
     blockEval (physicalBlock e c K) (signInput e t) m c =
@@ -250,7 +251,7 @@ theorem physical_natural_block (e : Fin d ≃ Fin m × Bool) (c : Fin d)
     (attResidual (physicalBlock e c K) (signInput e t) m) c = _
   rw [hres,physical_mixed_reader_exact,mix_univ]
 
-/- Paper statement 418 (partial). -/
+/- Paper: Theorem 727 "Realization of prescribed compatibilities by a causal block" (Section 7.5). -/
 theorem physical_natural_logits (e : Fin d ≃ Fin m × Bool) (c : Fin d)
     (K : Set (Finset (Fin m))) (h0 : ∅ ∈ K) (t : Fin m → Bool) :
     logits (physicalModel e c K) (signTokens t) m true = signProduct t ∧

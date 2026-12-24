@@ -1,5 +1,6 @@
 /- Shared formal support for the paper results.
-Related numbered paper statements: 6. -/
+In the paper: Section 1.2.
+Related paper statements: Proposition 16. -/
 import LTIntRelease.Support.LTabs.A04.ImplementationBridges
 
 namespace LTIntRelease.LTabs.A04
@@ -36,7 +37,7 @@ theorem atomic_density (J : Finset I) (p : I → Y) (m : I → ℝ)
     rw [withDensity_add_measure,withDensity_smul_measure,dirac_density _ _ hf.ennreal_ofReal,
       smul_smul,← ENNReal.ofReal_mul hmf,h1]
 
-/- Paper statement 6 (partial). -/
+/- Paper: Proposition 16 "Measure representation" (Section 1.2). -/
 theorem normalized_density (J : Finset I) (p : I → Y) (m : I → ℝ)
     (w : Y → ℝ) (hw : Measurable w)
     (hm : ∀ j∈J,0 ≤ m j) (hp : ∀ j∈J,0≤w (p j))

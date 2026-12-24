@@ -1,5 +1,6 @@
 /- Operational factorization and semantic capacity.
-Related numbered paper statements: 166. -/
+In the paper: Section 3.4.
+Related paper statements: Theorem 269. -/
 import Mathlib
 
 /- The causal shear group and its complete invariant. Shears depending only on unchanged anchors add. Two later tables Z and Z' differ by an addition D ∘ H precisely when they agree after a projector onto the kernel of the anchor-difference table H. -/
@@ -8,7 +9,7 @@ namespace LTIntRelease.LTInt.P03R
 
 /- Composition of shears with coefficients B and C gives coefficient B + C when the shears preserve the anchors. -/
 
-/- Paper statement 166 (partial). -/
+/- Paper: Theorem 269 "The group of causal shifts and its complete invariant" (Section 3.4). -/
 theorem shear_comp {X A Bc : Type*} [AddCommGroup X] [Add Bc]
     (anchor : X → A) (p : Bc → A → X)
     (hp : ∀ B C a, p (B + C) a = p B a + p C a)
@@ -21,7 +22,7 @@ variable {K M N P : Type*} [Field K] [AddCommGroup M] [Module K M] [AddCommGroup
 
 /- A linear map factors as D ∘ H precisely when it vanishes on the kernel of H. -/
 
-/- Paper statement 166 (partial). -/
+/- Paper: Theorem 269 "The group of causal shifts and its complete invariant" (Section 3.4). -/
 theorem exists_comp_iff_ker_le (H : M →ₗ[K] N) (Z : M →ₗ[K] P) :
     (∃ D : N →ₗ[K] P, Z = D.comp H) ↔ LinearMap.ker H ≤ LinearMap.ker Z := by
   constructor
@@ -41,7 +42,7 @@ theorem exists_comp_iff_ker_le (H : M →ₗ[K] N) (Z : M →ₗ[K] P) :
 
 /- For a projector Pr with image ker H, tables Z and Z' are in the same orbit of Z ↦ Z + D ∘ H precisely when Z' ∘ Pr = Z ∘ Pr. -/
 
-/- Paper statement 166 (partial). -/
+/- Paper: Theorem 269 "The group of causal shifts and its complete invariant" (Section 3.4). -/
 theorem shear_orbit_iff (H : M →ₗ[K] N) (Pr : M →ₗ[K] M)
     (hPr : LinearMap.range Pr = LinearMap.ker H) (Z Z' : M →ₗ[K] P) :
     (∃ D : N →ₗ[K] P, Z' = Z + D.comp H) ↔ Z'.comp Pr = Z.comp Pr := by

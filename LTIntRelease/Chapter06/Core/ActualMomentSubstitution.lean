@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 371. -/
+In the paper: Section 6.7.
+Related paper statements: Theorem 649. -/
 import LTIntRelease.Chapter06.Core.FullClassMoment
 
 namespace LTIntRelease.LTInt.P05
@@ -133,7 +134,7 @@ theorem independent_donor_recipient_loss (mu : X→ℝ)
   rw [classAverage_class_function sigma mu F s (hm s)]
   rfl
 
--- P2: exact RMS equality for nonnegative squared loss. In fact the
+-- Exact RMS equality for nonnegative squared loss. In fact the
 -- equality of expectations holds for any finite scalar loss.
 theorem independent_residual_substitution_loss (mu : X→ℝ)
     (sigma : X→S) (R : X→D) (psi : S→D→ℝ)
@@ -143,7 +144,7 @@ theorem independent_residual_substitution_loss (mu : X→ℝ)
   rw [swapped_class_residual_loss_law,natural_class_residual_loss_law mu sigma R psi hm]
   simp_rw [hind]
 
-/- Paper statement 371 (partial). -/
+/- Paper: Theorem 649 "Substitution for an individual recipient" (Section 6.7). -/
 theorem independent_residual_substitution_rms (mu : X→ℝ)
     (sigma : X→S) (R : X→D) (psi : S→D→ℝ)
     (hm : ∀ s,classMass sigma mu s≠0)
@@ -192,7 +193,7 @@ variable {X S D C E : Type*} [Fintype X] [Fintype S] [DecidableEq S]
 -- Unlike MarkedMix, this lemma assumes ONLY natural admissibility.
 -- Equal support, not equal probabilities, gives a natural witness.
 -- Neutral deletion is deliberately not included in this conclusion.
-/- Paper statement 371 (partial). -/
+/- Paper: Theorem 649 "Substitution for an individual recipient" (Section 6.7). -/
 theorem natural_support_realizes_mixed
     (mu : X→ℝ) (sigma : X→S) (R : X→D) (e : D→E)
     (hmu : ∀ x,0< mu x)

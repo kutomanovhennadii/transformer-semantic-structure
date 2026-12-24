@@ -1,5 +1,6 @@
 /- Language and semantic patterns.
-Related numbered paper statements: 92. -/
+In the paper: Section 2.7.
+Related paper statements: Theorem 145. -/
 import LTIntRelease.Chapter02.Revised.Graded
 
 /- Sharpness of the finite-depth bound. One type, carrier {0,…,n−1}, constant observation and a single operation s(i) = i+1 undefined at n−1. Then ≈^{n−2} ≠ ≈^{n−1} = ≈. -/
@@ -103,7 +104,7 @@ theorem totalObs_eq {n : ℕ} (hn : 0 < n) : totalObs (obs n) = 1 := by
 
 /- For n ≥ 2 the bound n − n₀ = n − 1 is attained. -/
 
-/- Paper statement 92 (full). -/
+/- Paper: Theorem 145 "Stabilization and exact bound on depth" (Section 2.7). -/
 theorem depth_bound_attained (n : ℕ) (hn : 2 ≤ n) :
     totalCard (C := fun _ : Unit => Fin n) = n ∧ totalObs (obs n) = 1 ∧
     Graded (sig n) (obs n) (n - 2) () (some ⟨0, by omega⟩) (some ⟨1, by omega⟩) ∧

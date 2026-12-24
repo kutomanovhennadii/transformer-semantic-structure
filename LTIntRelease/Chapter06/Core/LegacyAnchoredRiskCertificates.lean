@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 481, 482, 484. -/
+In the paper: Appendix G.4.
+Related paper statements: Proposition 834, Proposition 835, Proposition 837. -/
 import LTIntRelease.Chapter06.Core.SignedKR
 
 import LTIntRelease.Chapter06.Core.LegacyInformation
@@ -27,7 +28,7 @@ def anchoredReaderSet (N : Finset D) (y : D→E) (d : D→D→ℝ) : Set (D→E)
 def anchoredReaderObjective (w : D→E) (v : D→E) : ℝ :=
   ∑ p,⟪w p,v p⟫_ℝ
 
-/- Paper statement 481 (partial). -/
+/- Paper: Proposition 834 "Exact lower bound for known distances" (Appendix G.4). -/
 theorem anchored_reader_compact (N : Finset D) (y : D→E) (d : D→D→ℝ)
     (n : D) (hn : n∈N) :
     IsCompact (anchoredReaderSet N y d) := by
@@ -52,7 +53,7 @@ theorem anchored_reader_compact (N : Finset D) (y : D→E) (d : D→D→ℝ)
     exact hs i n
   exact (isCompact_univ_pi fun p=>isCompact_closedBall (y n) (d p n)).of_isClosed_subset hc hb
 
-/- Paper statement 481 (partial). -/
+/- Paper: Proposition 834 "Exact lower bound for known distances" (Appendix G.4). -/
 theorem anchored_reader_maximum (N : Finset D) (y w : D→E) (d : D→D→ℝ)
     (n : D) (hn : n∈N) (g : D→E) (hg : g∈anchoredReaderSet N y d) :
     ∃ v∈anchoredReaderSet N y d,
@@ -66,7 +67,7 @@ theorem anchored_reader_maximum (N : Finset D) (y w : D→E) (d : D→D→ℝ)
   obtain ⟨v,hv,hmax⟩ := hc.exists_isMaxOn ⟨g,hg⟩ hcont.continuousOn
   exact ⟨v,hv,fun u hu=>hmax hu⟩
 
-/- Paper statement 481 (partial). -/
+/- Paper: Proposition 834 "Exact lower bound for known distances" (Appendix G.4). -/
 theorem anchored_reaction_best_bound (N : Finset D) (y w : D→E)
     (d : D→D→ℝ) (g : D→E) (hg : g∈anchoredReaderSet N y d)
     (v : D→E) (hv : v∈anchoredReaderSet N y d)
@@ -99,7 +100,7 @@ theorem risk_marginal_mass [DecidableEq C] (f : Y→C) (p : Y→ℝ) :
 
 -- Positive table chain rule, with only nonempty reached partition cells.
 
-/- Paper statement 484 (partial). -/
+/- Paper: Proposition 837 "Cost of substitution in logarithmic risk" (Appendix G.4). -/
 theorem finite_KL_partition_chain [DecidableEq C] (f : Y→C)
     (p q : Y→ℝ) (hp : ∀ y,0<p y) (hq : ∀ y,0<q y)
     (hp1 : ∑ y,p y=1) (hq1 : ∑ y,q y=1)
@@ -132,7 +133,7 @@ theorem finite_KL_partition_chain [DecidableEq C] (f : Y→C)
 -- This finite weighted algebra is used after applying the actual
 -- pseudoinverse estimate of P01R.Ident on the declared V.
 
-/- Paper statement 482 (partial). -/
+/- Paper: Proposition 835 "Recovery of the joint distribution" (Appendix G.4). -/
 theorem weighted_inverse_risk_bound
     (w e r : H→ℝ) (sigma Delta : ℝ)
     (hw : ∀ h,0≤w h) (hs : 0<sigma)
@@ -153,7 +154,7 @@ theorem weighted_inverse_risk_bound
 -- Exact risk improvement above the lower-factor optimum, on its
 -- genuine mixture rather than an unrelated reference law.
 
-/- Paper statement 484 (partial). -/
+/- Paper: Proposition 837 "Cost of substitution in logarithmic risk" (Appendix G.4). -/
 theorem lower_factor_reader_excess (w : H→ℝ) (p : H→Y→ℝ) (q : Y→ℝ)
     (hw : ∀ h,0<w h) (hw1 : ∑ h,w h=1)
     (hp : ∀ h y,0<p h y) (hp1 : ∀ h,∑ y,p h y=1)

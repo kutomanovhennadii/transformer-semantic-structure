@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 366. -/
+In the paper: Section 6.7.
+Related paper statements: Proposition 642. -/
 import LTIntRelease.Chapter06.Core.ProjectionBridge
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
@@ -84,7 +85,7 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteS
 
 -- Test the actual vector remainder in its own direction. This derives
 -- the exact Hilbert-norm remainder from the scalar comparison above.
-/- Paper statement 366 (full). -/
+/- Paper: Proposition 642 "Which moments are preserved" (Section 6.7). -/
 theorem sharp_second_remainder (f f1 f2 : ℝ→H) (M T : ℝ)
     (hM : 0≤M) (hT : 0≤T)
     (h1 : ∀ t∈Icc 0 T,HasDerivAt f (f1 t) t)
@@ -121,7 +122,7 @@ theorem sharp_second_remainder (f f1 f2 : ℝ→H) (M T : ℝ)
   rw [← hx,hLr] at Hs
   exact Hs
 
-/- Paper statement 366 (full). -/
+/- Paper: Proposition 642 "Which moments are preserved" (Section 6.7). -/
 theorem sharp_third_remainder (f f1 f2 f3 : ℝ→H) (M T : ℝ)
     (hM : 0≤M) (hT : 0≤T)
     (h1 : ∀ t∈Icc 0 T,HasDerivAt f (f1 t) t)

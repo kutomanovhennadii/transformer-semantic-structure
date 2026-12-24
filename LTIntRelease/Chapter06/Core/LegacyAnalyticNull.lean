@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 385, 463, 464, 465, 498. -/
+In the paper: Section 6.9; Appendices G.1, H.4.
+Related paper statements: Theorem 668, Lemma 816, Proposition 817, Remark 818, Proposition 851. -/
 import LTIntRelease.Chapter06.Core.LegacyAnalyticAffineTable
 
 import Mathlib.Analysis.Analytic.IsolatedZeros
@@ -111,7 +112,11 @@ theorem pattern_radial_zero_ball (U : Set E) (op : IsOpen U) (f : E → ℝ)
     exact hp hy ht' ⟨inside y hy t ht',by rw [he]; exact hfz⟩
   exact measure_mono_null im (by rw [Measure.addHaar_image_homothety,hN,mul_zero])
 
-/- Paper statements 385 (partial), 463 (partial), 464 (partial), 465 (partial), 498 (partial). -/
+/- Paper: Theorem 668 "Two signs for one law" (Section 6.9);
+   Lemma 816 "Rank on natural prefixes" (Appendix G.1);
+   Proposition 817 "What a nontrivial minor gives" (Appendix G.1);
+   Remark 818 "Finite time" (Appendix G.1);
+   Proposition 851 "Preservation of separate roles after removal of the projection" (Appendix H.4). -/
 theorem pattern_analytic_minor_null (U : Set E) (op : IsOpen U)
     (conn : IsPreconnected U) (f : E → ℝ) (hf : AnalyticOnNhd ℝ f U)
     (w₀ : E) (hw₀ : w₀ ∈ U) (hne : f w₀ ≠ 0) :
@@ -143,7 +148,7 @@ theorem pattern_analytic_minor_null (U : Set E) (op : IsOpen U)
   exact measure_mono_null hset
     ((measure_biUnion_null_iff hT).mpr (fun x hx => hnull x (hTU hx)))
 
-/- Paper statement 464 (partial). -/
+/- Paper: Proposition 817 "What a nontrivial minor gives" (Appendix G.1). -/
 theorem pattern_joint_minors_ae (U : Set E) (op : IsOpen U)
     (conn : IsPreconnected U) (g m : E → ℝ)
     (hg : AnalyticOnNhd ℝ g U) (hm : AnalyticOnNhd ℝ m U)

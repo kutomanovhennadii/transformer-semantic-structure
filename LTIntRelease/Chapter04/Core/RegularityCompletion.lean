@@ -1,5 +1,7 @@
 /- Operational factorization and semantic capacity.
-Related numbered paper statements: 172, 176, 178, 179, 180, 181, 182, 205, 208, 234, 270. -/
+In the paper: Sections 3.5, 4.2, 4.3, 4.5, 5.3.
+Related paper statements: Theorem 278, Theorem 283, Definition 287, Theorem 288, Proposition 289,
+  Remark 290, Theorem 291, Theorem 343, Theorem 347, Theorem 401, Proposition 472. -/
 import LTIntRelease.Chapter04.Core.Supplement
 import LTIntRelease.Chapter04.Core.Velocity
 import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
@@ -8,7 +10,8 @@ namespace LTIntRelease.LTInt.P03
 noncomputable section
 open Module Topology
 
-/- Paper statements 172 (partial), 180 (partial). -/
+/- Paper: Theorem 278 "Complete topological invariant of a prefix computation" (Section 3.5);
+   Proposition 289 "Joint continuous lift" (Section 3.5). -/
 /-- The quotient homeomorphism is unique on the full target, by surjectivity. -/
 theorem quotient_homeomorph_unique {O X Y : Type*}
     [TopologicalSpace O] [TopologicalSpace X] [TopologicalSpace Y]
@@ -22,7 +25,7 @@ theorem quotient_homeomorph_unique {O X Y : Type*}
   obtain ⟨a,rfl⟩ := hp.surjective x
   rw [hf,he]
 
-/- Paper statement 172 (partial). -/
+/- Paper: Theorem 278 "Complete topological invariant of a prefix computation" (Section 3.5). -/
 /-- The whole full-domain prefix diagram, not just its individual traces.
     Adjacent arrows commute on their complete domains. -/
 theorem prefix_full_diagram_complete {O : Type*} [TopologicalSpace O]
@@ -56,7 +59,7 @@ def regularPullback {O J : Type*}
     (Good : ((J → ℝ) → ℝ) → Prop) (p : O → J → ℝ) : Set (O → ℝ) :=
   {h | ∃ f,Good f ∧ h=f ∘ p}
 
-/- Paper statement 176 (partial). -/
+/- Paper: Theorem 283 "Functional criterion of regularity" (Section 3.5). -/
 /-- Equality of pullback classes iff a reversible map with both coordinate
     families in the declared regularity class transports the full domains. -/
 theorem regular_mutual_factor_complete {O J : Type*}
@@ -106,7 +109,8 @@ theorem regular_mutual_factor_complete {O J : Type*}
       change f (q a)=f (e (p a))
       rw [hp']
 
-/- Paper statements 178 (partial), 179 (partial). -/
+/- Paper: Definition 287 "Ideal of equality of states" (Section 3.5);
+   Theorem 288 "Double filtration of smooth invariants" (Section 3.5). -/
 /-- The algebraic part of the two ideal filtrations, after the analytic
     coordinate factorization has been supplied by Hadamard's lemma.
     No assumption of equality of the ideals is made. -/
@@ -145,7 +149,8 @@ private theorem full_fiber_equiv {O X Y : Type*}
     exact ⟨p a,hC a⟩
   exact ⟨Equiv.ofBijective C ⟨hinj,hsurj⟩,hC⟩
 
-/- Paper statements 180 (partial), 182 (partial). -/
+/- Paper: Proposition 289 "Joint continuous lift" (Section 3.5);
+   Theorem 291 "Condition of actual integration" (Section 3.5). -/
 /-- A compatible family of lifts with the cocycle identity. The relation
     Step need not be globally transitive: the identity holds whenever the
     three pairs are admissible. This covers local flow intervals as well as
@@ -174,9 +179,9 @@ theorem parameter_lift_cocycle {Θ O X : Type*}
     obtain ⟨a,rfl⟩ := hP θ x
     exact hc θ θ h a
 
-/- Paper statement 180 (partial). -/
+/- Paper: Proposition 289 "Joint continuous lift" (Section 3.5). -/
 /-- The actual joint quotient property implies joint continuity of the lift.
-    E231 establishes this quotient property analytically via locally uniform
+    The paper establishes this quotient property analytically via locally uniform
     properness. It is not inferred from continuity of separate fibers. -/
 theorem parameter_lift_continuous {A Θ O X : Type*}
     [TopologicalSpace A] [TopologicalSpace Θ] [TopologicalSpace O] [TopologicalSpace X]
@@ -194,7 +199,10 @@ theorem parameter_lift_continuous {A Θ O X : Type*}
   rw [he]
   exact hcont
 
-/- Paper statements 181 (full), 205 (partial), 234 (partial), 270 (partial). -/
+/- Paper: Remark 290 "Finiteness of the tangent constraints" (Section 3.5);
+   Theorem 343 "Classification of accessible invariant structures" (Section 4.2);
+   Theorem 401 "Functional sensitivity and transport of forms" (Section 4.5);
+   Proposition 472 "Decomposition of the Fisher information" (Section 5.3). -/
 /-- Equal spans of actual linear covectors give exactly the same set of
     velocities. In finite dimensions a subset of at most dim H* suffices. -/
 theorem constraint_kernel_eq {H : Type*} [AddCommGroup H] [Module ℝ H]
@@ -217,7 +225,8 @@ theorem constraint_kernel_eq {H : Type*} [AddCommGroup H] [Module ℝ H]
       exact hU (Submodule.subset_span hf)
   rw [he S,he T,h]
 
-/- Paper statements 181 (full), 270 (partial). -/
+/- Paper: Remark 290 "Finiteness of the tangent constraints" (Section 3.5);
+   Proposition 472 "Decomposition of the Fisher information" (Section 5.3). -/
 theorem finite_independent_constraints {H : Type*} [AddCommGroup H] [Module ℝ H]
     [FiniteDimensional ℝ (H →ₗ[ℝ] ℝ)] (S : Set (H →ₗ[ℝ] ℝ)) :
     ∃ T : Finset (H →ₗ[ℝ] ℝ), (↑T : Set (H →ₗ[ℝ] ℝ))⊆S ∧
@@ -230,7 +239,9 @@ theorem finite_independent_constraints {H : Type*} [AddCommGroup H] [Module ℝ 
   rw [hcard]
   exact Submodule.finrank_le _
 
-/- Paper statements 172 (partial), 182 (partial), 208 (partial). -/
+/- Paper: Theorem 278 "Complete topological invariant of a prefix computation" (Section 3.5);
+   Theorem 291 "Condition of actual integration" (Section 3.5);
+   Theorem 347 "Composition and loss of distinctions" (Section 4.3). -/
 /-- The finite-time consequence of the actual two-sided fiber conservation.
     The analytic ODE proof of that conservation is separate; it is not
     replaced by a claimed formal ODE existence theorem.

@@ -1,5 +1,6 @@
 /- Shared formal support for the paper results.
-Related numbered paper statements: 59, 60. -/
+In the paper: Section 1.6.
+Related paper statements: Definition 88, Theorem 89. -/
 import LTIntRelease.Support.LTabs.A10.JointBridges
 import LTIntRelease.Support.LTabs.A10.MomentBounds
 
@@ -49,7 +50,7 @@ variable (hm : ∀ h a, Measurable (fun z => k z h a))
 local instance closurePathFintype {B : Type*} [Fintype B] (n : ℕ) : Fintype (Path B n) :=
   pathFintype B n
 
-/- Paper statement 60 (full). -/
+/- Paper: Theorem 89 "Joint measure of a finite autoregression" (Section 1.6). -/
 theorem pathJoint_prefix (n m : ℕ)
     [MeasurableSpace (Path A (n+m))] [MeasurableSingletonClass (Path A (n+m))]
     [MeasurableSpace (Path A n)] [MeasurableSingletonClass (Path A n)] :
@@ -156,7 +157,7 @@ theorem protocolActive_measurable {Z' B : Type*} [MeasurableSpace Z']
   · simp [protocolActive, hh]
 
 -- The context bound is imposed on the actual prefix, not on a padding symbol.
-/- Paper statement 59 (partial). -/
+/- Paper: Definition 88 "Finite generation protocol" (Section 1.6). -/
 theorem protocol_context_step {Z' B : Type*} (cap prefixLen : Z' → ℕ)
     (C : ℕ) (eos : B → Prop) (z : Z') (h : List (Option B))
     (hcap : prefixLen z + cap z ≤ C)
@@ -165,7 +166,8 @@ theorem protocol_context_step {Z' B : Type*} (cap prefixLen : Z' → ℕ)
   have hh := ha.1
   omega
 
-/- Paper statements 59 (partial), 60 (full). -/
+/- Paper: Definition 88 "Finite generation protocol" (Section 1.6);
+   Theorem 89 "Joint measure of a finite autoregression" (Section 1.6). -/
 theorem protocol_pathJoint_legal {Z' B : Type*} [MeasurableSpace Z'] [Fintype B]
     (ν : Measure Z') [IsProbabilityMeasure ν] (cap : Z' → ℕ)
     (hc : Measurable cap) (eos : B → Prop)

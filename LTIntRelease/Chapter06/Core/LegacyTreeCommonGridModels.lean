@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 492. -/
+In the paper: Appendix G.5.
+Related paper statements: Proposition 845. -/
 import LTIntRelease.Chapter06.Core.LegacyTreeDenseModel
 
 namespace LTIntRelease.LTInt.P05
@@ -81,7 +82,7 @@ theorem tree_candidate_model_nll {R : ℝ} {hR : 0≤R∧R<1} (hm : 0< m)
 -- embedding weight. The models preserve the exact empirical loss
 -- of the already constructed candidate programs.
 
-/- Paper statement 492 (partial). -/
+/- Paper: Proposition 845 "Training in a finite class of trees" (Appendix G.5). -/
 theorem tree_common_grid_models (hm : 0< m) (R : ℝ) (hR : 0≤R∧R<1)
     (fs : TreeGridPrograms trees R hR) (n : ℕ) :
     ∃ (b W L : ℕ)

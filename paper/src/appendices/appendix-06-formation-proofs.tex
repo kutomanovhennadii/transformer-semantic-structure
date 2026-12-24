@@ -4,7 +4,7 @@
 \subsection{A Finite Causal Profile and Training of All Weights}
 \label{c5:witness}
 
-We use the positional and local mechanisms of Definitions~\ref{ltint:p00:f03}, \ref{ltint:p00:f04} and~\ref{ltint:p00:f05} and the finite realization bridge of Theorem~\ref{ltint:p00:src:a11:thm:bridge} under its conditions. Next, the causal profile is constructed separately and the training of all declared weights is verified.
+We use the positional and local components of the computation of Definitions~\ref{ltint:p00:f03}, \ref{ltint:p00:f04} and~\ref{ltint:p00:f05} and the finite realization bridge of Theorem~\ref{ltint:p00:src:a11:thm:bridge} under its conditions. Next, the causal profile is constructed separately and the training of all declared weights is verified.
 
 We prove Theorem~\ref{c5:t153}. A single profile is constructed, wide enough
 for the finite set of given prefixes. The dimension of the record
@@ -467,7 +467,7 @@ By the chain rule~\cite[Ch.~2]{p01-cover2006}, the difference of the two mutual 
 sides before subtracting $\Delta$ is at most $I(S;Y\mid Z,C)$.
 The latter quantity is bounded by
 $H(Y\mid Z,C)-H(Y\mid X,C)\le\Delta$ under the indicated conditions.
-We repeat the argument including all bypass arguments in the condition
+We repeat the argument including all arguments of bypass branches in the condition
 and replacing $Z$ by the transmitted message. Then the necessary
 information in precisely this message is estimated.
 \end{proof}
@@ -476,9 +476,8 @@ information in precisely this message is estimated.
 \label{c5:anchors}
 On a finite union of natural and modified states we specify
 symmetric finite upper bounds on the distances between responses
-and compatible constraints on the responses at anchor points. Let at least
-one point be constrained, the admissible set nonempty, and the constraints
-closed. We combine the coefficients $d_O$ from Lemma~\ref{c5:r0} with the weights
+and compatible constraints on the responses at anchor points. Let the admissible set be nonempty, the constraints
+closed, and let the set of admissible responses be bounded at least at one anchor point. We combine the coefficients $d_O$ from Lemma~\ref{c5:r0} with the weights
 of the modified rows falling into one argument $p$, obtaining loads $w_p$.
 For a fixed natural direction and amplitude the exact lower
 bound over admissible responses equals
@@ -558,7 +557,7 @@ of Theorem~\ref{c5:r-1-5} on this segment equals $4|\lambda|/3$.
 \end{remark}
 
 \begin{proposition}[Cost of substitution in logarithmic risk]\label{c5:t157}
-For a given bypass argument $b$ we choose independently a receiver $h$
+For a given argument of the bypass branch $b$ we choose independently a recipient $h$
 and a donor $k$ with common weights $w_h$. Let the complete compatible replacement
 reproduce the natural response of the donor, let the natural predictions be exact
 and let the laws $p_h$ be positive on a common carrier. For
@@ -830,7 +829,7 @@ The derivative with respect to $u$ is also positive. Therefore the message of a 
 branch acts along the path to the next predicted leaf.
 
 Before the observation of independent texts we choose for each sample size
-$n$ a grid $\rho_k=Rk/(n+1)$, $0\le k\le n$, and one profile common to the given
+$n$ a grid $\rho_k=Rk/(n+1)$, $0\le k\le n+1$, and one profile common to the given
 grid, with identity normalization and rectified linear
 activation. On finite tables the messages can be written exactly.
 For this we encode distinguishable arguments by distinct scalars and
@@ -924,11 +923,11 @@ target logits $l_s^*$ the same reader satisfies
  \sqrt{(2L_Z/\mu)\sum_x\lambda_x^2/w_x}+\|Wr_m\|.
 \]
 This is the weighted Cauchy inequality, and not a requirement of positivity
-of the coefficients. For a full anchor $H_M=H_N C$, $L_M^*=L_N^*C$
-the error is exactly $(L_M-L_M^*)=(L_N-L_N^*)C$; with weight matrices
+of the coefficients. Let $H_N$ and $H_M$ be the tables of the full inputs of the reader on the natural rows and on the anchors, let $L_N$ and $L_M$ be the tables of its actual logits on them, and let $L_N^*$ and $L_M^*$ be the tables of the target logits. Here $L_N$ is a table, and not the excess of the risk of Definition~\ref{c4:r-natural-risk}. For a full anchor, that is, when $H_M=H_N C$ and $L_M^*=L_N^*C$,
+the exact equality of errors $(L_M-L_M^*)=(L_N-L_N^*)C$ holds; with weight matrices
 $\Omega_M,\Omega_N$ the factor of the estimate equals
 $\|\Omega_N^{-1/2}C\Omega_M^{1/2}\|_{\rm op}$.
-The gauge of the target and the actuality of the same reader are verified
+The gauge of the target and the fact that the reader is actually the same are verified
 separately. If all old linear readings are collected in $O$,
 the equality of their results within a class implies
 $N=\operatorname{span}\{a_x-a_y:S(x)=S(y)\}\subseteq\ker O$.
@@ -939,7 +938,7 @@ of the reader $F_c$ we have
  \big(\|F_c(O_ca_x,r_x)-F_c(O_ca_y,r_y)\|
  +L_c^R\|r_x-r_y\|\big)/\gamma_c .
 \]
-For the table of within-class differences $D_N$ we have
+Let the columns of the table $D_N$ be within-class differences that span $N$, and let $P_N$ be the orthogonal projector onto $N$. Here $D_N$ is a table, and not the quadratic error of Definition~\ref{c4:r-natural-risk}. Then
 $\|OP_N\|\leq\|OD_N\|/\sigma_{\min}^+(D_N)$.
 This is a control of the actually readable reserve, and not a proof of
 the possibility of releasing an element.
@@ -1016,7 +1015,7 @@ $\|Q_i\|\leq\|H\|\|O\|/(\sigma_*-\varepsilon)$,
 $a_x=\bar a+\sum_i h_i(x_i)+e_x$,
 $\max\|e_x\|\leq\|H(I-P_{S_*})\|_F$.
 The error of one replacement is at most $(2+2\|Q_i\|)\max\|e_x\|$.
-For recursion, preservation of the complete live slice,
+For recursion, preservation of the complete live boundary (Definition~\ref{ltint:p00:boundary}),
 admissibility and uniform sensitivity of the continuations are needed.
 
 For the tangent acquisition of rank

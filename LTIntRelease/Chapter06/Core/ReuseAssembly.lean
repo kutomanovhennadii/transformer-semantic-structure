@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 351, 353, 354, 355, 359. -/
+In the paper: Sections 6.5, 6.6.
+Related paper statements: Definition 617, Lemma 620, Theorem 621, Theorem 623, Corollary 627. -/
 import LTIntRelease.Chapter06.Core.ProjectionBridge
 
 namespace LTIntRelease.LTInt.P05
@@ -22,7 +23,7 @@ def naturalContent {sigma : X→S} (M : MarkedMix (C:=C) (E:=E) (H:=H) sigma)
   weightedL2 (classMass sigma mu) (weightedCenter (classMass sigma mu)
     (classAverage sigma mu (fun x=>contextCentered nu (naturalResponse M x))))
 
-/- Paper statement 351 (partial). -/
+/- Paper: Definition 617 "Repeated recognition" (Section 6.5). -/
 def valueContent {sigma : X→S} (M : MarkedMix (C:=C) (E:=E) (H:=H) sigma)
     (mu : X→ℝ) (nu : C→ℝ) : ContentSpace S C H :=
   weightedL2 (classMass sigma mu) (weightedCenter (classMass sigma mu)
@@ -46,7 +47,8 @@ theorem fixedContent_norm {sigma : X→S}
     (mu : X→ℝ) (nu : C→ℝ) (t : Option S) :
     ‖fixedContent M mu nu t‖=actualRegeneration M mu nu t := rfl
 
-/- Paper statements 354 (partial), 355 (partial). -/
+/- Paper: Theorem 621 "Decomposition and test by substitution" (Section 6.5);
+   Theorem 623 "Reading in a natural act" (Section 6.6). -/
 theorem actual_sc1_content_norm {sigma : X→S}
     (M : MarkedMix (C:=C) (E:=E) (H:=H) sigma)
     (mu : X→ℝ) (nu : C→ℝ)
@@ -57,7 +59,7 @@ theorem actual_sc1_content_norm {sigma : X→S}
   rw [← weightedL2_sub]
   exact actual_sc1_value_error M mu nu hmu1 hm
 
-/- Paper statement 354 (partial). -/
+/- Paper: Theorem 621 "Decomposition and test by substitution" (Section 6.5). -/
 theorem natural_target_projection_error {sigma : X→S}
     (M : MarkedMix (C:=C) (E:=E) (H:=H) sigma)
     (mu : X→ℝ) (nu : C→ℝ) (f : S→C→H)
@@ -90,7 +92,7 @@ theorem natural_target_projection_error {sigma : X→S}
   rw [hdiag]
   exact natural_diagonal_error M mu nu f hmu hnu hnu1 hm
 
-/- Paper statement 354 (partial). -/
+/- Paper: Theorem 621 "Decomposition and test by substitution" (Section 6.5). -/
 theorem actual_constructor_response_error {sigma : X→S}
     (M : MarkedMix (C:=C) (E:=E) (H:=H) sigma)
     (mu : X→ℝ) (nu : C→ℝ) (f : S→C→H)
@@ -111,7 +113,7 @@ theorem actual_constructor_response_error {sigma : X→S}
   exact (class_constructor_error _ hm hp1 (actualClassTable M mu nu) (fun s => contextCentered nu (f s))).trans
     (add_le_add_left (natural_diagonal_error M mu nu f hmu hnu hnu1 hm) _)
 
--- SC0: absence of an actual marked path yields the hypothesis hfixed
+-- Absence of an actual marked path yields the hypothesis hfixed
 -- via non_descendant_fixed. A bypass may have arbitrarily large natural Q.
 theorem bypass_mixed_eq_natural {sigma : X→S}
     (M : MarkedMix (C:=C) (E:=E) (H:=H) sigma)
@@ -136,7 +138,7 @@ theorem bypass_fixed_content_eq {sigma : X→S}
     exact bypass_mixed_eq_natural M hfixed t x c
   rw [he]
 
-/- Paper statement 353 (full). -/
+/- Paper: Lemma 620 "Bypass" (Section 6.5). -/
 theorem bypass_value_content_zero {sigma : X→S}
     (M : MarkedMix (C:=C) (E:=E) (H:=H) sigma)
     (mu : X→ℝ) (nu : C→ℝ) (hmu1 : ∑ x,mu x=1)
@@ -158,11 +160,12 @@ theorem bypass_value_content_zero {sigma : X→S}
   ext s c
   simp [weightedL2_apply]
 
--- SC2(b,d) quantitative part: both deletion and value-following are
+-- Quantitative part: both deletion and value-following are
 -- positive at the same natural event, on the same projected output.
 -- The separate nonaffinity and graph-parent lemmas provide the structural
 -- conclusions at that actual event; no other event is substituted.
-/- Paper statements 354 (partial), 355 (partial). -/
+/- Paper: Theorem 621 "Decomposition and test by substitution" (Section 6.5);
+   Theorem 623 "Reading in a natural act" (Section 6.6). -/
 theorem local_same_act_scores {sigma : X→S}
     (M : MarkedMix (C:=C) (E:=E) (H:=H) sigma)
     (mu : X→ℝ) (nu : C→ℝ) (hmu1 : ∑ x,mu x=1)
@@ -192,11 +195,11 @@ theorem local_same_act_scores {sigma : X→S}
   · linarith [value_score_lower (naturalContent M mu nu) (valueContent M mu nu) ha]
   · linarith [value_norm_lower (naturalContent M mu nu) (valueContent M mu nu)]
 
--- SC6(1–3): exact quantitative consequences of the maximum bound over
+-- Exact quantitative consequences of the maximum bound over
 -- ALL values including the neutral value. Keep the natural error epsilon.
--- SC6(4) is the separate class-separation theorem; SC6(5,6) require
+-- Class separation is a separate theorem; the two last claims require
 -- the actual complete graph/first-event proof, not only table norms.
-/- Paper statement 359 (partial). -/
+/- Paper: Corollary 627 "Formation from the value" (Section 6.6). -/
 theorem sc6_quantitative {sigma : X→S}
     (M : MarkedMix (C:=C) (E:=E) (H:=H) sigma)
     (mu : X→ℝ) (nu : C→ℝ) (f : S→C→H) (k : ℝ)

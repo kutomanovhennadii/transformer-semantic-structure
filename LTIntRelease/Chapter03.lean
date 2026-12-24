@@ -1,21 +1,9 @@
-/- Invariants and the geometry of representations. See the README for exact paper-number references. -/
-import LTIntRelease.Chapter03.Core.Attention
-import LTIntRelease.Chapter03.Core.Geometry
-import LTIntRelease.Chapter03.Core.Interface
-import LTIntRelease.Chapter04.Core.CausalCoefficientCompletion
-import LTIntRelease.Chapter04.Core.Core
-import LTIntRelease.Chapter04.Core.Flag
-import LTIntRelease.Chapter04.Core.FlagCompletion
-import LTIntRelease.Chapter04.Core.FunctionalCompletion
-import LTIntRelease.Chapter04.Core.JointExtension
-import LTIntRelease.Chapter04.Core.MarkedFlagCompletion
-import LTIntRelease.Chapter04.Core.Operator
-import LTIntRelease.Chapter04.Core.RegularityCompletion
-import LTIntRelease.Chapter04.Core.RelativeCompletion
-import LTIntRelease.Chapter04.Core.Saturation
-import LTIntRelease.Chapter04.Core.Supplement
-import LTIntRelease.Chapter04.Core.Velocity
-import LTIntRelease.Chapter04.Core.Witness
-import LTIntRelease.Chapter04.Revised.Contrast
-import LTIntRelease.Chapter04.Revised.Shear
-import LTIntRelease.Chapter04.Revised.Stabilizer
+/- Chapter 3 of the paper. The numbered statements are in the files `Chapter03/SectionNN.lean`,
+one file for each section of the paper with formalized statements; the helper lemmas are in the folders `Chapter03/SectionNN`. -/
+import LTIntRelease.Chapter03.Section01
+import LTIntRelease.Chapter03.Section02
+import LTIntRelease.Chapter03.Section03
+import LTIntRelease.Chapter03.Section04
+import LTIntRelease.Chapter03.Section05
+import LTIntRelease.Chapter03.Section06
+import LTIntRelease.Chapter03.Section07

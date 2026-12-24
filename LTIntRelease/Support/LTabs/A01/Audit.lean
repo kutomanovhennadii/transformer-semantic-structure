@@ -6,7 +6,7 @@ open scoped BigOperators Topology Interval
 open Set Filter MeasureTheory
 noncomputable section
 
-/- R01 — heterogeneous coordinates and three independent state spaces. -/
+/- Heterogeneous coordinates and three independent state spaces. -/
 def Heterogeneous : Fin 2 → Type := fun i => if i.val=0 then ℝ else ℝ × ℝ
 
 -- fin_cases cannot eliminate into data; the same case split is written with Fin.cases.
@@ -30,7 +30,7 @@ theorem regression_heterogeneous (x : State Heterogeneous)
         block (S.comp T) i j v = ∑ k : Fin 2, block S i k (block T k j v) :=
   ⟨sum_inject_coord x,block_comp S T⟩
 
-/- R02 — n=0 algebra, n=1 actual model, zero depth, prefix restriction. -/
+/- N=0 algebra, n=1 actual model, zero depth, prefix restriction. -/
 theorem regression_empty_state (x : Fin 0 → ℝ) : x = 0 := by
   funext i
   exact Fin.elim0 i
@@ -45,7 +45,7 @@ theorem regression_prefix_twice (x : FamilyState (fun _ => ℝ) 3) :
 theorem regression_empty_stack_domain (f : ParamStep (fun _ => ℝ) ℝ)
     (U : ℕ → Set (ℝ × ℝ)) : runDomain f U 0 = Set.univ := rfl
 
-/- R03 — inclusive mask and failure of consistency across lengths. -/
+/- Inclusive mask and failure of consistency across lengths. -/
 theorem regression_prefix_identity :
     PrefixCausalOn (E := fun _ : Fin 1 => ℝ) (F := fun _ => ℝ)
       (Θ := Unit) Set.univ (fun z => z.1) := causal_id _
@@ -55,7 +55,7 @@ theorem regression_length_not_consistent :
       ¬ PrefixConsistentOn 2 (fun _ => Set.univ) lengthScale :=
   ⟨lengthScale_causal,causal_not_consistent⟩
 
-/- R04 — permitted dependency is not actual dependency. -/
+/- Permitted dependency is not actual dependency. -/
 theorem regression_reachable_constant :
     reach (fun (_ : ℕ) (i j : Fin 2) => j ≤ i) 1 1 0 ∧
     DependsOnOn (E := fun _ : Fin 2 => ℝ) (F := fun _ => ℝ) (Θ := ℝ)
@@ -75,7 +75,7 @@ theorem regression_zero_derivative_not_constant :
     simpa using h.deriv
   · norm_num
 
-/- R05 — a thin admissible set and disconnected fibers. -/
+/- A thin admissible set and disconnected fibers. -/
 abbrev TwoState := Fin 2 → ℝ
 abbrev TwoJoint := TwoState × ℝ
 
@@ -170,7 +170,7 @@ theorem disconnected_fiber_counterexample :
         rfl)
     norm_num [x,y,separatedJointMap,separatedSign] at hh
 
-/- R06 — two actual uses of the same continuous parameter. -/
+/- Two actual uses of the same continuous parameter. -/
 def multiplyStep : ParamStep (fun _ => ℝ) ℝ := fun _ z => z.2*z.1
 
 theorem shared_parameter_example :
@@ -184,7 +184,7 @@ theorem shared_parameter_example :
   rw [h.fderiv]
   norm_num
 
-/- R07 — vector-valued integral and no common intermediate derivative. -/
+/- Vector-valued integral and no common intermediate derivative. -/
 def vectorCurve (t : ℝ) : ℝ × ℝ := (t^2,t^3)
 
 theorem regression_vector_integral :
@@ -216,7 +216,7 @@ theorem regression_nonunique_secant :
     have hh := congrArg (fun T : (ℝ × ℝ) →L[ℝ] ℝ => T (0,1)) h
     norm_num at hh
 
-/- R08 — joint derivative split and path-dependent attribution. -/
+/- Joint derivative split and path-dependent attribution. -/
 def bilinearExample (z : ℝ × ℝ) : ℝ := z.1*z.2
 
 theorem bilinear_partials (z : ℝ × ℝ) (v : ℝ) :
@@ -243,7 +243,7 @@ theorem attribution_path_example :
   simp only [(bilinear_partials _ _).1,(bilinear_partials _ _).2,mul_one]
   norm_num [integral_id,intervalIntegral.integral_const]
 
-/- R09 — a nonlinear suffix cannot be applied to a difference. -/
+/- A nonlinear suffix cannot be applied to a difference. -/
 def hybridExample : PairChain ℝ ℝ :=
   .cons (fun x => x+1) id (.cons (fun x => x^2) (fun x => x^2) (.nil ℝ))
 
@@ -256,7 +256,7 @@ theorem regression_hybrid_stack :
 theorem regression_nonlinear_tail :
     (2:ℝ)^2-1^2 ≠ (2-1)^2 := nonlinear_tail_example
 
-/- R10 — C¹ is not a quadratic error estimate; exact mixed difference. -/
+/- C¹ is not a quadratic error estimate; exact mixed difference. -/
 def absPower (x : ℝ) : ℝ := |x| ^ (3/2:ℝ)
 
 theorem half_power_negative (x : ℝ) (hx : x < 0) :
@@ -347,7 +347,7 @@ theorem regression_mixed_zero (x θ h : ℝ) :
     mixed_increment bilinearExample x h θ 0 = 0 := by
   rw [regression_mixed_bilinear,mul_zero]
 
-/- R11 — agreement through noninvertible interfaces and hidden defects. -/
+/- Agreement through noninvertible interfaces and hidden defects. -/
 theorem regression_bridge_left_inverse :
     Function.LeftInverse (Prod.fst : ℝ × ℝ → ℝ) (fun x : ℝ => (x,(0:ℝ))) :=
   fun _ => rfl
@@ -361,7 +361,7 @@ theorem regression_hidden_defect :
 theorem regression_scaled_bridge :
     ‖(2:ℝ)*(1:ℝ)‖ ≠ ‖(1:ℝ)‖ := scaled_bridge_not_isometry
 
-/- R12 and R14 — precise operator norm counterexamples with unbounded n. -/
+/- Precise operator norm counterexamples with unbounded n. -/
 def copyFirstCLM (n : ℕ) : (Fin (n+1) → ℝ) →L[ℝ] (Fin (n+1) → ℝ) :=
   ContinuousLinearMap.pi fun _ => ContinuousLinearMap.proj 0
 
@@ -498,7 +498,7 @@ theorem c1_unbounded_derivative :
   dsimp [x] at h
   linarith [le_abs_self M,abs_nonneg M]
 
-/- R13 — actual cancellation and localized exact forcing. -/
+/- Actual cancellation and localized exact forcing. -/
 theorem cancellation_example :
     let T : (Fin 1 → ℝ) →L[ℝ] (Fin 1 → ℝ) := ContinuousLinearMap.id ℝ _
     blockNormMatrix (T+(-T)) 0 0 = 0 ∧
@@ -522,14 +522,14 @@ theorem regression_localized_source :
       forcedRun (X:=fun _ => TwoState) B r 0 2 1 = 2 := by
   norm_num [forcedRun]
 
-/- R15 — actual finite restriction of the already verified old decoder. -/
+/- Actual finite restriction of the already verified old decoder. -/
 open LTIntRelease.Literature.ModernCausal.DenseDecoder in
 theorem regression_old_decoder {A O : Type*} [Fintype A] [Fintype O]
     {d n : ℕ} (M : Model A O d) (x : Fin n → A) (a b : A) (i : Fin n) :
     finiteLogits (logits M) a x i = finiteLogits (logits M) b x i :=
   finiteLogits_extend_independent (logits M) (model_prefix_causal M) x a b i
 
-/- Additional witnesses required by the accepted statements. -/
+/- Additional witnesses required by the statements. -/
 theorem vectorCurve_derivative (t : ℝ) :
     fderiv ℝ vectorCurve t 1 = (2*t,3*t^2) := by
   have h := ((hasDerivAt_id t).pow 2).prod ((hasDerivAt_id t).pow 3)

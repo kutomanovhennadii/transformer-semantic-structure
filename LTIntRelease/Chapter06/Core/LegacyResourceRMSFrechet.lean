@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 381. -/
+In the paper: Section 6.8.
+Related paper statements: Theorem 661. -/
 import LTIntRelease.Chapter06.Core.LegacyCommonKernelBasis
 
 import Mathlib.Analysis.SpecialFunctions.Sqrt
@@ -44,7 +45,7 @@ theorem resource_rms_fderiv_apply (a : ℝ) (z u : E) :
 -- Connect the previously bounded action to the actual Fréchet
 -- derivative of the normalized function, with no free derivative.
 
-/- Paper statement 381 (partial). -/
+/- Paper: Theorem 661 "Sufficient reserve for positive participation" (Section 6.8). -/
 theorem resource_normalized_read_hasFDerivAt (a : ℝ) (ha : 0≤a) (z : E) :
     HasFDerivAt (resourceNormalizedRead a) (resourceRMSFDeriv a z) z := by
   have hi := hasFDerivAt_id (𝕜 := ℝ) z
@@ -89,7 +90,7 @@ theorem resource_normalized_read_uniform_ball (a R : ℝ) (ha : 0≤a) (hR : 0�
 -- Explicit scale limit on the fixed ball: both errors can be made
 -- small simultaneously with positive epsilon, in decoded units.
 
-/- Paper statement 381 (partial). -/
+/- Paper: Theorem 661 "Sufficient reserve for positive participation" (Section 6.8). -/
 theorem resource_normalized_read_uniform_small (R delta : ℝ)
     (hR : 0≤R) (hd : 0<delta) :
     ∃ A : ℝ, 0<A ∧ ∀ a : ℝ, 0≤a → a≤A → ∀ z : E, ‖z‖≤R →

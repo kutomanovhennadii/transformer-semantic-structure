@@ -1,5 +1,6 @@
 /- Shared formal support for the paper results.
-Related numbered paper statements: 33. -/
+In the paper: Section 1.4.
+Related paper statements: Theorem 56. -/
 import LTIntRelease.Support.LTabs.A04.Modern
 import LTIntRelease.Support.LTabs.A04.Measure
 import LTIntRelease.Support.LTabs.A04.Witness
@@ -93,7 +94,7 @@ end Smooth
 section Masks
 variable {F : Type*} [AddCommGroup F] [Module ℝ F]
 
-/- Paper statement 33 (full). -/
+/- Paper: Theorem 56 "Finite difference of aggregates" (Section 1.4). -/
 theorem zero_weight_mass (J K : Finset I) (hJK : J ⊆ K)
     (w : I → ℝ) (hw : mass J w ≠ 0) :
     mass K (zeroWeight J w)=1 := by
@@ -103,7 +104,7 @@ theorem zero_weight_mass (J K : Finset I) (hJK : J ⊆ K)
   rw [h]
   exact weight_mass J w hw
 
-/- Paper statement 33 (full). -/
+/- Paper: Theorem 56 "Finite difference of aggregates" (Section 1.4). -/
 theorem union_rate_mass (J K : Finset I) (w z : I → ℝ)
     (hw : mass J w ≠ 0) (hz : mass K z ≠ 0) :
     mass (J∪K) (fun j => zeroWeight K z j-zeroWeight J w j)=0 := by

@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 487. -/
+In the paper: Appendix G.5.
+Related paper statements: Theorem 840. -/
 import LTIntRelease.Chapter06.Core.LegacyPrefixPorts
 
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
@@ -44,14 +45,14 @@ theorem port_ball_containment (R eps : ℝ) (P : Finset E)
   have h3 : dist z x<eps/2 := hz
   linarith
 
-/- Paper statement 487 (partial). -/
+/- Paper: Theorem 840 "Price of separate responses" (Appendix G.5). -/
 theorem port_ball_real_scale (mu : Measure E) [Measure.IsAddHaarMeasure mu]
     (x : E) (r : ℝ) (hr : 0<r) :
     mu.real (ball x r)=r^Module.finrank ℝ E*mu.real (ball (0:E) 1) := by
   rw [measureReal_def,Measure.addHaar_ball_of_pos mu x hr,ENNReal.toReal_mul,
     ENNReal.toReal_ofReal (by positivity),← measureReal_def]
 
-/- Paper statement 487 (partial). -/
+/- Paper: Theorem 840 "Price of separate responses" (Appendix G.5). -/
 theorem exact_port_pack_bound (mu : Measure E) [Measure.IsAddHaarMeasure mu]
     (R eps : ℝ) (hR : 0≤R) (he : 0<eps)
     (P : Finset E) (hP : separatedBallPack R eps P) :
@@ -96,7 +97,7 @@ theorem exact_port_pack_bound (mu : Measure E) [Measure.IsAddHaarMeasure mu]
 -- adding a point. Arbitrarily large finite packs contradict the
 -- preceding volume bound.
 
-/- Paper statement 487 (partial). -/
+/- Paper: Theorem 840 "Price of separate responses" (Appendix G.5). -/
 theorem exact_port_cover (mu : Measure E) [Measure.IsAddHaarMeasure mu]
     (R eps : ℝ) (hR : 0≤R) (he : 0<eps) :
     ∃ P : Finset E,separatedBallPack R eps P ∧
@@ -145,7 +146,7 @@ theorem exact_port_cover (mu : Measure E) [Measure.IsAddHaarMeasure mu]
 -- Quantization is a proof function on the actual bounded domain.
 -- Same code implies at most 2 eps distance. No precision premise.
 
-/- Paper statement 487 (partial). -/
+/- Paper: Theorem 840 "Price of separate responses" (Appendix G.5). -/
 theorem exact_port_cover_code (mu : Measure E) [Measure.IsAddHaarMeasure mu]
     (R eps : ℝ) (hR : 0≤R) (he : 0<eps) :
     ∃ (P : Finset E) (code : {x:E // ‖x‖≤R}→{y:E // y∈P}),
@@ -166,7 +167,7 @@ theorem exact_port_cover_code (mu : Measure E) [Measure.IsAddHaarMeasure mu]
   rw [dist_comm] at hy
   linarith [dist_triangle x.val (code x).val y.val]
 
-/- Paper statement 487 (partial). -/
+/- Paper: Theorem 840 "Price of separate responses" (Appendix G.5). -/
 theorem exact_port_log_budget (R eps : ℝ) (hR : 0≤R) (he : 0<eps)
     (d k : ℕ) (hk : 0<k) (hc : (k:ℝ)≤(1+2*R/eps)^d) :
     Real.log (k:ℝ)/Real.log 2≤

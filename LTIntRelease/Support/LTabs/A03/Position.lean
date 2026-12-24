@@ -1,5 +1,6 @@
 /- Shared formal support for the paper results.
-Related numbered paper statements: 4. -/
+In the paper: Section 1.2.
+Related paper statements: Definition 11. -/
 import LTIntRelease.Support.LTabs.A02.Correction
 import Mathlib
 
@@ -9,7 +10,7 @@ open Set Function
 open LTIntRelease.LTabs.A01
 noncomputable section
 
-/- Paper statement 4 (partial). -/
+/- Paper: Definition 11 "Positional interface" (Section 1.2). -/
 /-- Fixed-index row interfaces. Value may depend on both query and key index.
     Local operations and input embedding are kept separate. -/
 structure PositionHead (I X Q K V Θ : Type*) where
@@ -79,7 +80,7 @@ def headEval {X Q K V Θ : Type*} [AddCommGroup V] [Module ℝ V]
     (p : PositionHead ℕ X Q K V Θ) (x : ℕ → X) (θ : Θ) (i : ℕ) : V :=
   rowAggregate (p.allowed i) (rowScore p x θ i) (rowValue p x θ i)
 
-/- Paper statement 4 (partial). -/
+/- Paper: Definition 11 "Positional interface" (Section 1.2). -/
 theorem head_prefix {X Q K V Θ : Type*} [AddCommGroup V] [Module ℝ V]
     (p : PositionHead ℕ X Q K V Θ) (hc : ∀ i j, j ∈ p.allowed i → j ≤ i)
     (x y : ℕ → X) (θ : Θ) (i : ℕ) (h : ∀ j ≤ i, x j = y j) :
@@ -100,7 +101,7 @@ theorem head_length_compat {X Q K V Θ : Type*} [AddCommGroup V] [Module ℝ V]
   rw [← hJ]
   exact (row_congr _ _ _ _ _ hs hv).2
 
-/-- The I-02 specialization, on already computed Q/K vectors. -/
+/-- The specialization on already computed Q/K vectors. -/
 def positionalDot {d : ℕ} (A B : ℕ → (Fin d → ℝ) →ₗ[ℝ] (Fin d → ℝ))
     (b : ℕ → ℕ → ℝ) (i j : ℕ) (q k : Fin d → ℝ) : ℝ :=
   (∑ c, A i q c * B j k c) / Real.sqrt (d:ℝ) + b i j

@@ -156,7 +156,7 @@ The values $k_{ij}$ are summed with their signs.
 Without control between the grid nodes the conclusion does not follow.
 
 \subsubsection{Transfer to the write site}\label{c4:transfer}
-Let $W(x)$ be given at an earlier complete boundary, and let before the appearance of the
+Let $W(x)$ be given at an earlier complete live boundary (Definition~\ref{ltint:p00:boundary}), and let before the appearance of the
 context the transition $Z=F(W)$ act without new variable inputs.
 Suppose that a single affine part $Az+b$ approximates $F(z)$
 with remainder $r(z)$ on both tables. Put $P=P_U$,
@@ -167,7 +167,7 @@ Then
 \]
 since $P$ preserves linear relations and annihilates constants.
 The norm of the difference is at most $\varepsilon_d+\varepsilon_n$.
-Therefore, for a Lipschitz constant $L_G$ on both inputs of the continuation
+Therefore, for a Lipschitz constant $L_G$ on both inputs of the reader (Definition~\ref{c4:r-port})
 and for a positive margin of Theorem~\ref{c4:t171},
 \[
  j_U^{\rm early}\ge a_{*U}-e-B_U-L_G(\varepsilon_d+\varepsilon_n).
@@ -284,7 +284,7 @@ the uniform convergence of the predecessors keeps the input in this
 compact set for sufficiently small $\rho$. Since the number of nodes is finite,
 a single $\rho$ suffices.
 
-On the complete cut the projection removal is a fixed
+On the complete live boundary the projection removal is a fixed
 bounded linear operation on a finite table of actual
 messages. Therefore the induction continues after the removal as well,
 if the changed trajectories are included in the compact set. In particular, one must include all keys and values that
@@ -389,7 +389,7 @@ of the attention values for the two role positions and for the write of $h$.
 At the other positions the corresponding value is zero. With constant
 attention weights the length is compensated by a linear factor.
 At the lower position we compute the product of the roles and write $h$,
-at the upper one we multiply the passed value and the bypass product
+at the upper one we multiply the passed value and the product from the bypass branch
 by $w$ and apply the output coefficients. The choice of position and phase
 depends only on fixed markings and on the context. On the entire
 mixed domain $u,v,h$ vary independently, hence in the reference

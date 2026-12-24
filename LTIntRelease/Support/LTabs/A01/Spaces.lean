@@ -1,5 +1,6 @@
 /- Shared formal support for the paper results.
-Related numbered paper statements: 1, 2, 3, 25, 27. -/
+In the paper: Sections 1.1, 1.4.
+Related paper statements: Definition 1, Definition 6, Proposition 10, Definition 45, Theorem 47. -/
 import Mathlib
 
 namespace LTIntRelease.LTabs.A01
@@ -7,12 +8,13 @@ open Set Function
 open scoped BigOperators Topology
 noncomputable section
 
-/- Paper statement 1 (partial). -/
+/- Paper: Definition 1 "Architecture profile and instance" (Section 1.1). -/
 abbrev State {n : ℕ} (E : Fin n → Type*) := (i : Fin n) → E i
-/- Paper statements 1 (partial), 2 (full). -/
+/- Paper: Definition 1 "Architecture profile and instance" (Section 1.1);
+   Definition 6 "Dependence and causality" (Section 1.1). -/
 abbrev FamilyState (E : ℕ → Type*) (n : ℕ) := (i : Fin n) → E i.val
 
-/- Paper statement 1 (partial). -/
+/- Paper: Definition 1 "Architecture profile and instance" (Section 1.1). -/
 /-- Discrete architecture metadata; no theorem is assumed in this record.
     Scheme carries the fixed positional maps, local interfaces and wiring. -/
 structure Profile (Scheme : Type*) where
@@ -31,15 +33,15 @@ variable [∀ i, NormedAddCommGroup (E i)] [∀ i, NormedSpace ℝ (E i)]
 variable [∀ i, NormedAddCommGroup (F i)] [∀ i, NormedSpace ℝ (F i)]
 variable [∀ i, NormedAddCommGroup (G i)] [∀ i, NormedSpace ℝ (G i)]
 
-/- Paper statement 25 (full). -/
+/- Paper: Definition 45 "Partial derivatives" (Section 1.4). -/
 def coord (i : Fin n) : State E →L[ℝ] E i :=
   ContinuousLinearMap.proj i
 
-/- Paper statement 25 (full). -/
+/- Paper: Definition 45 "Partial derivatives" (Section 1.4). -/
 def injectCoord (i : Fin n) : E i →L[ℝ] State E :=
   ContinuousLinearMap.single ℝ E i
 
-/- Paper statement 25 (full). -/
+/- Paper: Definition 45 "Partial derivatives" (Section 1.4). -/
 def block (T : State E →L[ℝ] State F) (i j : Fin n) : E j →L[ℝ] F i :=
   (coord i).comp (T.comp (injectCoord j))
 
@@ -86,7 +88,7 @@ end Coordinates
 section Sequences
 variable {E : ℕ → Type*} {a b c m n k : ℕ}
 
-/- Paper statement 2 (full). -/
+/- Paper: Definition 6 "Dependence and causality" (Section 1.1). -/
 def restrictPrefix (h : m ≤ n) (x : FamilyState E n) :
     FamilyState E m := fun i => x (Fin.castLE h i)
 
@@ -150,7 +152,7 @@ abbrev ParamStep (X : ℕ → Type*) (Θ : Type*) :=
 def jointStep (f : ParamStep X Θ) (l : ℕ) (z : X l × Θ) : X (l+1) × Θ :=
   (f l z, z.2)
 
-/- Paper statement 27 (partial). -/
+/- Paper: Theorem 47 "Derivative of a multilayer computation" (Section 1.4). -/
 def runOn (f : ParamStep X Θ) : (l : ℕ) → X 0 × Θ → X l × Θ
   | 0, z => z
   | l+1, z => jointStep f l (runOn f l z)
@@ -166,7 +168,7 @@ def runDomain (f : ParamStep X Θ) (U : (l : ℕ) → Set (X l × Θ)) :
   | zero => rfl
   | succ l ih => exact ih
 
-/- Paper statement 1 (partial). -/
+/- Paper: Definition 1 "Architecture profile and instance" (Section 1.1). -/
 theorem admissibleComp (f : ParamStep X Θ) (U : (l : ℕ) → Set (X l × Θ))
     (z : X 0 × Θ) (L : ℕ) :
     z ∈ runDomain f U L ↔ ∀ l < L, runOn f l z ∈ U l := by
@@ -219,7 +221,7 @@ end Domains
 section Causality
 variable {n : ℕ} {E F : Fin n → Type*} {Θ : Type*}
 
-/- Paper statement 2 (full). -/
+/- Paper: Definition 6 "Dependence and causality" (Section 1.1). -/
 def DependsOnOn (R : Fin n → Fin n → Prop) (U : Set (State E × Θ))
     (f : State E × Θ → State F) : Prop :=
   ∀ x y, x ∈ U → y ∈ U → x.2 = y.2 →
@@ -251,7 +253,7 @@ theorem factor_image {X Z Y : Type*} (U : Set X) (p : X → Z) (f : X → Y) :
     congr 1
     exact Subtype.ext h
 
-/- Paper statement 3 (partial). -/
+/- Paper: Proposition 10 "Causal composition" (Section 1.1). -/
 theorem depends_iff_factor (R : Fin n → Fin n → Prop) (U : Set (State E × Θ))
     (f : State E × Θ → State F) :
     DependsOnOn R U f ↔
@@ -284,7 +286,7 @@ end Causality
 section Families
 variable {E F : ℕ → Type*} {Θ : Type*}
 
-/- Paper statement 2 (full). -/
+/- Paper: Definition 6 "Dependence and causality" (Section 1.1). -/
 def PrefixConsistentOn (cap : ℕ)
     (U : (n : ℕ) → Set (FamilyState E n × Θ))
     (f : (n : ℕ) → FamilyState E n × Θ → FamilyState F n) : Prop :=
@@ -292,7 +294,7 @@ def PrefixConsistentOn (cap : ℕ)
     (restrictPrefix h z.1,z.2) ∈ U m ∧
     restrictPrefix h (f n z) = f m (restrictPrefix h z.1,z.2)
 
-/- Paper statement 3 (partial). -/
+/- Paper: Proposition 10 "Causal composition" (Section 1.1). -/
 theorem consistent_implies_causal (cap : ℕ)
     (U : (n : ℕ) → Set (FamilyState E n × Θ))
     (f : (n : ℕ) → FamilyState E n × Θ → FamilyState F n)
@@ -365,7 +367,7 @@ theorem lengthScale_causal (n : ℕ) :
   intro x y hx hy hp i h
   simp [lengthScale,h i le_rfl]
 
-/- Paper statement 3 (partial). -/
+/- Paper: Proposition 10 "Causal composition" (Section 1.1). -/
 theorem causal_not_consistent :
     ¬ PrefixConsistentOn 2 (fun _ => Set.univ) lengthScale := by
   intro h
@@ -378,7 +380,7 @@ end CounterFamily
 section FixedProfile
 variable {Scheme : Type*} {E : ℕ → ℕ → Type*} {Θ : Type*}
 
-/- Paper statement 1 (partial). -/
+/- Paper: Definition 1 "Architecture profile and instance" (Section 1.1). -/
 /-- The same parameter space is used at every length and step. Discrete
     metadata is not differentiated. The scheme retains named interfaces. -/
 structure ParamFamily (Scheme : Type*) (E : ℕ → ℕ → Type*) (Θ : Type*) where
@@ -388,25 +390,25 @@ structure ParamFamily (Scheme : Type*) (E : ℕ → ℕ → Type*) (Θ : Type*) 
 
 abbrev Profile.Token (σ : Profile Scheme) := Fin σ.vocabSize
 
-/- Paper statement 1 (partial). -/
+/- Paper: Definition 1 "Architecture profile and instance" (Section 1.1). -/
 def ParamFamily.admissible (P : ParamFamily Scheme E Θ) (n : ℕ)
     (x : FamilyState (E 0) n) (θ : Θ) : Prop :=
   0 < n ∧ n ≤ P.profile.cap ∧
     (x,θ) ∈ runDomain (fun l => P.steps l n) (fun l => P.domains l n) P.profile.depth
 
-/- Paper statement 1 (partial). -/
+/- Paper: Definition 1 "Architecture profile and instance" (Section 1.1). -/
 def ParamFamily.eval (P : ParamFamily Scheme E Θ) (n : ℕ)
     (x : FamilyState (E 0) n) (θ : Θ) : FamilyState (E P.profile.depth) n :=
   (runOn (fun l => P.steps l n) P.profile.depth (x,θ)).1
 
-/- Paper statement 1 (partial). -/
+/- Paper: Definition 1 "Architecture profile and instance" (Section 1.1). -/
 structure FixedInstance (P : ParamFamily Scheme E Θ) where
   parameter : Θ
 
 def FixedInstance.eval {P : ParamFamily Scheme E Θ} (M : FixedInstance P)
     (n : ℕ) (x : FamilyState (E 0) n) := P.eval n x M.parameter
 
-/- Paper statement 1 (partial). -/
+/- Paper: Definition 1 "Architecture profile and instance" (Section 1.1). -/
 theorem fixed_instance_parameters {P : ParamFamily Scheme E Θ} (M : FixedInstance P)
     (n l : ℕ) (x : FamilyState (E 0) n) :
     (runOn (fun k => P.steps k n) l (x,M.parameter)).2 = M.parameter :=

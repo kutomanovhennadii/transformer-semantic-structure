@@ -1,5 +1,6 @@
 /- Shared formal support for the paper results.
-Related numbered paper statements: 60, 61. -/
+In the paper: Section 1.6.
+Related paper statements: Theorem 89, Theorem 90. -/
 import LTIntRelease.Support.LTabs.A10.PathJoint
 import LTIntRelease.Support.LTabs.A06.Operations
 import LTIntRelease.Support.LTabs.A09.Transport
@@ -78,7 +79,7 @@ variable (μ : Measure Z) [IsProbabilityMeasure μ]
 variable (p : Z → A → ℝ) (hp : ∀ z, Normalized (p z))
 variable (hm : ∀ a, Measurable (fun z => p z a))
 
-/- Paper statement 60 (full). -/
+/- Paper: Theorem 89 "Joint measure of a finite autoregression" (Section 1.6). -/
 theorem joint_event (B : Set (Z × A)) (hB : MeasurableSet B) :
     joint μ p hp hm B =
       ∫⁻ z, ∑ a, (Prod.mk z ⁻¹' B).indicator (fun a => ENNReal.ofReal (p z a)) a ∂μ := by
@@ -114,7 +115,7 @@ theorem finite_measure_ext_singletons (ν ν' : Measure A)
     measure_biUnion_finset hd (fun a _ => measurableSet_singleton a)]
   exact Finset.sum_congr rfl (fun a _ => h a)
 
-/- Paper statement 60 (full). -/
+/- Paper: Theorem 89 "Joint measure of a finite autoregression" (Section 1.6). -/
 theorem joint_snd_mixture :
     (joint μ p hp hm).map Prod.snd =
       (finitePMF (mixture μ p) (mixture_normalized μ p hp hm)).toMeasure := by
@@ -176,7 +177,7 @@ theorem posterior_empty : posterior μ k [] = μ := by
   simp [prefix_empty μ k, prefixWeight, histMass, withDensity_one]
 
 include hk hm in
-/- Paper statement 61 (full). -/
+/- Paper: Theorem 90 "Conditional law after a prefix is observed" (Section 1.6). -/
 theorem posterior_update (h : List A) (a : A) (f : Kernel A)
     (hh : 0 < prefixProb μ k h) (ha : 0 < prefixProb μ k (h ++ [a])) :
     posterior μ k (h ++ [a]) =
@@ -205,7 +206,7 @@ theorem posterior_update (h : List A) (a : A) (f : Kernel A)
   · exact Or.inl ENNReal.ofReal_ne_top
 
 include hk hm in
-/- Paper statement 61 (full). -/
+/- Paper: Theorem 90 "Conditional law after a prefix is observed" (Section 1.6). -/
 theorem marginal_fallback_invariant (f g : Kernel A) (h : List A) :
     histMass (marginalKernel μ k f) [] h =
       histMass (marginalKernel μ k g) [] h := by
@@ -302,7 +303,7 @@ theorem termination_record_measurable {A : Type*} [Fintype A] (n : ℕ)
   letI : Fintype (Path (Option A) n) := pathFintype _ n
   exact measurable_of_countable _
 
-/- Paper statement 60 (full). -/
+/- Paper: Theorem 89 "Joint measure of a finite autoregression" (Section 1.6). -/
 theorem termination_record_law {Z A : Type*} [MeasurableSpace Z] [Fintype A]
     (μ : Measure Z) [IsProbabilityMeasure μ] (p : Z → A → ℝ) (hp : ∀ z, Normalized (p z))
     (hm : ∀ a, Measurable (fun z => p z a))

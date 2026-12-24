@@ -1,5 +1,6 @@
 /- Language and semantic patterns.
-Related numbered paper statements: 75, 76, 77, 105. -/
+In the paper: Sections 2.3, 2.10.
+Related paper statements: Theorem 117, Corollary 118, Remark 119, Definition 168. -/
 import Mathlib
 
 /-!
@@ -23,7 +24,7 @@ section Elim
 variable {α : Type*} [Fintype α] [DecidableEq α] {X : α → Type*}
   [∀ x, Fintype (X x)] [∀ x, DecidableEq (X x)]
 
-/- Paper statement 105 (partial). -/
+/- Paper: Definition 168 "Factor system and block mass" (Section 2.10). -/
 /-- A function of global assignments depends only on the variables `A`. -/
 def DependsOn {β : Type*} (g : (∀ x, X x) → β) (A : Finset α) : Prop :=
   ∀ v w : (∀ x, X x), (∀ x ∈ A, v x = w x) → g v = g w
@@ -60,7 +61,7 @@ theorem fiber_empty (v : ∀ x, X x) : fiber (∅ : Finset α) v = {v} := by
 
 variable {K : Type*} [CommSemiring K]
 
-/- Paper statement 105 (partial). -/
+/- Paper: Definition 168 "Factor system and block mass" (Section 2.10). -/
 /-- Sum over the assignments of the variables `s` with the remaining ones fixed. -/
 def sumOut (s : Finset α) (g : (∀ x, X x) → K) (v : ∀ x, X x) : K :=
   ∑ w ∈ fiber s v, g w
@@ -165,11 +166,12 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 def totalSum (O : Finset α) (ψ : ι → (∀ x, X x) → K) (o : ∀ x, X x) : K :=
   ∑ v ∈ univ.filter (fun v => ∀ x ∈ O, v x = o x), ∏ j, ψ j v
 
-/- Paper statements 75 (full), 105 (partial). -/
+/- Paper: Theorem 117 "Variable elimination over a commutative semiring" (Section 2.3);
+   Definition 168 "Factor system and block mass" (Section 2.10). -/
 /-- Marginal of a block on the variables `V` at the interface `I`. -/
 def marginal (V I : Finset α) (ψ : (∀ x, X x) → K) : (∀ x, X x) → K := sumOut (V \ I) ψ
 
-/- Paper statement 75 (full). -/
+/- Paper: Theorem 117 "Variable elimination over a commutative semiring" (Section 2.3). -/
 /-- Right-hand side of the elimination equality: the sum of the product of marginals over the assignments `u ∈ Val(V')`
 with `u|_O = o`, where `V' = ⋃ I_j`. -/
 def reducedSum (V I : ι → Finset α) (O : Finset α) (ψ : ι → (∀ x, X x) → K)
@@ -178,7 +180,7 @@ def reducedSum (V I : ι → Finset α) (O : Finset α) (ψ : ι → (∀ x, X x
     ∏ j, marginal (V j) (I j) (ψ j) u
 
 omit [Fintype ι] in
-/- Paper statement 75 (full). -/
+/- Paper: Theorem 117 "Variable elimination over a commutative semiring" (Section 2.3). -/
 /-- Key lemma: summation over pairwise disjoint private parts of the blocks enters
 the corresponding factors. -/
 theorem sumOut_biUnion_prod (P V : ι → Finset α) (ψ : ι → (∀ x, X x) → K)
@@ -227,13 +229,14 @@ theorem sumOut_biUnion_prod (P V : ι → Finset α) (ψ : ι → (∀ x, X x) �
       exact Finset.sum_congr rfl (fun w _ => mul_comm _ _)
     rw [hcomm, sumOut_mul_left hdepF, prod_insert ha, mul_comm]
 
-/- Paper statements 75 (full), 105 (partial). -/
+/- Paper: Theorem 117 "Variable elimination over a commutative semiring" (Section 2.3);
+   Definition 168 "Factor system and block mass" (Section 2.10). -/
 /-- Left-hand side of the elimination equality for a system whose variables `⋃ V_j` need not exhaust `α`:
 summation over the variables of the system outside `O`, the remaining variables fixed. -/
 def blockSum (V : ι → Finset α) (O : Finset α) (ψ : ι → (∀ x, X x) → K) (o : ∀ x, X x) : K :=
   sumOut ((univ.biUnion V) \ O) (fun v => ∏ j, ψ j v) o
 
-/- Paper statement 75 (full). -/
+/- Paper: Theorem 117 "Variable elimination over a commutative semiring" (Section 2.3). -/
 /-- The elimination equality in general form: the variables outside the system are fixed. -/
 theorem variable_elimination_gen (V I : ι → Finset α) (O : Finset α)
     (hIV : ∀ j, I j ⊆ V j)
@@ -280,7 +283,7 @@ theorem variable_elimination_gen (V I : ι → Finset α) (O : Finset α)
   rw [hsplit, sumOut_union hdisjS, sumOut_biUnion_prod P V ψ hψ hPV hdisj univ]
   rfl
 
-/- Paper statement 75 (full). -/
+/- Paper: Theorem 117 "Variable elimination over a commutative semiring" (Section 2.3). -/
 /-- Variable elimination over a commutative semiring
 (the variables of the system exhaust `α`, as in the paper: `V = ⋃ V_j`). -/
 theorem variable_elimination (V I : ι → Finset α) (O : Finset α)
@@ -301,7 +304,7 @@ theorem variable_elimination (V I : ι → Finset α) (O : Finset α)
   ext v
   simp
 
-/- Paper statement 76 (partial). -/
+/- Paper: Corollary 118 "Sufficiency and necessity of the block marginal" (Section 2.3). -/
 /-- Sufficiency: replacing the factor of a block by a factor with the same marginal
 does not change either side of the elimination equality. -/
 theorem marginal_sufficient (V I : ι → Finset α) (O : Finset α)
@@ -327,7 +330,7 @@ theorem marginal_sufficient (V I : ι → Finset α) (O : Finset α)
   rw [variable_elimination V I O hcover hIV hIO hIshare _ hψu o, hR,
     variable_elimination V I O hcover hIV hIO hIshare ψ hψ o]
 
-/- Paper statement 76 (partial). -/
+/- Paper: Corollary 118 "Sufficiency and necessity of the block marginal" (Section 2.3). -/
 /-- Necessity: if a block on all variables `α` with interface `I` gives
 the same total sums as another one, for every external factor on `I`, then the marginals coincide. -/
 theorem marginal_necessary (I : Finset α) (ψ ψ' : (∀ x, X x) → K)
@@ -359,13 +362,13 @@ end Elim
 
 /-! ## Remark on overlapping blocks -/
 
-/- Paper statement 77 (full). -/
+/- Paper: Remark 119 "A shared variable on the interface" (Section 2.3). -/
 /-- The reaction `x₁x₂x₃` is recovered from the local factors and a common variable. -/
 theorem overlap_identity (x1 x2 x3 : ℤ) (h2 : x2 = 1 ∨ x2 = -1) :
     x1 * x2 * x3 = (x1 * x2) * (x2 * x3) * x2 := by
   rcases h2 with rfl | rfl <;> ring
 
-/- Paper statement 77 (full). -/
+/- Paper: Remark 119 "A shared variable on the interface" (Section 2.3). -/
 /-- The assignments `(+,+,+)` and `(−,−,−)` have the same local factors and different reactions. -/
 theorem overlap_local_factors :
     ((1 : ℤ) * 1, (1 : ℤ) * 1) = ((-1 : ℤ) * -1, (-1 : ℤ) * -1) ∧

@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 463, 464. -/
+In the paper: Appendix G.1.
+Related paper statements: Lemma 816, Proposition 817. -/
 import LTIntRelease.Chapter06.Core.LegacyLinearResource
 
 import Mathlib.Analysis.Analytic.Uniqueness
@@ -20,7 +21,7 @@ section Generic
 
 variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
 
-/- Paper statement 464 (partial). -/
+/- Paper: Proposition 817 "What a nontrivial minor gives" (Appendix G.1). -/
 theorem analytic_minor_no_open_zero (U : Set W) (f : W→ℝ)
     (hu : IsPreconnected U) (hf : AnalyticOnNhd ℝ f U)
     (w : W) (hw : w∈U) (hn : f w≠0) :
@@ -33,7 +34,7 @@ theorem analytic_minor_no_open_zero (U : Set W) (f : W→ℝ)
     exact (interior_subset hy).2
   exact hn (hf.eqOn_zero_of_preconnected_of_eventuallyEq_zero hu hx'.1 he hw)
 
-/- Paper statement 464 (partial). -/
+/- Paper: Proposition 817 "What a nontrivial minor gives" (Appendix G.1). -/
 theorem analytic_joint_minor_no_open_failure (U : Set W) (g m : W→ℝ)
     (hu : IsPreconnected U) (hg : AnalyticOnNhd ℝ g U)
     (hm : AnalyticOnNhd ℝ m U)
@@ -71,7 +72,7 @@ theorem natural_homogeneous_column (Z : I→J→ℝ) (i : I) :
   funext j
   simp [naturalHomogeneousTable,naturalHomogeneousState,Matrix.mulVec,dotProduct,Pi.single_apply]
 
-/- Paper statement 463 (partial). -/
+/- Paper: Lemma 816 "Rank on natural prefixes" (Appendix G.1). -/
 theorem natural_selected_minor_injective (D : Matrix (Option J) I ℝ)
     (rows : I→Option J) (hn : (D.submatrix rows id).det≠0) :
     Function.Injective D.mulVec := by
@@ -87,7 +88,7 @@ theorem natural_selected_minor_injective (D : Matrix (Option J) I ℝ)
 -- On the full homogeneous column space, the affine extension is
 -- unique. Ambient extensions may differ off that space.
 
-/- Paper statement 463 (partial). -/
+/- Paper: Lemma 816 "Rank on natural prefixes" (Appendix G.1). -/
 theorem natural_table_reader_exists (Z : I→J→ℝ) (R : I→K→ℝ)
     (hi : Function.Injective (naturalHomogeneousTable Z).mulVec) :
     ∃ L : (Option J→ℝ)→ₗ[ℝ](K→ℝ),
@@ -108,7 +109,7 @@ theorem natural_table_reader_exists (Z : I→J→ℝ) (R : I→K→ℝ)
   rw [natural_homogeneous_column] at h
   exact h.trans (by funext k; simp [Matrix.mulVec,dotProduct,Pi.single_apply])
 
-/- Paper statement 463 (partial). -/
+/- Paper: Lemma 816 "Rank on natural prefixes" (Appendix G.1). -/
 theorem natural_table_reader_unique_on_span (Z : I→J→ℝ) (R : I→K→ℝ)
     (L M : (Option J→ℝ)→ₗ[ℝ](K→ℝ))
     (hL : ∀ i,L (naturalHomogeneousState (Z i))=R i)
@@ -131,7 +132,7 @@ theorem natural_affine_combination_homogeneous (Z : I→J→ℝ) (a : I→ℝ)
   | none=>simpa [naturalHomogeneousState,Finset.sum_apply,Pi.smul_apply,smul_eq_mul] using ha.symm
   | some j=>simp [naturalHomogeneousState,Finset.sum_apply,Pi.smul_apply,smul_eq_mul]
 
-/- Paper statement 463 (partial). -/
+/- Paper: Lemma 816 "Rank on natural prefixes" (Appendix G.1). -/
 theorem natural_affine_table_lift (Z : I→J→ℝ) (R : I→K→ℝ)
     (rows : I→Option J) (hn : ((naturalHomogeneousTable Z).submatrix rows id).det≠0) :
     ∃ L : (Option J→ℝ)→ₗ[ℝ](K→ℝ),

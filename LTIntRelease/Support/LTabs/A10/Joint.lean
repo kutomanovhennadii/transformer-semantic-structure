@@ -1,5 +1,6 @@
 /- Shared formal support for the paper results.
-Related numbered paper statements: 58, 59, 60. -/
+In the paper: Section 1.6.
+Related paper statements: Definition 87, Definition 88, Theorem 89. -/
 import Mathlib
 import LTIntRelease.Support.Literature.Measures
 import LTIntRelease.Support.Literature.ModernStochasticTree
@@ -16,7 +17,7 @@ theorem law_comp {Ω X Y : Type*} [MeasurableSpace Ω] [MeasurableSpace X]
     (μ.map Xr).map f = μ.map (f ∘ Xr) :=
   Measure.map_map hf hX
 
-/- Paper statement 58 (partial). -/
+/- Paper: Definition 87 "Joint record of the computation" (Section 1.6). -/
 theorem joint_law {Ω : Type*} [MeasurableSpace Ω] {ι : Type*}
     {X : ι → Type*} [∀ i, MeasurableSpace (X i)]
     (μ : Measure Ω) (w : Ω → ∀ i, X i)
@@ -68,7 +69,7 @@ theorem finitePMF_set (p : A → ℝ) (hp : Normalized p) (E : Set A) :
       ∑ a, E.indicator (fun b => ENNReal.ofReal (p b)) a := by
   rw [PMF.toMeasure_apply_fintype] <;> rfl
 
-/- Paper statement 59 (partial). -/
+/- Paper: Definition 88 "Finite generation protocol" (Section 1.6). -/
 def finiteKernel (p : Z → A → ℝ) (hp : ∀ z, Normalized (p z))
     (hm : ∀ a, Measurable (fun z => p z a)) : ProbabilityTheory.Kernel Z A where
   toFun z := (finitePMF (p z) (hp z)).toMeasure
@@ -97,7 +98,8 @@ theorem finiteKernel_singleton (p : Z → A → ℝ) (hp : ∀ z, Normalized (p 
   change (finitePMF (p z) (hp z)).toMeasure {a} = _
   rw [PMF.toMeasure_apply_singleton _ a (measurableSet_singleton a)] <;> rfl
 
-/- Paper statements 58 (partial), 60 (full). -/
+/- Paper: Definition 87 "Joint record of the computation" (Section 1.6);
+   Theorem 89 "Joint measure of a finite autoregression" (Section 1.6). -/
 def joint (μ : Measure Z) (p : Z → A → ℝ) (hp : ∀ z, Normalized (p z))
     (hm : ∀ a, Measurable (fun z => p z a)) : Measure (Z × A) :=
   μ ⊗ₘ finiteKernel p hp hm
@@ -109,7 +111,7 @@ instance joint_probability (μ : Measure Z) [IsProbabilityMeasure μ]
   unfold joint
   infer_instance
 
-/- Paper statement 58 (partial). -/
+/- Paper: Definition 87 "Joint record of the computation" (Section 1.6). -/
 theorem joint_fst (μ : Measure Z) [IsProbabilityMeasure μ]
     (p : Z → A → ℝ) (hp : ∀ z, Normalized (p z))
     (hm : ∀ a, Measurable (fun z => p z a)) :

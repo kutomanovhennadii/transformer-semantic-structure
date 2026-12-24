@@ -1,5 +1,6 @@
 /- Shared formal support for the paper results.
-Related numbered paper statements: 59, 60, 61. -/
+In the paper: Section 1.6.
+Related paper statements: Definition 88, Theorem 89, Theorem 90. -/
 import LTIntRelease.Support.LTabs.A10.Joint
 
 namespace LTIntRelease.LTabs.A10
@@ -16,7 +17,7 @@ def histMass {A : Type*} (k : Kernel A) : List A → List A → ℝ
   | _, [] => 1
   | h, a :: w => k h a * histMass k (h ++ [a]) w
 
-/- Paper statement 60 (full). -/
+/- Paper: Theorem 89 "Joint measure of a finite autoregression" (Section 1.6). -/
 theorem histMass_append {A : Type*} (k : Kernel A)
     (h u v : List A) :
     histMass k h (u ++ v) = histMass k h u * histMass k (h ++ u) v := by
@@ -71,7 +72,7 @@ theorem histMass_le_one {A : Type*} [Fintype A]
       _ ≤ k h a * 1 := mul_le_mul_of_nonneg_left (ih _) ((hk h).1 a)
       _ ≤ 1 := by simpa using normalized_le_one (k h) (hk h) a
 
-/- Paper statement 60 (full). -/
+/- Paper: Theorem 89 "Joint measure of a finite autoregression" (Section 1.6). -/
 theorem prefix_extension_sum {A : Type*} [Fintype A] (k : Kernel A)
     (hk : NormalKernel k) (h u : List A) (n : ℕ) :
     (∑ v : Path A n, histMass k h (u ++ pathList n v)) = histMass k h u := by
@@ -101,7 +102,7 @@ variable (hm : ∀ h a, Measurable (fun z => k z h a))
 
 def prefixWeight (h : List A) (z : Z) : ℝ := histMass (k z) [] h
 
-/- Paper statement 61 (full). -/
+/- Paper: Theorem 90 "Conditional law after a prefix is observed" (Section 1.6). -/
 def prefixProb (h : List A) : ℝ := ∫ z, prefixWeight k h z ∂μ
 
 include hk hm in
@@ -150,7 +151,7 @@ theorem prefix_zero_children (h : List A) (hh : prefixProb μ k h = 0)
     (a : A) : prefixProb μ k (h ++ [a]) = 0 :=
   le_antisymm (hh ▸ prefix_child_le μ k hk hm h a) (prefix_nonneg μ k hk _)
 
-/- Paper statement 61 (full). -/
+/- Paper: Theorem 90 "Conditional law after a prefix is observed" (Section 1.6). -/
 def marginalKernel (fallback : Kernel A) : Kernel A := fun h a =>
   if prefixProb μ k h = 0 then fallback h a
   else prefixProb μ k (h ++ [a]) / prefixProb μ k h
@@ -189,19 +190,19 @@ theorem marginal_histMass (fallback : Kernel A) (u : List A) :
   | append_singleton u a ih =>
     rw [histMass_snoc, List.nil_append, ih, marginal_snoc μ k hk hm]
 
-/- Paper statement 61 (full). -/
+/- Paper: Theorem 90 "Conditional law after a prefix is observed" (Section 1.6). -/
 def posterior (h : List A) : Measure Z :=
   (ENNReal.ofReal (prefixProb μ k h))⁻¹ •
     μ.withDensity (fun z => ENNReal.ofReal (prefixWeight k h z))
 
-/- Paper statement 61 (full). -/
+/- Paper: Theorem 90 "Conditional law after a prefix is observed" (Section 1.6). -/
 theorem posterior_apply (h : List A) (U : Set Z) (hU : MeasurableSet U) :
     posterior μ k h U = (ENNReal.ofReal (prefixProb μ k h))⁻¹ *
       ∫⁻ z in U, ENNReal.ofReal (prefixWeight k h z) ∂μ := by
   simp [posterior, Measure.smul_apply, withDensity_apply _ hU, smul_eq_mul]
 
 include hk hm in
-/- Paper statement 61 (full). -/
+/- Paper: Theorem 90 "Conditional law after a prefix is observed" (Section 1.6). -/
 theorem posterior_probability (h : List A) (hh : 0 < prefixProb μ k h) :
     IsProbabilityMeasure (posterior μ k h) := by
   constructor
@@ -212,7 +213,7 @@ theorem posterior_probability (h : List A) (hh : 0 < prefixProb μ k h) :
   exact ENNReal.inv_mul_cancel (ENNReal.ofReal_pos.mpr hh).ne' ENNReal.ofReal_ne_top
 
 include hk hm in
-/- Paper statement 61 (full). -/
+/- Paper: Theorem 90 "Conditional law after a prefix is observed" (Section 1.6). -/
 theorem posterior_transition (h : List A) (a : A) (hh : 0 < prefixProb μ k h)
     (fallback : Kernel A) :
     (∫⁻ z, ENNReal.ofReal (k z h a) ∂posterior μ k h) =
@@ -237,13 +238,13 @@ theorem posterior_transition (h : List A) (a : A) (hh : 0 < prefixProb μ k h)
 
 end MixturePath
 
-/- Paper statement 59 (partial). -/
+/- Paper: Definition 88 "Finite generation protocol" (Section 1.6). -/
 def padKernel {Z A : Type*} (active : Z → List (Option A) → Prop)
     (k : Z → Kernel (Option A)) : Z → Kernel (Option A) := by
   classical
   exact fun z h a => if active z h then k z h a else if a = none then 1 else 0
 
-/- Paper statement 59 (partial). -/
+/- Paper: Definition 88 "Finite generation protocol" (Section 1.6). -/
 theorem pad_normalized {Z A : Type*} [Fintype A]
     (active : Z → List (Option A) → Prop) (k : Z → Kernel (Option A))
     (hk : ∀ z, NormalKernel (k z)) (z : Z) : NormalKernel (padKernel active k z) := by

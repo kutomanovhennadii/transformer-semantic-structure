@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 489. -/
+In the paper: Appendix G.5.
+Related paper statements: Proposition 842. -/
 import LTIntRelease.Chapter06.Core.LegacyRobustQueryCover
 
 namespace LTIntRelease.LTInt.P05
@@ -122,7 +123,7 @@ theorem codedRobustTables_entropy
 -- Signs are decoded from the actual reconstruction at the requested
 -- address. The bad-margin mass is the one bounded by the NLL estimate.
 
-/- Paper statement 489 (partial). -/
+/- Paper: Proposition 842 "How many queries must be distinguished" (Appendix G.5). -/
 theorem actual_F2_from_margin
     (mu : Ω → ℝ) (hmu : ∀ w,0 ≤ mu w) (h1 : ∑ w,mu w=1)
     (m J : ℕ) (hm : 0< m) (address : ℕ→X) (B : ℕ→Ω→Bool)

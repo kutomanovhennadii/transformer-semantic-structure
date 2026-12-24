@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 386. -/
+In the paper: Section 6.9.
+Related paper statements: Proposition 669. -/
 import LTIntRelease.Chapter06.Core.ClosureReach
 
 namespace LTIntRelease.LTInt.P05
@@ -18,12 +19,12 @@ variable {H I : Type} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 def candidateSpan (K : Submodule ℝ H) (Z : I → H) :=
   Submodule.span ℝ (range fun i => (K.orthogonalProjection (Z i) : H))
 
-/- Paper statement 386 (full). -/
+/- Paper: Proposition 669 "Detection of dependence" (Section 6.9). -/
 def candidateMoment (K : Submodule ℝ H) (Z : I → H) :
     candidateSpan K Z →L[ℝ] (I → ℝ) :=
   ContinuousLinearMap.pi fun i => (innerSL ℝ (Z i)).comp (candidateSpan K Z).subtypeL
 
-/- Paper statement 386 (full). -/
+/- Paper: Proposition 669 "Detection of dependence" (Section 6.9). -/
 theorem candidate_E115 {X : Type} [Fintype X] (μ : X → ℝ) (e : X → H)
     (measure : ∀ u v : H, ⟪u,v⟫ = ∑ x, μ x * ⟪u,e x⟫ * ⟪v,e x⟫)
     (K : Submodule ℝ H) (Z : I → H) (x : X) (f : candidateSpan K Z) (t : ℝ) (i : I) :
@@ -38,7 +39,7 @@ theorem candidate_E115 {X : Type} [Fintype X] (μ : X → ℝ) (e : X → H)
   rw [e1,e2]
   ring
 
-/- Paper statement 386 (full). -/
+/- Paper: Proposition 669 "Detection of dependence" (Section 6.9). -/
 theorem candidate_detection [Fintype I] {Y : Type} [TopologicalSpace Y] [T2Space Y]
     (K : Submodule ℝ H) (Z : I → H) (e : H)
     (hb : (candidateSpan K Z).orthogonalProjection e ≠ 0)

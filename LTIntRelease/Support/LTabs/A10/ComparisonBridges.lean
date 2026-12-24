@@ -1,5 +1,6 @@
 /- Shared formal support for the paper results.
-Related numbered paper statements: 62. -/
+In the paper: Section 1.6.
+Related paper statements: Proposition 92. -/
 import LTIntRelease.Support.LTabs.A10.JointBridges
 import LTIntRelease.Support.LTabs.A10.Mixtures
 import LTIntRelease.Support.LTabs.A10.Configurations
@@ -121,12 +122,12 @@ theorem agreePrefix_measurable (X Y : Ω → ℕ → A)
   rw [he]
   exact MeasurableSet.iInter (fun t => measurableSet_eq_fun_of_countable (hx t.val) (hy t.val))
 
-/- Paper statement 62 (full). -/
+/- Paper: Proposition 92 "Total variation through stepwise differences" (Section 1.6). -/
 theorem product_nonneg (e : ℕ → ℝ) (he : ∀ t, 0 ≤ e t ∧ e t ≤ 1) (n : ℕ) :
     0 ≤ ∏ t ∈ Finset.range n, (1-e t) :=
   Finset.prod_nonneg (fun t _ => sub_nonneg.mpr (he t).2)
 
-/- Paper statement 62 (full). -/
+/- Paper: Proposition 92 "Total variation through stepwise differences" (Section 1.6). -/
 theorem product_to_sum (e : ℕ → ℝ) (he : ∀ t, 0 ≤ e t ∧ e t ≤ 1) (n : ℕ) :
     1 - ∏ t ∈ Finset.range n, (1-e t) ≤ ∑ t ∈ Finset.range n, e t := by
   induction n with

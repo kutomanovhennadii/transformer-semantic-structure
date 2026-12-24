@@ -1,5 +1,6 @@
 /- Language and semantic patterns.
-Related numbered paper statements: 138, 139, 140, 141. -/
+In the paper: Section 2.15.
+Related paper statements: Definition 209, Proposition 210, Definition 211, Proposition 212. -/
 import Mathlib
 
 /- Demand for a pattern and separating text contexts. Entropy and conditional mutual information are defined for finite-valued variables on a finite space with nonnegative masses, using the natural logarithm. The pair (N, C) is represented by one variable Z, so the observation φ(Y, C) is generalized to φ(Y, Z). The chain rule uses a common finite range for the patterns; different ranges can be included in their union. Masses need not be normalized to one. -/
@@ -31,7 +32,7 @@ def ent {W : Type*} [Fintype W] [DecidableEq W] (X : Ω → W) : ℝ :=
 
 /- Conditional mutual information I(X; Y | Z). -/
 
-/- Paper statement 138 (full). -/
+/- Paper: Definition 209 "Conditional relevance of a pattern" (Section 2.15). -/
 def cmi (X : Ω → A) (Y : Ω → B) (Z : Ω → C) : ℝ :=
   ent μ (fun ω => (X ω, Z ω)) + ent μ (fun ω => (Y ω, Z ω)) -
     ent μ (fun ω => (X ω, Y ω, Z ω)) - ent μ Z
@@ -234,7 +235,7 @@ theorem cmi_term_bound (hμ : ∀ ω, 0 ≤ μ ω) (X : Ω → A) (Y : Ω → B)
 
 /- K_S ≥ 0. -/
 
-/- Paper statement 139 (full). -/
+/- Paper: Proposition 210 "Properties of conditional relevance" (Section 2.15). -/
 theorem cmi_nonneg (hμ : ∀ ω, 0 ≤ μ ω) (X : Ω → A) (Y : Ω → B) (Z : Ω → C) :
     0 ≤ cmi μ X Y Z := by
   rw [cmi_eq_sum]
@@ -244,7 +245,7 @@ theorem cmi_nonneg (hμ : ∀ ω, 0 ≤ μ ω) (X : Ω → A) (Y : Ω → B) (Z 
 
 /- K_S = 0 precisely when S and Y are conditionally independent given (N, C). -/
 
-/- Paper statement 139 (full). -/
+/- Paper: Proposition 210 "Properties of conditional relevance" (Section 2.15). -/
 theorem cmi_eq_zero_iff (hμ : ∀ ω, 0 ≤ μ ω) (X : Ω → A) (Y : Ω → B) (Z : Ω → C) :
     cmi μ X Y Z = 0 ↔ CondIndep μ X Y Z := by
   constructor
@@ -319,7 +320,7 @@ theorem cmi_eq_zero_iff (hμ : ∀ ω, 0 ≤ μ ω) (X : Ω → A) (Y : Ω → B
 
 /- K_S = 0 if S is a function of (N, C). -/
 
-/- Paper statement 139 (full). -/
+/- Paper: Proposition 210 "Properties of conditional relevance" (Section 2.15). -/
 theorem cmi_eq_zero_of_fun (X : Ω → A) (Y : Ω → B) (Z : Ω → C) (g : C → A)
     (hX : ∀ ω, X ω = g (Z ω)) : cmi μ X Y Z = 0 := by
   unfold cmi
@@ -341,7 +342,7 @@ theorem cmi_eq_zero_of_fun (X : Ω → A) (Y : Ω → B) (Z : Ω → C) (g : C �
 
 /- Data processing for the observation Y' = φ(Y, Z): I(S; Y' | Z) ≤ I(S; Y | Z). -/
 
-/- Paper statement 139 (full). -/
+/- Paper: Proposition 210 "Properties of conditional relevance" (Section 2.15). -/
 theorem cmi_data_processing (hμ : ∀ ω, 0 ≤ μ ω) {B' : Type*} [Fintype B'] [DecidableEq B']
     (X : Ω → A) (Y : Ω → B) (Z : Ω → C) (φ : B → C → B') :
     cmi μ X (fun ω => φ (Y ω) (Z ω)) Z ≤ cmi μ X Y Z := by
@@ -390,7 +391,7 @@ theorem pre_succ_eq_iff (S : ℕ → Ω → Sg) (i : ℕ) (ω ω' : Ω) :
 
 /- Chain rule K_{S_all} = Σ_i I(S_i; Y | N, C, S_1, …, S_{i−1}); pattern independence is not required. -/
 
-/- Paper statement 139 (full). -/
+/- Paper: Proposition 210 "Properties of conditional relevance" (Section 2.15). -/
 theorem cmi_chain (S : ℕ → Ω → Sg) (Y : Ω → B) (Z : Ω → C) (m : ℕ) :
     cmi μ (pre S m) Y Z = ∑ i ∈ range m, cmi μ (S i) Y (fun ω => (Z ω, pre S i ω)) := by
   induction m with
@@ -471,7 +472,7 @@ theorem prb_joint {W V' : Type*} [Fintype W] [DecidableEq W] [DecidableEq V'] (W
 
 /- If the continuation law given prefix and context W depends only on (N, C) = ζ(W), then K_S = 0 for every pattern S = σ(W). -/
 
-/- Paper statement 139 (full). -/
+/- Paper: Proposition 210 "Properties of conditional relevance" (Section 2.15). -/
 theorem demand_zero_of_kernel (hμ : ∀ ω, 0 ≤ μ ω) {W : Type*} [Fintype W] [DecidableEq W]
     (Wv : Ω → W) (σ : W → A) (ζ : W → C) (Y : Ω → B) (κ : C → B → ℝ)
     (hk : ∀ w b, prb μ (fun ω => (Wv ω, Y ω)) (w, b) = prb μ Wv w * κ (ζ w) b) :
@@ -524,7 +525,7 @@ variable {Q Cls Ctx Txt Lw : Type*} [Fintype Q] [DecidableEq Cls] [DecidableEq C
 
 /- Context c separates classes κ and κ' if they have manifestations with different continuation laws in c. -/
 
-/- Paper statement 140 (partial). -/
+/- Paper: Definition 211 "Functionally complete language" (Section 2.15). -/
 def Distinguishes (M : Cls → Set Txt) (law : Ctx → Txt → Lw) (c : Ctx) (κ κ' : Cls) : Prop :=
   ∃ x ∈ M κ, ∃ x' ∈ M κ', law c x ≠ law c x'
 
@@ -536,14 +537,14 @@ theorem distinguishes_symm {M : Cls → Set Txt} {law : Ctx → Txt → Lw} {c :
 
 /- A structure is demanded by the language when every two distinct classes of one type are separated by a text context of positive mass. -/
 
-/- Paper statement 140 (partial). -/
+/- Paper: Definition 211 "Functionally complete language" (Section 2.15). -/
 def Demanded (K : Q → Finset Cls) (M : Cls → Set Txt) (law : Ctx → Txt → Lw) (ν : Ctx → ℝ) :
     Prop :=
   ∀ q, ∀ κ ∈ K q, ∀ κ' ∈ K q, κ ≠ κ' → ∃ c, 0 < ν c ∧ Distinguishes M law c κ κ'
 
 /- For a demanded structure, there is a family of at most Σ_q k_q(k_q − 1)/2 positive-mass text contexts whose continuation laws separate all classes. -/
 
-/- Paper statement 141 (partial). -/
+/- Paper: Proposition 212 "Finite separating system of text contexts" (Section 2.15). -/
 theorem separating_system (K : Q → Finset Cls) (M : Cls → Set Txt) (law : Ctx → Txt → Lw)
     (ν : Ctx → ℝ) (hdem : Demanded K M law ν) :
     ∃ F : Finset Ctx, F.card ≤ ∑ q, (K q).card * ((K q).card - 1) / 2 ∧ (∀ c ∈ F, 0 < ν c) ∧
@@ -591,7 +592,7 @@ omit [Fintype Q] [DecidableEq Cls] [DecidableEq Ctx] in
 /- Under functional completeness, result classes of the declared tuples belong to the classes of the output type, and the continuation laws in the separating family identify them. The undefined class ⊥, when declared, is one of these classes. -/
 
 
-/- Paper statement 141 (partial). -/
+/- Paper: Proposition 212 "Finite separating system of text contexts" (Section 2.15). -/
 theorem results_determined (K : Q → Finset Cls) (M : Cls → Set Txt) (law : Ctx → Txt → Lw)
     (F : Finset Ctx)
     (hF : ∀ q, ∀ κ ∈ K q, ∀ κ' ∈ K q, κ ≠ κ' → ∃ c ∈ F, Distinguishes M law c κ κ')

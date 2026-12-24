@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 490. -/
+In the paper: Appendix G.5.
+Related paper statements: Proposition 843. -/
 import LTIntRelease.Chapter06.Core.LegacyAddressInformation
 
 import LTIntRelease.Chapter05.Core.LadderInformation
@@ -22,7 +23,7 @@ def addressMI (X : Ω→Bool) {A : Type*} [Fintype A] [DecidableEq A] (Y : Ω→
   ent mu X-conditionalEnt mu X Y
 
 include h1 in
-/- Paper statement 490 (partial). -/
+/- Paper: Proposition 843 "Merging of addresses" (Appendix G.5). -/
 theorem addressMI_canonical (X : Ω→Bool) (Y : Ω→T) :
     addressMI mu X Y=cmi mu X Y (fun _=>()) := by
   unfold addressMI conditionalEnt cmi
@@ -34,7 +35,7 @@ theorem addressMI_canonical (X : Ω→Bool) (Y : Ω→T) :
 
 include hmu h1
 
-/- Paper statement 490 (partial). -/
+/- Paper: Proposition 843 "Merging of addresses" (Appendix G.5). -/
 theorem actual_F4 (k : ℕ) (B : ℕ→Ω→Bool) (A : Ω→T)
     (c : ℝ) (hcap : ent mu A≤c*Real.log 2) (guess : ℕ→T→Bool) :
     ent mu (pre B k)≤c*Real.log 2+
@@ -48,7 +49,7 @@ theorem actual_F4 (k : ℕ) (B : ℕ→Ω→Bool) (A : Ω→T)
   rw [he] at hn
   linarith
 
-/- Paper statement 490 (partial). -/
+/- Paper: Proposition 843 "Merging of addresses" (Appendix G.5). -/
 theorem actual_F6 (X Y : Ω→Bool) (A : Ω→T) (c : ℝ)
     (hcap : ent mu A≤c*Real.log 2) (guess : T→Bool) :
     addressMI mu X A≤addressMI mu X Y+c*Real.log 2-ent mu Y+
@@ -91,16 +92,16 @@ variable (mu : Ω→ℝ) (hmu : ∀ w,0≤ mu w) (h1 : ∑ w,mu w=1)
 
 def bitSign (b : Bool) : ℝ := if b then 1 else -1
 
-/- Paper statement 490 (partial). -/
+/- Paper: Proposition 843 "Merging of addresses" (Appendix G.5). -/
 theorem bitSign_sq (b : Bool) : bitSign b^2=1 := by cases b <;> norm_num [bitSign]
 
-/- Paper statement 490 (partial). -/
+/- Paper: Proposition 843 "Merging of addresses" (Appendix G.5). -/
 theorem bitSign_abs (b : Bool) : |bitSign b|=1 := by cases b <;> norm_num [bitSign]
 
 -- Elementary weighted Cauchy from the nonnegative centered second
 -- moment, also valid for zero weights.
 
-/- Paper statement 490 (partial). -/
+/- Paper: Proposition 843 "Merging of addresses" (Appendix G.5). -/
 theorem weighted_abs_sum_sq {I : Type*} [Fintype I] (p f : I→ℝ)
     (hp : ∀ i,0≤p i) (h1 : ∑ i,p i=1) :
     (∑ i,p i*|f i|)^2≤∑ i,p i*f i^2 := by
@@ -126,7 +127,7 @@ def posteriorSign (B : Ω→Bool) (A : Ω→T) (t : T) : ℝ :=
   2*prb (historyWeight mu A t) B true-1
 
 include h1 in
-/- Paper statement 490 (partial). -/
+/- Paper: Proposition 843 "Merging of addresses" (Appendix G.5). -/
 theorem uniform_bit_entropy (B : Ω→Bool) (hb : prb mu B true=1/2) :
     ent mu B=Real.log 2 := by
   have hmass := sum_prb mu B
@@ -140,7 +141,7 @@ theorem uniform_bit_entropy (B : Ω→Bool) (hb : prb mu B true=1/2) :
 -- Apply the already proved finite Pinsker to the actual posterior law.
 
 include hmu in
-/- Paper statement 490 (partial). -/
+/- Paper: Proposition 843 "Merging of addresses" (Appendix G.5). -/
 theorem posteriorSign_row_bound (B : Ω→Bool) (A : Ω→T) (t : T)
     (ht : prb mu A t≠0) :
     (posteriorSign mu B A t)^2 ≤
@@ -175,7 +176,7 @@ theorem posteriorSign_row_bound (B : Ω→Bool) (A : Ω→T) (t : T)
   nlinarith
 
 include hmu h1 in
-/- Paper statement 490 (partial). -/
+/- Paper: Proposition 843 "Merging of addresses" (Appendix G.5). -/
 theorem posteriorSign_information (B : Ω→Bool) (A : Ω→T)
     (hb : prb mu B true=1/2) :
     ∑ t,prb mu A t*(posteriorSign mu B A t)^2≤2*addressMI mu B A := by
@@ -199,7 +200,7 @@ theorem posteriorSign_information (B : Ω→Bool) (A : Ω→T)
 -- Group actual natural and swapped responses by the same observed A.
 
 include hmu in
-/- Paper statement 490 (partial). -/
+/- Paper: Proposition 843 "Merging of addresses" (Appendix G.5). -/
 theorem signed_response_conditioning (B : Ω→Bool) (A : Ω→T) (g : T→ℝ) :
     ∑ w,mu w*(bitSign (B w)*g (A w))=
       ∑ t,prb mu A t*(posteriorSign mu B A t*g t) := by
@@ -238,7 +239,7 @@ theorem signed_response_conditioning (B : Ω→Bool) (A : Ω→T) (g : T→ℝ) 
 
 include hmu h1
 
-/- Paper statement 490 (partial). -/
+/- Paper: Proposition 843 "Merging of addresses" (Appendix G.5). -/
 theorem posterior_reaction_bound (B : Ω→Bool) (A : Ω→T) (g : T→ℝ)
     (hb : prb mu B true=1/2) (M D : ℝ) (hM : 0≤M)
     (hg : ∀ t,0<prb mu A t→|g t|≤M)
@@ -273,7 +274,7 @@ theorem posterior_reaction_bound (B : Ω→Bool) (A : Ω→T) (g : T→ℝ)
 -- Natural reaction a_s. eps is the actual RMS error, not a tolerance
 -- attached to an arbitrary external classifier.
 
-/- Paper statement 490 (partial). -/
+/- Paper: Proposition 843 "Merging of addresses" (Appendix G.5). -/
 theorem natural_signed_response_lower (B : Ω→Bool) (g : Ω→ℝ) (eps : ℝ)
     (he : 0≤eps) (hrms : ∑ w,mu w*(g w-bitSign (B w))^2≤eps^2) :
     1-eps≤∑ w,mu w*(bitSign (B w)*g w) := by
@@ -303,10 +304,10 @@ theorem natural_signed_response_lower (B : Ω→Bool) (g : Ω→ℝ) (eps : ℝ)
   rw [heq]
   linarith
 
--- F7. Combine with actual_F6 for D, with natural and changed readings
+-- Combine with actual_F6 for D, with natural and changed readings
 -- of the SAME final marked port and the other arguments held fixed.
 
-/- Paper statement 490 (partial). -/
+/- Paper: Proposition 843 "Merging of addresses" (Appendix G.5). -/
 theorem actual_F7 (B : Ω→Bool) (A A' : Ω→T) (g : T→ℝ)
     (hb : prb mu B true=1/2) (M D eps : ℝ) (hM : 0≤M) (he : 0≤eps)
     (hrms : ∑ w,mu w*(g (A w)-bitSign (B w))^2≤eps^2)
@@ -323,10 +324,10 @@ theorem actual_F7 (B : Ω→Bool) (A A' : Ω→T) (g : T→ℝ)
   simp only [Function.comp_apply] at hn
   linarith
 
--- F8: actual reader versus its deterministic proof code. The
+-- Actual reader versus its deterministic proof code. The
 -- uniform delta is required on the changed actual arguments.
 
-/- Paper statement 490 (partial). -/
+/- Paper: Proposition 843 "Merging of addresses" (Appendix G.5). -/
 theorem actual_F8 {K : Type*} [Fintype K] [DecidableEq K]
     (B : Ω→Bool) (A A' : Ω→T) (g : T→ℝ) (code : T→K) (gq : K→ℝ)
     (hb : prb mu B true=1/2) (M D eps delta : ℝ)

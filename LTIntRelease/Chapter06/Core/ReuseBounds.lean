@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 352, 354, 355. -/
+In the paper: Sections 6.5, 6.6.
+Related paper statements: Lemma 619, Theorem 621, Theorem 623. -/
 import LTIntRelease.Chapter06.Core.MixedTable
 
 namespace LTIntRelease.LTInt.P05
@@ -22,7 +23,7 @@ def regenerationBar (p : S → ℝ) (m : S → S → H) : ℝ :=
 def regenerationHat (p : S → ℝ) (m : S → S → H) : ℝ :=
   Real.sqrt (∑ s, (1-p s)*(rowRegeneration p m s)^2)
 
-/- Paper statement 354 (partial). -/
+/- Paper: Theorem 621 "Decomposition and test by substitution" (Section 6.5). -/
 theorem centered_indicator_norm_sq (p : S → ℝ) (hp1 : ∑ s, p s = 1)
     (s : S) :
     (∑ u, p u*((if u = s then (1:ℝ) else 0)-p s)^2) =
@@ -39,7 +40,7 @@ theorem centered_indicator_norm_sq (p : S → ℝ) (hp1 : ∑ s, p s = 1)
 
 -- Exact rarity factor from centered indicator, not a uniform bound over
 -- recipient classes. The singleton case p_s=1 is included.
-/- Paper statement 354 (partial). -/
+/- Paper: Theorem 621 "Decomposition and test by substitution" (Section 6.5). -/
 theorem diagonal_defect_sq (p : S → ℝ) (hp : ∀ s, 0 < p s)
     (hp1 : ∑ s, p s = 1) (m : S → S → H) (s : S) :
     p s*‖m s s-rowMean p m s‖^2 ≤
@@ -65,7 +66,7 @@ theorem diagonal_defect_sq (p : S → ℝ) (hp : ∀ s, 0 < p s)
       p s * ((1-p s) * weightedRMS p z ^ 2) := by nlinarith
   exact (mul_le_mul_left (hp s)).mp H'
 
-/- Paper statement 354 (partial). -/
+/- Paper: Theorem 621 "Decomposition and test by substitution" (Section 6.5). -/
 theorem diagonal_defect_pointwise (p : S → ℝ) (hp : ∀ s, 0 < p s)
     (hp1 : ∑ s, p s = 1) (m : S → S → H) (s : S) :
     ‖m s s-rowMean p m s‖ ≤
@@ -91,7 +92,7 @@ theorem diagonal_defect_pointwise (p : S → ℝ) (hp : ∀ s, 0 < p s)
     mul_nonneg (Real.sqrt_nonneg _) (weightedRMS_nonneg _ _)
   nlinarith [norm_nonneg (m s s-rowMean p m s)]
 
-/- Paper statement 354 (partial). -/
+/- Paper: Theorem 621 "Decomposition and test by substitution" (Section 6.5). -/
 theorem diagonal_defect_rms (p : S → ℝ) (hp : ∀ s, 0 < p s)
     (hp1 : ∑ s, p s = 1) (m : S → S → H) :
     weightedRMS p (fun s => m s s-rowMean p m s) ≤ regenerationHat p m := by
@@ -109,7 +110,7 @@ theorem diagonal_defect_rms (p : S → ℝ) (hp : ∀ s, 0 < p s)
     exact Finset.sum_le_sum (fun s _ => diagonal_defect_sq p hp hp1 m s)
   exact le_of_sq_le_sq H (Real.sqrt_nonneg _)
 
--- SC1(1). m is the FULL context-centered class response, hence H is the
+-- M is the FULL context-centered class response, hence H is the
 -- weighted context Hilbert space, not a single summary score.
 theorem value_content_error (p : S → ℝ) (hp : ∀ s, 0 < p s)
     (hp1 : ∑ s, p s = 1) (m : S → S → H) :
@@ -124,9 +125,9 @@ theorem value_content_error (p : S → ℝ) (hp : ∀ s, 0 < p s)
   exact (weighted_center_contraction p (fun s => (hp s).le) hp1
     (fun s => m s s-rowMean p m s)).trans (diagonal_defect_rms p hp hp1 m)
 
--- SC1(3), before inserting the natural error bound by conditional/context
+-- The bound before inserting the natural error bound by conditional/context
 -- contraction. The bound uses the actual language constructor target f.
-/- Paper statement 354 (partial). -/
+/- Paper: Theorem 621 "Decomposition and test by substitution" (Section 6.5). -/
 theorem class_constructor_error (p : S → ℝ) (hp : ∀ s, 0 < p s)
     (hp1 : ∑ s, p s = 1) (m : S → S → H) (f : S → H) :
     weightedRMS p (fun s => rowMean p m s-f s) ≤
@@ -150,11 +151,11 @@ theorem class_constructor_error (p : S → ℝ) (hp : ∀ s, 0 < p s)
   exact (weightedRMS_triangle p _ _).trans
     (by rw [hrev]; exact add_le_add_right (diagonal_defect_rms p hp hp1 m) _)
 
--- SC1(4): exact swap RMS in the product of the donor and recipient measures.
+-- Exact swap RMS in the product of the donor and recipient measures.
 def swapRMS (p : S → ℝ) (m : S → S → H) (f : S → H) : ℝ :=
   weightedRMS p (fun s => weightedL2 p (fun u => m s u-f s))
 
-/- Paper statement 354 (partial). -/
+/- Paper: Theorem 621 "Decomposition and test by substitution" (Section 6.5). -/
 theorem swap_variance_lower (p : S → ℝ) (hp : ∀ s, 0 < p s)
     (hp1 : ∑ s, p s = 1) (m : S → S → H) (f : S → H) :
     regenerationBar p m ≤ swapRMS p m f := by
@@ -173,7 +174,7 @@ theorem swap_variance_lower (p : S → ℝ) (hp : ∀ s, 0 < p s)
     linarith [sq_nonneg ‖rowMean p m s-f s‖]
   exact le_of_sq_le_sq hsq (weightedRMS_nonneg _ _)
 
-/- Paper statement 354 (partial). -/
+/- Paper: Theorem 621 "Decomposition and test by substitution" (Section 6.5). -/
 theorem swap_error_upper (p : S → ℝ) (hp : ∀ s, 0 < p s)
     (hp1 : ∑ s, p s = 1) (m : S → S → H) (f : S → H) :
     swapRMS p m f ≤ regenerationBar p m + regenerationHat p m +
@@ -210,9 +211,9 @@ theorem swap_error_upper (p : S → ℝ) (hp : ∀ s, 0 < p s)
   rw [hA,hB] at H
   linarith [class_constructor_error p hp hp1 m f]
 
--- SC1(5), in the context Hilbert norm. Exact separation is a conclusion
+-- Separation in the context Hilbert norm. Exact separation is a conclusion
 -- about the same response to a value, not about a fitted classifier.
-/- Paper statement 354 (partial). -/
+/- Paper: Theorem 621 "Decomposition and test by substitution" (Section 6.5). -/
 theorem class_separation (p : S → ℝ) (hp : ∀ s, 0 < p s)
     (hp1 : ∑ s, p s = 1) (m : S → S → H) (f : S → H) (s t : S)
     (gap : ‖f s-f t‖ >
@@ -239,8 +240,8 @@ end Reuse
 section Directed
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
--- SC1(2), R0, E228: direction is fixed by the natural projected output.
-/- Paper statement 354 (partial). -/
+-- Direction is fixed by the natural projected output.
+/- Paper: Theorem 621 "Decomposition and test by substitution" (Section 6.5). -/
 theorem deletion_score_lower (y yminus : H) (hy : 0 < ‖y‖) :
     ‖y‖ - ⟪‖y‖⁻¹ • y,yminus⟫_ℝ ≥ ‖y‖-‖yminus‖ := by
   have he : ‖‖y‖⁻¹ • y‖ = 1 := by
@@ -249,7 +250,8 @@ theorem deletion_score_lower (y yminus : H) (hy : 0 < ‖y‖) :
   rw [he,one_mul] at H
   linarith
 
-/- Paper statements 354 (partial), 355 (partial). -/
+/- Paper: Theorem 621 "Decomposition and test by substitution" (Section 6.5);
+   Theorem 623 "Reading in a natural act" (Section 6.6). -/
 theorem value_score_lower (y v : H) (hy : 0 < ‖y‖) :
     ⟪‖y‖⁻¹ • y,v⟫_ℝ ≥ ‖y‖-‖y-v‖ := by
   have he : ⟪‖y‖⁻¹ • y,y⟫_ℝ = ‖y‖ := by
@@ -259,14 +261,14 @@ theorem value_score_lower (y v : H) (hy : 0 < ‖y‖) :
   rw [inner_sub_right,he] at H
   linarith
 
-/- Paper statement 354 (partial). -/
+/- Paper: Theorem 621 "Decomposition and test by substitution" (Section 6.5). -/
 theorem value_norm_lower (y v : H) : ‖v‖ ≥ ‖y‖-‖y-v‖ := by
   have H := norm_add_le (y-v) v
   rw [sub_add_cancel] at H
   linarith
 
 -- Same actual Q, output and residual, all errors bounded independently.
-/- Paper statement 352 (partial). -/
+/- Paper: Lemma 619 "Sign of participation" (Section 6.5). -/
 theorem regeneration_gap (y yminus target : H) (hy : 0 < ‖y‖)
     (e rho : ℝ) (he : ‖y-target‖ ≤ e) (hr : ‖yminus‖ ≤ rho) :
     ‖y‖ - ⟪‖y‖⁻¹ • y,yminus⟫_ℝ ≥ ‖target‖-e-rho := by

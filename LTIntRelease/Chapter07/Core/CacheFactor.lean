@@ -1,5 +1,6 @@
 /- Semantic invariants and carriers.
-Related numbered paper statements: 494, 496. -/
+In the paper: Appendices H.2, H.3.
+Related paper statements: Definition 847, Proposition 849. -/
 import Mathlib
 
 import LTIntRelease.Chapter06.Core.ActualTransport
@@ -14,15 +15,15 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 -- Coefficients of the finite atomic measures on the union of keys.
 
-/- Paper statement 494 (partial). -/
+/- Paper: Definition 847 "Measure representation of an already computed cache" (Appendix H.2). -/
 def keyMass (k : I → K) (a : K) : ℝ :=
   ∑ i,if k i=a then 1 else 0
 
-/- Paper statement 494 (partial). -/
+/- Paper: Definition 847 "Measure representation of an already computed cache" (Appendix H.2). -/
 def valueMass (k : I → K) (v : I → E) (a : K) : E :=
   ∑ i,if k i=a then v i else 0
 
-/- Paper statement 494 (partial). -/
+/- Paper: Definition 847 "Measure representation of an already computed cache" (Appendix H.2). -/
 theorem key_mass_factor (k : I → K) (w : K → ℝ) :
     (∑ i,w (k i)) = ∑ a,w a * keyMass k a := by
   classical
@@ -34,7 +35,7 @@ theorem key_mass_factor (k : I → K) (w : K → ℝ) :
   intro i _
   simp [mul_ite]
 
-/- Paper statement 494 (partial). -/
+/- Paper: Definition 847 "Measure representation of an already computed cache" (Appendix H.2). -/
 theorem value_mass_factor (k : I → K) (v : I → E) (w : K → ℝ) :
     (∑ i,w (k i) • v i) = ∑ a,w a • valueMass k v a := by
   classical
@@ -46,7 +47,7 @@ theorem value_mass_factor (k : I → K) (v : I → E) (w : K → ℝ) :
   intro i _
   simp [smul_ite]
 
-/- Paper statement 494 (partial). -/
+/- Paper: Definition 847 "Measure representation of an already computed cache" (Appendix H.2). -/
 theorem cache_pair_equal {I' : Type*} [Fintype I']
     (k : I → K) (k' : I' → K) (v : I → E) (v' : I' → E)
     (hμ : ∀ a,keyMass k a=keyMass k' a)
@@ -64,7 +65,7 @@ theorem cache_pair_equal {I' : Type*} [Fintype I']
     intro a _
     rw [hν a]
 
-/- Paper statement 494 (partial). -/
+/- Paper: Definition 847 "Measure representation of an already computed cache" (Appendix H.2). -/
 theorem cache_mass_sum {I' : Type*} [Fintype I']
     (k : I → K) (k' : I' → K) (v : I → E) (v' : I' → E) (a : K) :
     keyMass (Sum.elim k k') a = keyMass k a + keyMass k' a ∧
@@ -79,10 +80,10 @@ theorem cache_mass_sum {I' : Type*} [Fintype I']
     rw [Fintype.sum_sum_type]
     rfl
 
-/- Paper statement 494 (partial). -/
+/- Paper: Definition 847 "Measure representation of an already computed cache" (Appendix H.2). -/
 def normalizedRead (d : ℝ) (n : E) : E := d⁻¹ • n
 
-/- Paper statement 494 (partial). -/
+/- Paper: Definition 847 "Measure representation of an already computed cache" (Appendix H.2). -/
 theorem normalized_eq_iff_cross (d d' : ℝ) (n n' : E)
     (hd : d ≠ 0) (hd' : d' ≠ 0) :
     normalizedRead d n = normalizedRead d' n' ↔ d' • n = d • n' := by
@@ -104,7 +105,7 @@ theorem normalized_eq_iff_cross (d d' : ℝ) (n n' : E)
 -- Vector-valued normalized difference; denominator includes
 -- suffix mass and is already divided by the common prefix length.
 
-/- Paper statement 496 (partial). -/
+/- Paper: Proposition 849 "Differences of normalized reads through moments" (Appendix H.3). -/
 theorem normalized_difference_bound
     (d d' a U W V : ℝ) (n n' y y' : E)
     (hd : Real.exp (-a) ≤ d)
@@ -136,7 +137,7 @@ theorem normalized_difference_bound
 -- When all values equal a single value, normalized output loses all
 -- information about scores. No reverse implication for one head output.
 
-/- Paper statement 494 (partial). -/
+/- Paper: Definition 847 "Measure representation of an already computed cache" (Appendix H.2). -/
 theorem constant_value_normalized (w : I → ℝ) (v : E)
     (hw : (∑ i,w i) ≠ 0) :
     normalizedRead (∑ i,w i) (∑ i,w i • v) = v := by

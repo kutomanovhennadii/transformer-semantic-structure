@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 482. -/
+In the paper: Appendix G.4.
+Related paper statements: Proposition 835. -/
 import LTIntRelease.Chapter06.Core.LegacyPosteriorActualRisk
 
 import LTIntRelease.Chapter06.Core.PartialClassTransport
@@ -77,7 +78,7 @@ theorem residual_TV_square_average (mu : X→ℝ) (sigma : X→S) (z : X→D)
 -- G is the actual full residual reader on the attained changed
 -- support, and the original product law mu×nu is retained.
 
-/- Paper statement 482 (partial). -/
+/- Paper: Proposition 835 "Recovery of the joint distribution" (Appendix G.4). -/
 theorem actual_projected_residual_MI_squared (mu : X→ℝ) (sigma : X→S) (z : X→D)
     (nu : C→ℝ) (hm0 : ∀ x,0≤ mu x) (hm1 : ∑ x,mu x=1)
     (hm : ∀ s,0<classMass sigma mu s) (hz : ∀ d,0<residualLaw mu z d)
@@ -130,7 +131,7 @@ theorem actual_projected_residual_MI_bound (mu : X→ℝ) (sigma : X→S) (z : X
 -- Partial announced H⊆L²_0(sigma), no assumption that all residual
 -- class means vanish. Same actual table as the complete projector.
 
-/- Paper statement 482 (partial). -/
+/- Paper: Proposition 835 "Recovery of the joint distribution" (Appendix G.4). -/
 theorem actual_partial_residual_MI_bound {I : Type*} [Fintype I] [DecidableEq I]
     (mu : X→ℝ) (sigma : X→S) (z : X→D) (nu : C→ℝ) (k : I→S→ℝ)
     (hm0 : ∀ x,0≤ mu x) (hm1 : ∑ x,mu x=1)

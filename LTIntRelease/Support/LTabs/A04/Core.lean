@@ -1,5 +1,6 @@
 /- Shared formal support for the paper results.
-Related numbered paper statements: 5, 6, 33. -/
+In the paper: Sections 1.2, 1.4.
+Related paper statements: Definition 13, Proposition 16, Theorem 56. -/
 import LTIntRelease.Support.LTabs.A01
 import LTIntRelease.Support.LTabs.A03.Margin
 
@@ -10,24 +11,26 @@ noncomputable section
 variable {I : Type*} [DecidableEq I]
 variable {F : Type*} [AddCommGroup F] [Module ℝ F]
 
-/- Paper statements 5 (partial), 6 (partial). -/
+/- Paper: Definition 13 "Normalization and aggregation of attention" (Section 1.2);
+   Proposition 16 "Measure representation" (Section 1.2). -/
 def mass (J : Finset I) (w : I → ℝ) : ℝ := ∑ j ∈ J, w j
-/- Paper statements 5 (partial), 6 (partial). -/
+/- Paper: Definition 13 "Normalization and aggregation of attention" (Section 1.2);
+   Proposition 16 "Measure representation" (Section 1.2). -/
 def weight (J : Finset I) (w : I → ℝ) (j : I) : ℝ := w j / mass J w
 def logits (w : I → ℝ) : I → ℝ := fun j => Real.log (w j)
-/- Paper statement 5 (partial). -/
+/- Paper: Definition 13 "Normalization and aggregation of attention" (Section 1.2). -/
 def soft (J : Finset I) (u : I → ℝ) : I → ℝ := weight J (fun j => Real.exp (u j))
-/- Paper statement 5 (partial). -/
+/- Paper: Definition 13 "Normalization and aggregation of attention" (Section 1.2). -/
 def avg (J : Finset I) (a : I → ℝ) (v : I → F) : F := ∑ j ∈ J, a j • v j
-/- Paper statement 6 (partial). -/
+/- Paper: Proposition 16 "Measure representation" (Section 1.2). -/
 def kernel (J : Finset I) (w : I → ℝ) (v : I → F) : F := avg J (weight J w) v
 def attend (J : Finset I) (u : I → ℝ) (v : I → F) : F := avg J (soft J u) v
 
-/- Paper statement 5 (partial). -/
+/- Paper: Definition 13 "Normalization and aggregation of attention" (Section 1.2). -/
 def ProbRow (J : Finset I) (a : I → ℝ) : Prop :=
   (∀ j ∈ J, 0 ≤ a j) ∧ mass J a = 1
 
-/- Paper statement 33 (full). -/
+/- Paper: Theorem 56 "Finite difference of aggregates" (Section 1.4). -/
 def zeroWeight (J : Finset I) (w : I → ℝ) (j : I) : ℝ :=
   if j ∈ J then weight J w j else 0
 
@@ -43,13 +46,13 @@ theorem weight_mass (J : Finset I) (w : I → ℝ) (hw : mass J w ≠ 0) :
   unfold weight mass at *
   rw [← Finset.sum_div, div_self hw]
 
-/- Paper statement 5 (partial). -/
+/- Paper: Definition 13 "Normalization and aggregation of attention" (Section 1.2). -/
 theorem weight_prob (J : Finset I) (hJ : J.Nonempty) (w : I → ℝ)
     (hw : ∀ j ∈ J, 0 < w j) : ProbRow J (weight J w) := by
   exact ⟨fun j hj => (weight_pos J hJ w hw j hj).le,
     weight_mass J w (mass_pos J hJ w hw).ne'⟩
 
-/- Paper statement 5 (partial). -/
+/- Paper: Definition 13 "Normalization and aggregation of attention" (Section 1.2). -/
 theorem soft_prob (J : Finset I) (hJ : J.Nonempty) (u : I → ℝ) :
     ProbRow J (soft J u) :=
   weight_prob J hJ _ (fun _ _ => Real.exp_pos _)
@@ -67,7 +70,7 @@ theorem soft_log (J : Finset I) (w : I → ℝ)
   congr 1
   exact Finset.sum_congr rfl (fun k hk => Real.exp_log (hw k hk))
 
-/- Paper statement 6 (partial). -/
+/- Paper: Proposition 16 "Measure representation" (Section 1.2). -/
 theorem weight_scale (J : Finset I) (w : I → ℝ) (c : ℝ)
     (hc : 0 < c) (hw : mass J w ≠ 0) (j : I) :
     weight J (fun k => c * w k) j = weight J w j := by
@@ -97,7 +100,7 @@ theorem avg_congr (J : Finset I) (a b : I → ℝ) (v z : I → F)
     avg J a v = avg J b z := by
   exact Finset.sum_congr rfl (fun j hj => by rw [ha j hj, hv j hj])
 
-/- Paper statement 33 (full). -/
+/- Paper: Theorem 56 "Finite difference of aggregates" (Section 1.4). -/
 theorem avg_sub (J : Finset I) (a b : I → ℝ) (v z : I → F) :
     avg J b z - avg J a v =
       avg J a (fun j => z j-v j) + avg J (fun j => b j-a j) v +
@@ -106,7 +109,7 @@ theorem avg_sub (J : Finset I) (a b : I → ℝ) (v z : I → F) :
   simp only [smul_sub, sub_smul, Finset.sum_sub_distrib]
   abel
 
-/- Paper statement 33 (full). -/
+/- Paper: Theorem 56 "Finite difference of aggregates" (Section 1.4). -/
 theorem avg_sub_left (J : Finset I) (a b : I → ℝ) (v z : I → F) :
     avg J b z - avg J a v =
       avg J b (fun j => z j-v j) + avg J (fun j => b j-a j) v := by
@@ -114,7 +117,7 @@ theorem avg_sub_left (J : Finset I) (a b : I → ℝ) (v z : I → F) :
   simp only [smul_sub, sub_smul, Finset.sum_sub_distrib]
   abel
 
-/- Paper statement 33 (full). -/
+/- Paper: Theorem 56 "Finite difference of aggregates" (Section 1.4). -/
 theorem avg_sub_right (J : Finset I) (a b : I → ℝ) (v z : I → F) :
     avg J b z - avg J a v =
       avg J a (fun j => z j-v j) + avg J (fun j => b j-a j) z := by
@@ -122,7 +125,7 @@ theorem avg_sub_right (J : Finset I) (a b : I → ℝ) (v z : I → F) :
   simp only [smul_sub, sub_smul, Finset.sum_sub_distrib]
   abel
 
-/- Paper statement 33 (full). -/
+/- Paper: Theorem 56 "Finite difference of aggregates" (Section 1.4). -/
 theorem center_zero (J : Finset I) (b : I → ℝ) (v : I → F)
     (h : mass J b = 0) (c : F) :
     avg J b (fun j => v j-c) = avg J b v := by
@@ -130,7 +133,7 @@ theorem center_zero (J : Finset I) (b : I → ℝ) (v : I → F)
   simp only [smul_sub, Finset.sum_sub_distrib]
   rw [← Finset.sum_smul, ← mass, h, zero_smul, sub_zero]
 
-/- Paper statement 33 (full). -/
+/- Paper: Theorem 56 "Finite difference of aggregates" (Section 1.4). -/
 theorem extend_row (J K : Finset I) (h : J ⊆ K) (w : I → ℝ) (v : I → F) :
     avg K (zeroWeight J w) v = kernel J w v := by
   unfold avg kernel zeroWeight
@@ -139,7 +142,7 @@ theorem extend_row (J K : Finset I) (h : J ⊆ K) (w : I → ℝ) (v : I → F) 
   · intro j hj hj'
     simp [hj']
 
-/- Paper statement 33 (full). -/
+/- Paper: Theorem 56 "Finite difference of aggregates" (Section 1.4). -/
 theorem union_difference (J K : Finset I) (w z : I → ℝ) (v v' : I → F) :
     kernel K z v' - kernel J w v =
       avg (J ∪ K) (zeroWeight J w) (fun j => v' j-v j) +

@@ -1,254 +1,357 @@
 \section[Invariant Structure of Intermediate Representations of a Causal Transformer]{Invariant Structure of Intermediate\\ Representations of a Causal Transformer}\label{p03a:chapter}
 \input{sections/chapter-03-opening.tex}
 
-In this chapter, the completeness of the invariant is understood relative to the declared class of recodings. It does not require that for one computational role there exist a unique orbit of states or a unique set of physical elements. Different states that are not related by such a recoding may have identical responses under all admissible further uses; conversely, comparing responses requires marking the actual reader. Therefore the classification of the intermediate structure below should be distinguished from the factorization by joint functional responses, to which the next chapter is devoted. The computational graph remains the carrier of the actual operations and not a partition of the model into disjoint functions.
+This chapter studies an intermediate state of the computation whose coordinates can be changed without changing the result. The aim of the chapter~--- to separate the properties of such a state from the choice of coordinates: to find the quantities that do not change under admissible transformations, and to determine when their values determine the state up to such transformations. Section~\ref{p03a:a1} specifies the object: the complete boundary of the computation, the diagram of the computation, the representation of texts on the boundary, and the notion of a complete invariant. Section~\ref{p03a:a2} introduces the spaces of functions on texts that are accessible to linear and affine reading or are determined by the state, and proves their completeness for causal linear, affine, and bijective recodings. Section~\ref{p03a:a3} adds the actual reading operators to the state and constructs a complete invariant of the state together with the reader. Section~\ref{p03a:a4} analyzes separate families of admissible transformations: changes of channels, mixing of positions, their joint action, causal shifts, and the saturation of the group of shifts. Section~\ref{p03a:a5} separates algebraic classification from continuous and smooth classification and considers the full domain of states. Section~\ref{p03a:a6} introduces the quotient spaces of distinctions that the computation preserves beyond the external observation, and shows that they can be nonzero. Section~\ref{p03a:a7} proves the central theorem of the chapter on the classifiability of the entire intermediate structure of an instance, and Section~\ref{p03a:catalog} collects the results in a table.
+
+In this chapter, the completeness of an invariant is understood relative to the declared class of recodings (Definition~\ref{p03a:invariant}). It does not require that for one computational role there exist a unique orbit of states or a unique set of physical elements. Different states that are not related by such a recoding may have identical responses under all admissible further uses. Conversely, comparing responses requires marking the actual reader (Definition~\ref{p03a:d4}). Therefore the classification of the intermediate structure below should be distinguished from the factorization by joint functional responses, to which the next chapter is devoted. The computation graph (Definition~\ref{ltint:p00:f01}) remains the carrier of the actual operations and not a partition of the model into disjoint functions.
 
 \subsection{The object and admissible transformations}\label{p03a:a1}
-In Chapter~\ref{sec:p01}, semantic structures were considered independently of the design of the computational model. Now the object of study becomes the computation itself: we must separate the properties of an intermediate state from the choice of its coordinates. First we fix the domains, the types of states, and the admissible alignments.
+In Chapter~\ref{sec:p01}, semantic structures were considered independently of the design of the computational model. Now the object of study becomes the computation itself: we must separate the properties of an intermediate state from the choice of its coordinates. In this section we introduce, in order, the complete boundary of the computation (Definition~\ref{p03a:d1}), the diagram of the computation and its alignment (Definition~\ref{p03a:dgr}), the representation of labeled texts (Definition~\ref{p03a:d2}), and the complete invariant (Definition~\ref{p03a:invariant}). At the end of the section we list the data that are fixed throughout the chapter.
 
-The alignment of typed graphs and commuting maps is a known approach \cite{p03-armenta2020,p03-geiger2023}. Here the boundary is chosen relative to the complete continuation of the computation. The symbol $\theta$ denotes the parameters of one fixed instance of the model.
-\begin{definition}[Complete computational boundary]\label{p03a:d1}
+The alignment of typed graphs and commuting maps is a known approach \cite{p03-armenta2020,p03-geiger2023}. Here the boundary is chosen relative to the complete subsequent computation.
 
-At the boundary of the computational step $\ell$ for length $n$ we use the notation
+An intermediate state is taken on a boundary between steps of the computation. For its properties not to depend on what is discarded when it is recorded, the boundary must be complete: the state on it contains everything that the subsequent computation will need.
 
+\begin{definition}[Complete boundary of the computation]\label{p03a:d1}
+Let an instance with parameters~$\theta$ (Definition~\ref{ltint:p00:f01}) process an input of length~$n$, and let $\ell$ be a boundary between steps of its computation (Definition~\ref{ltint:p00:boundary}). At the boundary of the computational step $\ell$ for length $n$ we use the notation
 \[
 X_{\ell,n}=\prod_{j=1}^n E_{\ell,j},
 \]
+where
+\begin{itemize}
+\item $E_{\ell,j}$~--- a finite-dimensional real space of the state of position~$j$, including several components if necessary; this is the space $E_{\ell,j,n}$ of Definition~\ref{ltint:p00:boundary} with the length index omitted for a fixed length~$n$;
+\item $\theta$~--- the parameters of one fixed instance of the model.
+\end{itemize}
+The boundary~$\ell$ is called \emph{complete} if it is a complete live boundary in the sense of Definition~\ref{ltint:p00:boundary}, that is, if it is complete relative to the entire subsequent computation. In particular, the stored components and bypass branches may not be discarded if they are used later.
 
-where $E_{\ell,j}$ --- a finite-dimensional real space of the state of position $j$, including several components if necessary.
-
-The completeness of the boundary is understood in the sense of Definition~\ref{ltint:p00:f01}, relative to the entire subsequent computation. In particular, the stored components and bypass connections may not be discarded if they are used later. For fixed $\theta$, each next step is determined by a typed causal operator. When differential calculus is used, $C^1$ regularity of these operators on the corresponding domains is assumed. The statements of this section that do not use derivatives do not require this additional assumption.
-
-Causality within one length and prefix consistency between lengths are different properties (Definition~\ref{ltint:p00:causality}, Proposition~\ref{ltint:p00:f02}). The latter is assumed only where it is explicitly provided. The alignment of computational graphs requires compatibility of types, domains, shared parameters, and actual arrows, as described in Appendix~\ref{p03a:diagram}. Equality of the external functions does not by itself imply the existence of such an alignment.
+The map that sends the input of the computation to the state on the boundary~$\ell$, that is, the composition of the steps preceding this boundary, is called the \emph{prefix computation} up to the boundary~$\ell$. The input of the computation is a text. When the computation is considered on the full real space of states (Section~\ref{p03a:a5}), the input is the state at the boundary~$0$, and the prefix computation is the composition of the steps alone, without the input map.
 \end{definition}
+
+For fixed~$\theta$, each next step is determined by a typed causal operator: the type of the operator is given by the profile (Definition~\ref{ltint:p00:f01}), and causality is understood in the sense of Definition~\ref{ltint:p00:causality}. When differential calculus is used, $C^1$ regularity of these operators on the corresponding domains is assumed. The statements of this section that do not use derivatives do not require this additional assumption.
+
+Causality within one length (Definition~\ref{ltint:p00:causality}) and prefix consistency between lengths (Definition~\ref{ltint:p00:prefix}) are different properties: a prefix consistent family of steps is causal, and the converse is false (Proposition~\ref{ltint:p00:f02}, item~2). Prefix consistency is assumed only where it is explicitly provided.
+
+One must compare not only states but also the operators that connect them. For this purpose the computation is written as a graph of spaces and maps between them; the level of detail of such a record is chosen, and what exactly must be aligned depends on it.
+
+\begin{definition}[Diagram of the computation and its alignment]\label{p03a:dgr}
+The \emph{diagram of the computation} is a graph whose vertices are the typed spaces of values of the computation and whose arrows are the operators between them; this is the computation graph of Definition~\ref{ltint:p00:f01} in which the values serve as vertices and the operators as arrows. The \emph{granularity} of a diagram is the level of detail of the partition of the computation into arrows. A diagram is called \emph{elementary} if its arrows are elementary operators of the profile, for example addition in a residual connection, a linear map, or a normalization, and \emph{coarse} if its arrows are whole steps or blocks.
+
+An \emph{alignment} of two diagrams of one scheme is a family of invertible maps~$C_v$ on the spaces of the vertices such that every arrow~$e$ satisfies the equality
+\[
+C_{\mathrm{out}(e)}\circ A_e=A'_e\circ C_{\mathrm{in}(e)},
+\]
+where
+\begin{itemize}
+\item $A_e$ and $A'_e$~--- the operators of the arrow~$e$ in the first and in the second diagram;
+\item $\mathrm{in}(e)$ and $\mathrm{out}(e)$~--- the beginning and the end of the arrow~$e$; if the arrow has several arguments, $C_{\mathrm{in}(e)}$~--- the product of the maps of its arguments.
+\end{itemize}
+The equality is understood on the domain of the arrow: the map $C_{\mathrm{in}(e)}$ carries the domain of $A_e$ onto the domain of $A'_e$, and the equality holds at every point of this domain. The definition does not fix the external boundaries; when the labels of the texts and the coordinates of the output are fixed, the maps on the texts and on the output are required to be the identity.
+\end{definition}
+
+For a coarse diagram whose arrows are steps, alignment by linear maps coincides with the consistent change of coordinates of Definition~\ref{ltint:p00:f06}; the compatibility of alignment with the computation at the level of nodes is established by Theorem~\ref{ltint:p00:src:a08:thm:compatibility}. The alignment of diagrams requires compatibility of types, domains, shared parameters, and actual arrows; joint marked diagrams are described in Appendix~\ref{p03a:diagram}. Equality of the external functions does not by itself imply the existence of such an alignment. When aligning an elementary diagram, every typed arrow must be preserved; the alignment of the composition of a whole block is a different problem.
+
+\begin{example}
+A block with a residual connection $x\mapsto x+f(\nu(x))$ is written in an elementary diagram by three arrows: the normalization~$\nu$, the operator~$f$, and the addition $(x,u)\mapsto x+u$. In a coarse diagram the same block is one arrow. The alignment of the elementary diagram must align each of the three arrows, including the addition, whereas the alignment of the coarse diagram aligns only the whole block.
+\end{example}
+
+The state on the boundary is studied not on a single input but on a finite family of texts at once. The properties of the representation are expressed through which texts it distinguishes and which functions on texts can be read from it. It is convenient to think of a representation as a table in which every text and every position is assigned a state.
 
 \begin{definition}[Representation of labeled texts]\label{p03a:d2}
-
-Let $\Omega$ --- a finite nonempty set of admissible texts of length $n$. For a fixed boundary $\ell$, denote by $x_j(\omega)$ the state of position $j$ on the text $\omega\in\Omega$. The representation of the first $i$ positions is given by the map
-
+Let $\Omega$ be a finite nonempty set of texts of length~$n$ that are admissible for all compared instances, and let $\ell$ be a fixed boundary. Here a text is a string of $n$ symbols; the end symbol required in Definition~\ref{p01:d17} is not assumed. A text is \emph{admissible} for an instance if the computation of the instance is defined on it. The \emph{representation of the first $i$ positions}, or the \emph{prefix of length}~$i$, is the map
 \[
-X_i(\omega)=(x_1(\omega),\ldots,x_i(\omega)).
+X_i(\omega)=(x_1(\omega),\ldots,x_i(\omega)),
 \]
+and the \emph{set of reached states} of the prefix is its image
+\[
+S_i=X_i(\Omega).
+\]
+Here
+\begin{itemize}
+\item $\omega\in\Omega$~--- a text;
+\item $x_j(\omega)\in E_{\ell,j}$~--- the state of position~$j$ on the boundary~$\ell$ on the text~$\omega$;
+\item $X_i(\omega)$~--- the state of the first $i$ positions on the text~$\omega$.
+\end{itemize}
+The collection of states $x_j(\omega)$ over all texts $\omega\in\Omega$ and all positions~$j$ is called the \emph{table of states}.
+
+The texts are \emph{labeled}: each element of~$\Omega$ keeps its name, or label, and two representations are compared on texts with equal labels. Maps $C_i:S_i\to S'_i$ \emph{align} the representations $X_i$ and~$X'_i$ of one set of texts if
+\[
+C_i(X_i(\omega))=X'_i(\omega)\quad\text{for all }\omega\in\Omega.
+\]
+\end{definition}
 
 The boundary index $\ell$ is omitted as long as one boundary is considered. The labels of the texts are fixed: a change of coordinates of the internal representation is not a permutation of the texts themselves. The compared representations have consistent sizes and types of positional blocks.
+
+The same intermediate representation can be written in different coordinates. We need quantities that do not depend on this choice, and a criterion by which two records can be transformed into each other.
+
+\begin{definition}[Invariant and complete invariant]\label{p03a:invariant}
+Let a class of \emph{admissible transformations} of representations be given, and call two representations \emph{equivalent} if there exists an admissible transformation that aligns them. Admissible transformations of intermediate states are also called \emph{recodings}. An \emph{invariant} is a map that assigns a value to each representation so that equivalent representations receive equal values. An invariant is called \emph{complete} if, conversely, equality of its values on two representations implies their equivalence. The same terms are used for other objects on which admissible transformations act, for example for the pairs of a table of states and a reader in Theorem~\ref{p03a:t8}; there a transformation aligns two objects if it carries the first one to the second.
 \end{definition}
 
-Throughout what follows, the profile, the alphabet, the context limit, the depth, the types, the masks, and the connection scheme are fixed. The parameters of each instance are constant on its domain of definition. When aligning an elementary computational graph, every typed arrow must be preserved; the alignment of the composition of a whole block is a different problem. Invertibility of an abstract change of coordinates does not by itself guarantee that it is realized by a change of admissible parameters. In standard multi-head attention, compensating transformations of queries and keys, of values and the output matrix, and permutations of heads are known; see \cite[Definition~1, Appendix~B.1]{p03-wang2026gauge}. The authors also study the maximality of this group under special architectural and rank conditions. Here a different question is considered: complete invariants of the given actions on intermediate states, including degenerate tables and marked readers.
+If the admissible transformations form a group acting on representations, the equivalence classes are the orbits of this action; for an action on parameters the orbit is defined in Definition~\ref{ltint:p00:src:a08:def:orbit}. The value of an invariant may be a number, a subspace, a relation, or a set of such objects. In proofs of completeness, \emph{necessity} means that the value is an invariant, and \emph{sufficiency}~--- the construction of an aligning admissible transformation from the equality of values.
+
+\begin{example}
+Let the group of permutations of coordinates act on~$\mathbb R^d$. The multiset of coordinates of a vector is a complete invariant: two vectors with the same multiset of coordinates are carried into each other by a permutation. The sum of coordinates is an invariant but not a complete one: the vectors $(1,1)$ and $(2,0)$ have the same sum but are not carried into each other by a permutation.
+\end{example}
+
+Throughout what follows, the profile, the alphabet, the context limit, the depth, the types, the masks, and the connection scheme are fixed. The parameters of each instance are constant on its domain of definition. Invertibility of an abstract change of coordinates does not by itself guarantee that it is realized by a change of admissible parameters. In standard multi-head attention, compensating transformations of queries and keys, of values and the output matrix, and permutations of heads are known; see \cite[Definition~1, Appendix~B.1]{p03-wang2026gauge}. The authors also study the maximality of this group under special architectural and rank conditions. Here a different question is considered: complete invariants of the given actions on intermediate states, including degenerate tables and marked readers (Definition~\ref{p03a:d4}).
 
 \subsection{Functional invariants}\label{p03a:a2}
-For fixed input labels, it is convenient to describe the properties of a representation not in the space of its coordinates but in the common space of functions on texts. This makes it possible to compare spaces of functions directly and not only by their dimensions.
+For fixed input labels, it is convenient to describe the properties of a representation not in the space of its coordinates but in the common space of functions on texts. This makes it possible to compare spaces of functions directly and not only by their dimensions. In this section we introduce the spaces of linear and affine readings, the distinguishability relation, and the algebra of distinctions (Definition~\ref{p03a:d3}). Then we prove the completeness of the flags of these spaces for causal linear and affine recodings (Theorem~\ref{p03a:t1}), describe the algebra of distinctions (Lemma~\ref{p03a:l1}), and prove the completeness of the distinguishability relations for bijective recodings (Lemma~\ref{p03a:t2}).
+
+Every linear functional on the state space of a prefix defines a function on texts: the text~$\omega$ goes to the value of the functional on the state $X_i(\omega)$. All such functions of all representations lie in one space of functions on texts, and therefore the readings of different representations can be compared directly, without choosing coordinates.
 
 \begin{definition}[Function spaces and the distinguishability relation]\label{p03a:d3}
-
-Set $H=\mathbb R^\Omega$ --- the space of real functions on labeled texts with pointwise operations. For each prefix define:
-
-\[
-L_i=\operatorname{span}\{\text{coordinate functions }X_i\},
-\]
-
-\[
-M_i=\operatorname{span}(\{1\}\cup L_i),
-\]
-
-\[
-K_i=\{(\omega,\omega')\in\Omega^2:X_i(\omega)=X_i(\omega')\},
-\]
-
-\[
-A_i=\{f\in H:f(\omega)=f(\omega')\text{ for all }(\omega,\omega')\in K_i\}.
-\]
-
+Set $H=\mathbb R^\Omega$~--- the space of real functions on labeled texts with pointwise operations. For each prefix define
+\begin{align*}
+L_i&=\operatorname{span}\{\text{coordinate functions }X_i\} &&\text{--- linear readings},\\
+M_i&=\operatorname{span}(\{1\}\cup L_i) &&\text{--- affine readings},\\
+K_i&=\{(\omega,\omega')\in\Omega^2:X_i(\omega)=X_i(\omega')\} &&\text{--- distinguishability relation},\\
+A_i&=\{f\in H:f(\omega)=f(\omega')\text{ for all }(\omega,\omega')\in K_i\} &&\text{--- algebra of distinctions}.
+\end{align*}
 Here:
 \begin{itemize}
-\item $L_i$ --- the space of functions accessible to linear reading;
-\item $M_i$ --- the space of functions accessible to affine reading;
-\item $K_i$ --- the relation of equality of the reached states on labeled texts;
-\item $A_i$ --- the space of all scalar functions determined by the reached state;
-\item $1$ --- the constant unit function.
-\end{itemize} The spaces themselves are defined inside one and the same $H$, and not only up to an abstract isomorphism.
-
-On the empty prefix, $L_0=0$, $M_0=A_0=\mathbb R1$. For fixed $\Omega$, the spaces $L_i,M_i,A_i$ form increasing flags, and the relations $K_i$ are successively refined. The definitions do not assume that all mathematically accessible reading is already realized by some operator of the transformer.
+\item the coordinate functions of $X_i$ are the functions $\omega\mapsto\lambda(X_i(\omega))$, where $\lambda$ runs over the coordinate functionals of the state space of the prefix;
+\item $L_i$~--- the space of functions accessible to linear reading; its elements are called the \emph{linear readings} of the prefix;
+\item $M_i$~--- the space of functions accessible to affine reading; its elements are called the \emph{affine readings};
+\item $K_i$~--- the relation of equality of the reached states on labeled texts;
+\item $A_i$~--- the space of all scalar functions determined by the reached state;
+\item $1$~--- the constant unit function.
+\end{itemize}
+The spaces themselves are defined inside one and the same $H$, and not only up to an abstract isomorphism.
 \end{definition}
 
-Let us specify under which action these spaces form a complete invariant.
+On the empty prefix, $L_0=0$, $M_0=A_0=\mathbb R1$. For fixed $\Omega$, the spaces $L_i,M_i,A_i$ form increasing flags, that is, chains of subspaces increasing in~$i$, and the relations $K_i$ are successively refined. The definitions do not assume that all mathematically accessible reading is already realized by some operator of the transformer.
+
+\begin{example}
+Let $\Omega=\{\omega_1,\omega_2,\omega_3\}$, let the prefix consist of one position with the state space~$\mathbb R$, and let $x_1(\omega_1)=0$, $x_1(\omega_2)=1$, $x_1(\omega_3)=2$. We identify a function on~$\Omega$ with the tuple of its values $(f(\omega_1),f(\omega_2),f(\omega_3))$. Then $L_1$ is generated by the function $(0,1,2)$, and $M_1$ is generated by the functions $(1,1,1)$ and $(0,1,2)$ and is two-dimensional. All three states are distinct, so $K_1$ consists of the pairs $(\omega,\omega)$, and $A_1=H$ is three-dimensional. The function $(1,0,0)$ is determined by the reached state but is not an affine reading: an affine reading $a+bx_1$ takes the values $(a,a+b,a+2b)$, and the equalities $a=1$ and $a+b=0$ imply $a+2b=-1\ne0$.
+\end{example}
+
+Let us specify under which action these spaces form a complete invariant. A causal recoding of a sequence recomputes the state of position~$i$ through the states of positions $j\le i$. In coordinates this is a transformation with a block lower-triangular matrix, and together with its inverse it is causal relative to the full prefix dependence (Definition~\ref{ltint:p00:causality}).
+
 \begin{theorem}[Completeness of the linear and affine flags]\label{p03a:t1}
-
-For a general invertible linear transformation of the sequence with a block lower-triangular matrix, the flag $(L_i)_{i=1}^n$ is a complete invariant of the representation. For an invertible affine transformation of the same type, $(M_i)_{i=1}^n$ is a complete invariant.
-
-In other words, for fixed types and labels, equality of the corresponding flags of two representations is necessary and sufficient for the existence of a single invertible causal linear or affine map aligning all their reached states. The map is not chosen separately for each text.
-
+Let the types of positions and the labels of the texts be fixed.
+\begin{enumerate}
+\item For a general invertible linear transformation of the sequence with a block lower-triangular matrix, the flag $(L_i)_{i=1}^n$ is a complete invariant of the representation.
+\item For an invertible affine transformation of the same type, the flag $(M_i)_{i=1}^n$ is a complete invariant.
+\end{enumerate}
 \end{theorem}
-\begin{proof}
 
-Necessity follows from the fact that the restriction of an invertible block lower-triangular map to each prefix is invertible. For sufficiency, consider the affine branch. Suppose that the first $i-1$ blocks are already aligned and that their common affine hull in $H$ equals $D=M_{i-1}$. The coordinates of the $i$-th block of both representations define linear maps from the coefficient space $E_{\ell,i}^*$ to the quotient $H/D$. The equality $M_i=M'_i$ means that the images of these maps coincide. Their kernels have the same dimension. Choosing an isomorphism of the kernels and consistent complements, we obtain an invertible linear transformation of the coefficients that aligns the images in $H/D$. Therefore the difference between the target coordinates of the new block and the transformed original coordinates belongs to $D$.
+By Definition~\ref{p03a:invariant}, the theorem means that equality of the corresponding flags of two representations is necessary and sufficient for the existence of a single invertible causal linear or affine map aligning all their reached states. The map is not chosen separately for each text.
+
+\begin{proof}
+\textit{Necessity in both items} follows from the fact that the restriction of an invertible block lower-triangular map to each prefix is invertible.
+
+\textit{Sufficiency, item~2.} Suppose that the first $i-1$ blocks are already aligned and that their common affine hull in $H$ equals $D=M_{i-1}$. The coordinates of the $i$-th block of both representations define linear maps from the coefficient space $E_{\ell,i}^*$ to the quotient $H/D$. The equality $M_i=M'_i$ means that the images of these maps coincide. Their kernels have the same dimension. Choosing an isomorphism of the kernels and consistent complements, we obtain an invertible linear transformation of the coefficients that aligns the images in $H/D$. Therefore the difference between the target coordinates of the new block and the transformed original coordinates belongs to $D$.
 
 This difference is expressed through the coordinates of the preceding blocks and the constant function. Consequently, there exist linear maps $C_{ij}$ and a vector $b_i$ such that
-
 \[
 x'_i(\omega)=\sum_{j\leq i}C_{ij}x_j(\omega)+b_i,
 \]
+and $C_{ii}$ is invertible. Induction yields one block lower-triangular map with invertible diagonal blocks; its inverse is also causal. Zero rank increments create no obstruction.
 
-and $C_{ii}$ is invertible. Induction yields one block lower-triangular map with invertible diagonal blocks; its inverse is also causal. In the linear branch, $D=L_{i-1}$ is taken instead of $D=M_{i-1}$, and the constant terms are absent. Zero rank increments create no obstruction.
+\textit{Sufficiency, item~1.} In the linear branch, $D=L_{i-1}$ is taken instead of $D=M_{i-1}$, and the constant terms are absent; the rest of the argument is the same.
 \end{proof}
 
+A recoding can also be considered without the requirement to preserve the partition of the sequence into positions. To speak about preserving this partition, we need a flag that specifies it.
+
+\begin{definition}[Suffix kernels and the causal flag]\label{p03a:causalflag}
+Let $X_{\ell,n}=\prod_{j=1}^n E_{\ell,j}$ be the state space of the sequence. The \emph{suffix kernel} of order~$i$ is the kernel of the map that keeps the first $i$ positions (the restriction of Definition~\ref{ltint:p00:prefix}), that is, the subspace of sequences whose first $i$ blocks are equal to zero. The suffix kernels, taken in decreasing order of~$i$, form an increasing flag from the zero subspace at $i=n$ to the whole of $X_{\ell,n}$ at $i=0$; it is called the \emph{causal flag}.
+\end{definition}
+
+\begin{remark}[Transfer of the positional partition]\label{p03a:rpartition}
 Without the requirement to preserve the original positional partition, $L_n$ or $M_n$, respectively, suffices for the full linear or affine group. When the partition itself is transferred, the prefix restriction maps must be transferred together with it. An orthogonal map that preserves a fixed causal flag does not mix different positional blocks: it preserves each suffix kernel and its orthogonal complement, and hence the individual blocks.
+\end{remark}
 
-For variable lengths, common tables are constructed on the sets $\Omega_{\geq i}$ of all labeled texts of length at least $i$. At each step, the functions obtained earlier are restricted to this set, and the proof chooses one set of coefficients for all corresponding lengths. If prefix consistency holds and every prefix extends to the maximal length, the table of maximal length suffices. Otherwise the length labels are retained. Equality of hulls over the lengths, established independently with different coefficients, is not sufficient.
+\begin{remark}[Variable length]
+For variable lengths, common tables are constructed on the sets $\Omega_{\geq i}$, where $\Omega_{\geq i}$ is the set of all labeled texts of length at least~$i$. At each step, the functions obtained earlier are restricted to this set, and the proof of Theorem~\ref{p03a:t1} chooses one set of coefficients for all corresponding lengths. If the family is prefix consistent (Definition~\ref{ltint:p00:prefix}) and every prefix extends to the maximal length, the table of maximal length suffices. Otherwise the length labels are retained. Equality of hulls over the lengths, established independently with different coefficients, is not sufficient.
+\end{remark}
 
-The algebra of all functions determined by the finite state has a richer structure than its affine hull.
+The algebra of all functions determined by the finite state has a richer structure than its affine hull: it is closed under pointwise multiplication. The following lemma describes this algebra and compares its dimension with the dimension of~$M_i$.
+
 \begin{lemma}[Algebra of distinctions]\label{p03a:l1}
-
-For finite $\Omega$, the space $A_i$ is a unital algebra generated by $M_i$ with respect to pointwise multiplication:
-
+Let $\Omega$ be finite. Items~1--4 hold for $i=0,\ldots,n$, and Item~5 holds for $i=1,\ldots,n$.
+\begin{enumerate}
+\item The space $A_i$ is a unital algebra generated by $M_i$ with respect to pointwise multiplication:
 \[
-A_i=\mathbb R[M_i].
+A_i=\mathbb R[M_i],
 \]
-
-Its primitive idempotents are the indicators of the classes of $K_i$. The following estimates hold:
-
+where $\mathbb R[M_i]$ is the smallest subalgebra of~$H$ with unit that contains~$M_i$.
+\item The primitive idempotents of the algebra $A_i$ are the indicators of the classes of~$K_i$.
+\item The dimension of the algebra equals the number of reached states:
 \[
-\dim A_i=|X_i(\Omega)|,
+\dim A_i=|X_i(\Omega)|.
 \]
-
+\item The dimension of the space of affine readings is estimated as follows:
 \[
-\dim M_i\leq\min\left(1+\sum_{j\leq i}\dim E_{\ell,j},\,|X_i(\Omega)|\right),
+\dim M_i\leq\min\left(1+\sum_{j\leq i}\dim E_{\ell,j},\,|X_i(\Omega)|\right).
 \]
-
+\item The increment of the dimension upon adding one position is bounded by the dimension of its space:
 \[
 0\leq\dim M_i-\dim M_{i-1}\leq\dim E_{\ell,i}.
 \]
-
+\end{enumerate}
 \end{lemma}
 \begin{proof}
+\textit{Items~1 and~2.} All coordinates are constant on the classes of $K_i$. There exists a linear functional taking distinct values at all distinct points of the finite reached set: it suffices to exclude a finite union of proper hyperplanes in the space of functionals. From these values, Lagrange interpolation reproduces the indicator of each class as a polynomial in the corresponding linear reading. The indicators generate all functions in $A_i$ and are its primitive idempotents.
 
-All coordinates are constant on the classes of $K_i$. There exists a linear functional taking distinct values at all distinct points of the finite reached set: it suffices to exclude a finite union of proper hyperplanes in the space of functionals. From these values, Lagrange interpolation reproduces the indicator of each class. The indicators generate all functions in $A_i$ and are its primitive idempotents. The dimension equals the number of classes. The dimension of $M_i$ is bounded by the number of generators and by the dimension of $A_i$; when one block is added, at most $\dim E_{\ell,i}$ new linear directions appear in $M_i$.
+\textit{Item~3.} The dimension equals the number of classes.
+
+\textit{Item~4.} The dimension of $M_i$ is bounded by the number of generators and by the dimension of $A_i$.
+
+\textit{Item~5.} The left inequality follows from the inclusion $M_{i-1}\subseteq M_i$. When one block is added, at most $\dim E_{\ell,i}$ new linear directions appear in $M_i$.
 \end{proof}
 
-The estimate of the increment refers specifically to the affine space $M_i$ and not to the algebra $A_i$. The algebra of distinctions may be considerably larger than the linear span.
+The estimate of the increment refers specifically to the affine space $M_i$ and not to the algebra $A_i$. The algebra of distinctions may be considerably larger than the linear span; in the example after Definition~\ref{p03a:d3}, $\dim M_1=2$ and $\dim A_1=3$.
+
+The broadest class of recodings admits arbitrary bijections of the reached states that are consistent with the prefix restrictions. Such recodings preserve only which texts the state distinguishes.
+
 \begin{lemma}[Completeness of the invariant of reached bijections]\label{p03a:t2}
-
-For a family of bijections of the reached sets $S_i=X_i(\Omega)$ that are consistent with the prefix restrictions and with the labels of the texts, a complete invariant is $(K_i)_{i=1}^n$ or, equivalently, $(A_i)_{i=1}^n$.
-
+Consider the families of bijections $C_i:S_i\to S'_i$ of the reached sets $S_i=X_i(\Omega)$ that are consistent with the prefix restrictions and with the labels of the texts.
+\begin{enumerate}
+\item A complete invariant relative to such families is the collection of relations $(K_i)_{i=1}^n$.
+\item Equality of the collections $(K_i)_{i=1}^n$ of two representations is equivalent to equality of the collections $(A_i)_{i=1}^n$; therefore $(A_i)_{i=1}^n$ is also a complete invariant.
+\end{enumerate}
 \end{lemma}
 \begin{proof}
-
-A bijection preserves and reflects equality of states, whence necessity. If $K_i=K'_i$, define
-
+\textit{Item~1.} A bijection preserves and reflects equality of states, whence necessity. If $K_i=K'_i$, define
 \[
 C_i(X_i(\omega))=X'_i(\omega).
 \]
+Equality of the relations guarantees that $C_i$ is well defined, injective, and surjective. For each text, both compositions through the restriction to a smaller prefix give the same target prefix. Therefore all the maps are consistent.
 
-Equality of the relations guarantees that $C_i$ is well defined, injective, and surjective. For each text, both compositions through the restriction to a smaller prefix give the same target prefix. Therefore all the maps are consistent. Equality of the relations is equivalent to equality of the spaces $A_i$: if two texts differ with respect to the relation, the indicator of one class detects this difference.
+\textit{Item~2.} If two texts differ with respect to the relation, the indicator of one class detects this difference. Therefore equality of the relations is equivalent to equality of the spaces $A_i$.
 \end{proof}
 
-On the full product of the coordinate spaces, a finite consistent correspondence can be extended to a two-sided causal bijection of sets. On each already aligned prefix, a finite one-to-one correspondence of the next coordinates is completed to a bijection on the union of its domain and image, and outside this finite set the identity map is chosen. Successive application yields the extension. This statement does not guarantee continuity, smoothness, preservation of an arbitrary bounded domain, or realizability of the change in a given architectural profile.
+\begin{remark}[Extension to the full space]
+On the full product of the coordinate spaces, a finite consistent correspondence can be extended to a two-sided causal bijection of sets, that is, a bijection that is causal together with its inverse (Definitions~\ref{ltint:p00:causality} and~\ref{ltint:p00:src:a02:def:bicausal}). On each already aligned prefix, a finite one-to-one correspondence of the next coordinates is completed to a bijection on the union of its domain and image, and outside this finite set the identity map is chosen. Successive application yields the extension. This statement does not guarantee continuity, smoothness, preservation of an arbitrary bounded domain, or realizability of the change in a given architectural profile.
+\end{remark}
 
 Equality of kernels and the extension of an isomorphism to complements belong to standard linear algebra; the restrictions of linearly invariant comparisons under full row rank are considered in \cite[Theorem~1]{p03-kornblith2019}. The relation between linear measures of representation similarity and the information accessible to linear decoding is studied in \cite[Sec.~2.2, Propositions~1--2; Sec.~3]{p03-harvey2024}; this is not a criterion for actual reading by a standard operator. In our case, entire prefix flags on a common family of labels are compared, and not a single rank or a single table.
 
 \subsection{Marked reading interfaces}\label{p03a:a3}
-Completeness of the invariant of a state relative to a broad group of recodings does not mean alignment of the computational mechanism. For such alignment, it is necessary to preserve those readings that are actually used by the subsequent computation.
+Completeness of the invariant of a state relative to a broad group of recodings does not mean alignment of the computational mechanism. For such alignment, it is necessary to preserve those readings that are actually used by the subsequent computation. In this section we introduce the marking of the reading (Definition~\ref{p03a:d4}) and prove that the alignment of a reading suffices to check on texts (Lemma~\ref{p03a:l2}). Then we construct a complete invariant of the table of states together with a linear reader (Theorem~\ref{p03a:t8}); the property of extending an isomorphism on which its proof rests is isolated as Lemma~\ref{p03a:lext}.
 
 Precisely the actual readings are considered, and not arbitrary external decoders; cf.\ \cite{p03-geiger2023,p03-godfrey2022}. The distinction between the preserved differences and the capabilities of a given family of reading operators is also considered in detail in \cite[Sec.~4--7]{p03-rosario2026}. Here, complete invariants are further constructed for specific declared actions with fixed reading coordinates.
-\begin{definition}[Marking of the reading]\label{p03a:d4}
 
-Let $r:S_i\to Y$ --- an actual reading operator defined on the reached arguments. Its function observable on texts equals $y=r\circ X_i$. If the operator uses several live interfaces, $S_i$ includes their joint state.
+The subsequent computation accesses the state through actual reading operators. The coordinates of the result of such a reading are given by the subsequent computation; therefore a recoding of the state must carry the reader together with the state and must not change the coordinates of its result.
+
+\begin{definition}[Marking of the reading]\label{p03a:d4}
+Let $r:S_i\to Y$ be an actual reading operator, briefly a \emph{reader}, defined on the reached arguments, and let $Y$ be the space of its result with fixed coordinates. The function of the reader observable on texts equals
+\[
+y=r\circ X_i.
+\]
+If the operator uses several live interfaces (Definitions~\ref{ltint:p00:f01} and~\ref{ltint:p00:boundary}), $S_i$ includes their joint state.
+
+The \emph{marking of the reading} is the fixing of the reader~$r$ together with the coordinates of its result: when representations are aligned, the reader is carried along with them, and the coordinates of the result in~$Y$ do not change. Data with fixed coordinates that admissible transformations do not change are called \emph{marked}.
 \end{definition}
 
 \begin{lemma}[Alignment of the reading]\label{p03a:l2}
-
 If a map $C_i$ aligns the representations $X_i$ and $X'_i$, then for fixed reading coordinates
-
 \[
 r'\circ C_i=r\text{ on }S_i\quad\Longleftrightarrow\quad r'\circ X'_i=r\circ X_i\text{ on }\Omega.
 \]
-
 \end{lemma}
 \begin{proof}
-
 In the forward direction we substitute $X_i(\omega)$. In the reverse direction we write any point of $S_i$ as $X_i(\omega)$ and apply the equality of functions on texts.
 \end{proof}
 
 When the coordinates of the result of the reading are changed, an aligned map on $Y$ must be given. In particular, coincidence of the dimensions of the images of the readers is not sufficient: for fixed coordinates of the result, alignment of the values themselves is required. Shared parameters, shared readers, and linked interfaces are aligned simultaneously and not independently. Equality of readings on the reached states does not prove equality of the operators on the entire domain of definition or under arbitrary interventions.
 
+A reading preserves part of the structure of the state. Let us compare the spaces of readings of the reader and of the state, denoting
+\begin{itemize}
+\item $M_{\mathrm{read}}$~--- the space $M$ of Definition~\ref{p03a:d3} constructed from the observable function~$y$ instead of~$X_i$, that is, the affine hull of the unit and the coordinate functions of~$y$;
+\item $A_{\mathrm{read}}$~--- the space of all functions on texts determined by the value of~$y$.
+\end{itemize}
 If the reading is affine on its actual input, then $M_{\mathrm{read}}\subseteq M_i$. For an arbitrary deterministic reading, $A_{\mathrm{read}}\subseteq A_i$ holds, but the analogous inclusion of affine hulls is false in general. The following criterion refers to linear tables, linear readers, and invertible linear alignments that preserve a given flag.
 
-\begin{theorem}[Complete marked flag invariant]\label{p03a:t8}
+In the linear setting, the table of states and the reader are linear maps. The input labels form a space~$U$, and the map~$V$ stores the table of states: for example, for $U=\mathbb R^\Omega$ the column of $V$ corresponding to the label~$\omega$ is the state on the text~$\omega$. The reader~$R$ sends a state to a result with fixed coordinates. A recoding~$C$ acts on~$V$ from the left and on~$R$ by the inverse map from the right, and therefore preserves the composition~$RV$, that is, what the subsequent computation receives. The proof of completeness rests on the following property of extending an isomorphism that preserves the reading.
 
-Let $U,W,Y$ --- finite-dimensional real spaces, where the input labels $U$ and the output coordinates $Y$ are fixed. Let $V:U\to W$ store a table of states, and let $R:W\to Y$ --- a joint linear reader. On $W$ an increasing flag $0=F_0\subseteq\cdots\subseteq F_n=W$ is given (for a causal action, the flag of suffix kernels in the reverse order of positions). All invertible maps $C$ with $CF_i=F_i$ and the action $(V,R)\mapsto(CV,RC^{-1})$ are admissible.
-
-Then a complete invariant is the triple
-
+\begin{lemma}[Extension of an isomorphism that preserves the reading]\label{p03a:lext}
+Let $\Phi$ be a finite-dimensional real space, let $R,R':\Phi\to Y$ be linear readers with the same image, let $T,T'\subseteq\Phi$ be subspaces, and let an isomorphism $c:T\to T'$ preserve the reading: $R'c=R$ on~$T$. Then there exists an invertible linear map $C:\Phi\to\Phi$ such that $C|_T=c$ and $R'C=R$.
+\end{lemma}
+\begin{proof}
+Choose complements $U_0,U'_0$ to $T,T'$; their dimensions are equal. Set $D=R(T)=R'(T')$. The readers of the complements in the quotient $Y/D$ have the same image: from any point of the full space one can subtract its component in $T$ or $T'$ without changing the result in the quotient. Equality of the images and of the dimensions of the complements gives an invertible transport $e:U_0\to U'_0$ that aligns these two quotient readers. Therefore the difference $Ru-R'eu$ belongs to $D$. Choose a linear lift $l:D\to T$ with $Rl=I_D$ (it exists when a complement to the kernel is chosen). Then the full extension is given by the formula
 \[
-\mathcal I_F(V,R)=\bigl((V^{-1}F_i)_i,(R F_i)_i,RV\bigr).
+C(t+u)=c\bigl(t+l(Ru-R'eu)\bigr)+eu,\qquad t\in T,\ u\in U_0.
 \]
+It is invertible, since in the decompositions over the complements it has block triangular form with invertible diagonal blocks $c,e$. Substitution gives $R'C(t+u)=R(t+u)$ and $C|_T=c$. Thus the extension preserves precisely the given alignment and not only its class.
+\end{proof}
 
-Here the subspaces themselves in the fixed spaces $U,Y$ matter, and not only their dimensions. In the absence of a nontrivial flag we obtain $(\ker V,\operatorname{im}R,RV)$.
-
+\begin{theorem}[Complete marked flag invariant]\label{p03a:t8}
+Let $U,W,Y$ be finite-dimensional real spaces, where the input labels $U$ and the output coordinates $Y$ are fixed. Let $V:U\to W$ store a table of states, and let $R:W\to Y$ be a joint linear reader. On $W$ an increasing flag $0=F_0\subseteq\cdots\subseteq F_n=W$ is given; for a causal action this is the causal flag of Definition~\ref{p03a:causalflag}, that is, $F_k$ is the suffix kernel of order $n-k$, and the admissible maps are exactly the invertible linear maps with a block lower-triangular matrix of Theorem~\ref{p03a:t1}. All invertible maps $C$ with $CF_i=F_i$ and the action $(V,R)\mapsto(CV,RC^{-1})$ are admissible.
+\begin{enumerate}
+\item A complete invariant is the triple
+\[
+\mathcal I_F(V,R)=\bigl((V^{-1}F_i)_i,(R F_i)_i,RV\bigr),
+\]
+where $V^{-1}F_i\subseteq U$ is the preimage of the subspace $F_i$, $RF_i\subseteq Y$ is its image under the reading, and $RV:U\to Y$ is the composition. The index $i$ runs over $0,\ldots,n$; in particular, $V^{-1}F_0=\ker V$ belongs to the invariant. Here the subspaces themselves in the fixed spaces $U,Y$ matter, and not only their dimensions.
+\item In the absence of a nontrivial flag, that is, for $n=1$, we obtain $(\ker V,\operatorname{im}R,RV)$.
+\end{enumerate}
 \end{theorem}
 \begin{proof}
+\textit{Item~1.} Necessity follows directly from the formulas of the action. For sufficiency, the equality $\ker V=\ker V'$ defines an isomorphism $c:\operatorname{im} V\to\operatorname{im} V'$ by the rule $c(Vu)=V'u$. Equality of the products gives $R'c=R$ on this subspace. Equality of the preimages of the flag ensures alignment of the intersections $\operatorname{im} V\cap F_i$.
 
-Necessity follows directly from the formulas of the action. For sufficiency, the equality $\ker V=\ker V'$ defines an isomorphism $c:\operatorname{im} V\to\operatorname{im} V'$ by the rule $c(Vu)=V'u$. Equality of the products gives $R'c=R$ on this subspace. Equality of the preimages of the flag ensures alignment of the intersections $\operatorname{im} V\cap F_i$.
+In passing from $F_{i-1}$ to $F_i$, the map already constructed is defined on $\operatorname{im} V+F_{i-1}$, and the intersection of this space with $F_i$ equals $(\operatorname{im}V\cap F_i)+F_{i-1}$. On the intersection the map preserves the reader, and $R(F_i)=R'(F_i)$ allows us to extend it to $F_i$ by Lemma~\ref{p03a:lext}. Gluing aligned isomorphisms on the sum is invertible. Induction gives the required map $C$.
 
-An auxiliary property of extending the isomorphism is needed for the next step. Let two linear readers $R,R'$ have the same image, and let a given isomorphism $c:T\to T'$ of subspaces preserve the reading. Choose complements $U_0,U'_0$ to $T,T'$; their dimensions are equal. Set $D=R(T)=R'(T')$. The readers of the complements in the quotient $Y/D$ have the same image: from any point of the full space one can subtract its component in $T$ or $T'$ without changing the result in the quotient. Equality of the images and of the dimensions of the complements gives an invertible transport $e:U_0\to U'_0$ that aligns these two quotient readers. Therefore the difference $Ru-R'eu$ belongs to $D$. Choose a linear lift $l:D\to T$ with $Rl=I_D$ (it exists when a complement to the kernel is chosen). Then the full extension is given by the formula
-
-$C(t+u)=c\bigl(t+l(Ru-R'eu)\bigr)+eu.$
-
-It is invertible, since in the decompositions over the complements it has block triangular form with invertible diagonal blocks $c,e$. Substitution gives $R'C(t+u)=R(t+u)$ and $C|_T=c$. Thus the extension preserves precisely the given alignment and not only its class. In passing from $F_{i-1}$ to $F_i$, the map already constructed is defined on $\operatorname{im} V+F_{i-1}$, and the intersection of this space with $F_i$ equals $(\operatorname{im}V\cap F_i)+F_{i-1}$. On the intersection the map preserves the reader, and $R(F_i)=R'(F_i)$ allows us to extend it to $F_i$ by the auxiliary fact. Gluing aligned isomorphisms on the sum is invertible. Induction gives the required map $C$.
+\textit{Item~2.} For $n=1$ we have $V^{-1}F_0=\ker V$, $V^{-1}F_1=U$, $RF_0=0$, and $RF_1=\operatorname{im}R$, and the triple of item~1 reduces to the stated one.
 \end{proof}
 
 This proof is constructive: for a fixed order of coordinates, bases and complements can be chosen deterministically and a representative of the class can be recovered. It does not depend on the full rank of the states or of the reader. For a narrower physical group, the resulting triple is a necessary invariant; membership of the aligning map in this group is verified separately.
 
 Joint marked diagrams, linked parameters, and fixed external coordinates are considered in more detail in Appendix~\ref{p03a:diagram}.
+
 \subsection{Families of admissible transformations}\label{p03a:a4}
 
-By an admissible alignment we mean below a specialization of the change of internal coordinates from Definition~\ref{ltint:p00:f06}; its compatibility with the computation is established by Theorem~\ref{ltint:p00:src:a08:thm:compatibility}. Preservation of the observation does not by itself mean alignment of all actual arrows.
-Now we compare adjacent complete boundaries and then consider different families of admissible transformations. For each family, both the invariant itself and the conditions under which equality of invariants ensures an invertible alignment are essential.
+By an admissible alignment we mean below a specialization of the change of internal coordinates from Definition~\ref{ltint:p00:f06}; its compatibility with the computation is established by Theorem~\ref{ltint:p00:src:a08:thm:compatibility}. Preservation of the observation does not by itself mean alignment of all actual arrows of the diagram (Definition~\ref{p03a:dgr}). First we compare adjacent complete boundaries (Definition~\ref{p03a:d5}, Proposition~\ref{p03a:p1}). Then we consider separate families of admissible transformations: changes of channels (Section~\ref{p03a:actions}), scalar and block mixing of positions (Section~\ref{p03a:positions}), their joint action (Section~\ref{p03a:joint}), alignment of elementary diagrams (Section~\ref{p03a:granularity}), causal shifts (Section~\ref{p03a:shear}), the necessity of the reading interface (Section~\ref{p03a:reader}), and the saturation of the group of shifts (Section~\ref{p03a:saturation}). For each family, both the invariant itself and the conditions under which equality of invariants ensures an invertible alignment are essential.
 
-First we compare the accessible affine functions on two adjacent boundaries.
+First we compare the accessible affine functions on two adjacent boundaries. The affine readings of both boundaries lie in one space~$H$, so one can single out what the next boundary adds to the previous one.
+
 \begin{definition}[Relative affine structure of adjacent boundaries]\label{p03a:d5}
-
-For adjacent complete live boundaries, set
-
-\[
-U_i=M_{\ell-1,i},\qquad V_i=M_{\ell,i},
-\]
-
-\[
-W_i=U_i+V_i,
-\]
-
-\[
-Q_i=W_i/U_i.
-\]
-
+For adjacent complete live boundaries $\ell-1$ and $\ell$ (Definition~\ref{ltint:p00:boundary}), set
+\begin{align*}
+U_i&=M_{\ell-1,i} &&\text{--- affine readings of the previous boundary},\\
+V_i&=M_{\ell,i} &&\text{--- affine readings of the next boundary},\\
+W_i&=U_i+V_i &&\text{--- their sum},\\
+Q_i&=W_i/U_i &&\text{--- the relative space}.
+\end{align*}
 Here:
 \begin{itemize}
-\item $U_i$ --- the affinely accessible functions on the previous boundary;
-\item $V_i$ --- the affinely accessible functions on the next boundary;
-\item $W_i$ --- the sum of these subspaces in the common space $H$;
-\item $Q_i$ --- the classes of affinely accessible functions of the next boundary up to functions accessible on the previous one.
+\item $M_{\ell,i}$~--- the space $M_i$ of Definition~\ref{p03a:d3} constructed on the boundary~$\ell$;
+\item $U_i$~--- the affinely accessible functions on the previous boundary;
+\item $V_i$~--- the affinely accessible functions on the next boundary;
+\item $W_i$~--- the sum of these subspaces in the common space $H$;
+\item $Q_i$~--- the classes of affinely accessible functions of the next boundary up to functions accessible on the previous one.
 \end{itemize}
 \end{definition}
 
 \begin{proposition}[Relative system of prefix quotients]\label{p03a:p1}
-
-The system $(Q_i)$ is invariant under independent admissible causal affine changes of coordinates on both boundaries. The inclusions $W_i\subseteq W_j$ and $U_i\subseteq U_j$ for $i\leq j$ induce natural transitions $Q_i\to Q_j$, which need not be injective.
-
+\begin{enumerate}
+\item The system $(Q_i)$ is invariant under independent admissible causal affine changes of coordinates on both boundaries.
+\item The inclusions $W_i\subseteq W_j$ and $U_i\subseteq U_j$ for $i\leq j$ induce natural transitions $Q_i\to Q_j$, $w+U_i\mapsto w+U_j$.
+\item These transitions need not be injective.
+\end{enumerate}
 \end{proposition}
 \begin{proof}
+\textit{Item~1.} Theorem~\ref{p03a:t1} preserves both flags; the sum and the quotient by a fixed subspace are preserved.
 
-Theorem~\ref{p03a:t1} preserves both flags; the sum and the quotient by a fixed subspace are preserved. The transition $w+U_i\mapsto w+U_j$ is well defined by the inclusions. Its kernel may be nonzero if the class of a new distinction on the smaller prefix falls into the previous hull on the larger one.
+\textit{Item~2.} The transition $w+U_i\mapsto w+U_j$ is well defined by the inclusions.
+
+\textit{Item~3.} The kernel of the transition may be nonzero if the class of a new distinction on the smaller prefix falls into the previous hull on the larger one.
 \end{proof}
 
-For the natural transition $\phi_i:Q_{i-1}\to Q_i$ we have
-
+\begin{remark}[Birth and disappearance of classes]\label{p03a:relmodule}
+We call the system of spaces $(Q_i)$ together with the transitions of Proposition~\ref{p03a:p1} the \emph{relative module}. For the natural transition $\phi_i:Q_{i-1}\to Q_i$ we have
 \[
 \ker\phi_i=(W_{i-1}\cap U_i)/U_{i-1},\qquad \operatorname{coker}\phi_i=W_i/(W_{i-1}+U_i).
 \]
+The dimension of the cokernel is the number of classes born at step~$i$, and the dimension of the kernel is the number of classes that disappear. Consequently, the change of dimension equals the dimension of the cokernel minus the dimension of the kernel. In particular, an unchanged dimension of the relative space does not exclude simultaneous birth and disappearance of independent classes. For a one-dimensional increment of each original flag on a single text, each of these dimensions does not exceed one; the total number of births does not exceed the dimension of the ambient space. This is a special case of a relative module; its interval decomposition rests on a result of Crawley-Boevey \cite{p03-crawley2015}, but it does not specify canonical vectors inside the original space. A single-text comparison of two layers requires a common coordinate system or an explicit transfer between them and does not replace the functional invariant under independent block transformations.
+\end{remark}
 
-Consequently, the change of dimension equals the dimension of the cokernel minus the dimension of the kernel. In particular, an unchanged dimension of the relative space does not exclude simultaneous birth and disappearance of independent classes. For a one-dimensional increment of each original flag on a single text, each of these dimensions does not exceed one; the total number of births does not exceed the dimension of the ambient space. This is a special case of a relative module; its interval decomposition rests on a result of Crawley-Boevey \cite{p03-crawley2015}, but it does not specify canonical vectors inside the original space. A single-text comparison of two layers requires a common coordinate system or an explicit transfer between them and does not replace the functional invariant under independent block transformations.
+\begin{remark}[Completeness of a pair of flags and the number of births]
+A pair of original flags $U,V$ is complete for an abstract independent action; however, the relative module $Q$ by itself is not a complete invariant of the pair. For a single text, comparing the layers requires a common channel space or a given transfer. On a common family of labeled texts, the number of new classes at a step is bounded by $\dim E_{\ell,i}$; their total number is bounded by $\dim H$ and by the sum of the dimensions of the new blocks. The first total bound follows from the fact that the dimension of each cokernel does not exceed the increment of the dimension of the increasing space $W_i$; the second, from the fact that a new class must be generated by the coordinates of the added block of the next boundary. If shifts from a common embedded space $S_i$ are admitted (here $S_i$ is the space of shifts and not the set of reached states of Definition~\ref{p03a:d2}), then after adding $S_i$ the corresponding hulls are preserved when it is fixed or explicitly transferred. For linked shifts, the entire joint image must be taken into account.
+\end{remark}
 
-If a continuous prefix is analytic and surjective onto the full real state space, then for each maximal possible prefix rank there exists a nonzero analytic minor. Its nonzero set is open and dense. For a finite set of such conditions, their intersection is also open and dense. This saturation effect does not carry over to a finite domain of texts: there, functions on a family of labels are essential, and not a single vector or a single matrix of tokens.
+If the prefix computation (Definition~\ref{p03a:d1}) is continuous, analytic, and surjective onto the full real state space, then for each maximal possible prefix rank there exists a nonzero analytic minor. Its nonzero set is open and dense. For a finite set of such conditions, their intersection is also open and dense. This saturation effect does not carry over to a finite domain of texts: there, functions on a family of labels are essential, and not a single vector or a single matrix of tokens.
 
 For a proven common space of ambiguities $D_i\supseteq U_i$, the relative structure can be considered as $(D_i+V_i)/D_i$. The additional directions must originate from an established admissible action and not be chosen arbitrarily. When comparing quotients with different denominators, an explicit transfer is necessary.
 
@@ -258,15 +361,17 @@ The full algebra of functions determined by the subsequent live boundary is cont
 
 \paragraph{Channel transformations}\label{p03a:channel}
 
-Let $Z$ --- a matrix whose columns contain the states of all compared texts and positions, placed in one and the same channel space. The order of the columns is fixed. One and the same channel map acts on all columns, including jointly transformed reference vectors. When several boundaries are compared for which a single map is required, their tables are merged before the invariant is computed.
+\emph{Channels} are the coordinates of the state space of one position, that is, the coordinates of the hidden state. A change of channels acts by one and the same map on the states of all positions and all texts.
+
+Let $Z$ be a matrix whose columns contain the states of all compared texts and positions, placed in one and the same channel space $\mathbb R^d$. The order of the columns is fixed. One and the same channel map acts on all columns, including the jointly transformed \emph{reference vectors}, or \emph{supports}~--- marked vectors (Definition~\ref{p03a:d4}) that are transformed together with the table and are compared by their labels. When several boundaries are compared for which a single map is required, their tables are merged before the invariant is computed.
 
 For a general linear or orthogonal change of channels, the standard criteria of linear algebra apply.
-\begin{proposition}[Complete invariants of general channel actions]\label{p03a:p3}
 
-For a state $Z$ and the indicated groups, the following criteria hold.
+\begin{proposition}[Complete invariants of general channel actions]\label{p03a:p3}
+For a table of states $Z$ and the groups of transformations listed in the first column of Table~\ref{pci:tab:channel-invariants}, the quantities of the second column are complete invariants.
 
 \begin{center}\small
-\captionof{table}{Complete invariants of the state table $Z$ under general transformations of channel coordinates. The columns of $Z$ are labeled in a fixed way by texts and positions; $GL(d)$ and $O(d)$ denote the general linear and orthogonal groups.}\label{pci:tab:channel-invariants}
+\captionof{table}{Complete invariants of the table of states $Z$ under general transformations of channel coordinates. The columns of $Z$ are labeled in a fixed way by texts and positions; $GL(d)$ and $O(d)$ denote the general linear and orthogonal groups.}\label{pci:tab:channel-invariants}
 \begin{tabular}{p{0.40\linewidth}p{0.52\linewidth}}\hline
 \textbf{Admissible transformation} & \textbf{Complete invariant} \\ \hline
 $Z\mapsto CZ$, $C\in GL(d)$ & $\ker Z$, equivalently the row space of $Z$ \\
@@ -274,50 +379,103 @@ $Z\mapsto QZ$, $Q\in O(d)$ & $Z^T Z$ \\
 $Z\mapsto tQZ$, $t>0$ & $Z^TZ/\operatorname{tr}(Z^TZ)$ for $Z\ne0$; the zero orbit separately \\
 Permutations of channels & Multiset of labeled rows \\
 Signed permutations & Multiset of rows up to an individual sign \\
-General invertible affine map & Kernel of the matrix of column differences relative to one fixed reference \\
+General invertible affine map & Kernel of the matrix of column differences relative to one fixed support \\
 Full affine isometry & Gram matrix of the same differences \\
 \hline\end{tabular}\end{center}
 
 \end{proposition}
 \begin{proof}
-For the linear branch, equality of kernels defines an isomorphism of images $Zu\mapsto Z'u$. It can be extended to an invertible linear map of the full space. For the orthogonal branch, equality of the Gram matrices guarantees that this isomorphism is an isometry, and it extends by means of orthonormal complements. Incomplete rank is admissible. The conformal branch reduces to the orthogonal one after normalization of the common scale. The discrete branches follow from matching the rows. For the affine branch, after the differences are aligned, the shift of the reference is recovered separately. This is standard linear algebra and not a new theorem on symmetries of transformers.
+\textit{General linear group.} Equality of kernels defines an isomorphism of images $Zu\mapsto Z'u$. It can be extended to an invertible linear map of the full space.
+
+\textit{Orthogonal group.} Equality of the Gram matrices guarantees that this isomorphism is an isometry, and it extends by means of orthonormal complements. Incomplete rank is admissible.
+
+\textit{Conformal group} $Z\mapsto tQZ$ reduces to the orthogonal one after normalization of the common scale.
+
+\textit{Permutations and signed permutations.} These discrete branches follow from matching the rows.
+
+\textit{Affine maps and affine isometries.} After the differences are aligned, the shift of the support is recovered separately.
+
+This is standard linear algebra and not a new theorem on symmetries of transformers.
 \end{proof}
 
 In the orthogonal case, the full Gram matrix preserves the lengths, angles, and mutual geometry of all included vectors, including those belonging to different texts. Separate Gram matrices for each text do not in general allow one to recover a single map of channels. In the nonorthogonal branch, the fixed Euclidean geometry of the internal channels is not invariant. A metric, if used, must be transferred together with the coordinates.
 
 \subsubsection{Scalar and block mixing across positions}\label{p03a:positions}
 
-In scalar causal mixing, one matrix of coefficients is applied to the vectors as a whole. For $m$ texts of length $n$ we form $M\in\mathbb R^{md\times n}$, in which the column of a position contains its states on all texts. In the column convention, the action has the form $M\mapsto MT$, where $T$ --- an invertible upper triangular matrix. A complete invariant is the flag
+Mixing across positions recomputes the state of a position through the states of the preceding positions. In scalar mixing the coefficients are numbers, and one coefficient multiplies the entire state vector. In block mixing, each pair of positions has its own linear map of channels. We first consider scalar mixing (Definition~\ref{p03a:dscalar}, Lemma~\ref{p03a:lscalar}), and then the transfer of a causal flag by an orthogonal map (Proposition~\ref{p03a:p7}).
 
+\begin{definition}[Scalar causal mixing]\label{p03a:dscalar}
+In scalar causal mixing, one matrix of coefficients is applied to the vectors as a whole. For $m$ texts of length $n$ we form $M\in\mathbb R^{md\times n}$, in which the column of a position contains its states on all texts. \emph{Scalar causal mixing} is the action
 \[
-\mathcal L_i(M)=\operatorname{span}(M_{:1},\ldots,M_{:i}).
+M\mapsto MT
 \]
+in the column convention. The \emph{vector-valued flag} of the table~$M$ is the collection of subspaces
+\[
+\mathcal L_i(M)=\operatorname{span}(M_{:1},\ldots,M_{:i}),\qquad i=1,\ldots,n.
+\]
+Here
+\begin{itemize}
+\item $d$~--- the number of channels;
+\item $T$~--- an invertible upper triangular matrix of order~$n$; the upper triangular form means that the new column of position~$i$ is composed of the columns of positions $j\le i$;
+\item $M_{:j}\in\mathbb R^{md}$~--- the column of position~$j$.
+\end{itemize}
+\end{definition}
 
-If two such flags coincide, then the next column, when the rank increases, can be aligned by a nonzero diagonal coefficient and a combination of the preceding columns; when the rank is unchanged, the diagonal coefficient can be taken equal to one. This proves completeness also for dependent columns. The full block causal action, by contrast, admits its own linear maps of channels in each permitted block. For it, the flag of function spaces from Theorem~\ref{p03a:t1} is used. The scalar vector-valued flag and the block scalar functional flag are different objects, corresponding to different groups.
+\begin{lemma}[Completeness of the vector-valued flag]\label{p03a:lscalar}
+A complete invariant of the table~$M$ relative to scalar causal mixing is the flag $(\mathcal L_i(M))_{i=1}^n$.
+\end{lemma}
+\begin{proof}
+An action with an invertible upper triangular matrix~$T$ sends the first $i$ columns to their linear combinations in an invertible way and therefore preserves each $\mathcal L_i(M)$; this is necessity. If two such flags coincide, the next column, when the rank increases, can be aligned by a nonzero diagonal coefficient and a combination of the preceding columns; when the rank is unchanged, the diagonal coefficient can be taken equal to one. This proves completeness also for dependent columns.
+\end{proof}
 
-The full space of the sequence has dimension $dn$. If the prefix partition is fixed, its orthogonal stabilizer in $O(dn)$ is the product of the orthogonal groups of the individual positional spaces. If, however, it is permitted to transfer the partition itself, an arbitrary orthogonal map aligns the labeled flag with its image but need not preserve the original positions. A complete invariant of such a problem is given by the following proposition.
+The full block causal action, by contrast, admits its own linear maps of channels in each permitted block. For it, the flag of function spaces from Theorem~\ref{p03a:t1} is used. The scalar vector-valued flag and the block scalar functional flag are different objects, corresponding to different groups.
+
+The full space of the sequence has dimension $dn$. If the prefix partition is fixed, its orthogonal stabilizer in $O(dn)$ is the product of the orthogonal groups of the individual positional spaces (Remark~\ref{p03a:rpartition}). If, however, it is permitted to transfer the partition itself, an arbitrary orthogonal map aligns the labeled flag with its image but need not preserve the original positions. A complete invariant of such a problem is given by the following proposition.
 
 \begin{proposition}[Transfer of a causal flag by an orthogonal map]\label{p03a:p7}
-Let a flag $0=F_0\subseteq F_1\subseteq\cdots\subseteq F_n=V$ and labeled vectors $v_a$ be given in a Euclidean space $V$, and in a Euclidean space $V'$ of the same dimension --- a flag $F'_i$ and vectors $v'_a$ with the same labels. Set $G_i=F_i\cap F_{i-1}^{\perp}$ and denote by $\Pi_i$ the orthogonal projector onto $G_i$. An orthogonal map $Q:V\to V'$ with $QF_i=F'_i$ and $Qv_a=v'_a$ exists if and only if $\dim G_i=\dim G'_i$ for all $i$ and, for each $i$, the Gram matrices coincide:
+Let a flag $0=F_0\subseteq F_1\subseteq\cdots\subseteq F_n=V$ and labeled vectors $v_a$ be given in a Euclidean space $V$, and in a Euclidean space $V'$ of the same dimension~--- a flag $F'_i$ and vectors $v'_a$ with the same labels. Set
+\[
+G_i=F_i\cap F_{i-1}^{\perp},
+\]
+where
+\begin{itemize}
+\item $G_i$~--- the $i$-th \emph{graded piece} of the flag, that is, the orthogonal complement of $F_{i-1}$ in $F_i$;
+\item $\Pi_i$~--- the orthogonal projector onto $G_i$;
+\item $G'_i$ and $\Pi'_i$~--- the same objects for the flag $F'_i$.
+\end{itemize}
+An orthogonal map $Q:V\to V'$ with $QF_i=F'_i$ and $Qv_a=v'_a$ exists if and only if two conditions hold:
+\begin{enumerate}
+\item $\dim G_i=\dim G'_i$ for all $i$;
+\item for each $i$, the Gram matrices coincide:
 \[
 \bigl(\langle\Pi_iv_a,\Pi_iv_b\rangle\bigr)_{a,b}=\bigl(\langle\Pi'_iv'_a,\Pi'_iv'_b\rangle\bigr)_{a,b}.
 \]
+\end{enumerate}
 \end{proposition}
 \begin{proof}
 An orthogonal map that sends a flag to a flag sends $G_i$ to $G'_i$ and commutes with the projectors, whence necessity. Conversely, equality of the Gram matrices defines an isometry $\operatorname{span}\{\Pi_iv_a\}\to\operatorname{span}\{\Pi'_iv'_a\}$ by the rule $\Pi_iv_a\mapsto\Pi'_iv'_a$. Equality of the dimensions of the graded pieces allows us to extend it to an isometry $Q_i:G_i\to G'_i$ by orthonormal complements. The direct sum $Q=\bigoplus_iQ_i$ is orthogonal, sends $F_i$ to $F'_i$, and sends $v_a=\sum_i\Pi_iv_a$ to $v'_a$.
 \end{proof}
 
-Linear readers with fixed output coordinates enter the proposition through their adjoint vectors as labeled vectors. Without a metric, flag transporters are applied in the linear branch.
-
-The pair of original flags $U,V$ is complete for an abstract independent action; however, the relative module $Q$ by itself is not a complete invariant of the pair. For a single text, comparing layers requires a common channel space or a given transfer. On a common family of labeled texts, the number of new classes at a step is bounded by $\dim E_{\ell,i}$; their total number is bounded by $\dim H$ and by the sum of the dimensions of the new blocks. The first total bound follows from the fact that the dimension of each cokernel does not exceed the increment of the dimension of the increasing space $W_i$; the second --- from the fact that a new class must be generated by the coordinates of the added block of the next boundary. If shifts from a common embedded space $S_i$ are permitted, then after $S_i$ is added, the corresponding hulls are preserved when it is fixed or explicitly transferred. For linked shifts, the entire joint image must be taken into account.
+Linear readers with fixed output coordinates enter the proposition through their adjoint vectors as labeled vectors. Without a metric, in the linear branch, instead of Gram matrices we use \emph{flag transporters}~--- invertible linear maps that send the flag $F_i$ to the flag $F'_i$ and labeled vectors to labeled vectors with the same labels.
 
 \subsubsection{Joint transformation of channels and positions}\label{p03a:joint}
 
-Let all pairs $C\in G\subseteq GL(d)$, $T\in B_n$ be permitted, where $B_n$ --- the group of invertible upper triangular matrices, and let the action be given by the formula
+Changes of channels and mixing of positions can be applied simultaneously. Then one and the same channel map acts on all positions and texts, and one and the same mixing matrix acts on all channels, and the invariant must take both links into account at once.
+
+\begin{definition}[Joint channel-positional action]\label{p03a:djoint}
+Let all pairs $C\in G\subseteq GL(d)$, $T\in B_n$ be permitted, and let the action on the tables $M$ of Definition~\ref{p03a:dscalar} be given by the formula
 \[
 M'=(I_m\otimes C)MT.
 \]
-For the orthogonal case, a bound on the length of words will be needed:
+Here
+\begin{itemize}
+\item $G$~--- the permitted group of channel maps;
+\item $B_n$~--- the group of invertible upper triangular matrices of order~$n$;
+\item $I_m\otimes C$~--- the block diagonal matrix that applies the channel map $C$ to the state of each of the $m$ texts.
+\end{itemize}
+\end{definition}
+
+For the orthogonal case, a bound on the length of words will be needed. A \emph{word} of length~$k$ in a family of matrices is a product of $k$ matrices of the family, taken in any order and with repetitions. The bound is given by the formulas
 \[
 \begin{aligned}
  m_d&=2d,\\
@@ -326,7 +484,11 @@ For the orthogonal case, a bound on the length of words will be needed:
  &\qquad\lfloor 2m_d\log_2 m_d-2m_d\log_2\log_2 m_d+5m_d\rfloor\Bigr).
 \end{aligned}
 \]
-For an orthogonal group, denote by $P_i$ the orthogonal projector onto $\mathcal L_i(M)$ and by $P_i^{ab}\in\mathbb R^{d\times d}$ its blocks corresponding to texts $a$ and $b$.
+Here $m_d$ is the order of the matrices to which the word-length estimates are applied in the proof (Appendix~\ref{p03a:joint-channel-position-proof}); the first expression under the minimum is the quadratic bound, and the others are stronger estimates from the same proof. For an orthogonal group we use
+\begin{itemize}
+\item $P_i$~--- the orthogonal projector onto $\mathcal L_i(M)$;
+\item $P_i^{ab}\in\mathbb R^{d\times d}$~--- the block of $P_i$ corresponding to texts $a$ and $b$.
+\end{itemize}
 
 \begin{theorem}[Joint channel-positional classification]\label{p03a:t7}
 \begin{enumerate}
@@ -334,143 +496,185 @@ For an orthogonal group, denote by $P_i$ the orthogonal projector onto $\mathcal
 \[
 \mathcal L_i(M')=(I_m\otimes C)\mathcal L_i(M)\quad\text{for all }i.
 \]
-\item For $G=O(d)$, two tables are equivalent if and only if the traces of all words of length at most $L(d)$ in the ordered family of blocks $P_i^{ab}$ and their transposes coincide.
+\item For $G=O(d)$, two tables are equivalent if and only if the traces of all words of length at most $L(d)$ in the family of the blocks $P_i^{ab}$ and their transposes coincide; the family is ordered by the indices $(i,a,b)$, and the traces are compared for words composed of blocks with the same indices.
 \end{enumerate}
-In the presence of references $E$, the condition $CE=E'$ is added in the first item, and in the second the matrices $e_ae_b^{\top}$ of the reference vectors are added.
+In the presence of supports $E$, the condition $CE=E'$ is added in the first item, and in the second the matrices $e_ae_b^{\top}$ of the reference vectors are added; here the columns of the matrix $E$ are the reference vectors $e_a$.
 \end{theorem}
-In the orthogonal case, the flag criterion reduces the problem
-to simultaneous similarity of blocks of projectors. The proof,
-including the passage from equality of traces to a real orthogonal
-transformation and the estimate of the length of words, is given in Appendix~\ref{p03a:joint-channel-position-proof}.
+
+In the orthogonal case, the flag criterion reduces the problem to simultaneous similarity of blocks of projectors. The proof, including the passage from equality of traces to a real orthogonal transformation and the estimate of the length of words, is given in Appendix~\ref{p03a:joint-channel-position-proof}. The map $C$ of the first item, which sends all prefix hulls of one table to the hulls of the other, will be called a \emph{joint transporter}.
 
 For channel width $d=1000$, the quadratic bound equals $1\,999\,999$, the Shitov estimate gives $51\,863$, and the Sprung estimate lowers the upper bound to $40\,043$. Independent spectra of individual blocks do not replace the joint invariant. If $C$ and $T$ are linked by additional constraints, the permitted set of pairs cannot be replaced by the full direct product; for several linked boundaries, all the equations hold simultaneously.
 
-For the full group $GL(d)$, the first item gives a constructive test. Choose a basis $B_i$ of the space $\mathcal L_i$ and a matrix $N'_i$ whose kernel equals $\mathcal L'_i$. When the dimensions coincide, one must solve the linear system
+For the full group $GL(d)$, the first item gives a constructive test. Let
+\begin{itemize}
+\item $B_i$~--- a matrix whose columns form a basis of the space $\mathcal L_i$;
+\item $N'_i$~--- a matrix whose kernel equals $\mathcal L'_i$.
+\end{itemize}
+When the dimensions coincide, one must solve the linear system
 \[
 N'_i(I_m\otimes C)B_i=0,\qquad CE=E',
 \]
 and find an invertible matrix $C$ in its solution set. If the solutions form an affine space $C_0+\sum_j t_j C_j$, an invertible element exists if and only if the determinant of this matrix is not identically the zero polynomial. For exact coefficients, this is a finite test. There is no complete invariant analogous to the second item for the full linear group; the reason is established in Theorem~\ref{p03a:t14}.
 
-\subsubsection{Granularity of the computational graph}\label{p03a:granularity}
+\subsubsection{Granularity of the computation graph}\label{p03a:granularity}
+
+The alignment of an elementary diagram (Definition~\ref{p03a:dgr}) must preserve every arrow, including addition in a residual connection. The following proposition shows that this requirement alone makes the aligning maps affine.
 
 \begin{proposition}[Affine rigidity of independent addition]\label{p03a:p5}
-
-If three continuous invertible maps align addition on the full product of independent arguments,
-
+Let three continuous invertible maps $C_x,C_y,C_z$ align addition on the full product of independent arguments:
 \[
-C_y(x+z)=C_x(x)+C_z(z)\quad\text{for all }x,z,
+C_y(x+z)=C_x(x)+C_z(z)\quad\text{for all }x,z.
 \]
-
-then they have one and the same invertible linear part, and the shift of $C_y$ equals the sum of the shifts of $C_x,C_z$.
-
+\begin{enumerate}
+\item These maps are affine and have one and the same invertible linear part.
+\item The shift of $C_y$ equals the sum of the shifts of $C_x,C_z$.
+\end{enumerate}
 \end{proposition}
 \begin{proof}
-
-The substitutions $x=0$ and $z=0$ reduce the three maps without constant terms to one continuous additive function. By the classical solution of the Cauchy equation, it is linear. Invertibility gives nondegeneracy.
+The substitutions $x=0$ and $z=0$ reduce the three maps without constant terms to one continuous additive function; the substitution $x=z=0$ gives item~2. By the classical solution of the Cauchy equation, this function is linear. Invertibility gives nondegeneracy. This proves item~1.
 \end{proof}
 
 If, however, the arguments are linked by an actual computation $z=f(x)$, equality is required only along this graph, and the above proof is not applicable. The nonlinear shifts from Theorem~\ref{p03a:t5} may be realizable alignments of entire blocks but may fail to extend to elementary diagrams with independent addition. For a nonzero bounded nonconstant shift, this is a strict difference: an affine map with bounded deviation from the identity has constant deviation. Consequently, refining the granularity of the diagram changes the class of admissible actions. One must distinguish a coordinate action, the alignment of elementary operators, the alignment of entire blocks, and a mere coincidence of the external function.
 
 \subsubsection{Causal shifts and the full quotient}\label{p03a:shear}
 
-A sufficient operator contract for the free choice of coefficients is established in Proposition~\ref{p03a:p2} and Lemma~\ref{p03a:l4} of Appendix~\ref{p03a:coeff}. When this contract holds, one can study shifts that do not change the reference positions.
-To formulate the invariant, we fix a finite labeled family of texts. Denote by $H_*$ the table of reference differences $v(x_j)-v(x_1)$, $2\le j\le k$, over all labels, by $Z_i$ --- the table of states of a late position $i>k$, and by $\Pi$ --- the orthogonal projector onto $\ker H_*$ in the space of labels.
-\begin{theorem}[The group of causal shifts and its complete invariant]\label{p03a:t5}
+The proofs of this and the following sections are valid not for arbitrary operators of the profile but under conditions that are declared in advance. Such conditions receive a common name.
 
-Let the first $k$ positions serve as fixed references, and let the late positions admit corrections
+\begin{definition}[Contract]\label{p03a:contract}
+A \emph{contract} is an explicitly declared condition on the operators of the profile on which a proof relies.
+\end{definition}
+
+A sufficient operator contract for the free choice of coefficients is established in Proposition~\ref{p03a:p2} and Lemma~\ref{p03a:l4} of Appendix~\ref{p03a:coeff}. When this contract holds, one can study shifts that do not change the reference positions.
+
+A causal shift adds to the state of a late position a correction computed from the states of the first few positions; these positions themselves do not change. The correction is compensated at the next step, so the external computation is preserved while the table of late states changes. To formulate the invariant, we fix a finite labeled family of texts and denote:
+\begin{itemize}
+\item $v:E\to\mathbb R^r$~--- the common local map of Proposition~\ref{p03a:p2};
+\item $H_*$~--- the table of reference differences $v(x_j)-v(x_1)$, $2\le j\le k$, over all labels;
+\item $Z_i$~--- the table of states of a late position $i>k$;
+\item $\Pi$~--- the orthogonal projector onto $\ker H_*$ in the space of labels.
+\end{itemize}
+
+\begin{theorem}[The group of causal shifts and its complete invariant]\label{p03a:t5}
+Let the first $k$ positions serve as fixed \emph{reference positions}, whose states do not change, and let the late positions admit corrections
 \[
 p_i(x)=\sum_{j=2}^k B_{ij}\bigl(v(x_j)-v(x_1)\bigr),\qquad i>k,
 \]
-with $p_i=0$ for $i\leq k$. The freedom of the indicated coefficients in the declared profile, preservation of the admissible domain, and the possibility of an independent compensating correction at the next step are assumed.
+with $p_i=0$ for $i\leq k$, where $B_{ij}:\mathbb R^r\to E$ are the linear coefficients of the correction. The freedom of the indicated coefficients in the declared profile, preservation of the admissible domain, and the possibility of an independent compensating correction at the next step are assumed.
 \begin{enumerate}
-\item The maps $g_B(x)=x+p_B(x)$ form an action of the additive group of coefficients, possibly with a kernel:
+\item The maps $g_B(x)=x+p_B(x)$, where $p_B$ is the correction with coefficients $B=(B_{ij})$, form an action of the additive group of coefficients, possibly with a kernel:
 \[
 g_B\circ g_C=g_{B+C},\qquad g_B^{-1}=g_{-B}.
 \]
-\item For fixed references and reader, the late tables $(Z_i)_{i>k}$ and $(Z'_i)_{i>k}$ are carried into each other by this action if and only if
+\item For fixed supports and reader, the late tables $(Z_i)_{i>k}$ and $(Z'_i)_{i>k}$ are carried into each other by this action if and only if
 \[
 Z_i\Pi=Z'_i\Pi\quad\text{for all }i>k.
 \]
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-The reference states do not change, hence $p_B(g_C(x))=p_B(x)$. Substitution gives the composition and the inverse map, and two successive steps with opposite coefficients preserve the external computation on the common admissible domain.
+\textit{Item~1.} The reference states do not change, hence $p_B(g_C(x))=p_B(x)$. Substitution gives the composition and the inverse map, and two successive steps with opposite coefficients preserve the external computation on the common admissible domain.
 
-On the family, the action has the form $Z_i\mapsto Z_i+D_iH_*$, where for free $B_{ij}$ the matrix $D_i$ is arbitrary. Since $H_*\Pi=0$, the projections $Z_i\Pi$ are invariant. Conversely, if $Z_i\Pi=Z'_i\Pi$, each row of the difference $Z'_i-Z_i$ is orthogonal to $\ker H_*$ and therefore lies in the row space of $H_*$, that is, $Z'_i-Z_i=D_iH_*$ for some $D_i$. Incomplete rank and a zero row space are admissible.
+\textit{Item~2.} On the family, the action has the form $Z_i\mapsto Z_i+D_iH_*$, where for free $B_{ij}$ the matrix $D_i$ is arbitrary. Since $H_*\Pi=0$, the projections $Z_i\Pi$ are invariant. Conversely, if $Z_i\Pi=Z'_i\Pi$, each row of the difference $Z'_i-Z_i$ is orthogonal to $\ker H_*$ and therefore lies in the row space of $H_*$, that is, $Z'_i-Z_i=D_iH_*$ for some $D_i$. Incomplete rank and a zero row space are admissible.
 \end{proof}
 
 For linked constraints on the coefficients, one must store the entire joint image of the admissible shifts and not its independent positional projections.
 
+A causal shift preserves the distinguishability relations but may change the affine hull. The following corollary shows this on three points of one line.
+
 \begin{corollary}[The affine hull is not universal]\label{p03a:c2}
-
 Let the following hold for a scalar local reading at three points $0,e,2e$:
-
 \[
-f(2)-f(1)\ne f(1)-f(0),\qquad f(t)=v(te).
+f(2)-f(1)\ne f(1)-f(0),\qquad f(t)=v(te),
 \]
-
-On texts made of three such states, the admissible shift of the late position in an independent direction $u$ gives
-
+where $e\in E$ is a fixed direction. Consider texts made of three such states, that is, texts of length~3 whose positions have the states $t_1e,t_2e,t_3e$ with $t_j\in\{0,1,2\}$. The admissible shift of the late position in an independent direction $u$ gives
 \[
-x'_3=t_3e+u\bigl(f(t_2)-f(t_1)\bigr),
+x'_3=t_3e+u\bigl(f(t_2)-f(t_1)\bigr)
 \]
-
-with the first two positions unchanged. The original affine hull has dimension 4, and after the shift --- 5. The relations $K_i$ and the algebras $A_i$ are preserved. The affine hulls coincide after adding the proven space of shifts; the class of $t_3$ remains nonzero modulo this space and the constants.
+with the first two positions unchanged.
+\begin{enumerate}
+\item The original affine hull has dimension 4, and after the shift~--- 5.
+\item The relations $K_i$ and the algebras $A_i$ are preserved.
+\item The affine hulls coincide after adding the proven space of shifts.
+\item The class of $t_3$ remains nonzero modulo this space and the constants.
+\end{enumerate}
 \end{corollary}
 \begin{proof}
-The function $f(t_2)-f(t_1)$ does not belong to the hull of $1,t_1,t_2,t_3$: it suffices to fix $t_1=t_3=0$ and successively choose $t_2=0,1,2$. The independent directions $e,u$ allow us to obtain it and $t_3$ by separate linear readings. This gives the stated dimensions. The shift is invertible and consistent with the prefixes, hence it preserves $K_i$ and $A_i$. The difference of the affine hulls belongs to the space of admissible reference shifts that do not depend on $t_3$; after this space is added, the hulls coincide. The nonzero class follows from the independence of $t_3$ from the references.
+\textit{Item~1.} The function $f(t_2)-f(t_1)$ does not belong to the hull of $1,t_1,t_2,t_3$: it suffices to fix $t_1=t_3=0$ and successively choose $t_2=0,1,2$. The independent directions $e,u$ allow us to obtain it and $t_3$ by separate linear readings. This gives the stated dimensions.
+
+\textit{Item~2.} The shift is invertible and consistent with the prefixes, hence it preserves $K_i$ and $A_i$.
+
+\textit{Item~3.} The difference of the affine hulls belongs to the space of admissible reference shifts that do not depend on $t_3$; after this space is added, the hulls coincide.
+
+\textit{Item~4.} The nonzero class follows from the independence of $t_3$ from the supports.
 \end{proof}
 
-Consequently, $M_i$ cannot be regarded as an invariant of all nonlinear physical transformations. Sufficient conditions for the realization of this shift are established in Appendix~\ref{p03a:r2}--\ref{p03a:r3}. A linear nonorthogonal cross-positional example is obtained as follows: if a causal linear operator $A$ with $A^2=0$ and a nonzero strictly lower block is admissible, then $G_t=I+tA$ gives an invertible group $G_sG_t=G_{s+t}$. For $t\ne0$ and $A\ne0$ it is nonorthogonal, since $G_t^m x=x+mtAx$ is unbounded for $Ax\ne0$. The realizability of such an operator is verified separately, in Appendix~\ref{p03a:r5}.
+Consequently, $M_i$ cannot be regarded as an invariant of all nonlinear physical transformations. Sufficient conditions for the realization of this shift are established in Appendices~\ref{p03a:r2}--\ref{p03a:r3}.
+
+\begin{example}
+A linear nonorthogonal cross-positional example is obtained as follows. If a causal linear operator $A$ with $A^2=0$ and a nonzero strictly lower block is admissible, then $G_t=I+tA$ gives an invertible group $G_sG_t=G_{s+t}$. For $t\ne0$ and $A\ne0$ it is nonorthogonal, since $G_t^m x=x+mtAx$ is unbounded for $Ax\ne0$. The realizability of such an operator is verified separately, in Appendix~\ref{p03a:r5}.
+\end{example}
 
 \subsubsection{Necessity of the reading interface}\label{p03a:reader}
 
-This example shows why a compatible reading interface must be preserved when states are compared.
+The shifts of Section~\ref{p03a:shear} show why a compatible reading interface must be preserved when states are compared: without it, the alignment relation between tables may lose transitivity. The values of readers are compared on inputs chosen in advance.
+
+\begin{definition}[Probe]\label{p03a:probe}
+\emph{Probes} are the inputs on which the values of readers are compared (Definition~\ref{p03a:d4}).
+\end{definition}
+
+The values of a one-dimensional linear reader on $d$ probes form a row of length~$d$.
+
 \begin{theorem}[Necessity of preserving the reading interface]\label{p03a:t6}
-
-Let the fixed references be separated by the permitted one-dimensional linear reading operators in such a way that, on $d\geq2$ probes, two of them give the rows $e_1^T$ and $e_2^T$. Let free output directions and the compensable shifts of Theorem~\ref{p03a:t5} be available. Then, at the level of the late tables alone, the relation ``there exist one aligned one-dimensional reader and one admissible shift'' may be nontransitive.
-
+Let the fixed supports be separated by the permitted one-dimensional linear reading operators in such a way that, on $d\geq2$ probes, two of them give the rows $e_1^T$ and $e_2^T$. Let free output directions and the compensable shifts of Theorem~\ref{p03a:t5} be available. Then, at the level of the late tables alone, the relation ``there exist one aligned one-dimensional reader and one admissible shift'' may be nontransitive.
 \end{theorem}
 \begin{proof}
-
-For the same references and an unchanged external result, consider three reachable late tables
-
+For the same supports and an unchanged external result, consider three reachable late tables
 \[
 Z_A=e_1e_1^T,\qquad Z_B=0,\qquad Z_C=e_2e_2^T.
 \]
-
-The tables $Z_A$ and $Z_B$ are aligned through the first reader, and $Z_B$ and $Z_C$ --- through the second. The difference of the tables $Z_C-Z_A$ has rank 2, whereas the change for a single one-dimensional reader has rank at most 1. For common fixed references containing zero and a basis, a general linear (or affine) map that preserves all references is the identity. Therefore the stated one-step transition between $Z_A$ and $Z_C$ is impossible.
+The tables $Z_A$ and $Z_B$ are aligned through the first reader, and $Z_B$ and $Z_C$~--- through the second. The difference of the tables $Z_C-Z_A$ has rank 2, whereas the change for a single one-dimensional reader has rank at most 1. For common fixed supports containing zero and a basis, a general linear (or affine) map that preserves all supports is the identity. Therefore the stated one-step transition between $Z_A$ and $Z_C$ is impossible.
 \end{proof}
 
-This is not a statement about nontransitivity of an actual group of transformations. The lost transitivity refers to a projection of the relation in which the compatible reader is forgotten. No equality of the value of an invariant can describe such a nontransitive relation exactly. The possible correct solutions are to preserve the compatible reading interface (or a provably sufficient space of its rows) or to pass explicitly to another action generated by compositions of permitted shifts. A realization example is given in Appendix~\ref{p03a:r4}.
+This is not a statement about nontransitivity of an actual group of transformations. The lost transitivity refers to a projection of the relation in which the compatible reader is forgotten. No equality of the value of an invariant can describe such a nontransitive relation exactly, since equality of values is transitive. The possible correct solutions are to preserve the compatible reading interface (or a provably sufficient space of its rows) or to pass explicitly to another action generated by compositions of permitted shifts. A realization example is given in Appendix~\ref{p03a:r4}.
 
-In the given example, the references contain zero and the basis $E$, and on the probes two admissible readers give the rows $e_1^T,e_2^T$. The first condition is required when a general change of channel coordinates is simultaneously permitted. When only shifts with a fixed reader are compared, it is not required. The rank obstruction does not apply to the group generated by compositions of all readers.
+In the given example, the supports contain zero and the basis $E$, and on the probes two admissible readers give the rows $e_1^T,e_2^T$. The first condition is required when a general change of channel coordinates is simultaneously permitted. When only shifts with a fixed reader are compared, it is not required. The rank obstruction does not apply to the group generated by compositions of all readers.
 
 \subsubsection{Saturation of the group of shifts}\label{p03a:saturation}
 
-When linear transformations are composed with shifts, the admissible space of translations may increase.
+When linear transformations are composed with shifts, the admissible space of translations may increase: the conjugation of a shift by a linear map again gives a shift, now by a different vector.
+
 \begin{proposition}[Saturation under a causal linear action]\label{p03a:p4}
-
-Let $A\subseteq H^n$ --- the space of joint shifts, and let $G\subseteq B$ --- a permitted group of invertible lower triangular matrices on positions. The group generated by $G$ and the shifts $\tau_a(m)=m+a$ contains the space of translations
-
+Let $A\subseteq H^n$ be the space of joint shifts, and let $G\subseteq B$ be a permitted group of invertible lower triangular matrices on positions. Here
+\begin{itemize}
+\item $H^n$~--- the space of tuples $m=(m_1,\ldots,m_n)$ of functions on texts, by positions;
+\item $B$~--- the group of all invertible lower triangular matrices of order~$n$, acting on tuples by positions;
+\item $\tau_a(m)=m+a$~--- the shift by $a\in A$;
+\item $\operatorname{pr}_j$~--- the projection of a tuple onto its $j$-th component.
+\end{itemize}
+\begin{enumerate}
+\item The group generated by $G$ and the shifts $\tau_a(m)=m+a$ contains the space of translations
 \[
 A_{\mathrm{sat}}=\operatorname{span}\{Ba:B\in G,\ a\in A\}.
 \]
-
-For the full lower triangular group $B$, it equals $D_1\times\cdots\times D_n$, where $D_i=\sum_{j\leq i}\operatorname{pr}_j A$.
-
+\item For the full lower triangular group $B$, it equals $D_1\times\cdots\times D_n$, where $D_i=\sum_{j\leq i}\operatorname{pr}_j A$.
+\end{enumerate}
 \end{proposition}
 \begin{proof}
+\textit{Item~1.} The first formula follows from the conjugation $B\tau_aB^{-1}=\tau_{Ba}$.
 
-The first formula follows from the conjugation $B\tau_aB^{-1}=\tau_{Ba}$. For the full group, every matrix unit $E_{ij}$ with $j\leq i$ belongs to the linear span of the invertible lower triangular matrices. Applying $E_{ij}$ selects the $j$-th component of the shift into the $i$-th position. This gives the whole product $D_i$; the reverse inclusion follows from causality.
+\textit{Item~2.} For the full group, every matrix unit $E_{ij}$ with $j\leq i$ belongs to the linear span of the invertible lower triangular matrices. Applying $E_{ij}$ selects the $j$-th component of the shift into the $i$-th position. This gives the whole product $D_i$; the reverse inclusion follows from causality.
 \end{proof}
 
 Here it is assumed that all generators are permitted in one and the same action on a common domain. If this is not proven for the parameters of a transformer, the saturation is an abstract group and not a proven physical symmetry.
 
-After saturation, the denominators are fixed, and the action has a complete invariant.
+After saturation, the denominators, that is, the subspaces $D_i$ by which the quotients are taken, are fixed, and the action has a complete invariant.
 
 \begin{proposition}[Shifts with nested denominators]\label{p03a:p12}
-Let $D_1\subseteq\cdots\subseteq D_n\subseteq H$ --- fixed subspaces, and let the action on the tuples $m=(m_1,\ldots,\allowbreak m_n)\in H^n$ be given by the formula $m'_i=\sum_{j\le i}B_{ij}m_j+f_i$, where $(B_{ij})$ --- an invertible lower triangular scalar matrix and $f_i\in D_i$. The tuples $m$ and $m'$ lie in one orbit if and only if
+Let $D_1\subseteq\cdots\subseteq D_n\subseteq H$ be fixed subspaces, and let the action on the tuples $m=(m_1,\ldots,\allowbreak m_n)\in H^n$ be given by the formula
+\[
+m'_i=\sum_{j\le i}B_{ij}m_j+f_i,
+\]
+where $(B_{ij})$ is an invertible lower triangular scalar matrix and $f_i\in D_i$. The tuples $m$ and $m'$ lie in one orbit if and only if
 \[
 D_i+\operatorname{span}(m_1,\ldots,m_i)=D_i+\operatorname{span}(m'_1,\ldots,m'_i)\quad\text{for all }i.
 \]
@@ -482,54 +686,69 @@ Denote the left-hand sides by $F_i$ and the right-hand sides by $F'_i$. The acti
 If the observable components of the state are transformed simultaneously, their corresponding complete invariants are added. If the shifts are linked and saturation is not permitted, then instead of this formula one uses $BA=A$ and $m'-Bm\in A$ with nonzero diagonals of $B$. For the full stabilizer group of $A$, these conditions, apart from the diagonal inequalities, are linear. This preserves the original links.
 
 Joint spaces of shifts, special fiber groups, and alignment with channel transformations are given in Appendices~\ref{p03a:shifts}--\ref{p03a:jointapp}.
+
 \subsection{Regularity and the limits of classification}\label{p03a:a5}
-An algebraic alignment may be discontinuous. Therefore we separate the invariants of reached states from the invariants of maps on the full domain and establish which additional conditions ensure a continuous or smooth alignment.
+An algebraic alignment may be discontinuous. Therefore we separate the invariants of reached states from the invariants of maps on the full domain and establish which additional conditions ensure a continuous or smooth alignment. First we prove a general topological obstruction (Lemma~\ref{p03a:t9}). Then we consider the full domain of internal states (Section~\ref{p03a:fullstates}), the two-sided comparison of domains and readers (Section~\ref{p03a:tree}), differential and locally algebraic invariants (Section~\ref{p03a:diff}), and the joint regularity of parametric actions (Section~\ref{p03a:lift}).
 
 The completeness of an algebraic invariant says nothing yet about its continuity. To pass to stable analysis, one must separate the topological properties of the orbits themselves from the choice of a representative.
 
 \begin{lemma}[Obstruction to a continuous complete classification]\label{p03a:t9}
-
 If one orbit has a point of another orbit in its closure, then a continuous invariant on the space under consideration with values in a Hausdorff space cannot distinguish these orbits.
-
 \end{lemma}
 \begin{proof}
-
 The invariant is constant on the first orbit, and by continuity also on its closure.
 \end{proof}
 
-This is a general topological fact about orbits. For causal scalar mixing, it suffices to permit $T=tI$, $t>0$. A nonzero table $M$ and the zero table have different orbits, since invertible maps preserve rank, but $tM\to0$ as $t\to0$. Therefore there is no global continuous complete invariant if both tables belong to the domain under consideration. For a compact group, a bounded rank stratum, or a domain without zero, this conclusion does not carry over: the orbits of a compact group are closed.
+This is a general topological fact about orbits.
+
+\begin{example}
+For causal scalar mixing (Definition~\ref{p03a:dscalar}), it suffices to permit $T=tI$, $t>0$. A nonzero table $M$ and the zero table have different orbits, since invertible maps preserve rank, but $tM\to0$ as $t\to0$. Therefore, by Lemma~\ref{p03a:t9}, there is no global continuous complete invariant if both tables belong to the domain under consideration.
+\end{example}
+
+For a compact group, a bounded rank stratum, or a domain without zero, this conclusion does not carry over: the orbits of a compact group are closed.
 
 \subsubsection{The full domain of internal states}\label{p03a:fullstates}
 
-So far, part of the invariants was constructed on the reached states of texts. To compare full operators, consider prefix computations $P,Q:W\to W$ on the full real space $W$. Suppose that they are continuous, surjective, and are quotient maps in the topological sense: a set in the target space is open if and only if its full preimage is open. In particular, this holds for continuous proper surjections between Euclidean spaces.
+So far, part of the invariants was constructed on the reached states of texts. To compare full operators, consider prefix computations (Definition~\ref{p03a:d1}) $P,Q:W\to W$ on the full real space $W$. Suppose that they are continuous, surjective, and are \emph{quotient maps} in the topological sense: a set in the target space is open if and only if its full preimage is open. In particular, this holds for continuous proper surjections between Euclidean spaces.
 
 \begin{theorem}[Complete topological invariant of a prefix computation]\label{p03a:t10}
-
 Under the stated conditions, equality of the relations $P(x)=P(y)$ and $Q(x)=Q(y)$ on all input pairs is equivalent to the existence of a unique homeomorphism $C:W\to W$ such that $Q=CP$.
-
 \end{theorem}
 \begin{proof}
-
 Equality of the relations defines a bijection $C(Px)=Qx$ on the entire target space. It is continuous, since $P$ is a quotient map and $Q$ is continuous. Similarly, its inverse map is continuous. Surjectivity gives uniqueness.
 \end{proof}
 
-The conditions of the theorem hold for residual steps with a bounded increment.
+The conditions of the theorem hold for residual steps with a bounded increment, that is, for steps of the form $x\mapsto x+p(x)$ with a bounded function~$p$.
 
 \begin{proposition}[Residual step with a bounded increment]\label{p03a:p8}
-Let $p:\mathbb R^D\to\mathbb R^D$ be continuous and bounded, $\|p\|_\infty=\sup_x\|p(x)\|$, and $P(x)=x+p(x)$. Then $P$ is a proper continuous surjection and, consequently, a quotient map. A finite composition of such steps again has this form. If $P=I+p$ and $Q=I+q$ have the same equality relations, the homeomorphism $C$ of Theorem~\ref{p03a:t10} satisfies
+Let $p:\mathbb R^D\to\mathbb R^D$ be continuous and bounded, $P(x)=x+p(x)$, and
+\[
+\|p\|_\infty=\sup_x\|p(x)\|.
+\]
+\begin{enumerate}
+\item The map $P$ is a proper continuous surjection and, consequently, a quotient map.
+\item A finite composition of such steps again has this form.
+\item If $P=I+p$ and $Q=I+q$ have the same equality relations, the homeomorphism $C$ of Theorem~\ref{p03a:t10} satisfies
 \[
 \|C(z)-z\|\le\|p\|_\infty+\|q\|_\infty\quad\text{for all }z.
 \]
+\end{enumerate}
 \end{proposition}
 \begin{proof}
-From $\|P(x)\|\ge\|x\|-\|p\|_\infty$ the preimage of a bounded set is bounded and the preimage of a closed set is closed, hence $P$ is proper. For a given $y$, the map $x\mapsto y-p(x)$ sends the closed ball of radius $\|p\|_\infty$ centered at $y$ into itself; by Brouwer's theorem it has a fixed point $x$, and $P(x)=y$. A proper continuous map between Euclidean spaces is closed, and a closed continuous surjection is a quotient map. The composition $(I+q)\circ(I+p)=I+\bigl(p+q\circ(I+p)\bigr)$ has a bounded increment. Finally, for $z=P(x)$ we have $C(z)-z=Q(x)-P(x)=q(x)-p(x)$.
+\textit{Item~1.} From $\|P(x)\|\ge\|x\|-\|p\|_\infty$ the preimage of a bounded set is bounded and the preimage of a closed set is closed, hence $P$ is proper. For a given $y$, the map $x\mapsto y-p(x)$ sends the closed ball of radius $\|p\|_\infty$ centered at $y$ into itself; by Brouwer's theorem it has a fixed point $x$, and $P(x)=y$. A proper continuous map between Euclidean spaces is closed, and a closed continuous surjection is a quotient map.
+
+\textit{Item~2.} The composition $(I+q)\circ(I+p)=I+\bigl(p+q\circ(I+p)\bigr)$ has a bounded increment.
+
+\textit{Item~3.} For $z=P(x)$ we have $C(z)-z=Q(x)-P(x)=q(x)-p(x)$.
 \end{proof}
 
 Surjectivity of a residual step with a continuous bounded normalization, including for sequences, is established by Jiang and Haghtalab \cite[Theorems~3.1--3.2, Appendix~A]{p03-jiang2025}; here it is used for the criterion of fiber alignment.
 
-If both models have prefix-consistent computations on all lengths, equality of the relations on all lengths makes it possible to cancel the surjective prefix maps in the truncation equations. Therefore $C$ and its inverse are causal and prefix-consistent. Equality on a finite sample of texts is not sufficient.
+\begin{remark}[Prefix consistency and chains of blocks]
+If both models have prefix consistent computations on all lengths (Definition~\ref{ltint:p00:prefix}), equality of the relations on all lengths makes it possible to cancel the surjective prefix maps in the truncation equations. Therefore $C$ and its inverse are causal and prefix consistent. Equality on a finite sample of texts is not sufficient.
 
-For two chains of blocks with prefixes $P_l,Q_l$ and fixed external states, a full alignment of all blocks exists if and only if all internal equality relations coincide and the final functions satisfy $P_L=Q_L$ on the entire domain. Indeed, the constructed maps $C_l$ satisfy $G_lC_{l-1}P_{l-1}=C_lF_lP_{l-1}$; surjectivity allows us to cancel $P_{l-1}$. This is a criterion for a broad pairwise alignment of blocks and not a classification of all admissible parametric transformations.
+For two chains of blocks with prefix computations $P_l,Q_l$ and fixed external states, a full alignment of all blocks exists if and only if all internal equality relations coincide and the final functions satisfy $P_L=Q_L$ on the entire domain. Indeed, the constructed maps $C_l$ satisfy $G_lC_{l-1}P_{l-1}=C_lF_lP_{l-1}$, where $F_l$ and $G_l$ are the blocks with number~$l$ of the first and the second chain; surjectivity allows us to cancel $P_{l-1}$. This is a criterion for a broad pairwise alignment of blocks and not a classification of all admissible parametric transformations.
+\end{remark}
 
 When all prefixes are invertible, the equality relations are diagonal, and $C_l=Q_lP_l^{-1}$. Therefore, for invertible prefixes this broad class of alignments does not distinguish the intermediate structures of models with the same full terminal map; this is an equivalence relative to the chosen action and not a disappearance of differences in the computations themselves. Invertibility of a residual step is ensured by two conditions.
 
@@ -541,68 +760,75 @@ Let $P(x)=x+p(x)$ on $\mathbb R^D$.
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-The first item. The two-sided estimates follow from the triangle inequality, and surjectivity from the Banach fixed point theorem for the contraction $x\mapsto y-p(x)$.
+\textit{Item~1.} The two-sided estimates follow from the triangle inequality, and surjectivity from the Banach fixed point theorem for the contraction $x\mapsto y-p(x)$.
 
-The second item. By Proposition~\ref{p03a:p8}, the map $P$ is a proper surjection, and it suffices to prove injectivity. Let $P(x)=P(y)$ with $x\ne y$, and $u=y-x$. The function $\varphi(t)=\langle P(x+tu),u\rangle$ is analytic, and $\varphi'(t)=\langle(I+Dp(x+tu))u,u\rangle\ge0$. From $\varphi(0)=\varphi(1)$ and the monotonicity of $\varphi$, it is constant on $[0,1]$, and by analyticity on the whole line. But $\varphi(t)=\langle x,u\rangle+t\|u\|^2+\langle p(x+tu),u\rangle\to\infty$ as $t\to\infty$, since $p$ is bounded. The contradiction proves injectivity. A continuous proper bijection is closed and therefore is a homeomorphism. The example of a map from Appendix~\ref{p03a:r6} satisfies the conditions of the second item and has zero derivative at zero, so the inverse map is not differentiable.
+\textit{Item~2.} By Proposition~\ref{p03a:p8}, the map $P$ is a proper surjection, and it suffices to prove injectivity. Let $P(x)=P(y)$ with $x\ne y$, and $u=y-x$. The function $\varphi(t)=\langle P(x+tu),u\rangle$ is analytic, and $\varphi'(t)=\langle(I+Dp(x+tu))u,u\rangle\ge0$. From $\varphi(0)=\varphi(1)$ and the monotonicity of $\varphi$, it is constant on $[0,1]$, and by analyticity on the whole line. But $\varphi(t)=\langle x,u\rangle+t\|u\|^2+\langle p(x+tu),u\rangle\to\infty$ as $t\to\infty$, since $p$ is bounded. The contradiction proves injectivity. A continuous proper bijection is closed and therefore is a homeomorphism. The example of a map from Appendix~\ref{p03a:r6} satisfies the conditions of the second item and has zero derivative at zero, so the inverse map is not differentiable.
 \end{proof}
 
 The condition of strict contraction of the residual increment and the estimate of the inverse map are known from \cite[Theorem~1, Lemma~2]{p03-behrmann2019}. The second item admits singular steps whose derivative degenerates.
 
 \subsubsection{Two-sided comparison of domains and readers}\label{p03a:tree}
 
-If surjectivity of the prefixes is absent but the full domain of states is declared together with the actual reading, a more general invariant is constructed as a labeled prefix tree. For a vertex $z$, we store the set of input labels that fall into $z$, the value of the full declared reading at $z$, and the types of its child subtrees with their cardinal multiplicities. The type is defined by recursion from the leaves to the root. For finite height, equality of the root types is necessary and sufficient for the existence of a bijection of trees that preserves these labels: for each type of children, a bijection is chosen and the subtrees are aligned recursively. For a marked state, an additional invariant is the path of types from the root to it. This generalizes a known approach to the isomorphism of labeled trees \cite{p03-colbourn1981}; for arbitrary cardinalities of the levels, this is a mathematical criterion and not a finite algorithm.
+If surjectivity of the prefixes is absent but the full domain of states is declared together with the actual reading, a more general invariant is constructed as a labeled prefix tree. The full admissible states of prefixes of different lengths form a tree: the parent of the state of a prefix of length~$n$ is its restriction to length $n-1$. For a vertex $z$, we store the set of input labels that fall into $z$, the value of the full declared reading at $z$, and the types of its child subtrees with their cardinal multiplicities. The type is defined by recursion from the leaves to the root. For finite height, equality of the root types is necessary and sufficient for the existence of a bijection of trees that preserves these labels: for each type of children, a bijection is chosen and the subtrees are aligned recursively. For a marked state, an additional invariant is the path of types from the root to it. This generalizes a known approach to the isomorphism of labeled trees \cite{p03-colbourn1981}; for arbitrary cardinalities of the levels, this is a mathematical criterion and not a finite algorithm.
 
-Even an identical reached trace with one and the same external result does not determine the full reading outside the trace. Suppose that, with a single reached point $a$, two readings coincide; one is injective on the full space and the other identifies $a,b$. They cannot be aligned by an invertible recoding with a fixed output. The actual collision operator of Theorem~\ref{p03a:t4} provides such a witness if the first reading is the identity, the second is $F$, and the input table reaches only $a$. Hence the need to distinguish a finite textual problem from a full operator problem.
+Even an identical set of reached states with one and the same external result does not determine the full reading outside this set. Suppose that, with a single reached point $a$, two readings coincide; one is injective on the full space and the other identifies $a,b$. They cannot be aligned by an invertible recoding with a fixed output. The actual collision operator $F$ of Theorem~\ref{p03a:t4}, that is, an operator that sends two distinct states to one, provides such a witness if the first reading is the identity, the second is $F$, and the input table reaches only $a$. Hence the need to distinguish a finite textual problem from a full operator problem.
 
 For finite depth, the recursive invariant of a labeled tree is used. The classical algorithms for tree isomorphism \cite{p03-colbourn1981} refer to finite trees; here, cardinal multiplicities and readings on the full domain are also preserved.
+
 \begin{lemma}[Complete two-sided invariant for a nonsurjective formation]\label{p03a:l5}
-
-For each length $n$, denote by $P_n:X_n\to Z_n$ the formation of the state and by $R_n:Z_n\to Y_n$ --- the full declared reading. The full admissible states form a prefix tree of depth at most $N$; the root is unique. For fixed input and output labels, define the type of a vertex recursively:
-
+For each length $n$, let the following be given:
+\begin{itemize}
+\item $P_n:X_n\to Z_n$~--- the formation of the state;
+\item $R_n:Z_n\to Y_n$~--- the full declared reading.
+\end{itemize}
+The full admissible states form a prefix tree of depth at most $N$; the root is unique. For fixed input and output labels, define the type of a vertex recursively:
 \[
 a(z)=(P_n^{-1}(z),R_n(z)),
 \]
-
 \[
 t(z)=\left(a(z),\left\{\left(u,\operatorname{card}\{w:\operatorname{parent}(w)=z,\ t(w)=u\}\right)\right\}_{u\text{ --- type of a child}}\right).
 \]
-
+Here
+\begin{itemize}
+\item $P_n^{-1}(z)$~--- the set of inputs whose state equals $z$;
+\item $a(z)$~--- the label of the vertex: the preimage and the value of the reading;
+\item $\operatorname{parent}(w)$~--- the parent of the vertex $w$ in the tree;
+\item $t(z)$~--- the type of the vertex: its label and the number of children of each type.
+\end{itemize}
 The root type is the same if and only if there exist two-sided bijections $C_n$ on the full domains, consistent with the truncations, for which
-
 \[
 P'_n=C_nP_n,
 \]
-
 \[
 R'_nC_n=R_n.
 \]
-
 \end{lemma}
 \begin{proof}
-
 An alignment preserves the labels and the cardinalities of the families of children of each type. Therefore the types are equal, by induction from the leaves to the root. Conversely, equality of the root types allows us to choose, for each type of child, a bijection of the corresponding equinumerous families and to extend it recursively to depth $N$. Preservation of the exact sets of preimages and of the value of the reading gives both equalities, including the reading on unreachable states. The types along the path from the root completely determine the orbit of a marked vertex; for this purpose, the matching of its path is prescribed in the recursive bijection. The argument rests on the recursive classification of labeled rooted trees.
 \end{proof}
 
-For infinite levels, exact cardinal multiplicities and choice are used, but no finite algorithm is promised. For several cuts, the actual interlayer arrows must be preserved simultaneously: independent trees are not a sufficient invariant of the entire computation. If the formation is fixed, an automorphism fixes every reached state.
+For infinite levels, exact cardinal multiplicities and choice are used, but no finite algorithm is promised. For several complete boundaries (Definition~\ref{p03a:d1}) on which states are compared, the actual interlayer arrows must be preserved simultaneously: independent trees are not a sufficient invariant of the entire computation. If the formation is fixed, an automorphism fixes every reached state.
 
 \subsubsection{Differential and locally algebraic invariants}\label{p03a:diff}
+
+In this section the alignment is required to lie in a given regularity class. First the regularity of an alignment is described through spaces of functions of the prefix computation (Theorem~\ref{p03a:t11}, Proposition~\ref{p03a:p10}). Then we show that the ranks and kernels of derivatives are insufficient for this (Section~\ref{p03a:rank}), and we introduce the ideals of fibers (Definition~\ref{p03a:d7}, Theorem~\ref{p03a:t12}).
 
 \paragraph{Regularity of the alignment}\label{p03a:reg}
 
 \begin{theorem}[Functional criterion of regularity]\label{p03a:t11}
-
-Let $P,Q$ --- surjections onto the same finite-dimensional space. For $r=0,1,2,\ldots,\infty$ or the real-analytic class, define
-
+Let $P,Q$ be surjections onto the same finite-dimensional space. For $r=0,1,2,\ldots,\infty$ or the real-analytic class, define
 \[
 \mathcal A_r(P)=\{h\circ P:h\text{ has regularity }r\}.
 \]
-
-The equality $\mathcal A_r(P)=\mathcal A_r(Q)$ is equivalent to the existence of an alignment $Q=CP$ such that both $C$ and its inverse have the stated regularity. It suffices to verify that the coordinates of $Q$ belong to the space of functions of $P$ and the coordinates of $P$ belong to the space of functions of $Q$.
-
+\begin{enumerate}
+\item The equality $\mathcal A_r(P)=\mathcal A_r(Q)$ is equivalent to the existence of an alignment $Q=CP$ such that both $C$ and its inverse have the stated regularity.
+\item For this equality, it suffices to verify that the coordinates of $Q$ belong to the space of functions of $P$ and the coordinates of $P$ belong to the space of functions of $Q$.
+\end{enumerate}
 \end{theorem}
 \begin{proof}
+\textit{Item~1.} Each coordinate of $Q$, when the classes are equal, has the form $h_j\circ P$. This defines a map $C$ of the required class. The inverse construction from the coordinates of $P$ gives a map $D$, and surjectivity ensures $DC=CD=I$. Necessity is obtained by compositions with $C,C^{-1}$.
 
-Each coordinate of $Q$, when the classes are equal, has the form $h_j\circ P$. This defines a map $C$ of the required class. The inverse construction from the coordinates of $P$ gives a map $D$, and surjectivity ensures $DC=CD=I$. Necessity is obtained by compositions with $C,C^{-1}$.
+\textit{Item~2.} The construction of the maps $C$ and $D$ in item~1 uses only the coordinates of $Q$ as functions of $P$ and the coordinates of $P$ as functions of $Q$.
 \end{proof}
 
 If both maps are proper surjections, the continuous branch reduces to Theorem~\ref{p03a:t10}. The metric variant is also exact: $C$ is $L$-Lipschitz if and only if $\|Q(x)-Q(y)\|\le L\|P(x)-P(y)\|$ for all pairs of inputs; for the inverse map, the reverse inequality is used. On fibers that have a regular preimage, the smoothness of the alignment is verified through a local section by the inverse function theorem. If every target image has a regular preimage under both maps, we obtain a smooth alignment in both directions; global injectivity is not required.
@@ -610,7 +836,7 @@ If both maps are proper surjections, the continuous branch reduces to Theorem~\r
 For polynomial readings of bounded degree on the full space, the criterion is more rigid.
 
 \begin{proposition}[Rigidity of polynomial readings]\label{p03a:p10}
-Let $P,Q:\mathbb R^D\to\mathbb R^m$ --- surjections, $p\ge1$, and
+Let $P,Q:\mathbb R^D\to\mathbb R^m$ be surjections, $p\ge1$, and
 \[
 \mathcal A^{\le p}(P)=\{h\circ P:\ h\text{ --- a polynomial of degree at most }p\}.
 \]
@@ -622,85 +848,94 @@ Sufficiency follows from the fact that the composition of a polynomial with an a
 
 On a finite table of states, the power criterion degenerates: every function on a finite set of points is a polynomial of bounded degree. Therefore the full domain is essential here.
 
-\textbf{Dual description of the full diagram.} For a Euclidean vertex, we consider the algebra of functions of class $r$ with all finitary operations of composition of this class, including the constants. A homomorphism that preserves these operations is determined by the images of the coordinates: for a function $f$, its image is obtained by applying the operation $f$ to the images of the coordinates. Consequently, such a homomorphism is a pullback of functions along a recovered map of the space. This is a known apparatus of algebras of smooth functions (Joyce \cite{p03-joyce2011}); an ordinary arbitrary ring homomorphism is not substituted here for the stated contract.
+\begin{remark}[Dual description of the full diagram]
+For a Euclidean vertex, we consider the algebra of functions of class $r$ with all finitary operations of composition of this class, including the constants. A homomorphism that preserves these operations is determined by the images of the coordinates: for a function $f$, its image is obtained by applying the operation $f$ to the images of the coordinates. Consequently, such a homomorphism is a pullback of functions along a recovered map of the space. This is a known apparatus of algebras of smooth functions (Joyce \cite{p03-joyce2011}); an ordinary arbitrary ring homomorphism is not substituted here for the stated contract.
 
-For two prefixes $P,Q$ from a common input space with injective pullback operations $P^*,Q^*$, equality of their images allows us to construct an isomorphism $(P^*)^{-1}Q^*=C^*$ and thereby recover $Q=CP$. When the full terminal result and these subalgebras are equal on all boundaries, the alignment of the coarse diagram is recovered: equality of the compositions with the preceding prefix allows us to cancel its pullback by injectivity. All arrows, prefix restrictions, and fixed external labels must belong to the declared class and be preserved. This is not a classification of arbitrary topological spaces by their rings of functions.
+For two prefixes $P,Q$ from a common input space with injective pullback operations $P^*,Q^*$, equality of their images allows us to construct an isomorphism $(P^*)^{-1}Q^*=C^*$ and thereby recover $Q=CP$. When the full terminal result and these subalgebras are equal on all boundaries, the alignment of the coarse diagram (Definition~\ref{p03a:dgr}) is recovered: equality of the compositions with the preceding prefix allows us to cancel its pullback by injectivity. All arrows, prefix restrictions, and fixed external labels must belong to the declared class and be preserved. This is not a classification of arbitrary topological spaces by their rings of functions.
+\end{remark}
 
 \paragraph{Insufficiency of the rank and kernel of the derivative}\label{p03a:rank}
 
-If $Q=CP$ with $C$ --- a diffeomorphism of class $C^1$, then $DQ(x)=DC(P(x))DP(x)$. Consequently, the ranks and kernels of $DP(x),DQ(x)$ coincide. The converse is false, even when all fibers are equal.
+If $Q=CP$ with $C$ a diffeomorphism of class $C^1$, then $DQ(x)=DC(P(x))DP(x)$. Consequently, the ranks and kernels of $DP(x),DQ(x)$ coincide. The converse is false, even when all fibers are equal, as the following example shows.
 
-Consider an analytic homeomorphism $H:\mathbb R\to\mathbb R$ that has a leading term of degree three at zero, a nonzero derivative away from zero, and $H(0)=0$. Then $P=H$, $Q=H\circ H$ are injective, their derivatives have the same kernels and ranks everywhere, but the unique aligning map $C=H$ does not have a differentiable inverse at zero. In the chains $(H,I,H)$ and $(H,H,I)$ the terminal function is the same, and the second cut exhibits the stated obstruction. A realizable smooth operator satisfying this contract is given in Appendix~\ref{p03a:r6}. This is not a consequence of insufficient dimension of the model: the obstruction is related to local regularity.
+\begin{example}
+Consider an analytic homeomorphism $H:\mathbb R\to\mathbb R$ that has a leading term of degree three at zero, a nonzero derivative away from zero, and $H(0)=0$. Then $P=H$, $Q=H\circ H$ are injective, their derivatives have the same kernels and ranks everywhere, but the unique aligning map $C=H$ does not have a differentiable inverse at zero. In the chains $(H,I,H)$ and $(H,H,I)$ the terminal function is the same, and the second boundary exhibits the stated obstruction. A realizable smooth operator satisfying this contract is given in Appendix~\ref{p03a:r6}. This is not a consequence of insufficient dimension of the model: the obstruction is related to local regularity.
+\end{example}
 
 \paragraph{Ideals of fibers}\label{p03a:ideals}
 
-For smooth maps, one can take into account not only the set of coinciding pairs but also the ideal that defines this set.
-\begin{definition}[Ideal of equality of states]\label{p03a:d7}
+For smooth maps, one can take into account not only the set of coinciding pairs but also the ideal that defines this set. The set of common zeros of such an ideal is the relation of equality of states, and the ideal itself also stores the multiplicities (Appendix~\ref{p03a:multiplicity}).
 
-Let $P_{l,i}:\mathbb R^D\to E_{l,\le i}$ --- a smooth prefix computation at the boundary $l$ and the first $i$ positions, on the full real space. In the ring $\mathcal B=C^\infty(\mathbb R^D\times\mathbb R^D)$, define the ideal $J_{l,i}$ by the components of the difference $P_{l,i}(x)-P_{l,i}(y)$.
+\begin{definition}[Ideal of equality of states]\label{p03a:d7}
+Let $P_{l,i}:\mathbb R^D\to E_{l,\le i}$ be a smooth prefix computation at the boundary $l$ and the first $i$ positions, on the full real space. In the ring $\mathcal B=C^\infty(\mathbb R^D\times\mathbb R^D)$, define the ideal $J_{l,i}$ by the components of the difference $P_{l,i}(x)-P_{l,i}(y)$.
 \end{definition}
 
 By Hadamard's lemma, this ideal is also generated by the differences of all smooth scalar functions of $P_{l,i}$. The integral decomposition suffices:
-
 \[
 h(u)-h(v)=\sum_j(u_j-v_j)\int_0^1\partial_jh(v+t(u-v))\,dt.
 \]
-
 Here the full Euclidean domain is necessary for the global formula; on an arbitrary domain, a local version with corresponding conditions is used.
 
 \begin{theorem}[Double filtration of smooth invariants]\label{p03a:t12}
-
-Under a smooth two-sided causal alignment and a fixed input, the ideal $J_{l,i}$ is preserved. Under a smooth change of input coordinates, it is transferred along the corresponding map of the pair of inputs. Moreover,
-
+\begin{enumerate}
+\item Under a smooth two-sided causal alignment and a fixed input, the ideal $J_{l,i}$ is preserved.
+\item Under a smooth change of input coordinates, it is transferred along the corresponding map of the pair of inputs.
+\item The following inclusions hold:
 \[
 J_{l+1,i}\subseteq J_{l,i},\qquad J_{l,i}\subseteq J_{l,i+1}.
 \]
-
+\end{enumerate}
 \end{theorem}
 \begin{proof}
+\textit{Items~1 and~2.} An aligning smooth map expresses the new differences through the old ones by Hadamard's lemma. Applying its inverse gives the reverse inclusion.
 
-An aligning smooth map expresses the new differences through the old ones by Hadamard's lemma. Applying its inverse gives the reverse inclusion. Causality and smooth factorization through the preceding prefix give the first inclusion in depth. A prefix restriction is a coordinate projection, whence the second inclusion.
+\textit{Item~3.} Causality and smooth factorization through the preceding prefix give the first inclusion in depth. A prefix restriction is a coordinate projection, whence the second inclusion.
 \end{proof}
 
 Local multiplicities and the intrinsic second derivative refine this invariant; see Appendix~\ref{p03a:multiplicity}.
+
 \subsubsection{Joint regularity of parametric actions}\label{p03a:lift}
 
-A description of pairwise alignments is not sufficient to establish a group of transformations of parameters that depend continuously on the parameters of the model. The following statements formulate exact conditions for such a lift. They do not require a particular way of computing the individual operators.
+A description of pairwise alignments is not sufficient to establish a group of transformations of parameters that depend continuously on the parameters of the model. The following statements formulate exact conditions for such a lift. They do not require a particular way of computing the individual operators. First we establish the conditions for joint continuity of a family of alignments (Proposition~\ref{p03a:p6}), and then the infinitesimal conditions (Remark~\ref{p03a:l7}, Theorem~\ref{p03a:t13}).
 
-First we establish the conditions for joint continuity of a family of alignments.
 \begin{proposition}[Joint continuous lift]\label{p03a:p6}
-
-Let the prefixes $P_l(\theta,x)$ be continuous and surjective in $x$, and let their deviation from the identity be bounded locally uniformly in the parameter: on each compact set of parameters, the quantity $\|P_l(\theta,x)-x\|$ is bounded uniformly in $x$. Let a continuous action $T_a$ on the actual parameter space preserve all equality relations of the prefixes and the fixed terminal function. Then the unique maps
-
+Let the prefixes $P_l(\theta,x)$ be jointly continuous in $(\theta,x)$ and surjective in $x$, and let their deviation from the identity be bounded locally uniformly in the parameter: on each compact set of parameters, the quantity $\|P_l(\theta,x)-x\|$ is bounded uniformly in $x$. Let a continuous action $T_a$ on the actual parameter space preserve all equality relations of the prefixes and the fixed terminal function. Define the maps $C_l$ by the equality
 \[
-C_l(a,\theta,P_l(\theta,x))=P_l(T_a\theta,x)
+C_l(a,\theta,P_l(\theta,x))=P_l(T_a\theta,x).
 \]
-
-are jointly continuous and satisfy the cocycle identity
-
+\begin{enumerate}
+\item The maps $C_l$ are uniquely defined and jointly continuous.
+\item They satisfy the cocycle identity
 \[
 C_l(ab,\theta)=C_l(a,T_b\theta)\circ C_l(b,\theta).
 \]
-
+\end{enumerate}
 \end{proposition}
 \begin{proof}
+\textit{Item~1.} The extended map $(\theta,x)\mapsto(\theta,P_l(\theta,x))$ is a proper surjection: in the preimage of a compact set, the parameters remain in a compact set and $x$ is bounded; the preimage is closed. In the metrizable finite-dimensional case, it and its product with the identity map of the group are quotient maps (this is verified by sequences and boundedness of the preimages). Equality of the fibers gives correctness of the definition, and the quotient property gives joint continuity.
 
-The extended map $(\theta,x)\mapsto(\theta,P_l(\theta,x))$ is a proper surjection: in the preimage of a compact set, the parameters remain in a compact set and $x$ is bounded; the preimage is closed. In the metrizable finite-dimensional case, it and its product with the identity map of the group are quotient maps (this is verified by sequences and boundedness of the preimages). Equality of the fibers gives correctness of the definition, and the quotient property gives joint continuity. The cocycle property and invertibility follow from uniqueness.
+\textit{Item~2.} The cocycle property and invertibility follow from uniqueness.
 \end{proof}
 
 For regular prefixes, stronger regularity is obtained by the parametric inverse function theorem; in the singular case a separate verification is necessary.
 
 \paragraph{Infinitesimal conditions}\label{p03a:velocity}
 
-Let $v(\theta)$ --- a vector field on the declared parameter space, taking into account all links, with a local flow $T_t$. Denote
-
+The rate of change of the prefix computation along a vector field on the parameters is given by the formula
 \[
-V_l(\theta,x)=D_\theta P_l(\theta,x)[v(\theta)].
+V_l(\theta,x)=D_\theta P_l(\theta,x)[v(\theta)],
 \]
-
+where
+\begin{itemize}
+\item $P_l(\theta,x)$~--- the prefix computation, differentiable in $\theta$ for each~$x$;
+\item $v(\theta)$~--- a vector field on the declared parameter space, taking into account all links;
+\item $T_t$~--- the local flow of the field $v$;
+\item $D_\theta P_l(\theta,x)[v(\theta)]$~--- the derivative of the prefix computation with respect to the parameters in the direction $v(\theta)$.
+\end{itemize}
 The tangent constraints form a family of linear conditions on the velocity of the parameters.
+
 \begin{remark}[Finiteness of the tangent constraints]\label{p03a:l7}
-Let $H$ --- a finite-dimensional space of parameter velocities, and let $S\subseteq H^*$ --- the set of all linear conditions on the velocity obtained on the actual equal fibers and on the terminal boundary. In the linear span of $S$, a basis can be chosen from the elements of $S$ themselves. Therefore there exists a finite subset $S_0\subseteq S$ with $\operatorname{span}S_0=\operatorname{span}S$, and the space of admissible velocities equals the intersection of the kernels of these finitely many conditions.
+Let $H$ be a finite-dimensional space of parameter velocities (in this remark $H$ does not denote the space of functions on texts), and let $S\subseteq H^*$ be the set of all linear conditions on the velocity obtained on the actual equal fibers and on the terminal boundary. In the linear span of $S$, a basis can be chosen from the elements of $S$ themselves. Therefore there exists a finite subset $S_0\subseteq S$ with $\operatorname{span}S_0=\operatorname{span}S$, and the space of admissible velocities equals the intersection of the kernels of these finitely many conditions.
 \end{remark}
 
 The subset $S_0$ is chosen from all the actual constraints; an arbitrary finite sample of probes does not have this property.
@@ -708,14 +943,20 @@ The subset $S_0$ is chosen from all the actual constraints; an arbitrary finite 
 In a different setting, finiteness of the number of input probes follows from analyticity of the entire parametric family. In \cite[Theorem~1, Appendix~B]{p03-sarangi2026} it is proved that, for a jointly analytic function on the full real space of inputs and parameters, almost every set of $2q+1$ input probes, where $q$ is the number of real parameters, simultaneously distinguishes all functionally distinct instances. This result is based on the finite-witness theorem of Amir et al.\ \cite[Theorem~A.2, Corollary~A.20]{p03-amir2023}. It concerns equality of the functions themselves, whereas Remark~\ref{p03a:l7} concerns linear constraints on the velocity at a fixed point of the parameters, including constraints on equal fibers. Analyticity on the full real domain is not assumed in the general setting of the chapter.
 
 Finiteness of the system of linear constraints does not ensure integrability. The passage from projectability of a vector field to alignment of its flow is known in the theory of exact aggregation of dynamical systems \cite[Sec.~2.2, Propositions~1--2]{p03-horstmeyer2016}. There, a smooth surjective submersion and a smooth field are considered. In our case, prefixes depending on parameters and an induced field with an explicitly given uniqueness condition are considered, including for singular fibers. For an invertible interblock alignment, the conditions of the full domain, of surjectivity of the prefixes, of a common two-sided interval of the flow, and the corresponding topological conditions stated in the preceding statements and in Appendix~\ref{p03a:analytic} are preserved. In addition, fixedness of the terminal function is required.
+
 \begin{theorem}[Condition of actual integration]\label{p03a:t13}
-
-A necessary condition for a differentiable lift of the flow is the factorization $V_l(\theta,x)=u_l(\theta,P_l(\theta,x))$ at each cut and the equality $V_L=0$ on the fixed terminal boundary. The factorization is equivalent to constancy of $V_l$ on each fiber of the prefix. If it holds on the whole domain of the flow, and the induced field $u_l$ is continuous and locally Lipschitz in the state, locally uniformly in the parameter, then the flow lifts to actual invertible interblock alignments on the corresponding intervals.
-
+\begin{enumerate}
+\item A necessary condition for a differentiable lift of the flow is the factorization $V_l(\theta,x)=u_l(\theta,P_l(\theta,x))$ at each boundary and the equality $V_L=0$ on the fixed terminal boundary.
+\item The factorization is equivalent to constancy of $V_l$ on each fiber of the prefix.
+\item If the prefixes are surjective in $x$, the factorization holds on the whole domain of the flow, and $V_L=0$, and the induced field $u_l$ is continuous and locally Lipschitz in the state, locally uniformly in the parameter, then the flow lifts to actual invertible interblock alignments on the corresponding intervals.
+\end{enumerate}
 \end{theorem}
 \begin{proof}
+\textit{Item~1}~--- differentiation of the lifting equation in $t$ at zero.
 
-Necessity --- differentiation of the lifting equation in $t$ at zero. For sufficiency, the trajectory $z(t)=P_l(T_t\theta,x)$ solves the equation
+\textit{Item~2.} A function of $x$ factors through $P_l(\theta,\cdot)$ if and only if it is constant on the fibers of this map.
+
+\textit{Item~3.} The trajectory $z(t)=P_l(T_t\theta,x)$ solves the equation
 \[
 z'=u_l(T_t\theta,z).
 \]
@@ -725,113 +966,135 @@ Uniqueness of solutions in both directions ensures preservation and reflection o
 For a fixed point of the parameters, the space of necessary velocities $K_\theta$ is the intersection of the kernels of the linear functionals defined by the differences of derivatives on equal fibers and by the terminal derivative. If the dimension of the parameter space is $p$, at most $p$ independent rows can be chosen from all these rows. On a regular domain with local smooth sections, the induced field is smooth; on singular fibers, additional conditions are needed.
 
 Additional analytic criteria of integration, the local classification of parameters, and canonical representatives are considered in Appendix~\ref{p03a:analytic}.
+
 \subsection{Quotient spaces and nontriviality}\label{p03a:a6}
-The constructed invariants make it possible to pose precisely the question of distinctions that are preserved by the intermediate computation but are not reflected in the external observation. For this purpose, quotient spaces are introduced; then a criterion for their nontriviality and a condition for the realization of a corresponding example are established.
+The constructed invariants make it possible to pose precisely the question of distinctions that are preserved by the intermediate computation but are not reflected in the external observation. For this purpose, quotient spaces are introduced (Definition~\ref{p03a:d6}). Then their completeness and a criterion for their nontriviality are established (Theorem~\ref{p03a:t3}), together with a way to compute them from the tables of states (Proposition~\ref{p03a:p11}) and a condition for the realization of a corresponding example (Section~\ref{p03a:collision}).
 
 In contrast to the minimal predictive statistic \cite{p03-shalizi2001} and to unobservable changes of attention weights \cite{p03-brunner2020}, here an external observation on a common family of texts is fixed and spaces of functions on this family are compared. A general criterion for identifiability of a property of a representation from the external function, based on its constancy on classes of equivalent predictors, is formulated in \cite[Theorem~3.3, Corollary~3.3.1]{p03-sevetlidis2026}. Below a more concrete object is considered: two relative vector spaces of functions on fixed input labels, their completeness, and their dimensions.
-\begin{definition}[Quotient spaces]\label{p03a:d6}
 
-Let $Y_i:\Omega\to Y$ --- a fixed external observation that factors through the complete live boundary $X_i$. Denote by $B_i=A(Y_i)$ the algebra of functions that are constant on the equality classes of $Y_i$. From the factorization it follows that $B_i\subseteq A_i$.
+The external observation identifies some texts. The distinctions that the state on the boundary preserves inside such classes are not visible from outside; the quotient spaces measure them.
+
+\begin{definition}[Quotient spaces]\label{p03a:d6}
+Let $Y_i:\Omega\to Y$ be a fixed external observation that factors through the complete live boundary $X_i$: the value of $Y_i$ on a text is determined by the state $X_i$ on it. Denote by $B_i=A(Y_i)$ the algebra of functions that are constant on the equality classes of $Y_i$. From the factorization it follows that $B_i\subseteq A_i$.
 
 Define two subspaces of the common vector quotient $H/B_i$:
-
-\[
-\mathcal D_i=A_i/B_i,
-\]
-
-\[
-\mathcal E_i=(M_i+B_i)/B_i.
-\]
-
+\begin{align*}
+\mathcal D_i&=A_i/B_i &&\text{--- full remainder},\\
+\mathcal E_i&=(M_i+B_i)/B_i &&\text{--- affinely accessible remainder}.
+\end{align*}
 Here:
 \begin{itemize}
-\item $\mathcal D_i$ --- all distinctions preserved inside, up to the external observation;
-\item $\mathcal E_i$ --- their affinely accessible part.
-\end{itemize} These objects are vector quotients and not quotient algebras: $B_i$ need not be an ideal of $A_i$.
+\item $\mathcal D_i$~--- all distinctions preserved inside, up to the external observation; this space is called the \emph{full remainder};
+\item $\mathcal E_i$~--- their affinely accessible part; this space is called the \emph{affinely accessible remainder}.
+\end{itemize}
+These objects are vector quotients and not quotient algebras: $B_i$ need not be an ideal of $A_i$.
 \end{definition}
 
 \begin{theorem}[Completeness and nontriviality of the quotient spaces]\label{p03a:t3}
-
-For one and the same $Y_i$ and fixed labels, $\mathcal D_i$ is a complete relative invariant of bijective comparison of reached states. $\mathcal E_i$ is invariant under affine comparison but is not necessarily complete by itself. For a fixed positional partition, the whole system over $i$ is considered; additional actual readers must be included in the marking.
-
-The following equalities hold:
-
+Let the external observation $Y_i$ be one and the same, and let the labels be fixed.
+\begin{enumerate}
+\item The space $\mathcal D_i$ is a complete relative invariant of bijective comparison of reached states.
+\item The space $\mathcal E_i$ is invariant under affine comparison but is not necessarily complete by itself.
+\item The dimension of the full remainder equals
 \[
-\dim\mathcal D_i=|X_i(\Omega)|-|Y_i(\Omega)|,
+\dim\mathcal D_i=|X_i(\Omega)|-|Y_i(\Omega)|.
 \]
-
+\item The dimension of the affinely accessible remainder equals
 \[
 \dim\mathcal E_i=\dim M_i-\dim(M_i\cap B_i).
 \]
-
-Moreover, the following three conditions are equivalent:
-
+\item The following three conditions are equivalent:
 \begin{enumerate}
 \item $\mathcal E_i\ne0$;
 \item $\mathcal D_i\ne0$;
 \item there exist $\omega,\omega'\in\Omega$ such that $Y_i(\omega)=Y_i(\omega')$ but $X_i(\omega)\ne X_i(\omega')$.
 \end{enumerate}
-
+\end{enumerate}
+For a fixed positional partition, the whole system over $i$ is considered; additional actual readers must be included in the marking (Definition~\ref{p03a:d4}).
 \end{theorem}
 \begin{proof}
+\textit{Item~1.} From the image $\mathcal D_i$ one recovers $A_i$ as the full preimage under the quotient map $H\to H/B_i$. Completeness follows from Lemma~\ref{p03a:t2}.
 
-From the image $\mathcal D_i$ one recovers $A_i$ as the full preimage under the quotient map $H\to H/B_i$. Completeness follows from Lemma~\ref{p03a:t2}. Invariance of $\mathcal E_i$ follows from the invariance of $M_i$. The dimension formulas are obtained from Lemma~\ref{p03a:l1} and the rank-nullity theorem.
+\textit{Item~2.} Invariance of $\mathcal E_i$ follows from the invariance of $M_i$.
 
-The space $\mathcal E_i$ is zero if and only if $M_i\subseteq B_i$. The latter means that each coordinate of $X_i$ is constant on each class of $Y_i$, that is, equality of $Y_i$ implies equality of $X_i$. Hence $A_i\subseteq B_i$, and, taking the reverse inclusion into account, $A_i=B_i$ and $\mathcal D_i=0$. The reverse implications are immediate.
+\textit{Items~3 and~4.} The dimension formulas are obtained from Lemma~\ref{p03a:l1} and the rank-nullity theorem.
+
+\textit{Item~5.} The space $\mathcal E_i$ is zero if and only if $M_i\subseteq B_i$. The latter means that each coordinate of $X_i$ is constant on each class of $Y_i$, that is, equality of $Y_i$ implies equality of $X_i$. Hence $A_i\subseteq B_i$, and, taking the reverse inclusion into account, $A_i=B_i$ and $\mathcal D_i=0$. The reverse implications are immediate.
 \end{proof}
 
-The equivalence gives a concrete result: if the external observation identifies two texts that are distinguishable inside, then there exists an affine reading that detects the difference. It is not claimed that such a reading is one of the standard operators.
+The equivalence of item~5 gives a concrete result: if the external observation identifies two texts that are distinguishable inside, then there exists an affine reading that detects the difference. It is not claimed that such a reading is one of the standard operators.
 
 The remainder is computed from the tables of states without choosing an internal basis.
 
 \begin{proposition}[Contrast operator]\label{p03a:p11}
-Choose a reference text in each equality class of $Y_i$ and denote by $o(\omega)$ the reference of the class of the text $\omega$. Define the operator $\Delta_Y:H\to H$ by the formula
+Choose a reference text in each equality class of $Y_i$ and denote by $o(\omega)$ the support of the class of the text $\omega$. Define the \emph{contrast operator} $\Delta_Y:H\to H$ by the formula
 \[
 (\Delta_Yf)(\omega)=f(\omega)-f(o(\omega)).
 \]
-Then $\ker\Delta_Y=B_i$, $\mathcal D_i\cong\Delta_Y(A_i)$, and $\mathcal E_i\cong\Delta_Y(M_i)=\Delta_Y(L_i)$. In particular, $\dim\mathcal E_i$ equals the rank of the contrast matrix with columns $X_i(\omega)-X_i(o(\omega))$, $\omega\in\Omega$.
+\begin{enumerate}
+\item The kernel of the operator equals $\ker\Delta_Y=B_i$.
+\item The full remainder is isomorphic to the image of the algebra of distinctions: $\mathcal D_i\cong\Delta_Y(A_i)$.
+\item The affinely accessible remainder is isomorphic to the image of the affine readings: $\mathcal E_i\cong\Delta_Y(M_i)=\Delta_Y(L_i)$.
+\item The dimension $\dim\mathcal E_i$ equals the rank of the \emph{contrast matrix} with columns $X_i(\omega)-X_i(o(\omega))$, $\omega\in\Omega$.
+\end{enumerate}
 \end{proposition}
 \begin{proof}
-The equality $\Delta_Yf=0$ means that $f$ coincides with its value at the reference throughout the class, that is, it is constant on the classes of $Y_i$; hence $\ker\Delta_Y=B_i$. Consequently, $\Delta_Y$ induces an embedding $H/B_i\to H$ that carries $\mathcal D_i$ and $\mathcal E_i$ to $\Delta_Y(A_i)$ and $\Delta_Y(M_i+B_i)=\Delta_Y(M_i)$. The constants lie in $B_i$, hence $\Delta_Y(M_i)=\Delta_Y(L_i)$. For a coordinate reading $f=\lambda\circ X_i$ we have $(\Delta_Yf)(\omega)=\lambda\bigl(X_i(\omega)-X_i(o(\omega))\bigr)$, and the dimension of the image of $L_i$ equals the rank of the contrast matrix.
+\textit{Item~1.} The equality $\Delta_Yf=0$ means that $f$ coincides with its value at the support throughout the class, that is, it is constant on the classes of $Y_i$; hence $\ker\Delta_Y=B_i$.
+
+\textit{Items~2 and~3.} Consequently, $\Delta_Y$ induces an embedding $H/B_i\to H$ that carries $\mathcal D_i$ and $\mathcal E_i$ to $\Delta_Y(A_i)$ and $\Delta_Y(M_i+B_i)=\Delta_Y(M_i)$. The constants lie in $B_i$, hence $\Delta_Y(M_i)=\Delta_Y(L_i)$.
+
+\textit{Item~4.} For a coordinate reading $f=\lambda\circ X_i$ we have $(\Delta_Yf)(\omega)=\lambda\bigl(X_i(\omega)-X_i(o(\omega))\bigr)$, and the dimension of the image of $L_i$ equals the rank of the contrast matrix.
 \end{proof}
 
 \begin{corollary}[Limit of a broad bijective comparison]\label{p03a:c1}
-
-If, under prefix consistency, both representations are injective on the set of admissible prefixes, then their $K_i$ coincide with the relation of equality of prefixes. For coinciding external observations and corresponding readings, a broad bijective comparison of reached states does not separate such representations. The remainder may be nonzero but identical. If the affine hull also coincides with the entire space of functions of the corresponding prefixes, the discriminating power of the full affine invariant also degenerates. Neither injectivity nor saturation is assumed for an arbitrary transformer.
+Let $X$ and $X'$ be two compared representations of one set of labeled texts (Definition~\ref{p03a:d2}). Let, under prefix consistency of the input map and of the steps (Definition~\ref{ltint:p00:prefix}), both representations be injective on the set of admissible prefixes, that is, texts with different first $i$ symbols have different states $X_i$ and different states $X'_i$.
+\begin{enumerate}
+\item Their relations $K_i$ coincide with the relation of equality of prefixes.
+\item For coinciding external observations and corresponding readings, a broad bijective comparison of reached states does not separate such representations. The remainder may be nonzero but identical.
+\item If for each~$i$ the affine hull~$M_i$ of each representation also coincides with the entire space of functions of the corresponding prefixes, the discriminating power of the full affine invariant also degenerates.
+\end{enumerate}
+Neither injectivity nor coincidence of the affine hull with the entire space of functions is assumed for an arbitrary transformer.
 \end{corollary}
+\begin{proof}
+\textit{Item~1.} The state on the boundary is obtained from the input symbols by a composition of prefix consistent steps. By Items~6 and~2 of Proposition~\ref{ltint:p00:f02}, the composition preserves prefix consistency, and prefix consistency implies full prefix causality. Therefore $X_i(\omega)$ depends only on the first $i$ symbols of the text~$\omega$, and texts with equal prefixes of length~$i$ have equal states. Conversely, by injectivity only texts with equal prefixes have equal states. Consequently, $(\omega,\omega')\in K_i$ if and only if the prefixes of length~$i$ of the texts $\omega$ and~$\omega'$ are equal. The same argument holds for $X'_i$, hence $K_i=K'_i$ for all~$i$.
+
+\textit{Item~2.} By Item~1 and Lemma~\ref{p03a:t2} there is a family of bijections $C_i$, consistent with the prefix restrictions, for which $C_i(X_i(\omega))=X'_i(\omega)$, and moreover $A_i=A'_i$. The corresponding readings $r$ and~$r'$ define one function on the texts, that is, $r'\circ X'_i=r\circ X_i$. By Lemma~\ref{p03a:l2} the map $C_i$ aligns these readings as well. Therefore a bijective comparison of the reached states does not separate the representations. The external observation $Y_i$ is common to them, hence $B_i=B'_i$ and $\mathcal D_i=A_i/B_i=\mathcal D'_i$. By Item~3 of Theorem~\ref{p03a:t3} the dimension of this remainder equals the number of different prefixes of length~$i$ in~$\Omega$ minus $|Y_i(\Omega)|$. It is positive if the external observation identifies two texts with different prefixes of length~$i$.
+
+\textit{Item~3.} By Item~1 the space of all functions of the prefix of length~$i$ equals~$A_i$. If the affine hulls of both representations coincide with this space, then $M_i=A_i=A'_i=M'_i$ for all~$i$. By Item~2 of Theorem~\ref{p03a:t1} one invertible causal affine map aligns the representations, hence the full affine invariant $(M_i)_{i=1}^n$ does not separate them.
+\end{proof}
 
 The degeneration of linearly invariant comparisons under full row rank is known \cite[Theorem~1]{p03-kornblith2019}. Conditions for typical injectivity of discrete inputs under analytic architectural and parametric assumptions are considered in \cite[Theorems~2.2--2.3]{p03-nikolaou2026} and \cite[Theorem~2.7]{p03-strauss2025}. The result \cite[Theorem~1]{p03-sutter2025} is also related to the limitations of broad nonlinear comparisons. Here injectivity is a condition of the corollary and not a property of an arbitrary instance. The following example shows the possibility of differing intermediate fibers in a special admissible profile.
 
 \subsubsection{Existence of a nontrivial remainder}\label{p03a:collision}
 
-We show the conditional existence of two transformers of one profile that have the same external function and different invariant structures of the intermediate boundary. In accordance with Definition~\ref{p03a:d1}, the collision must refer to the entire live state: if a separate preserved argument of the continuation distinguishes two inputs, a collision of one component of the hidden state is not a collision of the complete boundary. In the realization given below, such a bypass is absent.
+We show the conditional existence of two transformers of one profile that have the same external function and different invariant structures of the intermediate boundary. The example is built on a \emph{collision}~--- a coincidence of the results of an operator on two distinct arguments. In accordance with Definition~\ref{p03a:d1}, the collision must refer to the entire live state: if a separate preserved argument of the continuation distinguishes two inputs, a collision of one component of the hidden state is not a collision of the complete boundary. In the realization given below, such a workaround is absent.
 
-External nonidentifiability of internal representations is known for various classes of neural networks \cite{p03-godfrey2022,p03-vlacic2021,p03-roeder2021}; a general sufficient mechanism is the addition of a feature that is not used by the predictor \cite[Proposition~3.4, Theorem~3.5]{p03-sevetlidis2026}. Comparison of the representations of optimal models with an admissible alignment error requires a smooth invertible decoder and convexity of the support of the representations \cite[Theorem~1, Appendix~A.3.2]{p03-nelson2026}. For a LLaMA-like decoder under nondegeneracy conditions, the parameters are identified from the external function up to an explicitly given group \cite[Theorem~4.1]{p03-konda2026}, and the functions of the sublayers under weaker conditions \cite[Definition~4.6, Theorem~4.7(i)]{p03-konda2026}. These results do not exclude degenerate profiles, and in Appendix~D.4 of the same work a permutation of an identity block and a neighboring block gives equal external functions with a different arrangement of sublayers. The divergence of the output distributions under permutation and replacement of layers is measured experimentally in \cite[Sec.~3.1, 4]{p03-garcia2026}. In the example given below, the width and the types of states do not change, the external function coincides exactly on the common domain of the composition, and the irreversible collision excludes even a bijective alignment of the intermediate states and allows us to compute the quotient spaces.
+External nonidentifiability of internal representations is known for various classes of neural networks \cite{p03-godfrey2022,p03-vlacic2021,p03-roeder2021}; a general sufficient cause of nonidentifiability is the addition of a feature that is not used by the predictor \cite[Proposition~3.4, Theorem~3.5]{p03-sevetlidis2026}. Comparison of the representations of optimal models with an admissible alignment error requires a smooth invertible decoder and convexity of the support of the representations \cite[Theorem~1, Appendix~A.3.2]{p03-nelson2026}. For a LLaMA-like decoder under nondegeneracy conditions, the parameters are identified from the external function up to an explicitly given group \cite[Theorem~4.1]{p03-konda2026}, and the functions of the sublayers under weaker conditions \cite[Definition~4.6, Theorem~4.7(i)]{p03-konda2026}. These results do not exclude degenerate profiles, and in Appendix~D.4 of the same work a permutation of an identity block and a neighboring block gives equal external functions with a different arrangement of sublayers. The divergence of the output distributions under permutation and replacement of layers is measured experimentally in \cite[Sec.~3.1, 4]{p03-garcia2026}. In the example given below, the width and the types of states do not change, the external function coincides exactly on the common domain of the composition, and the irreversible collision excludes even a bijective alignment of the intermediate states and allows us to compute the quotient spaces.
+
 \begin{theorem}[Irreversible local collision and equality of the external function]\label{p03a:t4}
-
 Let one fixed profile admit, in two consecutive steps of one type, the identity operator $I$ and a position-wise operator $F:E\to E$. Suppose that there are three affinely independent states $a,b,c\in E$ satisfying
-
 \[
 F(a)=F(b)=a,\qquad F(c)=c.
 \]
-
-Let the complete boundary after the first step not contain a separate copy of the original state, and let the fixed external reading distinguish $a$ and $c$. Then the sequences of steps $(F,I)$ and $(I,F)$ have one external function on the common domain of the composition, but their intermediate states on texts with $a,b$ are not aligned by an invertible recoding.
-
+Let the complete boundary after the first step not contain a separate copy of the original state, and let the fixed external reading distinguish $a$ and $c$.
+\begin{enumerate}
+\item The sequences of steps $(F,I)$ and $(I,F)$ have one external function on the common domain of the composition (Lemma~\ref{ltint:p00:composition}).
+\item Their intermediate states on texts with $a,b$ are not aligned by an invertible recoding.
+\end{enumerate}
 \end{theorem}
 \begin{proof}
+\textit{Item~1.} Both compositions equal $F$.
 
-Both compositions equal $F$. In the first model, the inputs $a$ and $b$ lead to one intermediate state, and in the second --- to different ones. An invertible map cannot align these two tables, since it must preserve equality of states.
+\textit{Item~2.} In the first model, the inputs $a$ and $b$ lead to one intermediate state, and in the second~--- to different ones. An invertible map cannot align these two tables, since it must preserve equality of states.
 \end{proof}
 
 One sufficient operator condition for the existence of such an $F$ is the presence of a scalar channel $\psi:E\to\mathbb R$ and a free linear output map with a parameter $u\in E$, defining the family
-
 \[
 F_u(x)=x+\psi(x)u.
 \]
-
 If $\psi(a)=\psi(c)=0$, $\psi(b)\ne0$, and the values $u=0$ and $u=(a-b)/\psi(b)$ are admissible, substitution gives, respectively, the identity operator and the required collision. For membership in a differentiability class, the corresponding regularity and admissibility of the domains must be verified. The way the scalar channel is computed is not used in the proof.
 
-For the texts $\Omega=\{a,b,c\}^n$ under a position-wise action, prefix consistency, and an external observation that includes all positional readings, or the readings of all first $i$ prefixes, that distinguish the two possible states at each position, model A with the first step $F$ and model B with the first step $I$ have:
+For the texts $\Omega=\{a,b,c\}^n$ under a position-wise action, prefix consistency, and an external observation that includes all positional readings, or the readings of all first $i$ prefixes, that distinguish the two possible states at each position, model A with the first step $F$ and model B with the first step $I$ have the quantities given in Table~\ref{pci:tab:collision}.
 
 \begin{center}\small
 \captionof{table}{Analytic comparison of two models with the same external function: A performs $(F,I)$, B --- $(I,F)$, where $I$ is the identity, $F(a)=F(b)=a$, $F(c)=c$. For a prefix of length $i$ over $\{a,b,c\}$ with a positional reading that distinguishes $a$ and $c$, the table gives the number of internal states and the dimensions of the affine hull $M_i$, of the full remainder $\mathcal D_i$, and of the affinely accessible remainder $\mathcal E_i$.}\label{pci:tab:collision}
@@ -848,17 +1111,21 @@ Indeed, the external result distinguishes only the positions occupied by $c$. In
 The table shows that the affinely accessible part of the remainder can be an arbitrarily small fraction of the full remainder.
 
 \begin{corollary}[Linear-exponential gap]\label{p03a:c3}
-For every representation,
+\begin{enumerate}
+\item For every representation,
 \[
-\dim\mathcal E_i\le\sum_{j\le i}\dim E_{\ell,j},
+\dim\mathcal E_i\le\sum_{j\le i}\dim E_{\ell,j}.
 \]
-whereas $\dim\mathcal D_i$ may grow exponentially in $i$: in model B,
+\item The dimension $\dim\mathcal D_i$ may grow exponentially in $i$: in model B,
 \[
 \frac{\dim\mathcal E_i}{\dim\mathcal D_i}=\frac{i}{3^i-2^i}\to0.
 \]
+\end{enumerate}
 \end{corollary}
 \begin{proof}
-By Proposition~\ref{p03a:p11}, the dimension of $\mathcal E_i$ equals the rank of the contrast matrix whose rows correspond to the coordinates of the first $i$ positions; hence the first estimate. The ratio for model B is taken from the table.
+\textit{Item~1.} By Proposition~\ref{p03a:p11}, the dimension of $\mathcal E_i$ equals the rank of the contrast matrix whose rows correspond to the coordinates of the first $i$ positions; hence the estimate.
+
+\textit{Item~2.} The ratio for model B is taken from Table~\ref{pci:tab:collision}.
 \end{proof}
 
 Consequently, affine readings detect at most a number of independent directions of the remainder that is linear in the length, while the full remainder may grow exponentially, and the gap is realized already with three states of a position.
@@ -866,11 +1133,11 @@ Consequently, affine readings detect at most a number of independent directions 
 Appendix~\ref{p03a:realization} gives a concrete realization of the stated conditions. The example establishes the possibility of a distinguishable structure beyond the external result, but not its presence in every instance and not its semantic nature.
 
 \subsection{Classifiability of the intermediate structure}\label{p03a:a7}
-The preceding sections give complete invariants of individual boundaries and individual actions. Now the entire intermediate structure of an instance is considered at once: the states of all residual boundaries together with the readers, writers, and internal vertices. First the elementary residual diagram and its linear recodings are defined, then the central theorem of the chapter is formulated, after which its contracts are verified for modern decoders.
+The preceding sections give complete invariants of individual boundaries and individual actions. Now the entire intermediate structure of an instance is considered at once: the states of all residual boundaries together with the readers, writers, and internal vertices. First we define the elementary residual diagram (Definition~\ref{p03a:d8}), its linear recodings (Definition~\ref{p03a:recode}), and the contracts of normalization (Definition~\ref{p03a:stab}). Then the central theorem of the chapter is formulated (Theorem~\ref{p03a:t14}), after which its contracts are verified for modern decoders.
 
-The diagram fixes only those properties of the operators that the proof uses: addition in the residual connection, normalization, commutation of the internal operations with the gauges of the vertices, and the fixed coordinates of the marked data.
+An elementary residual diagram is a special case of the elementary diagram of Definition~\ref{p03a:dgr}. It fixes only those properties of the operators that the proof uses: addition in the residual connection, normalization, commutation of the internal operations with the gauges of the vertices, and the fixed coordinates of the marked data.
 
-The general contract for the composition of mechanisms and shared parameters is given by Definition~\ref{ltint:p00:f05}. For residual connections we use Proposition~\ref{ltint:p00:src:a08:prop:residual}, and for normalizations --- the relations from Propositions~\ref{ltint:p00:src:a08:prop:rms} and~\ref{ltint:p00:src:a08:prop:ln}. Below these conditions are refined for the complete classification of a marked diagram.
+The general contract for the composition of components of the computation and shared parameters is given by Definition~\ref{ltint:p00:f05}. For residual connections we use Proposition~\ref{ltint:p00:src:a08:prop:residual}, and for normalizations~--- the relations from Propositions~\ref{ltint:p00:src:a08:prop:rms} and~\ref{ltint:p00:src:a08:prop:ln}. Below these conditions are refined for the complete classification of a marked diagram.
 
 \begin{definition}[Elementary residual diagram]\label{p03a:d8}
 An \emph{elementary residual diagram} of depth $L$ and width $d$ consists of the following data, common to all positions.
@@ -879,52 +1146,55 @@ An \emph{elementary residual diagram} of depth $L$ and width $d$ consists of the
 \item \emph{Normalization nodes} $\nu:E\to E$ at the inputs of blocks and before the output reading.
 \item \emph{Transport vertices} $k$: a reader $R_k:E\to F_k$ of the normalized state, a writer $W_k:F_k\to E$, and operations between them that commute with all linear maps of the space $F_k$; such is aggregation over positions with scalar weights.
 \item \emph{Pair vertices} $k$: readers $P_k,Q_k:E\to F_k$ of the normalized state, entering the subsequent computation only through the values $\langle P_kx,Q_ky\rangle$.
-\item \emph{Marked data}: vectors $v_a\in E$ with fixed labels --- token embedding vectors and writer biases, as well as covectors with fixed output coordinates (rows of the output reading, gate covectors), written as vectors of the space $E$.
-\item \emph{Scalar tables}: numerical parameters on which recodings do not act, --- masks, frequencies of the positional encoding, parameters of the nonlinearities inside the vertices.
+\item \emph{Marked data}: vectors $v_a\in E$ with fixed labels~--- token embedding vectors and writer biases, as well as covectors with fixed output coordinates (rows of the output reading, gate covectors), written as vectors of the space $E$.
+\item \emph{Scalar tables}: numerical parameters on which recodings do not act,~--- masks, frequencies of the positional encoding, parameters of the nonlinearities inside the vertices.
 \end{enumerate}
-A \emph{linear recoding} is given by invertible affine maps of the residual boundaries, invertible linear maps of the writer outputs and of the normalization outputs, \emph{gauges} $C_k\in GL(F_k)$ of the transport and pair vertices, and a permutation $\sigma$ from a finite group $\mathfrak S$ of permutations of vertices of the same type within the blocks. All maps are the same at all positions. A recoding \emph{aligns} the diagrams $\mathcal G$ and $\mathcal G'$ if, after the permutation $\sigma$, each arrow of $\mathcal G'$ is obtained from the corresponding arrow of $\mathcal G$ by conjugation with the maps of its source and target, where on the $Q_k$ side of a pair vertex the gauge acts contragrediently, $Q_k\mapsto C_k^{-\top}Q_k$; marked data go to marked data, and the scalar tables coincide.
+\end{definition}
 
+A recoding of a diagram changes the coordinates in all its spaces at once: on the residual boundaries, on the outputs of writers and normalizations, and in the spaces of the internal vertices.
+
+\begin{definition}[Linear recoding of an elementary residual diagram]\label{p03a:recode}
+A \emph{linear recoding} is given by invertible affine maps of the residual boundaries, invertible linear maps of the writer outputs and of the normalization outputs, \emph{gauges} $C_k\in GL(F_k)$ of the transport and pair vertices, and a permutation $\sigma$ from a finite group $\mathfrak S$ of permutations of vertices of the same type within the blocks. All maps are the same at all positions. A recoding \emph{aligns} the diagrams $\mathcal G$ and $\mathcal G'$ if, after the permutation $\sigma$, each arrow of $\mathcal G'$ is obtained from the corresponding arrow of $\mathcal G$ by conjugation with the maps of its source and target, where on the $Q_k$ side of a pair vertex the gauge acts contragrediently, $Q_k\mapsto C_k^{-\top}Q_k$; marked data go to marked data, and the scalar tables coincide.
+\end{definition}
+
+Normalization restricts the admissible maps of the residual stream: a map applied before the normalization must give the same result as a map applied after it. The group of such maps and two conditions on the normalization are given by the following definition.
+
+\begin{definition}[Stabilizer of the normalization and its contracts]\label{p03a:stab}
 The \emph{stabilizer of the normalization} is the group
 \[
 \operatorname{St}(\nu)=\{A\in GL(d):\ \nu\circ A=A\circ\nu\}.
 \]
 The normalization satisfies the \emph{contracts}
-\[
-\text{(N1)}\quad\nu^{-1}(0)=\{0\};\qquad\text{(N2)}\quad\nu\circ A=B\circ\nu,\ A,B\in GL(d)\ \Longrightarrow\ B=A.
-\]
+\begin{align*}
+&\text{(N1)}\quad\nu^{-1}(0)=\{0\} &&\text{--- it vanishes only at zero};\\
+&\text{(N2)}\quad\nu\circ A=B\circ\nu,\ A,B\in GL(d)\ \Longrightarrow\ B=A &&\text{--- the maps on both sides coincide}.
+\end{align*}
 \end{definition}
 
 \begin{remark}
 The affine class on the residual boundaries does not narrow the continuous alignments: by Proposition~\ref{p03a:p5}, continuous invertible maps that align addition of independent arguments are affine and have a common linear part. Positional uniformity reflects the commonness of parameters across positions: a recoding that is realized by a change of the parameters of the instance acts identically at all positions. Position-dependent actions are considered in Sections~\ref{p03a:positions} and~\ref{p03a:joint}. The biases of the readers of internal vertices are accounted for by the extension $E\oplus\mathbb R$ with the map $A\oplus1$ and a marked vector of the additional coordinate.
 \end{remark}
 
-In an attention block, the value map, the scalar averaging,
-and the output projection of a head form a transport vertex.
-The query and the key form a pair vertex, since their interaction
-is given by a scalar score. The mask and the parameters of the positional
-transformation are fixed in the scalar tables. If positional rotations stand between
-the reading and the scalar score, the admissible
-gauges must preserve these scores as well at all permitted
-positions.
+In an attention block, the value map, the scalar averaging, and the output projection of a head form a transport vertex. The query and the key form a pair vertex, since their interaction is given by a scalar score. The mask and the parameters of the positional transformation are fixed in the scalar tables. If positional rotations stand between the reading and the scalar score, the admissible gauges must preserve these scores as well at all permitted positions.
 
 The symbol $\operatorname{pr}_S$ denotes the orthogonal projector onto a subspace $S$.
 
 \begin{theorem}[Classifiability of the intermediate structure]\label{p03a:t14}
-Let $\mathcal G$ and $\mathcal G'$ --- elementary residual diagrams of one scheme, let the normalization $\nu$ satisfy the contracts (N1) and (N2), and let the scheme contain at least one normalization node.
+Let $\mathcal G$ and $\mathcal G'$ be elementary residual diagrams of one scheme, let the normalization $\nu$ satisfy the contracts (N1) and (N2) of Definition~\ref{p03a:stab}, and let the scheme contain at least one normalization node.
 \begin{enumerate}
 \item \emph{Rigidity.} Every recoding that aligns $\mathcal G$ with $\mathcal G'$ acts on all residual boundaries, on the outputs of all writers, and on the outputs of all normalizations by one linear map $A$, and $A\in\operatorname{St}(\nu)$. Conversely, every $A\in\operatorname{St}(\nu)$ extends to a recoding of the diagram $\mathcal G$.
 \item \emph{Compact stabilizer.} If the group $\operatorname{St}(\nu)$ is compact, the classes of diagrams are separated by the values of invariant polynomials on the family
 \[
 \mathcal F(\mathcal G)=\bigl(W_kR_k,\ P_k^{\top}Q_k,\ \operatorname{pr}_{\ker R_k},\ \operatorname{pr}_{\operatorname{im}W_k},\ \operatorname{pr}_{\ker P_k},\ \operatorname{pr}_{\ker Q_k},\ v_av_b^{\top}\bigr)_{k,a,b}
 \]
-and on the vectors $v_a$ together with the scalar tables, up to $\sigma\in\mathfrak S$; the transposition and the orthogonal projectors are taken with respect to a scalar product invariant under $\operatorname{St}(\nu)$. If $\operatorname{St}(\nu)=O(d)$, the diagrams are aligned if and only if, for some $\sigma\in\mathfrak S$, the scalar tables of $\mathcal G$ and $\sigma\mathcal G'$ coincide and the traces of all corresponding words of length at most $L(d)$ in the families $\mathcal F(\mathcal G)$, $\mathcal F(\sigma\mathcal G')$ and their transposes coincide.
+and on the vectors $v_a$ together with the scalar tables, up to $\sigma\in\mathfrak S$; the transposition and the orthogonal projectors are taken with respect to a scalar product invariant under $\operatorname{St}(\nu)$. If $\operatorname{St}(\nu)=O(d)$, the diagrams are aligned if and only if, for some $\sigma\in\mathfrak S$, the scalar tables of $\mathcal G$ and $\sigma\mathcal G'$ coincide and the traces of all corresponding words of length at most $L(d)$ (Section~\ref{p03a:joint}) in the families $\mathcal F(\mathcal G)$, $\mathcal F(\sigma\mathcal G')$ and their transposes coincide.
 \item \emph{Full linear group.} Let $\operatorname{St}(\nu)=GL(d)$, $m\le d$, and let the scheme contain transport vertices $k_1,k_2$ in different blocks with $\dim F_{k_1},\dim F_{k_2}\ge m$. Then pairs $(X,Y)$ of real matrices of order $m$ embed into the diagrams of this scheme so that two diagrams are aligned if and only if the corresponding pairs are simultaneously similar. For $m\ge2$, there is no continuous complete invariant with values in a Hausdorff space on the space of diagrams.
 \end{enumerate}
 \end{theorem}
 
 The theorem separates the contributions of two nodes. The residual connection forces one map on all boundaries; this follows from Proposition~\ref{p03a:p5} and does not depend on the design of the blocks. The normalization determines which group this map belongs to; the case $\operatorname{St}(\nu)=GL(d)$ corresponds to the identity normalization $\nu=\mathrm{id}$, that is, to a scheme without normalization. After the gauge is fixed, the internal vertices leave on the residual stream only their compositions, kernels, and images; this is a consequence of the marked flag invariant of Theorem~\ref{p03a:t8}. The problem of simultaneous similarity of a pair of matrices is the canonical wild problem: the classification of representations of every finite-dimensional algebra reduces to it \cite{p03-gelfand1969,p03-belitskii2003}. The proof of the theorem is given in Appendix~\ref{p03a:centralproof}.
 
-For LLaMA-type decoders, Konda \cite[Sec.~3.4, Theorem~4.1, Corollary~4.2]{p03-konda2026} studies identifiability of the effective parameters from the external function on real inputs under general position conditions, including a condition on the frequencies of the rotary encoding. The compensating transformations described in that work correspond to transformations of individual vertices of the diagram considered below under the same restrictions on the profile. Theorem~\ref{p03a:t14} answers a different question: it classifies the alignment of elementary diagrams under the declared contracts, including degenerate data. It does not claim that equality of external functions is always sufficient for alignment of diagrams. For a special single-layer model of multi-head attention with a scalar output, Kim and Kim \cite[Theorems~5.1--5.2]{g10-kim2026} obtain a stronger inverse-problem result: given access to real inputs, a canonical family of effective heads is determined. This setting does not cover an arbitrary residual diagram with a finite catalog of texts.
+For LLaMA-type decoders, Konda \cite[Sec.~3.4, Theorem~4.1, Corollary~4.2]{p03-konda2026} studies identifiability of the effective parameters from the external function on real inputs under general position conditions, including a condition on the frequencies of the rotary encoding. The compensating transformations described in that work correspond to transformations of individual vertices of the diagram considered below under the same restrictions on the profile. Theorem~\ref{p03a:t14} answers a different question: it classifies the alignment of elementary diagrams under the declared contracts, including degenerate data. It does not claim that equality of external functions is always sufficient for alignment of diagrams. For a special one-layer attention model with several heads and a scalar output, Kim and Kim \cite[Theorems~5.1--5.2]{g10-kim2026} obtain a stronger inverse-problem result: given access to real inputs, a canonical family of effective heads is determined. This setting does not cover an arbitrary residual diagram with a finite catalog of texts.
 
 The contracts of the theorem hold for RMS normalization with a positive regularization constant.
 
@@ -954,6 +1224,7 @@ For $\varepsilon=0$, the pairs $(A,B)$ with $N_0\circ A=B\circ N_0$ on nonzero v
 \end{remark}
 
 \begin{remark}[Vertices of modern decoders]
+\label{p03a:modern-vertices}
 The values and the output matrix of an attention head form a transport vertex with the gauge $GL(d_v)$, since the attention weights are scalar over channels. Queries and keys without rotary encoding form a pair vertex with the gauge $GL(d_k)$. The heads of a block are permuted by the group $\mathfrak S$. For shared keys and values in a group of $H$ heads, the gauge is one per group \cite[Sec.~3.4]{p03-konda2026}: the vertex has one common map and $H$ maps of heads, and by Theorem~\ref{p03a:t8} applied to the joint map of the heads, the family $\mathcal F$ includes the compositions of all pairs and the blocks of orthogonal projectors onto the images of the joint maps in $E^H$. Neuron $k$ of a gated layer computes $w_k\,\phi(g_k^{\top}\nu(x))\,u_k^{\top}\nu(x)$; this is a one-dimensional transport vertex $(u_k^{\top},w_k)$ with the gauge $GL(1)$, the gate covector $g_k$ is marked, and the neurons of a block are permuted by the group $\mathfrak S$. The form of the gate function $\phi$ is not used.
 
 A plane $p$ of rotary positional encoding rotates the query and the key by an angle proportional to the position. If all complex eigenvalues $e^{i\omega_p}$ and $e^{-i\omega_p}$ of the unit discrete rotation are pairwise distinct, the gauges commuting with all such rotations act in each plane by a complex scalar $c_p\in GL(1,\mathbb C)$ \cite[Condition~F, Sec.~3.4]{p03-konda2026}. Distinctness of the real frequencies $\omega_p$ alone is not sufficient: for discrete positions, their values modulo $2\pi$ are essential. For repeated eigenvalues, the joint action on the corresponding subspaces must be preserved. Therefore each plane is a complex one-dimensional pair vertex with readers $P_p,Q_p:E\to\mathbb C$ and the action $(P_p,Q_p)\mapsto(c_pP_p,\bar c_p^{-1}Q_p)$. The form
@@ -967,7 +1238,7 @@ The theorem changes the choice of equivalence when representations are compared.
 
 \subsection{The system of invariants and the limits of applicability}\label{p03a:catalog}
 
-The results form several consistent but not interchangeable levels.
+The results form several consistent but not interchangeable levels. Table~\ref{pci:tab:invariant-families} lists them: for each family, it gives the object and the action, the preserved structure, and the place where the criterion is established.
 
 \begingroup\small\begin{longtable}{>{\raggedright\arraybackslash}p{0.31\linewidth}>{\raggedright\arraybackslash}p{0.37\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}}
 \caption{Twelve families of invariant structures: the compared objects, the admissible transformations, the mathematical structures preserved, and references to the established criteria. Completeness refers only to the declared action and not to arbitrary changes of parameters.}\label{pci:tab:invariant-families}\\\hline
@@ -985,7 +1256,7 @@ Joint channel-positional action & Joint transporter or traces of words in blocks
 The entire sequence and transfer of a causal flag & Full Gram matrix and Gram matrices of the graded pieces, or the corresponding linear transporters & Sec.~\ref{p03a:positions} \\
 Independent and linked interlayer actions & Typed arrows, shared parameters, joint markings; relative modules & Secs.~\ref{p03a:a4}, App.~\ref{p03a:diagram} \\
 Local centerings and linked shifts & Fiber decomposition, joint image of shifts, and the conditions for its saturation & Sec.~\ref{p03a:saturation}, App.~\ref{p03a:shifts} \\
-Nonlinear compensation & Equality of reached fibers, reference-dependent quotients, necessity of the reader & Secs.~\ref{p03a:a2}, \ref{p03a:shear}, \ref{p03a:reader} \\
+Nonlinear compensation & Equality of reached fibers, support-dependent quotients, necessity of the reader & Secs.~\ref{p03a:a2}, \ref{p03a:shear}, \ref{p03a:reader} \\
 Internal readers, score and positional operators & Joint diagrams, covariance conditions, and exact stabilizers & App.~\ref{p03a:diagram}, \ref{p03a:jointapp} \\
 Linked parameters, fixed features, degenerate ranks & Common space of constraints, criteria of coefficient realizability & Sec.~\ref{p03a:parameters} \\
 Infinitesimal and finite alignments & Fiber factorization of velocities, integration, local analytic ideals & Sec.~\ref{p03a:lift}, App.~\ref{p03a:analytic} \\

@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 486. -/
+In the paper: Appendix G.5.
+Related paper statements: Lemma 839. -/
 import LTIntRelease.Chapter06.Core.LegacyIndexWidthScale
 
 import LTIntRelease.Chapter06.Core.LegacyActivePorts
@@ -174,7 +175,7 @@ def denseSuffixReconstruction (p k : ℕ) (y : DenseSuffix d k) :
       (denseSuffixReconstruction p k y K (fun l=>m l.castSucc))
       (m (Fin.last K))
 
-/- Paper statement 486 (partial). -/
+/- Paper: Lemma 839 "What must be transmitted across the memory boundary" (Appendix G.5). -/
 theorem dense_actual_stack_suffix_exact (p k K : ℕ) (hp : 0<p)
     (x : State d) :
     denseSuffixReconstruction layers p k (denseSuffixExtract p k x) K
@@ -201,7 +202,7 @@ theorem dense_old_stack_prefix (p K : ℕ) (x y : State d)
     intro l hl
     exact ih l (lt_of_le_of_lt hl hj)
 
-/- Paper statement 486 (partial). -/
+/- Paper: Lemma 839 "What must be transmitted across the memory boundary" (Appendix G.5). -/
 theorem dense_actual_readout_factor (p k K : ℕ) (hp : 0<p) (x : State d)
     (j : Fin k) {Y : Type*} (out : V d→Y) :
     out (denseNaturalStack layers x K (p+j.val))=

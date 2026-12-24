@@ -164,7 +164,7 @@ theorem decode_unique_nearest {T : Type} {d : Nat} (e : T → Vec d)
   exact (not_lt_of_ge (hn w t)) (hu (decode w) h)
 
 -- If all distance estimates change by at most δ, a margin >2δ
--- preserves the unique winner. This is not the statement A2 iff.
+-- preserves the unique winner. This is not the equivalence of A2On.
 theorem score_margin_stable {T : Type} (a b : T → ℝ) (t : T)
     (δ : ℝ) (h : ∀ u, |b u-a u| ≤ δ)
     (gap : ∀ u, u ≠ t → a t+2*δ < a u) :
@@ -475,7 +475,7 @@ theorem euclidean_margin : EuclideanMargin := by
   have hle : euclideanDist w (e (decode w)) ≤ euclideanDist w (e t) :=
     Real.sqrt_le_sqrt (hn w t)
   exact (not_lt_of_ge hle) hstrict
--- M-085: forbidden keys have zero weight, rather than an
+-- Forbidden keys have zero weight, rather than an
 -- unnormalized positive weight outside the summation domain.
 noncomputable def maskedWeight {n : Nat} (mode : MaskKind) (i : Fin n)
     (z : Fin n → ℝ) (j : Fin n) : ℝ :=
@@ -505,14 +505,14 @@ theorem maskedWeight_nonneg {n : Nat} (mode : MaskKind) (i j : Fin n)
   · exact (weight_pos _ _ (keys_nonempty mode i) j).le
   · exact le_rfl
 
--- M-094: a positive inverse temperature preserves the order of the
--- deterministic argmax, but not the probabilities themselves (31).
+-- A positive inverse temperature preserves the order of the
+-- deterministic argmax, but not the probabilities themselves.
 theorem positive_temperature_order (a b β : ℝ) (hβ : 0 < β) :
     Real.exp (β*a) ≤ Real.exp (β*b) ↔ a ≤ b := by
   rw [Real.exp_le_exp]
   exact mul_le_mul_left hβ
 
--- M-091: composition of layers and a nonempty last index.
+-- Composition of layers and a nonempty last index.
 theorem stack_nil {n d : Nat} (mode : MaskKind) (v : Seq (Vec d) n) :
     applyStack mode [] v = v := rfl
 
@@ -522,7 +522,7 @@ theorem stack_cons {n d : Nat} (mode : MaskKind)
 
 -- Counterexample for an arbitrarily small difference of the real
 -- parameter, with positive depth and a common output decoder.
--- This is a subfamily of the abstract architecture (15), not a model
+-- This is a subfamily of the abstract architecture, not a model
 -- of an arbitrary LLM. phi preserves the current vector, ignoring attention.
 noncomputable def boundaryFamily : ModelFamily Bool 1 where
   Param := ℝ
@@ -566,7 +566,7 @@ theorem arbitrarily_close_different_output (δ : ℝ) (hδ : 0 < δ) :
         boundaryFamily_positive _ (by linarith)]
     decide
 
--- M-087: the common factor can also be absorbed into K.
+-- The common factor can also be absorbed into K.
 theorem logit_scale_key {n d : Nat} (a : ℝ) (Q K : Mat d)
     (v : Seq (Vec d) n) (i j : Fin n) :
     logit Q (scaleMat a K) v i j = a * logit Q K v i j := by

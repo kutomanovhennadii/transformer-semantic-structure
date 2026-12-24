@@ -1,5 +1,6 @@
 /- Semantic invariants and carriers.
-Related numbered paper statements: 408, 409, 411, 413, 414. -/
+In the paper: Section 7.4.
+Related paper statements: Lemma 714, Definition 716, Corollary 719, Definition 721, Theorem 722. -/
 import LTIntRelease.Chapter07.Core.AtomicLocalization
 
 namespace LTIntRelease.LTInt.P06
@@ -15,7 +16,7 @@ theorem mem_atoms (D : K → Set (∀ i, V i)) (A : Finset I) :
     A ∈ atoms D ↔ ∃ i, atom D i = A := by
   simp [atoms]
 
-/- Paper statement 408 (full). -/
+/- Paper: Lemma 714 "The finest common partition" (Section 7.4). -/
 theorem atom_family_disjoint (D : K → Set (∀ i, V i)) :
     ∀ A ∈ atoms D, ∀ B ∈ atoms D, A ≠ B → Disjoint A B := by
   intro A hA B hB hne
@@ -23,7 +24,7 @@ theorem atom_family_disjoint (D : K → Set (∀ i, V i)) :
   obtain ⟨j,rfl⟩ := (mem_atoms D B).mp hB
   exact (atom_disjoint_or_equal D i j).resolve_right hne
 
-/- Paper statement 408 (full). -/
+/- Paper: Lemma 714 "The finest common partition" (Section 7.4). -/
 theorem atom_family_cover (D : K → Set (∀ i, V i)) :
     (atoms D).biUnion id = Finset.univ := by
   classical
@@ -58,7 +59,7 @@ theorem card_disjoint_biUnion {J : Type*} [DecidableEq J]
         ih (fun b hb c hc hn => hd b (Finset.mem_insert_of_mem hb)
           c (Finset.mem_insert_of_mem hc) hn)]
 
-/- Paper statement 411 (partial). -/
+/- Paper: Corollary 719 "Bounds on the minimal size" (Section 7.4). -/
 theorem atom_projection_card (D : K → Set (∀ i, V i)) (g : Finset I) :
     g.card = ∑ A ∈ atoms D, (g ∩ A).card := by
   classical
@@ -75,7 +76,7 @@ theorem atom_projection_card (D : K → Set (∀ i, V i)) (g : Finset I) :
   exact Finset.disjoint_left.mp (atom_family_disjoint D A hA B hB hne)
     (Finset.mem_inter.mp hi).2 (Finset.mem_inter.mp hj).2
 
-/- Paper statement 411 (partial). -/
+/- Paper: Corollary 719 "Bounds on the minimal size" (Section 7.4). -/
 theorem local_cost_lower (p : Profile I V K B T)
     (F : B → (∀ i, V i) → Option T) (Δ : Set (Finset I))
     (g : Finset I) (ell : Finset I → ℕ)
@@ -86,7 +87,7 @@ theorem local_cost_lower (p : Profile I V K B T)
   rw [atom_projection_card p.recipients g]
   exact Finset.sum_le_sum fun A hA => hl A hA _ (work_project_local p F Δ g A hw)
 
-/- Paper statement 411 (partial). -/
+/- Paper: Corollary 719 "Bounds on the minimal size" (Section 7.4). -/
 theorem local_cost_upper (p : Profile I V K B T)
     (F : B → (∀ i, V i) → Option T) (Δ : Set (Finset I))
     (A S : Finset I) (ha : ∀ k, p.donor k ∈ p.recipients k)
@@ -109,13 +110,13 @@ theorem local_cost_upper (p : Profile I V K B T)
 -- A work set exists by the verified full control.
 -- Minimum is defined over the actual finite masks, including the control.
 
-/- Paper statement 409 (full). -/
+/- Paper: Definition 716 "Local solutions and cost" (Section 7.4). -/
 noncomputable def workMasks (F : B → (∀ i, V i) → Option T)
     (p : Profile I V K B T) (Δ : Set (Finset I)) : Finset (Finset I) := by
   classical
   exact Finset.univ.filter (Works F p.rows Δ)
 
-/- Paper statement 409 (full). -/
+/- Paper: Definition 716 "Local solutions and cost" (Section 7.4). -/
 noncomputable def localMasks (p : Profile I V K B T)
     (F : B → (∀ i, V i) → Option T) (Δ : Set (Finset I))
     (A : Finset I) : Finset (Finset I) := by
@@ -134,7 +135,8 @@ theorem mem_localMasks (p : Profile I V K B T)
   classical
   simp [localMasks]
 
-/- Paper statements 409 (full), 411 (partial). -/
+/- Paper: Definition 716 "Local solutions and cost" (Section 7.4);
+   Corollary 719 "Bounds on the minimal size" (Section 7.4). -/
 theorem local_min_exists (p : Profile I V K B T)
     (F : B → (∀ i, V i) → Option T) (Δ : Set (Finset I))
     (A : Finset I) (hfull : Works F p.rows Δ Finset.univ) :
@@ -153,7 +155,8 @@ theorem local_min_exists (p : Profile I V K B T)
   exact Finset.min'_le M _ (Finset.mem_image.mpr
     ⟨S',(mem_localMasks _ _ _ _ _).mpr hS',rfl⟩)
 
-/- Paper statements 409 (full), 411 (partial). -/
+/- Paper: Definition 716 "Local solutions and cost" (Section 7.4);
+   Corollary 719 "Bounds on the minimal size" (Section 7.4). -/
 theorem work_min_exists (p : Profile I V K B T)
     (F : B → (∀ i, V i) → Option T) (Δ : Set (Finset I))
     (hfull : Works F p.rows Δ Finset.univ) :
@@ -169,10 +172,10 @@ theorem work_min_exists (p : Profile I V K B T)
   exact Finset.min'_le M _ (Finset.mem_image.mpr
     ⟨h,(mem_workMasks _ _ _ _).mpr hh,rfl⟩)
 
--- Full (3): choose local minimum and global minimum; the upper bound
+-- Full statement: choose local minimum and global minimum; the upper bound
 -- holds for every atom, hence for the largest single saving.
 
-/- Paper statement 411 (partial). -/
+/- Paper: Corollary 719 "Bounds on the minimal size" (Section 7.4). -/
 theorem n5_cost_bounds (p : Profile I V K B T)
     (F : B → (∀ i, V i) → Option T) (Δ : Set (Finset I))
     (ha : ∀ k,p.donor k ∈ p.recipients k)
@@ -219,7 +222,7 @@ theorem restore_atom (p : Profile I V K B T)
 
 -- Vertices: the atom and its retained proper subset, with exact local test.
 
-/- Paper statement 413 (full). -/
+/- Paper: Definition 721 "Vertices of reductions" (Section 7.4). -/
 def Vertex (p : Profile I V K B T)
     (F : B → (∀ i, V i) → Option T) (Δ : Set (Finset I)) :=
   {q : Finset I × Finset I // q.1 ∈ atoms p.recipients ∧
@@ -232,19 +235,22 @@ variable (F : B → (∀ i, V i) → Option T) (Δ : Set (Finset I))
 def removedBy (W : Finset (Vertex p F Δ)) : Finset I :=
   W.biUnion fun q => q.val.1 \ q.val.2
 
-/- Paper statements 413 (full), 414 (partial). -/
+/- Paper: Definition 721 "Vertices of reductions" (Section 7.4);
+   Theorem 722 "Exact solution through forbidden sets" (Section 7.4). -/
 def keptBy (W : Finset (Vertex p F Δ)) : Finset I :=
   Finset.univ \ removedBy p F Δ W
 
-/- Paper statements 413 (full), 414 (partial). -/
+/- Paper: Definition 721 "Vertices of reductions" (Section 7.4);
+   Theorem 722 "Exact solution through forbidden sets" (Section 7.4). -/
 def OnePerAtom (W : Finset (Vertex p F Δ)) : Prop :=
   ∀ a ∈ W, ∀ b ∈ W, a.val.1 = b.val.1 → a = b
 
-/- Paper statements 413 (full), 414 (partial). -/
+/- Paper: Definition 721 "Vertices of reductions" (Section 7.4);
+   Theorem 722 "Exact solution through forbidden sets" (Section 7.4). -/
 def Compatible (W : Finset (Vertex p F Δ)) : Prop :=
   OnePerAtom p F Δ W ∧ Works F p.rows Δ (keptBy p F Δ W)
 
-/- Paper statement 414 (partial). -/
+/- Paper: Theorem 722 "Exact solution through forbidden sets" (Section 7.4). -/
 theorem vertex_removed_disjoint
     (W : Finset (Vertex p F Δ)) (hW : OnePerAtom p F Δ W) :
     ∀ a ∈ W, ∀ b ∈ W, a ≠ b →
@@ -256,7 +262,7 @@ theorem vertex_removed_disjoint
   exact Finset.disjoint_left.mpr fun i hi hj =>
     Finset.disjoint_left.mp hd (Finset.mem_sdiff.mp hi).1 (Finset.mem_sdiff.mp hj).1
 
-/- Paper statement 414 (partial). -/
+/- Paper: Theorem 722 "Exact solution through forbidden sets" (Section 7.4). -/
 theorem saving_eq (W : Finset (Vertex p F Δ)) (hW : OnePerAtom p F Δ W) :
     (keptBy p F Δ W).card =
       Fintype.card I - ∑ q ∈ W, (q.val.1.card - q.val.2.card) := by
@@ -298,7 +304,7 @@ theorem compatible_erase [DecidableEq (Vertex p F Δ)]
   have h := restore_atom p F Δ ha (removedBy p F Δ W) q.val.1 q.property.1 hw.2
   simpa [keptBy,he,ReductionWorks] using h
 
-/- Paper statement 414 (partial). -/
+/- Paper: Theorem 722 "Exact solution through forbidden sets" (Section 7.4). -/
 theorem compatible_subset [DecidableEq (Vertex p F Δ)]
     (ha : ∀ k,p.donor k ∈ p.recipients k)
     (W U : Finset (Vertex p F Δ)) (hu : U ⊆ W)
@@ -322,12 +328,12 @@ theorem compatible_subset [DecidableEq (Vertex p F Δ)]
 
 -- Generic hereditary forbidden-face representation, no extra oracle.
 
-/- Paper statement 414 (partial). -/
+/- Paper: Theorem 722 "Exact solution through forbidden sets" (Section 7.4). -/
 def MinimalForbidden {J : Type*} [DecidableEq J]
     (ok : Finset J → Prop) (B : Finset J) : Prop :=
   ¬ ok B ∧ ∀ U ⊂ B, ok U
 
-/- Paper statement 414 (partial). -/
+/- Paper: Theorem 722 "Exact solution through forbidden sets" (Section 7.4). -/
 theorem forbidden_faces_iff {J : Type*} [DecidableEq J]
     (ok : Finset J → Prop)
     (hered : ∀ U W : Finset J, U ⊆ W → ok W → ok U)

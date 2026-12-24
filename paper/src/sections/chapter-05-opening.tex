@@ -16,7 +16,7 @@ recognize it, then to solve a new task it sometimes suffices
 to learn to pass the ready result to the next operation. This
 may require a considerably smaller change of the weights than
 learning the entire computation anew. In turn, by improving the common
-recognition mechanism, the transformer can improve the prediction in
+way of recognition, the transformer can improve the prediction in
 many contexts at once.
 
 The costs of learning and of performing computations are not explicitly included in the
@@ -29,11 +29,11 @@ We begin with the fact that the law of the language itself determines the price 
 that are essential for the prediction. It depends on how often
 the compared prefixes of the text occur and how different their continuation distributions are.
 Comparing this price with the achieved accuracy of the prediction, we establish
-which differences the transformer is forced to preserve at each stage
+which differences the transformer is forced to preserve at each step
 of the computation.
 
 We investigate how, in the course of accommodation, the geometry of the internal
-representations changes and how it agrees with the mechanisms of their reading.
+representations changes and how it agrees with the ways of their reading.
 Special attention is paid to the conditions under which, to achieve a given
 accuracy, the transformer is forced to use the result of the previous
 operation. Using the example of a finite language we show how, in the course of training,

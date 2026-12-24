@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 372, 375. -/
+In the paper: Section 6.8.
+Related paper statements: Definition 650, Proposition 654. -/
 import LTIntRelease.Chapter06.Core.PhysicalKernel
 
 namespace LTIntRelease.LTInt.P05
@@ -194,7 +195,7 @@ theorem classRatio_pair_sum (sigma : X→S) (mu : X→ℝ)
 
 -- Exact full class projection kernel, calculated from a redundant
 -- class frame. Diagonal-only classes do not enter the maximum.
-/- Paper statement 375 (partial). -/
+/- Paper: Proposition 654 "Simultaneous payment for two ways of reading" (Section 6.8). -/
 theorem full_class_kernel_formula (sigma : X→S) (mu : X→ℝ)
     (hmu1 : ∑ x,mu x=1) (hm : ∀ s,0<classMass sigma mu s) (x y : X) :
     basisKernel (classFrame sigma mu) x y=
@@ -236,7 +237,7 @@ theorem full_class_kernel_offdiag (sigma : X→S) (mu : X→ℝ)
     have h : 0≤pmin⁻¹ := inv_nonneg.mpr hp.le
     linarith
 
-/- Paper statement 375 (partial). -/
+/- Paper: Proposition 654 "Simultaneous payment for two ways of reading" (Section 6.8). -/
 theorem singleton_class_kernel_offdiag (sigma : X→S) (mu : X→ℝ)
     (hmu1 : ∑ x,mu x=1) (hm : ∀ s,0<classMass sigma mu s)
     (hi : Function.Injective sigma) (x y : X) (hne : x≠y) :
@@ -251,7 +252,7 @@ section LiftDistance
 variable {X I H : Type*} [Fintype X] [Fintype I]
   [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
--- T164a weighted Cauchy: for b_i>0 the product of the two square
+-- Weighted Cauchy inequality: for b_i>0 the product of the two square
 -- roots is L_i, while zero-priced ports have zero variation.
 theorem physicalResidualLift_dominates (mu : X→ℝ) (hmu : ∀ x,0< mu x)
     (L : I→ℝ) (hL : ∀ i,0≤L i) (R : I→X→H)
@@ -319,9 +320,10 @@ variable {X S I H K : Type*} [Fintype X] [DecidableEq X]
   [NormedAddCommGroup H] [InnerProductSpace ℝ H]
   [NormedAddCommGroup K] [InnerProductSpace ℝ K]
 
--- SC4(b): full class-space resource inequality for a fixed value.
+-- Full class-space resource inequality for a fixed value.
 -- f is the fixed-value response in context Hilbert space.
-/- Paper statements 372 (partial), 375 (partial). -/
+/- Paper: Definition 650 "Price on a complete live boundary" (Section 6.8);
+   Proposition 654 "Simultaneous payment for two ways of reading" (Section 6.8). -/
 theorem full_class_resource_bound
     (sigma : X→S) (mu : X→ℝ) (hmu : ∀ x,0< mu x) (hmu1 : ∑ x,mu x=1)
     (hm : ∀ s,0<classMass sigma mu s)

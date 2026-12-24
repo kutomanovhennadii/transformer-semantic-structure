@@ -1,5 +1,6 @@
 /- Training risk and causal use.
-Related numbered paper statements: 294, 295, 296. -/
+In the paper: Section 5.7.
+Related paper statements: Theorem 519, Theorem 521, Theorem 523. -/
 import Mathlib
 
 open scoped InnerProductSpace
@@ -12,10 +13,10 @@ variable {U V E : Type*} [AddCommGroup U] [Module ℝ U]
   [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [AddCommGroup E] [Module ℝ E]
 
--- GC-R(A): L is the left inverse of the actual full-column-rank head.
+-- L is the left inverse of the actual full-column-rank head.
 -- In the analytical instantiation L=W⁺ and L*L=(WW*)⁺.
 
-/- Paper statement 294 (partial). -/
+/- Paper: Theorem 519 "Number of constraints" (Section 5.7). -/
 theorem gram_exact_fit (W : V →ₗ[ℝ] E) (L : E →ₗ[ℝ] V)
     (J : U →ₗ[ℝ] V) (T : U →ₗ[ℝ] E)
     (hL : ∀ v, L (W v) = v) (hT : ∀ u, T u = W (J u)) :
@@ -27,7 +28,7 @@ theorem gram_exact_fit (W : V →ₗ[ℝ] E) (L : E →ₗ[ℝ] V)
 -- upstream interpolation or FFN rank condition. Riesz representation
 -- and the derivative of W ↦ W⁺ are separate analytical steps.
 
-/- Paper statement 294 (partial). -/
+/- Paper: Theorem 519 "Number of constraints" (Section 5.7). -/
 theorem gram_variation_surjective (K : U →ₗ[ℝ] V) (L : V →ₗ[ℝ] U)
     (hL : ∀ u, L (K u) = u)
     (S : U →ₗ[ℝ] U →ₗ[ℝ] ℝ)
@@ -54,10 +55,10 @@ theorem gram_variation_surjective (K : U →ₗ[ℝ] V) (L : V →ₗ[ℝ] U)
 
 end
 
--- GC-R(B): entrywise bilinear defect identity and bound. Frobenius
--- aggregation and the risk-to-logit estimate are in the accepted proof.
+-- Entrywise bilinear defect identity and bound. Frobenius
+-- aggregation and the risk-to-logit estimate are in the proof in the paper.
 
-/- Paper statement 295 (partial). -/
+/- Paper: Theorem 521 "Information about the metric" (Section 5.7). -/
 theorem gram_entry_defect {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     (x y u v : V) :
     |⟪x,y⟫_ℝ-⟪u,v⟫_ℝ| ≤ ‖x-u‖*‖y‖ + ‖u‖*‖y-v‖ := by
@@ -68,11 +69,12 @@ theorem gram_entry_defect {V : Type*} [NormedAddCommGroup V] [InnerProductSpace 
   exact (abs_add_le _ _).trans
     (add_le_add (abs_real_inner_le_norm _ _) (abs_real_inner_le_norm _ _))
 
--- GC-R(B): positive-risk branch. hvar is the conditional Gaussian
+-- Positive-risk branch. hvar is the conditional Gaussian
 -- relative-entropy bound before variance substitution, derived from
--- the explicit Q_sigma in the accepted proof, not the final theorem.
+-- the explicit Q_sigma in the proof in the paper, not the final theorem.
 
-/- Paper statements 295 (partial), 296 (partial). -/
+/- Paper: Theorem 521 "Information about the metric" (Section 5.7);
+   Theorem 523 "Local acquisition of information" (Section 5.7). -/
 theorem gaussian_reference_scale (s K risk density err cost : ℝ)
     (hs : 0 < s) (hK : 0 < K) (hr : 0 < risk) (hm : 0 < density)
     (he : err ≤ K*risk)

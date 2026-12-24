@@ -1,5 +1,7 @@
 /- Language and semantic patterns.
-Related numbered paper statements: 115, 116, 117, 118, 119, 429, 468, 470, 482. -/
+In the paper: Sections 2.11, 8.2; Appendices G.3, G.4.
+Related paper statements: Theorem 181, Definition 182, Proposition 184, Proposition 185,
+  Proposition 186, Theorem 747, Proposition 821, Corollary 823, Proposition 835. -/
 import LTIntRelease.Chapter02.Revised.Masses
 
 /- Identification and the predictive factor. -/
@@ -128,7 +130,8 @@ theorem pair_ratio (K L : Matrix S T ℝ) (hK : ∀ s, 0 < rowSum K s) (hL : ∀
 
 /- Identification of the kernel from its fragment operator. -/
 
-/- Paper statements 115 (partial), 470 (partial). -/
+/- Paper: Theorem 181 "Identification of the fragment operator" (Section 2.11);
+   Corollary 823 "Ambiguity of normalization" (Appendix G.3). -/
 theorem fragOp_identification (K L : Matrix S T ℝ) (hK : ∀ s, 0 < rowSum K s)
     (hL : ∀ s, 0 < rowSum L s) :
     (∀ π, IsDist π → fragOp K π = fragOp L π) ↔
@@ -256,7 +259,8 @@ theorem dist_decomp (u : S → ℝ) (hu1 : ∑ s, u s = 1) {η : ℝ} (hη1 : η
 
 /- Equality at the n(n+1)/2 points π_i and (π_i + π_j)/2 implies equality on all distributions. -/
 
-/- Paper statements 115 (partial), 470 (partial). -/
+/- Paper: Theorem 181 "Identification of the fragment operator" (Section 2.11);
+   Corollary 823 "Ambiguity of normalization" (Appendix G.3). -/
 theorem fragOp_identification_finite (K L : Matrix S T ℝ) (hK : ∀ s, 0 < rowSum K s)
     (hL : ∀ s, 0 < rowSum L s) (u : S → ℝ) (hu : ∀ s, 0 ≤ u s) (hu1 : ∑ s, u s = 1)
     {η : ℝ} (hη0 : 0 < η) (hη1 : η < 1)
@@ -316,7 +320,8 @@ theorem fragOp_identification_finite (K L : Matrix S T ℝ) (hK : ∀ s, 0 < row
 
 /- In the second identification case, row sums are not identified. -/
 
-/- Paper statements 115 (partial), 470 (partial). -/
+/- Paper: Theorem 181 "Identification of the fragment operator" (Section 2.11);
+   Corollary 823 "Ambiguity of normalization" (Appendix G.3). -/
 theorem rowSums_not_identified (r : T → ℝ) (hr : ∑ t, r t = 1) (k k' : S → ℝ)
     (hk : ∀ s, 0 < k s) (hk' : ∀ s, 0 < k' s) {π : S → ℝ} (hπ : IsDist π) :
     fragOp (Matrix.of fun s t => k s * r t) π = fragOp (Matrix.of fun s t => k' s * r t) π := by
@@ -344,7 +349,8 @@ variable {X H P : Type*} [Fintype X]
 omit [Fintype X] in
 /- Laws are determined by h precisely when ker h ⊆ ker 𝖲. The space P of laws is nonempty. -/
 
-/- Paper statements 116 (partial), 117 (full). -/
+/- Paper: Definition 182 "Predictive factor" (Section 2.11);
+   Proposition 184 "Universal property of the predictive factor" (Section 2.11). -/
 theorem predictive_factor_iff [Nonempty P] (Sf : X → P) (h : X → H) :
     (∃ G : H → P, ∀ x, Sf x = G (h x)) ↔ ∀ x x', h x = h x' → Sf x = Sf x' := by
   classical
@@ -361,7 +367,8 @@ theorem predictive_factor_iff [Nonempty P] (Sf : X → P) (h : X → H) :
 omit [Fintype X] in
 /- Equivalent factorization: there is a unique g : im h → im 𝖲 with 𝖲 = g ∘ h. -/
 
-/- Paper statements 117 (full), 429 (partial). -/
+/- Paper: Proposition 184 "Universal property of the predictive factor" (Section 2.11);
+   Theorem 747 "Correspondence of observable responses" (Section 8.2). -/
 theorem predictive_factor_unique (Sf : X → P) (h : X → H)
     (hker : ∀ x x', h x = h x' → Sf x = Sf x') :
     ∃! g : Set.range h → Set.range Sf, ∀ x, g ⟨h x, ⟨x, rfl⟩⟩ = ⟨Sf x, ⟨x, rfl⟩⟩ := by
@@ -378,7 +385,7 @@ theorem predictive_factor_unique (Sf : X → P) (h : X → H)
 
 /- The predictive factor and its minimality property. -/
 
-/- Paper statement 117 (full). -/
+/- Paper: Proposition 184 "Universal property of the predictive factor" (Section 2.11). -/
 theorem predictive_factor_card (Sf : X → P) (h : X → H)
     (hker : ∀ x x', h x = h x' → Sf x = Sf x') :
     Nat.card (Set.range Sf) ≤ Nat.card (Set.range h) := by
@@ -509,7 +516,7 @@ theorem entImage_comp {B C : Type*} [DecidableEq B] [DecidableEq C] (ρ : X → 
 
 /- H_ρ(𝖲(X)) ≤ H_ρ(h(X)); equality holds precisely when h and 𝖲 correspond bijectively on the support of ρ. -/
 
-/- Paper statement 117 (full). -/
+/- Paper: Proposition 184 "Universal property of the predictive factor" (Section 2.11). -/
 theorem predictive_factor_entropy [DecidableEq H] [DecidableEq P] [Nonempty P] (ρ : X → ℝ)
     (hρ : ∀ x, 0 ≤ ρ x)
     (Sf : X → P) (h : X → H) (hker : ∀ x x', h x = h x' → Sf x = Sf x') :
@@ -581,14 +588,15 @@ variable {X Cc Lw : Type*} {q : Q} (sx : X → C q) (Sf : X → Cc → Lw)
 
 /- Attribute equivalence refines context equivalence: ≡_attr ⊆ ≡_ctx. -/
 
-/- Paper statement 118 (partial). -/
+/- Paper: Proposition 185 "Order of the three equivalences" (Section 2.11). -/
 theorem attr_sub_ctx {x x' : X} (h : sx x = sx x') :
     ContextEquiv S O q (some (sx x)) (some (sx x')) := by
   rw [h]; exact contextEquiv_refl S O q _
 
 /- If the laws depend on a prefix through its content class, then ≡_ctx ⊆ ≡_law. -/
 
-/- Paper statements 118 (partial), 468 (partial). -/
+/- Paper: Proposition 185 "Order of the three equivalences" (Section 2.11);
+   Proposition 821 "Distinction by contexts" (Appendix G.3). -/
 theorem ctx_sub_law
     (hG : ∃ G : Quotient (contextEquiv_setoid S O q) → Cc → Lw,
       ∀ x c, Sf x c = G (Quotient.mk _ (sx x)) c)
@@ -599,7 +607,8 @@ theorem ctx_sub_law
 
 /- If each context in a sufficient system is expressed by a text context, then ≡_law ⊆ ≡_ctx. -/
 
-/- Paper statements 118 (partial), 468 (partial). -/
+/- Paper: Proposition 185 "Order of the three equivalences" (Section 2.11);
+   Proposition 821 "Distinction by contexts" (Appendix G.3). -/
 theorem law_sub_ctx (K : ContextSystem S)
     (hK : ∀ q (a b : C q), KEquiv S O K q (some a) (some b) ↔ ContextEquiv S O q (some a) (some b))
     (hexpr : ∀ r (D : Option (C q) → Option (C r)), K.K q r D →
@@ -626,7 +635,7 @@ theorem toy_contextEquiv_iff (a b : Bool) :
     simpa using this
   · rintro rfl; exact contextEquiv_refl _ _ _ _
 
-/- Paper statement 118 (partial). -/
+/- Paper: Proposition 185 "Order of the three equivalences" (Section 2.11). -/
 theorem three_equiv_incomparable :
     -- Attribute equivalence need not imply law equivalence: identical content, different laws.
     (∃ (sx : Bool → Bool) (Sf : Bool → Unit → Bool), sx false = sx true ∧ Sf false ≠ Sf true) ∧
@@ -673,7 +682,7 @@ abbrev rangeV : Submodule ℝ F := LinearMap.range (Kl.domRestrict V)
 
 /- The pseudoinverse of injective Kl restricted to V: orthogonal projection onto the image followed by the inverse map into V. -/
 
-/- Paper statement 119 (partial). -/
+/- Paper: Proposition 186 "Linear identifiability of the joint distribution" (Section 2.11). -/
 def pinvV {σ : ℝ} (hσ : 0 < σ) (hK : ∀ v ∈ V, σ * ‖v‖ ≤ ‖Kl v‖) : F →ₗ[ℝ] E :=
   haveI : CompleteSpace (rangeV Kl V) := FiniteDimensional.complete ℝ _
   V.subtype ∘ₗ ((LinearEquiv.ofInjective _ (restrict_injective Kl V hσ hK)).symm.toLinearMap ∘ₗ
@@ -698,7 +707,7 @@ theorem K_pinvV {σ : ℝ} (hσ : 0 < σ) (hK : ∀ v ∈ V, σ * ‖v‖ ≤ �
 
 /- Left inverse: (Kl|_V)^+ Kl v = v for v ∈ V. -/
 
-/- Paper statement 119 (partial). -/
+/- Paper: Proposition 186 "Linear identifiability of the joint distribution" (Section 2.11). -/
 theorem pinvV_left_inv {σ : ℝ} (hσ : 0 < σ) (hK : ∀ v ∈ V, σ * ‖v‖ ≤ ‖Kl v‖) {v : E}
     (hv : v ∈ V) : pinvV Kl V hσ hK (Kl v) = v := by
   haveI : CompleteSpace (rangeV Kl V) := FiniteDimensional.complete ℝ _
@@ -712,7 +721,7 @@ theorem pinvV_left_inv {σ : ℝ} (hσ : 0 < σ) (hK : ∀ v ∈ V, σ * ‖v‖
 
 /- The pseudoinverse norm is at most 1/σ. -/
 
-/- Paper statement 119 (partial). -/
+/- Paper: Proposition 186 "Linear identifiability of the joint distribution" (Section 2.11). -/
 theorem norm_pinvV_le {σ : ℝ} (hσ : 0 < σ) (hK : ∀ v ∈ V, σ * ‖v‖ ≤ ‖Kl v‖) (z : F) :
     ‖pinvV Kl V hσ hK z‖ ≤ ‖z‖ / σ := by
   haveI : CompleteSpace (rangeV Kl V) := FiniteDimensional.complete ℝ _
@@ -727,7 +736,7 @@ theorem norm_pinvV_le {σ : ℝ} (hσ : 0 < σ) (hK : ∀ v ∈ V, σ * ‖v‖ 
 
 /- (Kl|_V)^+ z is the least-squares solution on V. -/
 
-/- Paper statement 119 (partial). -/
+/- Paper: Proposition 186 "Linear identifiability of the joint distribution" (Section 2.11). -/
 theorem pinvV_least_squares {σ : ℝ} (hσ : 0 < σ) (hK : ∀ v ∈ V, σ * ‖v‖ ≤ ‖Kl v‖) (z : F)
     {v : E} (hv : v ∈ V) : ‖z - Kl (pinvV Kl V hσ hK z)‖ ≤ ‖z - Kl v‖ := by
   haveI : CompleteSpace (rangeV Kl V) := FiniteDimensional.complete ℝ _
@@ -737,7 +746,8 @@ theorem pinvV_least_squares {σ : ℝ} (hσ : 0 < σ) (hK : ∀ v ∈ V, σ * �
 
 /- The estimate R̂ = R₀ + (Kl|_V)^+(q − KlR₀) satisfies ‖R̂ − R(x)‖ ≤ ‖q − KlR(x)‖/σ; if q = KlR(x), then R̂ = R(x). -/
 
-/- Paper statements 119 (partial), 482 (partial). -/
+/- Paper: Proposition 186 "Linear identifiability of the joint distribution" (Section 2.11);
+   Proposition 835 "Recovery of the joint distribution" (Appendix G.4). -/
 theorem linear_identifiability {σ : ℝ} (hσ : 0 < σ) (hK : ∀ v ∈ V, σ * ‖v‖ ≤ ‖Kl v‖)
     (R0 Rx : E) (hRx : Rx - R0 ∈ V) (q : F) :
     ‖(R0 + pinvV Kl V hσ hK (q - Kl R0)) - Rx‖ ≤ ‖q - Kl Rx‖ / σ ∧

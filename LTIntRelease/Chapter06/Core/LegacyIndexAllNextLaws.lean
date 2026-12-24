@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 485. -/
+In the paper: Appendix G.5.
+Related paper statements: Definition 838. -/
 import LTIntRelease.Chapter06.Core.LegacyIndexActualPrefixLaw
 
 namespace LTIntRelease.LTInt.P05
@@ -158,7 +159,7 @@ theorem index_actual_final_full_law (hn : 0<n) (w : IndexLawWorld n)
 
 -- Full actual conditional law on every reached prefix including EOS.
 
-/- Paper statement 485 (partial). -/
+/- Paper: Definition 838 "Language of the Table" (Appendix G.5). -/
 theorem index_actual_scheduled_law (hn : 0<n) (i : ℕ) (w : IndexLawWorld n)
     (t : IndexFullToken n) :
     indexActualLaw i w t=indexScheduledLaw n hn i (w.1 w.2.1 w.2.2.1) t := by
@@ -185,7 +186,7 @@ theorem index_actual_law_nonnegative (hn : 0<n) (i : ℕ) (w : IndexLawWorld n)
   exact div_nonneg (prb_nonneg _ index_world_nonnegative _ _)
     (index_actual_prefix_positive hn i w).le
 
-/- Paper statement 485 (partial). -/
+/- Paper: Definition 838 "Language of the Table" (Appendix G.5). -/
 theorem index_actual_law_mass (hn : 0<n) (i : ℕ) (w : IndexLawWorld n) :
     ∑ t,indexActualLaw i w t=1 := by
   unfold indexActualLaw

@@ -1,5 +1,7 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 467, 468, 469, 475, 476. -/
+In the paper: Appendix G.3.
+Related paper statements: Proposition 820, Proposition 821, Proposition 822, Proposition 828,
+  Corollary 829. -/
 import LTIntRelease.Chapter04.Core.OperationalTransfer
 
 import LTIntRelease.Chapter02.Revised.Masses
@@ -26,7 +28,7 @@ variable {Y : Type*} [PseudoMetricSpace Y]
 
 variable (S : ℕ→Type*) (T : ∀ j,S j→S (j+1)) (R : ∀ j,S j→Y)
 
-/- Paper statement 467 (full). -/
+/- Paper: Proposition 820 "Residual observation" (Appendix G.3). -/
 theorem readerFactor_transport (hR : ∀ j a,R j a=R (j+1) (T j a))
     (j : ℕ) (a b : S j) :
     (R j a=R j b ↔ R (j+1) (T j a)=R (j+1) (T j b)) ∧
@@ -36,13 +38,13 @@ theorem readerFactor_transport (hR : ∀ j a,R j a=R (j+1) (T j a))
 
 -- The factor is its actual response image, not a chosen new decoder.
 
-/- Paper statement 467 (full). -/
+/- Paper: Proposition 820 "Residual observation" (Appendix G.3). -/
 theorem readerFactor_image_inclusion (hR : ∀ j a,R j a=R (j+1) (T j a)) (j : ℕ) :
     Set.range (R j) ⊆ Set.range (R (j+1)) := by
   rintro y ⟨a,rfl⟩
   exact ⟨T j a,(hR j a).symm⟩
 
-/- Paper statement 467 (full). -/
+/- Paper: Proposition 820 "Residual observation" (Appendix G.3). -/
 theorem readerFactor_defect_chain (hR : ∀ j a,R j a=R (j+1) (T j a))
     (A : ∀ j,S j→S j) (x : ∀ j,S j)
     (hx : ∀ j,x (j+1)=T j (x j)) (n : ℕ) :
@@ -101,13 +103,13 @@ theorem context_distance_le (q t : Q) (f : U q→U t)
     dist (O t (f a)) (O t (f b))≤contextPseudoDist U Y O Step q a b :=
   le_csSup (contextDistances_bdd U Y O Step q a b) ⟨t,f,hf,rfl⟩
 
-/- Paper statement 468 (partial). -/
+/- Paper: Proposition 821 "Distinction by contexts" (Appendix G.3). -/
 theorem contextPseudoDist_nonneg (q : Q) (a b : U q) :
     0≤contextPseudoDist U Y O Step q a b :=
   dist_nonneg.trans (context_distance_le U Y O Step q q id
     (TypedContext.ident q) a b)
 
-/- Paper statement 468 (partial). -/
+/- Paper: Proposition 821 "Distinction by contexts" (Appendix G.3). -/
 theorem contextPseudoDist_self (q : Q) (a : U q) :
     contextPseudoDist U Y O Step q a a=0 := by
   apply le_antisymm _ (contextPseudoDist_nonneg U Y O Step q a a)
@@ -115,7 +117,7 @@ theorem contextPseudoDist_self (q : Q) (a : U q) :
   rintro d ⟨t,f,hf,rfl⟩
   simp
 
-/- Paper statement 468 (partial). -/
+/- Paper: Proposition 821 "Distinction by contexts" (Appendix G.3). -/
 theorem contextPseudoDist_comm (q : Q) (a b : U q) :
     contextPseudoDist U Y O Step q a b=contextPseudoDist U Y O Step q b a := by
   unfold contextPseudoDist
@@ -123,7 +125,7 @@ theorem contextPseudoDist_comm (q : Q) (a b : U q) :
   ext d
   constructor <;> rintro ⟨t,f,hf,hd⟩ <;> exact ⟨t,f,hf,hd.trans (dist_comm _ _)⟩
 
-/- Paper statement 468 (partial). -/
+/- Paper: Proposition 821 "Distinction by contexts" (Appendix G.3). -/
 theorem contextPseudoDist_triangle (q : Q) (a b c : U q) :
     contextPseudoDist U Y O Step q a c≤
       contextPseudoDist U Y O Step q a b+contextPseudoDist U Y O Step q b c := by
@@ -133,7 +135,7 @@ theorem contextPseudoDist_triangle (q : Q) (a b c : U q) :
     (add_le_add (context_distance_le U Y O Step q t f hf a b)
       (context_distance_le U Y O Step q t f hf b c))
 
-/- Paper statement 468 (partial). -/
+/- Paper: Proposition 821 "Distinction by contexts" (Appendix G.3). -/
 theorem contextPseudoDist_step (q t : Q) (f : U q→U t)
     (hf : Step q t f) (a b : U q) :
     contextPseudoDist U Y O Step t (f a) (f b)≤
@@ -142,7 +144,7 @@ theorem contextPseudoDist_step (q t : Q) (f : U q→U t)
   rintro d ⟨v,g,hg,rfl⟩
   exact context_distance_le U Y O Step q v (g∘f) (TypedContext.pre hf hg) a b
 
-/- Paper statement 468 (partial). -/
+/- Paper: Proposition 821 "Distinction by contexts" (Appendix G.3). -/
 theorem contextPseudoMetric_minimal
     (D : ∀ q,U q→U q→ℝ)
     (hO : ∀ q a b,dist (O q a) (O q b)≤D q a b)
@@ -161,7 +163,7 @@ theorem contextPseudoMetric_minimal
   rintro d ⟨t,f,hf,rfl⟩
   exact hctx q t f hf a b
 
-/- Paper statement 468 (partial). -/
+/- Paper: Proposition 821 "Distinction by contexts" (Appendix G.3). -/
 theorem contextPseudoDist_zero_iff (q : Q) (a b : U q) :
     contextPseudoDist U Y O Step q a b=0 ↔
       ∀ t f,TypedContext U Step q t f→dist (O t (f a)) (O t (f b))=0 := by
@@ -176,7 +178,7 @@ theorem contextPseudoDist_zero_iff (q : Q) (a b : U q) :
 
 -- Independent semantic labels and independently declared target readings.
 
-/- Paper statement 468 (partial). -/
+/- Paper: Proposition 821 "Distinction by contexts" (Appendix G.3). -/
 theorem contextGap_partition {L : Type*} (q : Q) (label : U q→ L)
     (target : ∀ t,(U q→U t)→ L→Y t) (e γ : ℝ)
     (herr : ∀ t f,TypedContext U Step q t f→∀ a,
@@ -218,7 +220,7 @@ section AttentionMass
 
 variable {F : Type*} [AddCommGroup F] [Module ℝ F]
 
-/- Paper statement 469 (full). -/
+/- Paper: Proposition 822 "Composition of normalized messages" (Appendix G.3). -/
 theorem attention_merge_relative_masses (a b : ℝ) (u v : F)
     (ha : 0<a) (hb : 0<b) :
     (a+b)⁻¹ • (a • u+b • v)=
@@ -229,7 +231,7 @@ theorem attention_merge_relative_masses (a b : ℝ) (u v : F)
 -- Both groups have identical individual normalized summaries in the
 -- two experiments. The relative mass of the first group changes.
 
-/- Paper statement 469 (full). -/
+/- Paper: Proposition 822 "Composition of normalized messages" (Appendix G.3). -/
 theorem attention_lost_mass_counterexample :
     (1:ℝ)/(1+1)≠2/(2+1) := by norm_num
 
@@ -251,7 +253,8 @@ variable (post : ℕ→X→H→X)
 -- processing after the combined attention. All other independent
 -- arguments are fixed identically in the two actual computations.
 
-/- Paper statements 475 (partial), 476 (partial). -/
+/- Paper: Proposition 828 "At which step the responses diverge" (Appendix G.3);
+   Corollary 829 "First access to old memory" (Appendix G.3). -/
 theorem first_old_cache_read (h0 : z 0=z' 0) (hN : z N≠z' N)
     (hz : ∀ j,z (j+1)=post j (z j) (att j (query j (z j)) (newKV j (z j)) (old j)))
     (hz' : ∀ j,z' (j+1)=post j (z' j)

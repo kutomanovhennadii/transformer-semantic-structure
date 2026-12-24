@@ -1,5 +1,6 @@
 /- Semantic invariants and carriers.
-Related numbered paper statements: 494, 495. -/
+In the paper: Appendix H.2.
+Related paper statements: Definition 847, Proposition 848. -/
 import LTIntRelease.Chapter07.Core.CacheFactor
 
 namespace LTIntRelease.LTInt.P06
@@ -66,7 +67,8 @@ theorem finite_moments_zero
     · exact hzero
     · exact hc i hi
 
-/- Paper statements 494 (partial), 495 (partial). -/
+/- Paper: Definition 847 "Measure representation of an already computed cache" (Appendix H.2);
+   Proposition 848 "Identification of the measures from the numerator and the denominator" (Appendix H.2). -/
 theorem finite_moments_identify
     (s : Finset J) (x : J → ℝ) (c d : J → E)
     (hinj : ∀ i ∈ s, ∀ j ∈ s, x i = x j → i = j)
@@ -83,7 +85,8 @@ theorem finite_moments_identify
 -- Use a fixed separating direction of the actual keys. The scalar
 -- coordinates here are contractions of the declared tensor moments.
 
-/- Paper statements 494 (partial), 495 (partial). -/
+/- Paper: Definition 847 "Measure representation of an already computed cache" (Appendix H.2);
+   Proposition 848 "Identification of the measures from the numerator and the denominator" (Appendix H.2). -/
 theorem cache_moments_identify [Fintype J]
     (x : J → ℝ) (c d : J → E) (hinj : Function.Injective x)
     (n : ℕ) (hr : Fintype.card J ≤ 2*n)
@@ -101,7 +104,8 @@ theorem cache_moments_identify [Fintype J]
 -- For the open-query proof, derivatives at q₀ give moments with
 -- coefficients multiplied by a nonzero scalar exp⟨q₀,k⟩.
 
-/- Paper statements 494 (partial), 495 (partial). -/
+/- Paper: Definition 847 "Measure representation of an already computed cache" (Appendix H.2);
+   Proposition 848 "Identification of the measures from the numerator and the denominator" (Appendix H.2). -/
 theorem weighted_moment_identify [Fintype J]
     (x w : J → ℝ) (c d : J → E)
     (hx : Function.Injective x) (hw : ∀ i,w i ≠ 0)

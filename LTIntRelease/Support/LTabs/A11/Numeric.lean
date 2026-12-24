@@ -1,5 +1,6 @@
 /- Shared formal support for the paper results.
-Related numbered paper statements: 64. -/
+In the paper: Section 1.6.
+Related paper statements: Theorem 96. -/
 import LTIntRelease.Support.LTabs.A11.Composition
 
 /- Stronger readout contract for numerical interpolation.
@@ -12,7 +13,7 @@ def NumericReadoutContract {d : ℕ} {P : Program d} {A O : Type*}
   ∀ u : Work d, (∀ j, |u j| ≤ R) →
     ∀ b, |M.readout (M.encode u) b-u (r b)| ≤ e
 
-/- Paper statement 64 (full). -/
+/- Paper: Theorem 96 "Finite interpolation" (Section 1.6). -/
 def NumericClassContract (A O : Type*)
     (belongs : ∀ {d : ℕ} {P : Program d}, Stack P A O → Prop) : Prop :=
   ∀ (d : ℕ) (P : Program d) (emb : A → Work d) (r : O → Fin d)

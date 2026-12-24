@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 353, 357. -/
+In the paper: Sections 6.5, 6.6.
+Related paper statements: Lemma 620, Theorem 625. -/
 import LTIntRelease.Chapter06.Core.ActualReuse
 import LTIntRelease.Support.LTabs.A01.Algebra
 
@@ -118,7 +119,7 @@ theorem rawQ_affine (sigma : X → S) (mu : X → ℝ) (nu : C → ℝ)
   exact weightedCenter_linear (classMass sigma mu)
     (fun t => classAverage sigma mu (fun x => weightedCenter nu (F x) c) t) L s
 
--- SC2(a): an affine map of the complete direct sum of inputs cannot
+-- An affine map of the complete direct sum of inputs cannot
 -- create a Q component. The zero condition is on every actual input;
 -- for a direct sum use the coordinate projections and their injectivity.
 theorem natural_birth_nonaffine (sigma : X → S) (mu : X → ℝ) (nu : C → ℝ)
@@ -154,7 +155,7 @@ theorem fixed_value_constant_response (p : S → ℝ) (hp1 : ∑ s,p s=1)
 
 -- Exact classification for an unmarked bypass: all fixed-value rows
 -- have the natural response, so its whole class contrast is regeneration.
-/- Paper statement 353 (full). -/
+/- Paper: Lemma 620 "Bypass" (Section 6.5). -/
 theorem bypass_all_regeneration (p : S → ℝ) (row : S → H)
     (m : Option S → S → H) (h : ∀ t s,m t s=row s) :
     ∀ t,weightedRMS p (weightedCenter p (m t)) =
@@ -174,7 +175,7 @@ variable {E H : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 def secantGain (K : E → H) (z v : E) : ℝ :=
   ‖K z-K (z-v)‖/‖v‖
 
-/- Paper statement 357 (partial). -/
+/- Paper: Theorem 625 "Use on the complete live boundary" (Section 6.6). -/
 theorem suffix_budget (K : E → H) (z v : E) (target : H)
     (e : ℝ) (he : ‖K z-target‖≤e)
     (hg : ‖K (z-v)‖<‖target‖-e) :
@@ -201,7 +202,7 @@ theorem suffix_budget (K : E → H) (z v : E) (target : H)
   exact hgap
 
 -- The actual projected difference aligns with the external constructor
--- up to e+γ, and E228 has the advertised lower bound.
+-- up to e+γ, and the directional effect has the stated lower bound.
 theorem suffix_output_certificate (K : E → H) (z v : E)
     (target : H) (e : ℝ) (he : ‖K z-target‖≤e)
     (hg : ‖K (z-v)‖<‖target‖-e) :
@@ -218,7 +219,7 @@ theorem suffix_output_certificate (K : E → H) (z v : E)
   rw [hx]
   linarith
 
-/- Paper statement 357 (partial). -/
+/- Paper: Theorem 625 "Use on the complete live boundary" (Section 6.6). -/
 theorem suffix_reuse_chain (K : E → H) (z v vval : E) (target : H)
     (e rho : ℝ) (he : ‖K z-target‖≤e)
     (hr : 0≤rho) (hval : ‖v-vval‖≤rho)
@@ -236,9 +237,9 @@ theorem suffix_reuse_chain (K : E → H) (z v vval : E) (target : H)
     linarith [show rho*secantGain K z v=secantGain K z v*rho from mul_comm _ _]
   exact ⟨hb,by linarith,by linarith⟩
 
--- SC3(e): neutral early value deletion at boundary k, not deletion
+-- Neutral early value deletion at boundary k, not deletion
 -- of the whole upper component at the same boundary (two different tests).
-/- Paper statement 357 (partial). -/
+/- Paper: Theorem 625 "Use on the complete live boundary" (Section 6.6). -/
 theorem suffix_early_deletion_positive (K : E → H) (z v vminus : E)
     (target : H) (e rho0 : ℝ) (he : ‖K z-target‖≤e)
     (hr : 0≤rho0) (hminus : ‖vminus‖≤rho0)

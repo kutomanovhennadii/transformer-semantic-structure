@@ -131,8 +131,8 @@ theorem heterogeneous_not_distinct : ¬ Function.Injective (fun _ : Fin 2 => (0:
   have hh : (0:Fin 2)=1 := @h 0 1 rfl
   exact (by decide : (0:Fin 2)≠1) hh
 
--- Reuse the previously verified homogeneous model, do not re-prove
--- the classification from the weaker structural property.
+-- Reuse the previously verified homogeneous model; the classification
+-- is not derived here from the weaker structural property.
 open LTIntRelease.Literature.ModernCausal in
 theorem legacy_homogeneous {A O : Type*} [Fintype A] [Fintype O] {d : ℕ}
     (M : DenseDecoder.Model A O d) (hpos : ∀ i,M.pos i=fun _=>0) :

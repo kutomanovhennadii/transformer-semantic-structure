@@ -1,5 +1,6 @@
 /- Language and semantic patterns.
-Related numbered paper statements: 140, 150, 436. -/
+In the paper: Sections 2.15, 2.17, 8.4.
+Related paper statements: Definition 211, Proposition 236, Theorem 758. -/
 import LTIntRelease.Chapter02.Revised.Postfix
 
 import LTIntRelease.Chapter02.Revised.Law
@@ -53,7 +54,7 @@ theorem TD.isTerm {q : Q} {t : List (TSym S)} (d : TD S q t) : IsTerm (tsAr S) t
   | name q a => exact isTerm_of_ar_zero (tsAr S) rfl
   | op q f ts _ ih => exact IsTerm.mk (ar := tsAr S) (Sum.inr ⟨q, f⟩) ts ih
 
-/- Paper statement 150 (partial). -/
+/- Paper: Proposition 236 "Language of the full signature" (Section 2.17). -/
 theorem td_heq {q : Q} {t : List (TSym S)} (d : TD S q t) :
     ∀ {q' : Q} {t' : List (TSym S)} (d' : TD S q' t'), t = t' → q = q' ∧ HEq d d' := by
   induction d with
@@ -99,7 +100,7 @@ instance instSubsingletonTD (q : Q) (t : List (TSym S)) : Subsingleton (TD S q t
 
 /- The term's type is determined by its string, in particular the last symbol. -/
 
-/- Paper statement 150 (partial). -/
+/- Paper: Proposition 236 "Language of the full signature" (Section 2.17). -/
 theorem td_type_unique {q q' : Q} {t : List (TSym S)} (d : TD S q t) (d' : TD S q' t) :
     q = q' :=
   (td_heq S d d' rfl).1
@@ -241,7 +242,7 @@ theorem textSig_prefix_iff {M : ℕ} (ω : RealSig S M) (t : List (TSym S)) (q :
 omit [DecidableEq Q] [∀ q, DecidableEq (C q)] [∀ q, DecidableEq (S.Op q)] in
 /- The text is uniquely parsed into term, question, answer and EOS, and determines the realization. -/
 
-/- Paper statement 150 (partial). -/
+/- Paper: Proposition 236 "Language of the full signature" (Section 2.17). -/
 theorem textSig_injective (M : ℕ) : Function.Injective (textSig S M) := by
   rintro ⟨⟨⟨q, t⟩, hp⟩, s, y⟩ ⟨⟨⟨q', t'⟩, hp'⟩, s', y'⟩ h
   unfold textSig at h
@@ -338,7 +339,7 @@ theorem cylP_ques_yes {M : ℕ} {q : Q} {t : List (TSym S)} (hp : (q, t) ∈ ter
 
 /- P(yes | t ?_s) = 3/4 when val(t) = s and 1/4 otherwise. -/
 
-/- Paper statement 150 (partial). -/
+/- Paper: Proposition 236 "Language of the full signature" (Section 2.17). -/
 theorem fullsig_answer {M : ℕ} {q : Q} {t : List (TSym S)} (hp : (q, t) ∈ termFin S M)
     (s : Option (C q)) :
     contP (muSig S M) (textSig S M) (t.map Sum.inl ++ [quesL S q s]) [ansL S true] =
@@ -353,7 +354,8 @@ theorem fullsig_answer {M : ℕ} {q : Q} {t : List (TSym S)} (hp : (q, t) ∈ te
 
 /- Continuation laws in question contexts ?_s identify term value, including undefinedness. -/
 
-/- Paper statements 150 (partial), 436 (partial). -/
+/- Paper: Proposition 236 "Language of the full signature" (Section 2.17);
+   Theorem 758 "Existence and learning of the operations of the full signature" (Section 8.4). -/
 theorem fullsig_val_determined {M : ℕ} {q : Q} {t t' : List (TSym S)}
     (hp : (q, t) ∈ termFin S M) (hp' : (q, t') ∈ termFin S M)
     (h : ∀ s : Option (C q),
@@ -368,7 +370,9 @@ theorem fullsig_val_determined {M : ℕ} {q : Q} {t t' : List (TSym S)}
 
 /- Functional completeness: the use n_{a₁} ⋯ n_{a_m} σ_f belongs to 𝒯_M, has positive mass and output type q; its value is f⁺(a), and continuation laws in contexts ?_s determine its result class. -/
 
-/- Paper statements 140 (partial), 150 (partial), 436 (partial). -/
+/- Paper: Definition 211 "Functionally complete language" (Section 2.15);
+   Proposition 236 "Language of the full signature" (Section 2.17);
+   Theorem 758 "Existence and learning of the operations of the full signature" (Section 8.4). -/
 theorem fullsig_functional_complete {M : ℕ} {q : Q} (f : S.Op q) (a : ∀ i, C (S.arg f i))
     (hM : S.arity f + 1 ≤ M) :
     (q, useTerm S f a) ∈ termFin S M ∧
@@ -393,7 +397,8 @@ theorem fullsig_functional_complete {M : ℕ} {q : Q} (f : S.Op q) (a : ∀ i, C
 
 /- The structure is demanded: context ?_a separates manifestations n_a and n_b of distinct elements, with P(yes | n_a ?_a) = 3/4 ≠ 1/4 = P(yes | n_b ?_a). -/
 
-/- Paper statements 150 (partial), 436 (partial). -/
+/- Paper: Proposition 236 "Language of the full signature" (Section 2.17);
+   Theorem 758 "Existence and learning of the operations of the full signature" (Section 8.4). -/
 theorem fullsig_demanded {M : ℕ} (hM : 1 ≤ M) {q : Q} {a b : C q} (hab : a ≠ b) :
     contP (muSig S M) (textSig S M) ([Sum.inl ⟨q, a⟩].map Sum.inl ++ [quesL S q (some a)])
         [ansL S true] = 3 / 4 ∧

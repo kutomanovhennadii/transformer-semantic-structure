@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 486. -/
+In the paper: Appendix G.5.
+Related paper statements: Lemma 839. -/
 import LTIntRelease.Chapter06.Core.LegacyIndexPolynomialReconstruction
 
 namespace LTIntRelease.LTInt.P05
@@ -111,7 +112,7 @@ def denseIndexRebuiltLogits (embed : IndexFullToken n→V d) (pos : ℕ→V d)
   evalMap out (denseSuffixReconstruction layers (indexOldLength n) indexSuffixLength y K
     (denseUnflattenIndexPorts layers K m) (Fin.last 12))
 
-/- Paper statement 486 (partial). -/
+/- Paper: Lemma 839 "What must be transmitted across the memory boundary" (Appendix G.5). -/
 theorem dense_index_rebuilt_logits_actual
     (embed : IndexFullToken n→V d) (pos : ℕ→V d)
     (out : LocalMap (Fin d) (IndexFullToken n)) (K : ℕ)

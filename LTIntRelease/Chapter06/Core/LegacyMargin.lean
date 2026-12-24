@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 489. -/
+In the paper: Appendix G.5.
+Related paper statements: Proposition 842. -/
 import LTIntRelease.Chapter06.Core.LegacyRobustTranscript
 
 import Mathlib.Analysis.Calculus.MeanValue
@@ -159,7 +160,7 @@ end MarginAverage
 -- Finite backward schedule. Outside j<J only a positive dummy
 -- tolerance is defined; the scientific hypotheses stop at J.
 
-/- Paper statement 489 (partial). -/
+/- Paper: Proposition 842 "How many queries must be distinguished" (Appendix G.5). -/
 theorem backward_tolerances (J : ℕ) (A : ℕ→ℕ→ℝ) (M L : ℕ→ℝ)
     (gamma P H : ℝ) (hg : 0<gamma)
     (hA : ∀ j<J,∀ i<j,0≤M j*A j i ∧ M j*A j i≤P)

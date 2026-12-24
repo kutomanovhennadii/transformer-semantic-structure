@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 367. -/
+In the paper: Section 6.7.
+Related paper statements: Theorem 643. -/
 import LTIntRelease.Chapter06.Core.ExactRegenerationMaximum
 
 namespace LTIntRelease.LTInt.P05
@@ -135,10 +136,10 @@ theorem identity_residualDirection (mu : X→ℝ) (f : X→ℝ) (x : X) :
   classical
   simp [residualDirection,residualLaw,classMass,classSum]
 
--- X(2), necessity and sufficiency. In the vector-valued case the
+-- Necessity and sufficiency. In the vector-valued case the
 -- sufficient direction is polynomial_response_zero_of_moments.
 -- Necessity uses a single free scalar output and one contrast.
-/- Paper statement 367 (full). -/
+/- Paper: Theorem 643 "When no continuation distinguishes the classes" (Section 6.7). -/
 theorem X_polynomial_moment_characterization
     (mu : X→ℝ) (h : I→X→ℝ) (nu t : C→ℝ)
     (r : X→J→ℝ) (m : ℕ)

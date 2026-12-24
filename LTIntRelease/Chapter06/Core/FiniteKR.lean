@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 364. -/
+In the paper: Section 6.7.
+Related paper statements: Theorem 639. -/
 import LTIntRelease.Chapter06.Core.FiniteFarkas
 import LTIntRelease.Chapter06.Core.FiniteTransport
 
@@ -269,7 +270,7 @@ theorem metricPotential_lipschitz (e : D→E) (b : D→ℝ) (i j : D) :
 
 -- Finite KR duality with an attaining potential for arbitrary finite
 -- measures of equal mass admitting a coupling, including zero mass.
-/- Paper statement 364 (partial). -/
+/- Paper: Theorem 639 "Repeated recognition after deletion" (Section 6.7). -/
 theorem finite_KR_attained (p q : D→ℝ) (e : D→E)
     (hp : ∀ i,0≤p i) (hq : ∀ i,0≤q i) (c0 : FiniteCoupling p q) :
     ∃ phi : D→ℝ,(∀ i j,|phi i-phi j|≤dist (e i) (e j)) ∧

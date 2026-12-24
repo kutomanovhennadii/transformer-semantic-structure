@@ -1,0 +1,65 @@
+\section*{Main Notation}
+
+The tables collect the notation that occurs in several chapters and has the same meaning throughout. Notation introduced for a single chapter or a single statement is defined in place. Letters that denote different objects in different chapters, for example $\sigma$, $L$, $R$, $P$ and $D$, are not included in the tables: their meaning is stated at the first use in each chapter.
+
+\subsection*{Computation of the transformer}
+\noindent
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.47\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}@{}}
+\hline
+Notation & Meaning & Where defined\\
+\hline
+$\theta$ & the set of parameters of an instance, the same at all steps and for all input lengths & Definitions~\ref{ltint:p00:f01} and~\ref{ltint:p00:boundary}\\
+$X_{\ell,n}$ & the space of the complete state at the boundary~$\ell$ for input length~$n$ & Definition~\ref{ltint:p00:boundary}\\
+$E_{\ell,i,n}$; in Chapter~\ref{p03a:chapter} $E_{\ell,j}$ & the space of live arguments of a position at the boundary~$\ell$ & Definitions~\ref{ltint:p00:boundary} and~\ref{p03a:d1}\\
+$x_\ell$ & the complete state at the boundary~$\ell$ & Definition~\ref{ltint:p00:boundary}\\
+$D_\theta$ & the derivative with respect to the parameters & Definition~\ref{ltint:p00:src:a01:def:jacobians}\\
+\hline
+\end{tabular}
+
+\subsection*{Probability laws}
+\noindent
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.47\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}@{}}
+\hline
+Notation & Meaning & Where defined\\
+\hline
+$\operatorname{TV}(p,q)$ & the total variation $\tfrac12\sum_a|p_a-q_a|$ & Definition~\ref{ltint:p00:tv-kl}\\
+$\operatorname{KL}(p\Vert q)$; in Chapters~\ref{c4:chapter}--\ref{sec:ltint-semantic-invariants} also $D(p\Vert q)$ and $D_{\rm KL}$ & the relative entropy & Definitions~\ref{ltint:p00:tv-kl} and~\ref{c4:r-info}\\
+\hline
+\end{tabular}
+
+\subsection*{Algebra of the language}
+The index $q$ in this table denotes a type from the set of types of the signature (Definition~\ref{p01:signature}).
+
+\medskip
+\noindent
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.47\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}@{}}
+\hline
+Notation & Meaning & Where defined\\
+\hline
+$C_q$ & the carrier of type~$q$, that is, the set of admissible configurations of this type; in the algebra of contents $C_q=S_q$ & Definitions~\ref{p01:signature} and~\ref{p01:unit}\\
+$X_q$ & the set of syntactic configurations (parses) of type~$q$ & Definition~\ref{p01:d07}\\
+$\approx_q$ & the contextual equivalence on $C_q$ & Definition~\ref{p01:d08}\\
+$\mathcal K_q$ & the set of contexts with input~$q$ in the system of contexts & Definition~\ref{p01:d15}\\
+$L_q=C_q/{\approx_q}$ & the quotient structure: the classes of contextual equivalence of type~$q$ & Definition~\ref{p01:d16}\\
+$P_q$ & the signature: the collection of observations of an element over the contexts from $\mathcal K_q$; the external signature of a manifestation equals $P(x)=P_q(s(x))$ & Definitions~\ref{p01:d16} and~\ref{ltint:p06:g6-01}\\
+$[s]$, $(q,[s])$ & the class of the content~$s$ with respect to the relation $\approx_q$; the semantic unit & Definition~\ref{p01:unit}\\
+\hline
+\end{tabular}
+
+\subsection*{Observations and training}
+\noindent
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.47\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}@{}}
+\hline
+Notation & Meaning & Where defined\\
+\hline
+$E_f$; in Chapter~\ref{sec:ltint-semantic-invariants} $K_f$ & the equality relation of the values of the observation~$f$ & Definition~\ref{p03b:d-observation}\\
+$\mathcal A(f)$ & the algebra of the quotient: the real-valued functions that are constant on the classes of equality of the values of~$f$ & Definition~\ref{p03b:d-observation}\\
+$L_N$ & the natural excess risk & Definition~\ref{c4:r-natural-risk}\\
+$V_N$ & the natural functional variability & Definition~\ref{c4:r-natural-risk}\\
+$D_N$ & the natural quadratic error & Definition~\ref{c4:r-natural-risk}\\
+$B_{\rm act}$ & the weighted sum of squares of the differences between the actual responses on a mixed history and on its natural support & Theorem~\ref{c4:alg-E11}\\
+\hline
+\end{tabular}
+
+\subsection*{References to the Lean code}
+The results of the paper are formalized in Lean~4. At the end of a formalized statement stands a line that begins with the word Lean and names its theorem or definitions in the code. Each name is a link to the code in the repository of the paper. If there are many definitions, the line names three of them, and the complete list is in the table of the repository, to which the word in parentheses leads. The words ``with a note'' mean that the table names a difference between the formal version and the text or a published result of other authors that enters the formal version as an explicit hypothesis. The comments in the code, in turn, give the number and the title of the statement. There is no Lean line at examples and remarks, at results of known mathematics, at the four numerical examples of Chapter~\ref{sec:p01}, and at definitions whose conditions are written out directly in the formal theorems or are not used in them.

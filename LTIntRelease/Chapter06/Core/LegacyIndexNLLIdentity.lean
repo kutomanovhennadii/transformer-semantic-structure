@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 491. -/
+In the paper: Appendix G.5.
+Related paper statements: Proposition 844. -/
 import LTIntRelease.Chapter06.Core.LegacyIndexActualExcess
 
 namespace LTIntRelease.LTInt.P05
@@ -128,7 +129,7 @@ theorem index_conditional_excess_observed (hn : 0<n) (A lam eps s M : ℝ)
   simp_rw [hleft]
   exact H.trans (Finset.sum_congr rfl (fun w _=>congrArg (fun z=>m w*z) (hright w)))
 
-/- Paper statement 491 (partial). -/
+/- Paper: Proposition 844 "Two attention blocks" (Appendix G.5). -/
 theorem index_ordinary_nll_identity (hn : 0<n) (A lam eps s M : ℝ)
     (he : 0<eps) :
     indexObservedNLL hn A lam eps s M he-indexBayesNLL n=

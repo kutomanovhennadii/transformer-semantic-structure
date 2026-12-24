@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 379, 380, 381. -/
+In the paper: Section 6.8.
+Related paper statements: Proposition 658, Proposition 660, Theorem 661. -/
 import LTIntRelease.Chapter06.Core.ActualPortResource
 
 import Mathlib.LinearAlgebra.Isomorphisms
@@ -30,7 +31,7 @@ variable [AddCommGroup T] [Module ℝ T]
 -- every declared position. Extending a reader to a complement is allowed
 -- only in the abstract linear contract; it does not allocate a slot.
 
-/- Paper statement 380 (partial). -/
+/- Paper: Proposition 660 "Free coordinates of an actual channel" (Section 6.8). -/
 theorem actual_linear_reader_iff (A : X→ₗ[ℝ] Z) (B : X→ₗ[ℝ] T) :
     (∃ L : Z→ₗ[ℝ] T,L.comp A=B) ↔ (LinearMap.ker A)≤LinearMap.ker B := by
   constructor
@@ -56,7 +57,7 @@ theorem actual_linear_reader_iff (A : X→ₗ[ℝ] Z) (B : X→ₗ[ℝ] T) :
 -- Reconstruct the exact independent domain (h,r), not just the
 -- natural correlated table. Kleft is a genuine linear left inverse.
 
-/- Paper statement 379 (partial). -/
+/- Paper: Proposition 658 "Linear accessibility of the record" (Section 6.8). -/
 theorem independent_interface_reconstruct {H V R : Type*}
     [AddCommGroup H] [Module ℝ H] [AddCommGroup V] [Module ℝ V]
     [AddCommGroup R] [Module ℝ R]
@@ -67,14 +68,14 @@ theorem independent_interface_reconstruct {H V R : Type*}
   rw [he]
   abel
 
-/- Paper statement 379 (partial). -/
+/- Paper: Proposition 658 "Linear accessibility of the record" (Section 6.8). -/
 theorem independent_interface_deleted {H V R : Type*}
     [AddCommGroup H] [Module ℝ H] [AddCommGroup V] [Module ℝ V]
     [AddCommGroup R] [Module ℝ R]
     (D : H→ₗ[ℝ] V) (Kleft : R→ₗ[ℝ] H) (z0 r : V) :
     z0+r+D (Kleft 0)=z0+r := by simp
 
-/- Paper statement 379 (partial). -/
+/- Paper: Proposition 658 "Linear accessibility of the record" (Section 6.8). -/
 theorem independent_interface_dimension {H R Z : Type*}
     [AddCommGroup H] [Module ℝ H] [FiniteDimensional ℝ H]
     [AddCommGroup R] [Module ℝ R] [FiniteDimensional ℝ R]
@@ -119,7 +120,7 @@ theorem shared_value_old_consumer (P : V→ₗ[ℝ] V) (Vold : X→ₗ[ℝ] V)
   ext x
   simp [sharedValueReplacement,LinearMap.sub_apply,LinearMap.comp_apply,hP,hE]
 
-/- Paper statement 380 (partial). -/
+/- Paper: Proposition 660 "Free coordinates of an actual channel" (Section 6.8). -/
 theorem shared_value_attention_preserved {I : Type*} (s : Finset I)
     (w : I→ℝ) (x : I→X)
     (P : V→ₗ[ℝ] V) (Vold : X→ₗ[ℝ] V)
@@ -138,7 +139,7 @@ theorem shared_value_attention_preserved {I : Type*} (s : Finset I)
 -- Necessary dimension of the common kernel, independent of the number
 -- of consumers. All direct old reads, including grouped heads, enter N.
 
-/- Paper statement 380 (partial). -/
+/- Paper: Proposition 660 "Free coordinates of an actual channel" (Section 6.8). -/
 theorem shared_value_kernel_dimension
     [FiniteDimensional ℝ H] [FiniteDimensional ℝ V]
     (N : Submodule ℝ V) (E : H→ₗ[ℝ] N) (read : N→ₗ[ℝ] H)
@@ -156,7 +157,7 @@ end ValueGroup
 -- context indicators. The result is not a claim that such indicators
 -- have already been learned or are available at every physical slot.
 
-/- Paper statement 381 (partial). -/
+/- Paper: Theorem 661 "Sufficient reserve for positive participation" (Section 6.8). -/
 theorem context_bank_exact {I K O : Type*} [Fintype I] [DecidableEq I]
     [Fintype K] [AddCommGroup O] [Module ℝ O]
     (A : I→K→O) (z : K→ℝ) (i : I) :

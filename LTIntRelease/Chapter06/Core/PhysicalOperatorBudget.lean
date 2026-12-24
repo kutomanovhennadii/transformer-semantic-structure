@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 370. -/
+In the paper: Section 6.7.
+Related paper statements: Lemma 647. -/
 import LTIntRelease.Chapter06.Core.PortMomentsHessian
 
 namespace LTIntRelease.LTInt.P05
@@ -159,7 +160,7 @@ theorem actual_block_taylor_remainder {sigma : X→S}
 -- The two natural/mixed port moment estimates are applied with
 -- the original example weights and the independent product weights.
 
-/- Paper statement 370 (full). -/
+/- Paper: Lemma 647 "Common affine approximation" (Section 6.7). -/
 theorem actual_P052 {sigma : X→S}
     (M : MarkedMix (C:=C) (E:=E) (H:=H) sigma)
     (mu : X→ℝ) (nu : C→ℝ) (target : S→C→H)

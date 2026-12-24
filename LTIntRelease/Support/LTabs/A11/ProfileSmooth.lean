@@ -1,5 +1,6 @@
 /- Shared formal support for the paper results.
-Related numbered paper statements: 65. -/
+In the paper: Section 1.6.
+Related paper statements: Theorem 97. -/
 import LTIntRelease.Support.LTabs.A11.ParameterProfile
 import LTIntRelease.Support.LTabs.A04.ImplementationBridges
 
@@ -207,7 +208,7 @@ theorem finiteStep_C1 {A O : Type*} [Fintype A] [Fintype O]
   · simpa (config := { unfoldPartialApp := true }) [finiteStep,hl] using
       (contDiff_fst : ContDiff ℝ 1 (Prod.fst : (Fin n→V (d+1)) × Theta A O d L w→_))
 
-/- Paper statement 65 (partial). -/
+/- Paper: Theorem 97 "Realization bridge" (Section 1.6). -/
 theorem family_C1 {A O : Type*} [Fintype A] [Fintype O]
     {d L cap : ℕ} {w : Fin L → ℕ} (ε : ℝ) (he : 0 < ε) (l n : ℕ) :
     ContDiffOn ℝ 1 ((family A O d L cap w ε he).steps l n)
@@ -234,7 +235,7 @@ theorem readout_C1 {A O : Type*} [Fintype A] [Fintype O]
       exact (contDiff_apply ℝ ℝ k).comp contDiff_fst
 
 
--- Reuse the accepted composition theorem for the same family.
+-- Reuse the composition theorem for the same family.
 -- Parameters remain in the joint state, without re-selection by layer.
 theorem family_run_C1 {A O : Type*} [Fintype A] [Fintype O]
     {d L cap : ℕ} {w : Fin L → ℕ} (ε : ℝ) (he : 0 < ε) (n k : ℕ) :

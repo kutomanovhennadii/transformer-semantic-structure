@@ -1,5 +1,6 @@
 /- Language and semantic patterns.
-Related numbered paper statements: 135, 136, 137. -/
+In the paper: Section 2.15.
+Related paper statements: Definition 204, Proposition 206, Definition 207. -/
 import LTIntRelease.Chapter02.Revised.Recognition
 import LTIntRelease.Chapter02.Core.Hierarchy
 
@@ -30,23 +31,24 @@ section Contrasts
 variable {U V : Type*} [Fintype U] [Fintype V]
 variable (μ : U × V → ℝ)
 
-/- Paper statement 135 (partial). -/
+/- Paper: Definition 204 "Factor of the first constructor and the space of joint contrasts" (Section 2.15). -/
 /-- Inner product `⟨g,h⟩ = E_μ[gh]`. -/
 def ip (g h : U × V → ℝ) : ℝ := ∑ x, μ x * g x * h x
 
-/- Paper statements 135 (partial), 137 (partial). -/
+/- Paper: Definition 204 "Factor of the first constructor and the space of joint contrasts" (Section 2.15);
+   Definition 207 "Correlation immunity" (Section 2.15). -/
 /-- Centered function: `E_μ g = 0`. -/
 def Centered (g : U × V → ℝ) : Prop := ∑ x, μ x * g x = 0
 
-/- Paper statement 135 (partial). -/
+/- Paper: Definition 204 "Factor of the first constructor and the space of joint contrasts" (Section 2.15). -/
 /-- A function in `V_U`: a centered function of the first group of roles. -/
 def InVU (g : U × V → ℝ) : Prop := Centered μ g ∧ ∃ g1 : U → ℝ, ∀ x, g x = g1 x.1
 
-/- Paper statement 135 (partial). -/
+/- Paper: Definition 204 "Factor of the first constructor and the space of joint contrasts" (Section 2.15). -/
 /-- A function in `V_V`: a centered function of the second group of roles. -/
 def InVV (g : U × V → ℝ) : Prop := Centered μ g ∧ ∃ g2 : V → ℝ, ∀ x, g x = g2 x.2
 
-/- Paper statement 135 (partial). -/
+/- Paper: Definition 204 "Factor of the first constructor and the space of joint contrasts" (Section 2.15). -/
 /-- A function in `H₀ = L²₀(μ) ∩ (V_U + V_V)^⊥`. -/
 def InH0 (ξ : U × V → ℝ) : Prop :=
   Centered μ ξ ∧ ∀ g h, InVU μ g → InVV μ h → ip μ ξ (g + h) = 0
@@ -77,7 +79,8 @@ def margins : (U × V → ℝ) →ₗ[ℝ] (U → ℝ) × (V → ℝ) where
   map_smul' c a := by
     ext <;> simp [Finset.mul_sum]
 
-/- Paper statements 135 (partial), 137 (partial). -/
+/- Paper: Definition 204 "Factor of the first constructor and the space of joint contrasts" (Section 2.15);
+   Definition 207 "Correlation immunity" (Section 2.15). -/
 /-- Subspace of functions with zero conditional sums over each group of roles. -/
 def H0sub : Submodule ℝ (U × V → ℝ) := LinearMap.ker (margins ∘ₗ mulW μ)
 
@@ -211,7 +214,7 @@ theorem inH0_iff (hμ1 : ∑ x, μ x = 1) (ξ : U × V → ℝ) : InH0 μ ξ ↔
     rw [e]
     exact ip_H0sub_sep μ hξ g1 g2
 
-/- Paper statement 136 (partial). -/
+/- Paper: Proposition 206 "Joint contrasts" (Section 2.15). -/
 /-- Item 1: a function lies in `H₀` if and only if
 `E_μ[ξ | u] = 0` and `E_μ[ξ | v] = 0`. -/
 theorem contrast_iff_cond (hμ1 : ∑ x, μ x = 1) (hpos : ∀ x, 0 < μ x) (ξ : U × V → ℝ) :
@@ -239,7 +242,7 @@ theorem contrast_iff_cond (hμ1 : ∑ x, μ x = 1) (hpos : ∀ x, 0 < μ x) (ξ 
     · exact Or.inl
   simp only [cu, cv]
 
-/- Paper statement 136 (partial). -/
+/- Paper: Proposition 206 "Joint contrasts" (Section 2.15). -/
 /-- Item 3: `‖ξ − g₁ − g₂‖² = ‖ξ‖² + ‖g₁ + g₂‖²` for all `g₁(u)`, `g₂(v)`. -/
 theorem contrast_pythagoras {ξ : U × V → ℝ} (hξ : ξ ∈ H0sub μ) (g1 : U → ℝ) (g2 : V → ℝ) :
     ip μ (ξ - ((fun x => g1 x.1) + fun x => g2 x.2))
@@ -256,7 +259,7 @@ theorem contrast_pythagoras {ξ : U × V → ℝ} (hξ : ξ ∈ H0sub μ) (g1 : 
   rw [Finset.sum_congr rfl (fun x _ => e x), Finset.sum_sub_distrib, Finset.sum_add_distrib,
     ← Finset.mul_sum, h0, mul_zero, sub_zero]
 
-/- Paper statement 136 (partial). -/
+/- Paper: Proposition 206 "Joint contrasts" (Section 2.15). -/
 /-- Item 3: the best additive approximation of a joint contrast by functions
 of the individual roles is zero. -/
 theorem contrast_best_additive (hμ : ∀ x, 0 ≤ μ x) {ξ : U × V → ℝ} (hξ : ξ ∈ H0sub μ)
@@ -268,7 +271,7 @@ theorem contrast_best_additive (hμ : ∀ x, 0 ≤ μ x) {ξ : U × V → ℝ} (
     Finset.sum_nonneg (fun x _ => by rw [mul_assoc]; exact mul_nonneg (hμ x) (mul_self_nonneg _))
   linarith
 
-/- Paper statement 136 (partial). -/
+/- Paper: Proposition 206 "Joint contrasts" (Section 2.15). -/
 /-- Item 2: for positive masses the sum `V_U + V_V + H₀` is direct.
 The product measure is not needed for this. -/
 theorem decomp_independent (hpos : ∀ x, 0 < μ x) (hμ1 : ∑ x, μ x = 1) {g1 g2 ξ : U × V → ℝ}
@@ -330,7 +333,7 @@ theorem decomp_independent (hpos : ∀ x, 0 < μ x) (hμ1 : ∑ x, μ x = 1) {g1
   simp only [hg1, hg2, Pi.add_apply, Pi.zero_apply, zero_add] at this
   simpa using this
 
-/- Paper statement 136 (partial). -/
+/- Paper: Proposition 206 "Joint contrasts" (Section 2.15). -/
 /-- Item 2: `dim H₀ = (|U| − 1)(|V| − 1)`. The formula holds for any nonzero
 masses; the product measure is not needed for it. -/
 theorem finrank_H0 [Nonempty U] [Nonempty V] (hne : ∀ x, μ x ≠ 0) :
@@ -439,7 +442,7 @@ theorem sum_prod_snd (k : V → ℝ) :
   refine Finset.sum_congr rfl (fun u _ => Finset.sum_congr rfl (fun v _ => ?_))
   ring
 
-/- Paper statement 136 (partial). -/
+/- Paper: Proposition 206 "Joint contrasts" (Section 2.15). -/
 /-- Item 2: for a product measure, `V_U ⊥ V_V`. -/
 theorem VU_orth_VV (hb1 : ∑ v, b v = 1) {g h : U × V → ℝ}
     (hg : InVU (fun x => a x.1 * b x.2) g) (hh : InVV (fun x => a x.1 * b x.2) h) :
@@ -459,7 +462,7 @@ theorem VU_orth_VV (hb1 : ∑ v, b v = 1) {g h : U × V → ℝ}
       ring
   rw [Finset.sum_congr rfl (fun x _ => e x), sum_prod_sep, hA, zero_mul]
 
-/- Paper statement 136 (partial). -/
+/- Paper: Proposition 206 "Joint contrasts" (Section 2.15). -/
 /-- Item 2: for a product measure, every centered function is a sum of
 functions from `V_U`, `V_V` and `H₀`; the summands are the conditional means `E[g|u]`, `E[g|v]` and the remainder. -/
 theorem decomp_exists (ha1 : ∑ u, a u = 1) (hb1 : ∑ v, b v = 1) {g : U × V → ℝ}
@@ -564,7 +567,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 def DependsOnRoles (obs : Finset ι → Ω → Z) (I : Finset ι) (g : Ω → ℝ) : Prop :=
   ∀ ω ω', obs I ω = obs I ω' → g ω = g ω'
 
-/- Paper statement 135 (partial). -/
+/- Paper: Definition 204 "Factor of the first constructor and the space of joint contrasts" (Section 2.15). -/
 /-- Hoeffding–Efron–Stein decomposition: `g = Σ_I g_I`, where `g_I` depends only on the roles
 in `I`, and `E[g_I | x_J] = 0` for every set `J` not containing `I`. -/
 structure IsHES (μ : Ω → ℝ) (obs : Finset ι → Ω → Z) (g : Ω → ℝ) (G : Finset ι → Ω → ℝ) :
@@ -573,7 +576,7 @@ structure IsHES (μ : Ω → ℝ) (obs : Finset ι → Ω → Z) (g : Ω → ℝ
   dep : ∀ I, DependsOnRoles obs I (G I)
   cond : ∀ I J, ¬ I ⊆ J → ∀ ω, condE μ (G I) obs J ω = 0
 
-/- Paper statement 135 (partial). -/
+/- Paper: Definition 204 "Factor of the first constructor and the space of joint contrasts" (Section 2.15). -/
 /-- Uniqueness of the Hoeffding–Efron–Stein decomposition for positive masses. The
 product measure is not needed for uniqueness. -/
 theorem hes_unique (μ : Ω → ℝ) (obs : Finset ι → Ω → Z) (hμ : ∀ ω, 0 < μ ω) {g : Ω → ℝ}
@@ -627,7 +630,7 @@ theorem hes_unique (μ : Ω → ℝ) (obs : Finset ι → Ω → Z) (hμ : ∀ �
   rw [hD] at h2
   linarith
 
-/- Paper statement 135 (partial). -/
+/- Paper: Definition 204 "Factor of the first constructor and the space of joint contrasts" (Section 2.15). -/
 /-- Interaction degree of a function: the largest `|I|` with `g_I ≠ 0`. -/
 def IsDegree (μ : Ω → ℝ) (obs : Finset ι → Ω → Z) (g : Ω → ℝ) (d : ℕ) : Prop :=
   ∃ G, IsHES μ obs g G ∧ (∃ I : Finset ι, I.card = d ∧ ∃ ω, G I ω ≠ 0) ∧
@@ -822,7 +825,7 @@ theorem rankOne_spec : P01.RankSpec histOne rankOne := by
   unfold P01.RankSpec histOne rankOne
   decide
 
-/- Paper statement 136 (partial). -/
+/- Paper: Proposition 206 "Joint contrasts" (Section 2.15). -/
 /-- Item 4: formation order and interaction degree are independent.
 `(uv)w`, formed by two constructors, has order 2 and degree 3; `uvw`, formed by
 one ternary constructor, has order 1 and degree 3; `S(u,v) = u` followed by

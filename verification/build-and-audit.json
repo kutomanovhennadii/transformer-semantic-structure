@@ -1,18 +1,11 @@
 {
- "date": "2026-12-19",
- "build_started": "2026-12-19T07:23:08Z",
- "build_finished": "2026-12-19T11:55:57Z",
- "build_exit": 0,
- "build_line": "Build completed successfully",
- "build_error_lines": 0,
+ "date": "2026-12-24",
  "lean": "leanprover/lean4:v4.19.0",
  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
- "queried": 1690,
- "reported": 1690,
- "missing": [],
- "unexpected": [],
+ "modules": 816,
+ "method": "lake build of a clean copy of the repository against the pinned Mathlib, then lake env lean PaperIndex.lean",
+ "queried": 399,
+ "reported": 399,
  "non_standard_axioms": {},
- "sorry": [],
- "index_error_lines": [],
- "axioms_summary": "Classical.choice, Quot.sound, propext: 1428; none: 127; Quot.sound, propext: 90; propext: 19; Quot.sound: 14; Classical.choice, Quot.sound: 6; Classical.choice: 4; Classical.choice, propext: 2"
+ "sorry": []
 }

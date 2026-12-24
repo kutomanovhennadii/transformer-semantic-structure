@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 485. -/
+In the paper: Appendix G.5.
+Related paper statements: Definition 838. -/
 import LTIntRelease.Chapter06.Core.LegacyFixedRole
 
 import LTIntRelease.Chapter02.Core.Grammar
@@ -44,7 +45,7 @@ def indexDescription (u v : Fin n) : ObjExpr (IndexObj n) (IndexBase n) 3 :=
 def indexAtom (u v : Fin n) (b : Bool) : Atom (IndexObj n) (IndexBase n) 3 3 :=
   ⟨indexDescription u v,.base (.inl ()),namedObj (.y b)⟩
 
-/- Paper statement 485 (partial). -/
+/- Paper: Definition 838 "Language of the Table" (Appendix G.5). -/
 theorem index_description_denotation (B : IndexBits n) (u v : Fin n) :
     denObj (indexWorld B) (indexDescription u v)={IndexObj.p u v} := by
   ext z
@@ -56,7 +57,7 @@ theorem index_description_distinct (B : IndexBits n) (u v u' v' : Fin n) :
   rw [index_description_denotation,index_description_denotation]
   simp
 
-/- Paper statement 485 (partial). -/
+/- Paper: Definition 838 "Language of the Table" (Appendix G.5). -/
 theorem index_atom_truth (B : IndexBits n) (u v : Fin n) (b : Bool) :
     TrueAtom (indexWorld B) (indexAtom u v b) ↔ B u v=b := by
   unfold TrueAtom indexAtom
@@ -68,8 +69,8 @@ theorem index_description_append (u v : Fin n) :
       some (indexDescription u v) := by
   simp [appendObj,namedObj,indexDescription]
 
--- Exact B2 constructor for the lower description. A full PROP and the
--- conjunction use the accepted Rule.propDirect / Rule.conjMore.
+-- Exact grammar constructor for the lower description. A full PROP and the
+-- conjunction use Rule.propDirect / Rule.conjMore.
 
 theorem index_description_rule (u v : Fin n) (aliasA aliasD : IndexObj n) (D : ℕ)
     (hD : 1≤D) :

@@ -1,5 +1,7 @@
 /- Training risk and causal use.
-Related numbered paper statements: 133, 254, 255, 260, 261, 262. -/
+In the paper: Sections 2.13, 5.1, 5.2.
+Related paper statements: Definition 202, Definition 447, Lemma 449, Definition 454, Lemma 455,
+  Theorem 456. -/
 import LTIntRelease.Chapter05.Core.LadderTraining
 
 /- The remaining bridge to the original language and the common interpretation of complete strings. The information-theoretic conclusion is not assumed. -/
@@ -16,7 +18,7 @@ variable {Ω W S : Type*} [Fintype Ω] [Fintype W] [Fintype S]
   [DecidableEq W] [DecidableEq S]
 
 omit [Fintype W] in
-/- Paper statement 133 (partial). -/
+/- Paper: Definition 202 "Interpretation of a complete string" (Section 2.13). -/
 theorem interpretation_nonneg (μ : Ω → ℝ) (Y : Ω → W) (unit : Ω → S)
     (hμ : ∀ ω, 0 ≤ μ ω) (w : W) (s : Option S) :
     0 ≤ interpretation μ Y unit w s := by
@@ -28,7 +30,8 @@ theorem interpretation_nonneg (μ : Ω → ℝ) (Y : Ω → W) (unit : Ω → S)
       (Finset.sum_nonneg fun ω _ => hμ ω)
 
 omit [Fintype W] in
-/- Paper statements 133 (partial), 261 (partial). -/
+/- Paper: Definition 202 "Interpretation of a complete string" (Section 2.13);
+   Lemma 455 "Refinement of the model distribution" (Section 5.2). -/
 theorem interpretation_joint_marginal (μ : Ω → ℝ) (Y : Ω → W)
     (unit : Ω → S) (w : W) :
     ∑ s : Option S, push (fun ω => (Y ω, some (unit ω))) μ (w,s) = push Y μ w := by
@@ -43,7 +46,8 @@ theorem interpretation_joint_marginal (μ : Ω → ℝ) (Y : Ω → W)
   simp [Finset.filter_filter, and_comm]
 
 omit [Fintype W] in
-/- Paper statements 133 (partial), 261 (partial). -/
+/- Paper: Definition 202 "Interpretation of a complete string" (Section 2.13);
+   Lemma 455 "Refinement of the model distribution" (Section 5.2). -/
 theorem interpretation_normalized (μ : Ω → ℝ) (Y : Ω → W) (unit : Ω → S)
     (w : W) : ∑ s : Option S, interpretation μ Y unit w s = 1 := by
   classical
@@ -79,7 +83,7 @@ theorem terminal_prefix_eq (eos : A) (N : ℕ) {x y : List A}
 
 /-  The node sum uses actual language masses, not the terminal KL as a definition. -/
 
-/- Paper statement 254 (partial). -/
+/- Paper: Definition 447 "Expected risk and excess risk" (Section 5.1). -/
 def prefixExcess (μ : Ω → ℝ) (Y : Ω → List A) (q : List A → A → ℝ)
     (eos : A) : ℕ → List A → ℝ
   | 0, _ => 0
@@ -87,7 +91,8 @@ def prefixExcess (μ : Ω → ℝ) (Y : Ω → List A) (q : List A → A → ℝ
       else cylP μ Y x * finiteKL (naturalNext μ Y q x) (q x) +
         ∑ a, prefixExcess μ Y q eos n (x ++ [a])
 
-/- Paper statements 254 (partial), 262 (partial). -/
+/- Paper: Definition 447 "Expected risk and excess risk" (Section 5.1);
+   Theorem 456 "Recognition hierarchy" (Section 5.2). -/
 theorem prefixExcess_bridge (μ : Ω → ℝ) (Y : Ω → List A)
     (q : List A → A → ℝ) (eos : A) (hμ : ∀ ω, 0 ≤ μ ω)
     (n : ℕ) (x : List A) :
@@ -103,7 +108,7 @@ theorem prefixExcess_bridge (μ : Ω → ℝ) (Y : Ω → List A)
 
 /- The information-theoretic bound specialized to the actual finite-language masses and next-token model law. -/
 
-/- Paper statement 262 (partial). -/
+/- Paper: Theorem 456 "Recognition hierarchy" (Section 5.2). -/
 theorem actual_ladder_bound {S : Type*} [Fintype S]
     (μ : Ω → ℝ) (Y : Ω → List A) (q : List A → A → ℝ) (eos : A)
     (hμ : ∀ ω, 0 ≤ μ ω) (hend : ∀ ω, ∃ w, Y ω = w ++ [eos])
@@ -160,7 +165,7 @@ theorem continuationTree_words (eos : A) (p q : List A → A → ℝ)
         obtain ⟨l,hl⟩ := (ih (x++[a]) r).mpr hr
         exact ⟨⟨a,l⟩, by change a :: leafWord _ l = a::r; rw [hl]⟩
 
-/- Paper statement 260 (partial). -/
+/- Paper: Definition 454 "Model distribution and its variants" (Section 5.2). -/
 theorem stoppedContinuation_terminal (eos : A) (n : ℕ) (x w : List A)
     (h : stoppedContinuation eos n x w) :
     w.length ≤ n ∧ (eos ∈ x++w ∨ w.length = n) := by
@@ -254,9 +259,10 @@ theorem prefix_visit_mass (μ : Ω → ℝ) (Y : Ω → List A) (x : List A) (a 
   ext ω
   simp [prefixEdges_mem_iff]
 
-/-  O1: regroup exact text risk by actual prefix/next-symbol pairs. -/
+/-  Regroup exact text risk by actual prefix/next-symbol pairs. -/
 
-/- Paper statements 254 (partial), 255 (partial). -/
+/- Paper: Definition 447 "Expected risk and excess risk" (Section 5.1);
+   Lemma 449 "Decomposition of the risk over prefixes" (Section 5.1). -/
 theorem textRisk_by_prefix (μ : Ω → ℝ) (Y : Ω → List A)
     (loss : List A × A → ℝ) :
     (∑ ω, μ ω * ∑ z ∈ prefixEdges (Y ω), loss z) =
@@ -284,7 +290,8 @@ theorem textRisk_by_prefix (μ : Ω → ℝ) (Y : Ω → List A)
 
 /-  The total mass of visits equals expected length, not one. -/
 
-/- Paper statements 254 (partial), 255 (partial). -/
+/- Paper: Definition 447 "Expected risk and excess risk" (Section 5.1);
+   Lemma 449 "Decomposition of the risk over prefixes" (Section 5.1). -/
 theorem actual_expected_length (μ : Ω → ℝ) (Y : Ω → List A) :
     (∑ ω, μ ω * ((Y ω).length : ℝ)) =
       ∑ z ∈ allPrefixEdges Y, cylP μ Y (z.1++[z.2]) := by
@@ -312,7 +319,7 @@ section ActualInterpretation
 variable {Ω A S : Type*} [Fintype Ω] [Fintype A] [Fintype S]
   [DecidableEq A] [DecidableEq S] [DecidableEq Ω]
 
-/- Paper statement 260 (partial). -/
+/- Paper: Definition 454 "Model distribution and its variants" (Section 5.2). -/
 theorem natural_stopped_continuation (eos : A) (n : ℕ) (x w : List A)
     (hend : ∃ pre, x++w = pre++[eos] ∧ eos ∉ pre)
     (hlen : w.length ≤ n) : stoppedContinuation eos n x w := by
@@ -343,7 +350,7 @@ theorem natural_stopped_continuation (eos : A) (n : ℕ) (x w : List A)
 /-  Exact application of the independent language interpretation to the actual
 terminal tree. The natural interpreted distribution is the old postType. -/
 
-/- Paper statement 262 (partial). -/
+/- Paper: Theorem 456 "Recognition hierarchy" (Section 5.2). -/
 theorem natural_ladder_interpretation (μ : Ω → ℝ) (Y : Ω → List A)
     (unit : Ω → S) (q : List A → A → ℝ) (eos : A) (N : ℕ) (x : List A)
     (hμ : ∀ ω, 0 ≤ μ ω)
@@ -437,7 +444,7 @@ theorem natural_ladder_interpretation (μ : Ω → ℝ) (Y : Ω → List A)
 
 /- The language-specific form of the information-theoretic bound, without a free interpretation kernel. -/
 
-/- Paper statement 262 (partial). -/
+/- Paper: Theorem 456 "Recognition hierarchy" (Section 5.2). -/
 theorem semantic_ladder_bound (μ : Ω → ℝ) (Y : Ω → List A)
     (unit : Ω → S) (q : List A → A → ℝ) (eos : A) (N : ℕ) (x : List A)
     (hμ : ∀ ω, 0 ≤ μ ω)

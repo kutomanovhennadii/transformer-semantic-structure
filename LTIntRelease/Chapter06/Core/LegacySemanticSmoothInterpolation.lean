@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 436, 464. -/
+In the paper: Section 8.4; Appendix G.1.
+Related paper statements: Theorem 758, Proposition 817. -/
 import LTIntRelease.Chapter06.Core.LegacyAnalyticAffineTable
 
 import LTIntRelease.Support.Literature.ModernAnchorSimulation
@@ -57,7 +58,7 @@ theorem semantic_smooth_matrix_entry_error {N : ℕ} (t a r : Fin N→ℝ)
 -- The determinant remains nonzero at some finite positive scale.
 -- This is ordinary SwiGLU, not an infinite-temperature activation.
 
-/- Paper statement 464 (partial). -/
+/- Paper: Proposition 817 "What a nontrivial minor gives" (Appendix G.1). -/
 theorem semantic_smooth_matrix_exists {N : ℕ} (t a r : Fin N→ℝ)
     (hr : ∀ i,0<r i) (hdiag : ∀ i,a i<t i)
     (htri : ∀ i j,i<j→t i≤a j) :
@@ -88,7 +89,8 @@ theorem semantic_smooth_matrix_exists {N : ℕ} (t a r : Fin N→ℝ)
 -- in a single table only when their prescribed outputs agree on
 -- coincident nodes.
 
-/- Paper statements 436 (partial), 464 (partial). -/
+/- Paper: Theorem 758 "Existence and learning of the operations of the full signature" (Section 8.4);
+   Proposition 817 "What a nontrivial minor gives" (Appendix G.1). -/
 theorem semantic_smooth_matrix_fit {N : ℕ} {O : Type*}
     (t a r : Fin N→ℝ) (k : ℝ)
     (hk : (semanticSmoothMatrix t a r k).det≠0)

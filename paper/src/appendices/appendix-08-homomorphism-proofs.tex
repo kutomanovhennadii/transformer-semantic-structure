@@ -39,9 +39,9 @@ For a directed acyclic graph, an admissible topological order is taken and the r
 
 We make precise the formal core of Theorem~\ref{ltint:p07:g2-06}. Let $D$ be the domain of actual full inputs, $A$ the set of covered quotient tuples, and $\pi:D\to A$ a surjective projection. Let $S$ be the set of output semantic classes and $Y$ the space of actual outputs. For a defined result, the physical read $o:Y\to J$ assigns to an output a representation in the declared space $J$. Denote by $j:S\to J$ the verified representation of a class, and by $c$ the mathematical projection of the natural image onto the class. On the natural image $c(j(s))=s$; outside it such an interpretation is not required.
 
-We distinguish three outcomes of an actual $F$: failure, successful computation of a semantically undefined value, and successful computation of a defined output. The last two outcomes are admissible results of a test; the first is not a semantic result. In the formal core, two nested partial values are used (\texttt{Option (Option Y)}): the outer absence of a value means failure, and the inner one means semantic undefinedness.
+We distinguish three outcomes of an actual $F$: failure, successful computation of a semantically undefined value, and successful computation of a defined output. The last two outcomes are admissible results of a trial; the first is not a semantic result. In the formal core, two nested partial values are used (\texttt{Option (Option Y)}): the outer absence of a value means failure, and the inner one means semantic undefinedness.
 
-Let the external target on $D$ depend on $\pi(x)$ and equal $f(\pi(x))$. The output test requires that, for a defined target, the actual output have the read representation $j(f(\pi(x)))$, and for an undefined target, the computation successfully return the corresponding undefined value. Then the projection of the result onto the semantic class is single-valued. If $g$ and $g'$ agree with the actual output for all $x\in D$, then for any $a\in A$ we choose $x$ with $\pi(x)=a$. The test gives $g(a)=g'(a)$. This proves uniqueness on the covering; an arbitrary extension to uncovered tuples is not defined. It is precisely this step that is formalized in \texttt{covered\_record\_operation}.
+Let the external target on $D$ depend on $\pi(x)$ and equal $f(\pi(x))$. The output trial requires that, for a defined target, the actual output have the read representation $j(f(\pi(x)))$, and for an undefined target, the computation successfully return the corresponding undefined value. Then the projection of the result onto the semantic class is single-valued. If $g$ and $g'$ agree with the actual output for all $x\in D$, then for any $a\in A$ we choose $x$ with $\pi(x)=a$. The trial gives $g(a)=g'(a)$. This proves uniqueness on the covering; an arbitrary extension to uncovered tuples is not defined. It is precisely this step that is formalized in \texttt{covered\_record\_operation}.
 
 For the composition, denote by $x_i$ the full physical state after $i$ acts, and by $s_i$ the corresponding external joint configuration. Let $R_i(s_i,x_i)$ mean:
 \begin{enumerate}
@@ -55,7 +55,7 @@ The last condition is required only until the history is completed. The start sa
 \]
 then induction proves that the invariant holds at each step of a finite history. In the formalization \texttt{history\_run\_sound}, the initial condition is given by the hypothesis \texttt{h0}, the equalities $s_{i+1}=G_i(s_i)$ by the hypothesis \texttt{hsem}, and the success of the physical step and the preservation of the relation by the hypothesis \texttt{hstep}. For a marked graph, its topological order is chosen. For dependent operands, the external state includes the joint mass. The undefinedness $\bot$ is stored in the state, and a failure interrupts the execution.
 
-The local test and the actual transfer between locations are verified separately. In particular, the possibility of a correct answer under a change of the residual does not certify the output representation, as Lemma~\ref{ltint:p07:g2-07} shows. In the formal proof, the controlled reader is a single function of the probe and the representation; this requires an identical full residual in the physical interpretation. The proof of descent does not replace this verification.
+The local trial and the actual transfer between locations are verified separately. In particular, the possibility of a correct answer under a change of the residual does not certify the output representation, as Lemma~\ref{ltint:p07:g2-07} shows. In the formal proof, the controlled reader is a single function of the probe and the representation; this requires an identical full residual in the physical interpretation. The proof of descent does not replace this verification.
 
 \subsection{A Single Finite Learnable Witness}
 \label{p07:witness-proof}
@@ -202,7 +202,7 @@ Then for $h\ne h_*$
 \[
  \widehat R(h)-\widehat R(h_*)>\frac{\delta}{2}.
 \]
-The convergence of the empirical risks for this fixed finite family is preserved. This completes the proof of the learning of the tables and of the stability of the discrete classes in one sufficient normalized profile. Exact causal isolation of bypass paths, arbitrary LayerNorm, and accuracy in machine arithmetic remain outside the conclusion.
+The convergence of the empirical risks for this fixed finite family is preserved. This completes the proof of the learning of the tables and of the stability of the discrete classes in one sufficient normalized profile. Exact causal isolation of bypass branches, arbitrary LayerNorm, and accuracy in machine arithmetic remain outside the conclusion.
 
 \subsection{Estimates Along Gradient Training}
 \label{p07:asym-training-proof}
@@ -333,9 +333,9 @@ In the penultimate block we thus assign at each prefix $x$ a residual state $z_x
  \end{cases}
  \qquad \zeta>0 .
 \]
-The first coordinate encodes the last symbol. The scales are chosen inside the ball of invertibility of the normalization. The third coordinates of the $z_x$ themselves are pairwise different; this can be achieved by choosing $d_x$, excluding a finite number of values. The last head does not read the third coordinate, but it is preserved in the residual connection of the current position. Constant queries and keys with positional rotation give positive weights. In the last cache, the first and, with a factor $\tau\in[0,1]$, the second coordinate of the value are written. Their weighted sums go into the fourth and fifth coordinates of the residual. The old third coordinates are not transmitted through the keys or values. For $\tau=0$ all variable parts of the live memory depend only on individual symbols and positions, although $s$ has already been computed in the previous residual. For $\tau=1$, a change of the sign representation of the previous position to the donor value changes the fifth coordinate of the next state at the same receiver. All natural inputs of the last FFN are separated by the third coordinate; the variants of donor substitution at one receiver are separated by the fifth coordinate.
+The first coordinate encodes the last symbol. The scales are chosen inside the ball of invertibility of the normalization. The third coordinates of the $z_x$ themselves are pairwise different; this can be achieved by choosing $d_x$, excluding a finite number of values. The last head does not read the third coordinate, but it is preserved in the residual connection of the current position. Constant queries and keys with positional rotation give positive weights. In the last cache, the first and, with a factor $\tau\in[0,1]$, the second coordinate of the value are written. Their weighted sums go into the fourth and fifth coordinates of the residual. The old third coordinates are not transmitted through the keys or values. For $\tau=0$ all variable parts of the live memory depend only on individual symbols and positions, although $s$ has already been computed in the previous residual. For $\tau=1$, a change of the sign representation of the previous position to the donor value changes the fifth coordinate of the next state at the same recipient. All natural inputs of the last FFN are separated by the third coordinate; the variants of donor substitution at one recipient are separated by the fifth coordinate.
 
-At both points the last FFN assigns the same natural table. For $\tau=1$ the law~\eqref{p07:asym-ob-law} with the donor value $s'$ is assigned at the additional donor nodes. This is an assignment of reference weights, and not the addition of mixed tests to the expected risk. We take the width of both points sufficient for the extended catalog.
+At both points the last FFN assigns the same natural table. For $\tau=1$ the law~\eqref{p07:asym-ob-law} with the donor value $s'$ is assigned at the additional donor nodes. This is an assignment of reference weights, and not the addition of mixed trials to the expected risk. We take the width of both points sufficient for the extended catalog.
 
 One can choose a single finite set of hidden features that has full rank on the natural nodes for all $\tau\in[0,1]$: local full-rank sets give an open cover of the compact interval, and we take the union of a finite subcover and the additional features of the mixed nodes at $\tau=1$. Let $H(\tau)$ be their matrix with the columns of natural features (with a constant), and $B(\tau)$ the required natural increments of the residual. If $V_1$ realizes the natural and mixed assignments at $\tau=1$, then
 \[
@@ -380,7 +380,7 @@ The same estimates hold in the norm over questions. The cost of the available re
 
 To apply this to the tail of the trajectory, and not only to the two centers, in a sufficiently small neighborhood of the bypass endpoint the natural answers and the response to removal are close to the reference ones. By~\eqref{p07:asym-ob-price}, the cost of the actual nearly full bypass and the lower bound of the cost of the full bypass remain above $1.3a_0$ after shrinking the neighborhood. An economical competitor with the current natural table is obtained by taking the parameters of the last block from the economical point (including the included projection of value transfer) and adjusting the output matrix of the last FFN by a right inverse for the natural columns. The head is tuned to the current common $\beta,w$ and the ordinary logits. If necessary, we preserve the early weights of the current network itself, which are close to the common early weights of the two reference points. Full rank is an open condition, and the values of the natural residuals at the economical point are pairwise different and nonzero, and the representations $-u,0,u$ are different. Therefore the ratios of differences on the finite product are continuous in a small neighborhood, and the cost of the competitor remains below $1.2a_0$. The class of the full bypass with the current table is nonempty: we apply the right inverse at the reference endpoint with transfer switched off, without changing the single-symbol keys and values. We fix the tolerance of the reader with respect to the donor law to be less than a quarter of the gap $\gamma$. Thus comparability is preserved, and the difference of costs on the stated requirement is bounded below by a positive constant.
 
-At the same time, the donor replacement of the previous representation in a small neighborhood of the bypass endpoint is close to the zero intervention; the target laws of opposite values have the gap $\gamma$. At least one test of fixed positive weight has an error bounded away from zero on the whole tail. For the history containing the given operation and its questions, we obtain $\liminf_t S_t>0$. This is incompatible with the conclusion of Corollary~\ref{ltint:p07:asym-63} for any $a>0$ and summable $r_t$. This proves the boundary of Proposition~\ref{ltint:p07:asym-64}.
+At the same time, the donor replacement of the previous representation in a small neighborhood of the bypass endpoint is close to the zero intervention; the target laws of opposite values have the gap $\gamma$. At least one trial of fixed positive weight has an error bounded away from zero on the whole tail. For the history containing the given operation and its questions, we obtain $\liminf_t S_t>0$. This is incompatible with the conclusion of Corollary~\ref{ltint:p07:asym-63} for any $a>0$ and summable $r_t$. This proves the boundary of Proposition~\ref{ltint:p07:asym-64}.
 
 
 \subsection{The Functional Factor and Actual Compositions}\label{p07:alg-factor-proof}
@@ -504,9 +504,9 @@ From~\eqref{p07:asym-individual} we obtain
  \leq D_t/\omega_*\leq \widehat D_t/\omega_*\longrightarrow0 .
 \]
 As soon as $\widehat D_t<\omega_*$, a unit failure flag is impossible
-in any test. From this step on, all required records
+in any trial. From this step on, all required records
 are traceable, the reads and transfers are admissible, and the statuses
-of definiteness are correct. For a direct check in the ports of the receiver,
+of definiteness are correct. For a direct check in the ports of the recipient,
 from the normalization of Subsection~\ref{p07:asymptotic} it follows that
 \[
  \delta_{hj,t}^2\leq \frac{\widehat D_t}{\omega_*-\widehat D_t}.
@@ -526,9 +526,9 @@ reader would also approach each other. Meanwhile their distance is bounded away 
 the errors of both responses vanish and the gap between the targets is positive.
 Thus the classes remain distinguishable.
 
-Consider now two successive acts. In the test of the second
+Consider now two successive acts. In the trial of the second
 act, its argument is the record actually obtained
-after the first act and transfer. The estimate in the ports of the receiver
+after the first act and transfer. The estimate in the ports of the recipient
 applies to this argument, and the estimate of the next output
 to the computation with this same argument. At each step the
 shared roles and the other necessary data have also been verified. Thus

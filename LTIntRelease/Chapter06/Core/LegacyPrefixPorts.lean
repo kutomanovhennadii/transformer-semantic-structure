@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 475, 476, 488. -/
+In the paper: Appendices G.3, G.5.
+Related paper statements: Proposition 828, Corollary 829, Corollary 841. -/
 import LTIntRelease.Chapter06.Core.LegacyRead
 
 import LTIntRelease.Chapter06.Core.LegacyFixedRole
@@ -172,7 +173,7 @@ theorem actual_prefix_reconstruct (w : Ω) (x : X) (j : ℕ) :
     rw [ih]
     rfl
 
-/- Paper statement 475 (partial). -/
+/- Paper: Proposition 828 "At which step the responses diverge" (Appendix G.3). -/
 theorem prefix_reconstruct_eq_of_equal_ports (x : X) (a b : ∀ j,M j) (J : ℕ)
     (he : ∀ j<J,a j=b j) :
     prefixReconstruct initial updateSuffix x a J=prefixReconstruct initial updateSuffix x b J := by
@@ -183,7 +184,8 @@ theorem prefix_reconstruct_eq_of_equal_ports (x : X) (a b : ∀ j,M j) (J : ℕ)
       updateSuffix J x (prefixReconstruct initial updateSuffix x b J) (b J)
     rw [ih (fun j hj=>he j (by omega)),he J (by omega)]
 
-/- Paper statements 475 (partial), 476 (partial). -/
+/- Paper: Proposition 828 "At which step the responses diverge" (Appendix G.3);
+   Corollary 829 "First access to old memory" (Appendix G.3). -/
 theorem actual_prefix_all_routes (readout : X→Z J→ℝ) (w v : Ω) (x : X)
     (he : ∀ j<J,actualPrefixMessage initial query oldResponse updateSuffix w x j=
       actualPrefixMessage initial query oldResponse updateSuffix v x j) :
@@ -214,14 +216,14 @@ theorem collective_all_separate (w : Ω) :
   · exact ⟨h.choose,fun x=>by simpa [collectivelySeparate,h] using h.choose_spec x⟩
   · exact ⟨0,fun x=>by simp [collectivelySeparate,h]⟩
 
-/- Paper statement 488 (partial). -/
+/- Paper: Corollary 841 "Joint distinction" (Appendix G.5). -/
 theorem collective_preserves_separate (w : Ω) (j : Fin J) (x : U×U)
     (h : ∃ r : Fin 3,roleSep u0 S j w r) :
     collectivelySeparate u0 S w j x=S j w x := by
   classical
   simp [collectivelySeparate,h]
 
-/- Paper statement 488 (partial). -/
+/- Paper: Corollary 841 "Joint distinction" (Appendix G.5). -/
 theorem collective_uses_natural_value (w : Ω) (j : Fin J) (x : U×U) :
     ∃ x' : U×U,collectivelySeparate u0 S w j x=S j w x' := by
   classical

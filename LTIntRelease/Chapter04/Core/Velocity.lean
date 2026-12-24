@@ -1,14 +1,19 @@
 /- Operational factorization and semantic capacity.
-Related numbered paper statements: 181, 182, 196, 202, 207, 217. -/
+In the paper: Sections 3.5, 4.1, 4.2, 4.3.
+Related paper statements: Remark 290, Theorem 291, Theorem 312, Theorem 326, Theorem 346,
+  Proposition 364. -/
 import LTIntRelease.Chapter04.Core.Core
 import Mathlib.RingTheory.Noetherian.Basic
 
 namespace LTIntRelease.LTInt.P03
 noncomputable section
 
--- E232: the descended infinitesimal state field exists uniquely exactly
+-- The descended infinitesimal state field exists uniquely exactly
 -- when the parameter derivative is constant on the actual prefix fibers.
-/- Paper statements 182 (partial), 196 (full), 202 (partial), 207 (full). -/
+/- Paper: Theorem 291 "Condition of actual integration" (Section 3.5);
+   Theorem 312 "Common factor" (Section 4.1);
+   Theorem 326 "Complete interval of sufficient carriers" (Section 4.2);
+   Theorem 346 "Descent of a partial operation" (Section 4.3). -/
 theorem velocity_factors_iff {O X Y : Type*} (p : O → X) (v : O → Y)
     (hp : Function.Surjective p) :
     (∀ a b,p a=p b → v a=v b) ↔ ∃! u : X → Y, ∀ a,u (p a)=v a := by
@@ -26,9 +31,10 @@ theorem velocity_factors_iff {O X Y : Type*} (p : O → X) (v : O → Y)
   · rintro ⟨u,hu,_⟩ a b hab
     rw [← hu a,← hu b,hab]
 
--- E238: a finite selection from the ACTUAL row set spans every constraint.
+-- A finite selection from the ACTUAL row set spans every constraint.
 -- No arbitrary list of probe rows is asserted to suffice.
-/- Paper statements 181 (full), 217 (partial). -/
+/- Paper: Remark 290 "Finiteness of the tangent constraints" (Section 3.5);
+   Proposition 364 "Relative module and sufficiency of evaluation" (Section 4.3). -/
 theorem finite_constraint_span {H : Type*} [AddCommGroup H] [Module ℝ H]
     [IsNoetherian ℝ H] (S : Set H) :
     ∃ T : Finset H, (↑T : Set H) ⊆ S ∧

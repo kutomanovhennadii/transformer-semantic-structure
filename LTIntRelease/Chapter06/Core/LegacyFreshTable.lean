@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 464. -/
+In the paper: Appendix G.1.
+Related paper statements: Proposition 817. -/
 import LTIntRelease.Chapter06.Core.LegacySemanticPhysicalInterpolation
 
 import LTIntRelease.Chapter06.Core.LegacyPhysicalValueGroup
@@ -75,7 +76,7 @@ theorem semantic_fit_image (a : Fin d) (eps : ℝ) (he : 0 < eps)
     rw [hj,hc _ _ ((hrep j).trans hj)] at h
     exact h
 
-/- Paper statement 464 (partial). -/
+/- Paper: Proposition 817 "What a nontrivial minor gives" (Appendix G.1). -/
 theorem semantic_fresh_table (a : Fin d) (eps : ℝ) (he : 0 < eps)
     (x Y : S → V d) (ha : ∀ i, x i a = 1)
     (hc : ∀ i j, x i = x j → Y i = Y j)

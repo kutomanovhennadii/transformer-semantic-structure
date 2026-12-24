@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 492. -/
+In the paper: Appendix G.5.
+Related paper statements: Proposition 845. -/
 import LTIntRelease.Chapter06.Core.LegacyTreeEvidence
 
 namespace LTIntRelease.LTInt.P05
@@ -137,7 +138,7 @@ theorem learned_likelihood_total_positive (t : LearnedTree) (m : ℕ) (hm : 0 < 
       (mul_pos (pos l _ (ihl _) true) (pos r _ (ihr _) true))
       (mul_pos (pos l _ (ihl _) false) (pos r _ (ihr _) false))
 
-/- Paper statement 492 (partial). -/
+/- Paper: Proposition 845 "Training in a finite class of trees" (Appendix G.5). -/
 theorem learned_actual_upward_message (l r : LearnedTree) (m : ℕ) (hm : 0 < m)
     (rho : ℝ) (hr : 0 ≤ rho ∧ rho < 1) (obs : List Bool → Option (LearnedToken m)) :
     learnedLikelihoodMean (learnedLikelihood (.fork l r) m rho obs) =

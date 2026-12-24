@@ -1,5 +1,6 @@
 /- Shared formal support for the paper results.
-Related numbered paper statements: 8, 36. -/
+In the paper: Sections 1.2, 1.4.
+Related paper statements: Definition 17, Theorem 59. -/
 import LTIntRelease.Support.LTabs.A04.Scores
 import LTIntRelease.Support.LTabs.A04.Bounds
 import LTIntRelease.Support.LTabs.A02.Modern
@@ -60,7 +61,7 @@ theorem trace_value_bridge (cfg : AttentionConfig n q h g)
   intro j hj
   simp [LTIntRelease.LTabs.A02.Modern.maskedWeight,hj]
 
-/- Paper statement 8 (partial). -/
+/- Paper: Definition 17 "Composition of the components of the computation and shared parameters" (Section 1.2). -/
 theorem trace_output_bridge (cfg : AttentionConfig n q h g)
     (P : AttentionParams d q v h g) (N : NormSpec d) (x : Stream n d)
     (i : Fin n) :
@@ -74,14 +75,14 @@ theorem trace_output_bridge (cfg : AttentionConfig n q h g)
   funext a
   exact trace_value_bridge cfg P N x a i
 
-/- Paper statement 8 (partial). -/
+/- Paper: Definition 17 "Composition of the components of the computation and shared parameters" (Section 1.2). -/
 theorem trace_shared_value (cfg : AttentionConfig n q h g)
     (P : AttentionParams d q v h g) (N : NormSpec d) (x : Stream n d)
     (a b : Fin h) (hab : cfg.group a=cfg.group b) :
     (attentionTrace cfg P N x).V (cfg.group a)=
       (attentionTrace cfg P N x).V (cfg.group b) := by rw [hab]
 
-/- Paper statement 8 (partial). -/
+/- Paper: Definition 17 "Composition of the components of the computation and shared parameters" (Section 1.2). -/
 theorem trace_shared_key (cfg : AttentionConfig n q h g)
     (P : AttentionParams d q v h g) (N : NormSpec d) (x : Stream n d)
     (a b : Fin h) (hab : cfg.group a=cfg.group b) :
@@ -93,7 +94,8 @@ section Sharing
 variable {H G : Type*} [Fintype H] [Fintype G]
 variable {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
 
-/- Paper statements 8 (partial), 36 (partial). -/
+/- Paper: Definition 17 "Composition of the components of the computation and shared parameters" (Section 1.2);
+   Theorem 59 "Differential with respect to a shared parameter" (Section 1.4). -/
 def copySlots (g : H → G) : (G → P) →L[ℝ] (H → P) :=
   ContinuousLinearMap.pi (fun h => ContinuousLinearMap.proj (g h))
 
@@ -104,7 +106,7 @@ theorem copySlots_delta (g : H → G) (x y : G → P) :
     copySlots g (y-x)=copySlots g y-copySlots g x := map_sub _ _ _
 
 variable {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
-/- Paper statement 36 (partial). -/
+/- Paper: Theorem 59 "Differential with respect to a shared parameter" (Section 1.4). -/
 theorem shared_parameter_deriv (g : H → G) (f : (H → P) → Y)
     (x : G → P) (L : (H → P) →L[ℝ] Y)
     (hf : HasFDerivAt f L (copySlots g x)) :

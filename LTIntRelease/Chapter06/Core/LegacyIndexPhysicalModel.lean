@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 491. -/
+In the paper: Appendix G.5.
+Related paper statements: Proposition 844. -/
 import LTIntRelease.Chapter06.Core.LegacyIndexTolerances
 
 namespace LTIntRelease.LTInt.P05
@@ -141,7 +142,7 @@ theorem index_model_input_exact (hn : 0<n) (A lam eps s M : ℝ) (he : 0<eps)
     rw [index_token_position_split]
     ring
 
-/- Paper statement 491 (partial). -/
+/- Paper: Proposition 844 "Two attention blocks" (Appendix G.5). -/
 theorem index_model_logits_exact (hn : 0<n) (B : IndexBits n)
     (u v : Fin n) (b : Bool) (A lam eps s M : ℝ) (he : 0<eps)
     (i : ℕ) (hi : i< indexPredictionCount n) (t : IndexFullToken n) :

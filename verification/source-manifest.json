@@ -1,6 +1,18 @@
 {
  "files": [
   {
+   "path": ".gitattributes",
+   "sha256": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c"
+  },
+  {
+   "path": ".gitignore",
+   "sha256": "c544b0ed80638b12c8dfcbfe37e6fd4035fb4f29066abb936f207da781c464e3"
+  },
+  {
+   "path": "CITATION.cff",
+   "sha256": "3cec61f3799b2d6bb9fcabda8e922b20cefbf031a7b6b469380930adc78cfe01"
+  },
+  {
    "path": "lake-manifest.json",
    "sha256": "5a20f2b0f057778f21627b754c06d677072ea3ef9c1486e65fdc69360a32513f"
   },
@@ -17,112 +29,852 @@
    "sha256": "481b2eda1091833449174091b62f39c7d4069a61a24458ef88c502115e3f9259"
   },
   {
+   "path": "LICENSE-TEXT.md",
+   "sha256": "b68052d8d7e18f769eb53969a45d2176367af1c8115bc8f53eeb15bc0816b526"
+  },
+  {
+   "path": "LTIntRelease.lean",
+   "sha256": "85654a32704e9ed988c700d05e7a178bce62a870776e23f55ab6a36165a3ff9e"
+  },
+  {
+   "path": "LTIntRelease/AppendixA.lean",
+   "sha256": "9c26eb3bec55de65ba8993df8187feb4fdae9232c6f930fe43b700d40d2fc6b1"
+  },
+  {
+   "path": "LTIntRelease/AppendixA/Section01.lean",
+   "sha256": "14e35637521dc96c630e01b79a61588e811d140b16aafc8f34a203cda2699e33"
+  },
+  {
+   "path": "LTIntRelease/AppendixA/Section01/Definitions.lean",
+   "sha256": "d860a7f5435d46ba622d6802a1cfd520dd9090fd989fd7efee7b78adddcb7cb9"
+  },
+  {
+   "path": "LTIntRelease/AppendixA/Section01/Lemmas.lean",
+   "sha256": "5b3a6787fd7a4bc309a1d28ea28855891838a74fcf1a29c68aaf22c3b6649e8f"
+  },
+  {
+   "path": "LTIntRelease/AppendixC.lean",
+   "sha256": "7f79a32c943c6277dfd5e8fefd2681e51c7b8ffc39808c9b8d8bff13865f2c4e"
+  },
+  {
+   "path": "LTIntRelease/AppendixC/Section02.lean",
+   "sha256": "36a8bae076566d371d1d53b97092048ae453e28fb5f14b7ad8dc6cf4415032df"
+  },
+  {
+   "path": "LTIntRelease/AppendixC/Section08.lean",
+   "sha256": "45e0b775dec8120663940b801fa098eb5cef5d6ec8ff9ce41e6f48ab62f17b48"
+  },
+  {
+   "path": "LTIntRelease/AppendixC/Section08/Lemmas.lean",
+   "sha256": "b125d9758fa385126a3311e4379d17dd3874905e75bbc857500038ce4fa0ab4e"
+  },
+  {
+   "path": "LTIntRelease/AppendixF.lean",
+   "sha256": "0194c352e2563a075c3ee002ada11ab0ac99d51639439c9f40f0b27d28f275bc"
+  },
+  {
+   "path": "LTIntRelease/AppendixF/Section03.lean",
+   "sha256": "6258634d620a0f9493afeb5b06d6011022e912168b79fc4b0baed14905385ba2"
+  },
+  {
+   "path": "LTIntRelease/AppendixF/Section03/Lemmas.lean",
+   "sha256": "2015d9967e31bee303e1d1ba939f8fb30b9f5a86dfe3519816353de3b7183fb6"
+  },
+  {
+   "path": "LTIntRelease/AppendixG.lean",
+   "sha256": "0c4e65df4919111cc3e21a292969e809f3a996fbae461dbcf0bd8413260303c6"
+  },
+  {
+   "path": "LTIntRelease/AppendixG/Section01.lean",
+   "sha256": "e9161b833e353f8899be831213c136936a2275036e2d11d8df595cf44707247d"
+  },
+  {
+   "path": "LTIntRelease/AppendixG/Section01/Lemmas.lean",
+   "sha256": "44ee17226321633667999e33d21bf5bf10857f06d55655f85979831fc5577b93"
+  },
+  {
+   "path": "LTIntRelease/AppendixG/Section02.lean",
+   "sha256": "ef810b100d35dd30024e6eb6bfc474d52481929439c2aff4bdeaa1e61d3e062d"
+  },
+  {
+   "path": "LTIntRelease/AppendixG/Section03.lean",
+   "sha256": "f84a8a8b5e074644fc5d35074c2e9ba0a3528d99453108a599d9a14a846aa94d"
+  },
+  {
+   "path": "LTIntRelease/AppendixG/Section03/Lemmas.lean",
+   "sha256": "f05646802011e12663a85e51ca47593190d5febd8017122a9c7a47d3bd30eff5"
+  },
+  {
+   "path": "LTIntRelease/AppendixG/Section04.lean",
+   "sha256": "8a3803572ec4861793f96b4fc14cd4a55702a595ecfa0be11f873e1775c9711b"
+  },
+  {
+   "path": "LTIntRelease/AppendixG/Section04/Lemmas.lean",
+   "sha256": "ca2fd7556ae2b5ef686fb6c7cbdc2f26c045310971d3d924dcf91e3e468b89fb"
+  },
+  {
+   "path": "LTIntRelease/AppendixG/Section05.lean",
+   "sha256": "9c00b73b534181613e67340c6e51268c75f1501a27f4e97794b172f37e2c40d0"
+  },
+  {
+   "path": "LTIntRelease/AppendixG/Section05/Lemmas.lean",
+   "sha256": "6144260fe6b9bf641fd4f1d5c31b7bdf46e53670226e0e703ed05e8a2bc590fc"
+  },
+  {
+   "path": "LTIntRelease/AppendixH.lean",
+   "sha256": "11bc280fc8d7512e96b2e2167426cee1e9de47421f89de6505dfa8da4e8398de"
+  },
+  {
+   "path": "LTIntRelease/AppendixH/Section01.lean",
+   "sha256": "5a54657b57d3ced4c7b8872720372dceb4981adc06aca3e15167308ba8084d38"
+  },
+  {
+   "path": "LTIntRelease/AppendixH/Section01/Lemmas.lean",
+   "sha256": "6f803dbe1d86a18f2aa49df69c5fc27af8870a80abdeb19efe2457c02877450d"
+  },
+  {
+   "path": "LTIntRelease/AppendixH/Section02.lean",
+   "sha256": "e456d2d8a9851a9c9093d65bfba70c120e27c55ebcde9952b189dd6f2722badf"
+  },
+  {
+   "path": "LTIntRelease/AppendixH/Section02/Definitions.lean",
+   "sha256": "bfca51249eccc9c1c8df18a84a412826c962b40044202d9125cc632d03009b5c"
+  },
+  {
+   "path": "LTIntRelease/AppendixH/Section02/Lemmas.lean",
+   "sha256": "2a5925e70fa32da387fdde6350f3a4dac338a7f33ccb35459e483f245185ade6"
+  },
+  {
+   "path": "LTIntRelease/AppendixH/Section03.lean",
+   "sha256": "ee34f6a5f6c5f4b1914090cd42c342b892ec6cab477680d04930e012fa4481b9"
+  },
+  {
+   "path": "LTIntRelease/AppendixH/Section03/Lemmas.lean",
+   "sha256": "9a06bf1d71d7763df93dc07dfdee0995bf860d90fd0d2e9c6ba296fa84ca16a0"
+  },
+  {
+   "path": "LTIntRelease/AppendixH/Section04.lean",
+   "sha256": "0eed56a9edd4d64b1165b6f66e268d7f0282fe2968c160811589f1fd6a67eaaa"
+  },
+  {
+   "path": "LTIntRelease/AppendixH/Section04/Lemmas.lean",
+   "sha256": "28928908a716e8cd71d5814eac16ed65cf3518e0d89c8dbe769c31b27ccb3bea"
+  },
+  {
    "path": "LTIntRelease/Chapter01.lean",
-   "sha256": "f86ce3b461d55e31da8d55b79c2af6d088aae38b31bdf3ded50c77c3a9b53988"
+   "sha256": "9822043c665dcf6190c16ba92f090c13b2844f7c33fe27cc5a8bbd951bdfbc39"
   },
   {
-   "path": "LTIntRelease/Chapter02/Core/Generalization.lean",
-   "sha256": "f96f9b0308bd86f49c03ae2d12b0a394171bfb3eef22c9d0a83e43a28c17aaed"
+   "path": "LTIntRelease/Chapter01/Section01.lean",
+   "sha256": "24ea4ea9bfa6fc3e0bb95ed56e1aaedb597ba486e37f65f28f242c3fb15bb35f"
   },
   {
-   "path": "LTIntRelease/Chapter02/Core/Grammar.lean",
-   "sha256": "d7462dabae1902ab0c9c7ae4a8eedf0ce2e277bbed273ad39abe929fff4503f7"
+   "path": "LTIntRelease/Chapter01/Section01/Definitions.lean",
+   "sha256": "0992bd103e8390e9fc5d931ba9b337f979d5b80a1dade8a95a6a41b74fa8383f"
   },
   {
-   "path": "LTIntRelease/Chapter02/Core/Hierarchy.lean",
-   "sha256": "d315bb50e560cd06463ccc4e4e7d9f939a80db1742535e772973e88f382250e0"
+   "path": "LTIntRelease/Chapter01/Section01/Lemmas.lean",
+   "sha256": "a14d240e0ef523db3988f8b116cf03edc478fcfadd04a2263325f2a5864dc60e"
   },
   {
-   "path": "LTIntRelease/Chapter02/Core/Language.lean",
-   "sha256": "8592c1646dd8e45bb644c754b2e3f28d6e4b38a26dde3f9fd6f5e110808df1a5"
+   "path": "LTIntRelease/Chapter01/Section02.lean",
+   "sha256": "bb5407fd72edaf2512af941d3463d49682425e8ba5571dbc9038dc83fc34e611"
   },
   {
-   "path": "LTIntRelease/Chapter02/Core/Observation.lean",
-   "sha256": "f4ee83a0f5ec14bcdc6c76a1b95fc32c2635d32ccb56dc4f5570e41008142265"
+   "path": "LTIntRelease/Chapter01/Section02/Definitions.lean",
+   "sha256": "747c4503b02fc639041fc5b2ddd4d635fd0b7674e409c87ff471977167436817"
   },
   {
-   "path": "LTIntRelease/Chapter02/Core/Patterns.lean",
-   "sha256": "d3d89f322da6f53a1c1847b5dff642e873f2876485baafc3450704222265b363"
+   "path": "LTIntRelease/Chapter01/Section02/Lemmas.lean",
+   "sha256": "3917f4783580a82c724cd00ec4672de9357a42065146d97f2dac83761a00a741"
   },
   {
-   "path": "LTIntRelease/Chapter02/Core/Relations.lean",
-   "sha256": "1a082e428087b82139ca0014370bb83e20f810923df2360b8ab2b95b464e25d5"
+   "path": "LTIntRelease/Chapter01/Section03.lean",
+   "sha256": "562ef0d7763b659fa8be508bfa576dcd0af797682a9f86928b409d9db35ca5a3"
   },
   {
-   "path": "LTIntRelease/Chapter02/Revised/Contrasts.lean",
-   "sha256": "bb06110a4adb05e80ec13f350b4b07a054f14ccd8680ce4606484aa0c6d72bd8"
+   "path": "LTIntRelease/Chapter01/Section03/Definitions.lean",
+   "sha256": "bb9cf4c5bfd7db71c4a456fcff4d9deb3445f13828895c9686044fbca1be65b6"
   },
   {
-   "path": "LTIntRelease/Chapter02/Revised/Demand.lean",
-   "sha256": "63f5049a015e54b48a8076a20827998928fd6607a27d9d17efa7df08ac7523d2"
+   "path": "LTIntRelease/Chapter01/Section03/Lemmas.lean",
+   "sha256": "f6dbe889f165dea1339fa6b86602e19ecbf5955b6c8b2393851af4498360e975"
   },
   {
-   "path": "LTIntRelease/Chapter02/Revised/DepthExample.lean",
-   "sha256": "f6727720d7881ff75c064d8f215d64914684c39ce24d7dfa967cd57465245b65"
+   "path": "LTIntRelease/Chapter01/Section03/Lemmas/Agreement.lean",
+   "sha256": "4718a798dce25bf8754c2be80ac772f5afff526eb0e0d94ffb4dde75637b22bb"
   },
   {
-   "path": "LTIntRelease/Chapter02/Revised/Graded.lean",
-   "sha256": "174ce4c4a672199f95c2b88fa87a284831be5c94aa9d565958322604dd520209"
+   "path": "LTIntRelease/Chapter01/Section03/Lemmas/Graph.lean",
+   "sha256": "1cb477096c0b75d175d0f035dd6305b8333aa2911aea308c567f5626607bc228"
   },
   {
-   "path": "LTIntRelease/Chapter02/Revised/Ident.lean",
-   "sha256": "aba2df69190b18682568a2359beb7efac109c352aba472d1ad8ca42089700941"
+   "path": "LTIntRelease/Chapter01/Section03/Lemmas/Neutral.lean",
+   "sha256": "14f538544b93c3d9d13bfc0917ba437ed57da9dc30cb6bad65978506c9c17aac"
   },
   {
-   "path": "LTIntRelease/Chapter02/Revised/Ladder.lean",
-   "sha256": "23ea1e203c64787380c730b37cabdab11c1f61eec4519f9b44e0ca431e10adc8"
+   "path": "LTIntRelease/Chapter01/Section03/Lemmas/Normalization.lean",
+   "sha256": "77ee919c7e1c0ef42d4e77f56789c44a4b2b846529ba44c7d1df4129b7cc1571"
   },
   {
-   "path": "LTIntRelease/Chapter02/Revised/LateContrast.lean",
-   "sha256": "fd9c6044759fca67df70d0367bfbbde337f66d160d91698385c36c6aed7aa5c3"
+   "path": "LTIntRelease/Chapter01/Section03/Lemmas/Profile.lean",
+   "sha256": "415a282bbcdb9ac3ccc3be4847d1a508e0b189835e75b04c17f41ba667be88a6"
   },
   {
-   "path": "LTIntRelease/Chapter02/Revised/Law.lean",
-   "sha256": "faa8522a164414ba904bcc267f2356ce54e8a010e121f4d0e4ebab8264814eeb"
+   "path": "LTIntRelease/Chapter01/Section04.lean",
+   "sha256": "b97cf97753a203e8bdfc00b921a3fb9cb5d61d3b758b9261d0b9e7ee9a4e7653"
   },
   {
-   "path": "LTIntRelease/Chapter02/Revised/Masses.lean",
-   "sha256": "577e72bd1c9accb3eb66186271513fcbccaa7736c965d4de9f3c819a4fecd75b"
+   "path": "LTIntRelease/Chapter01/Section04/Definitions.lean",
+   "sha256": "c6a2a8f1a0a2b8464a637143fbcac381060d02df634f95bc866c4e8adfc7e030"
   },
   {
-   "path": "LTIntRelease/Chapter02/Revised/Postfix.lean",
-   "sha256": "3f9b4e1c05534fa9e88b93360d29e7143e67c9b006b017de8e30d441d3dca03b"
+   "path": "LTIntRelease/Chapter01/Section04/Lemmas/Attention.lean",
+   "sha256": "df5eb7d492179ac02e167b7c2509df0d46c91245f0710600f5cbe59f0e9a7d6c"
   },
   {
-   "path": "LTIntRelease/Chapter02/Revised/Recognition.lean",
-   "sha256": "ab9d2eab8a39ed76947da3aa89115a2076646c0f826032a5d02e1e34af62f969"
+   "path": "LTIntRelease/Chapter01/Section04/Lemmas/Derivatives.lean",
+   "sha256": "09a5e88617aa9801e9d5f875df7e34b0862fd21520ba984b1cfdeb8b2f764b30"
   },
   {
-   "path": "LTIntRelease/Chapter02/Revised/Semiring.lean",
-   "sha256": "fc7c49e23a3e6e8bfd81b34bfe3270e2c5f44e34b3a4b35b32330dd63c4b6e7c"
+   "path": "LTIntRelease/Chapter01/Section04/Lemmas/Transfer.lean",
+   "sha256": "5c7fa2798874e4360e5f1f36d146a647efb400764654e7aa714836d30508ea9f"
   },
   {
-   "path": "LTIntRelease/Chapter02/Revised/Stability.lean",
-   "sha256": "f608e504fc1a38a82a732c6b4a828deaf32d0f7d4f7e8caf85a72b4954b7e1aa"
+   "path": "LTIntRelease/Chapter01/Section05.lean",
+   "sha256": "295fb824b82bd7892faf6cfeb9b4cec8bedaa928471d911dfc1723c42931494e"
   },
   {
-   "path": "LTIntRelease/Chapter02/Revised/WitnessSig.lean",
-   "sha256": "00ae0f32fd066ed064801207a9cbc857730b75cf19da6441d5614da669dfa8a4"
+   "path": "LTIntRelease/Chapter01/Section05/Definitions.lean",
+   "sha256": "148e8628e7df92015ea5aa0520bf9826b3900bbae8843356d3cc34c108dabebc"
+  },
+  {
+   "path": "LTIntRelease/Chapter01/Section05/Lemmas.lean",
+   "sha256": "bf5c753b171f929975ecc33fa633fbed6a1fa9178d93b388d023158c4d10e220"
+  },
+  {
+   "path": "LTIntRelease/Chapter01/Section06.lean",
+   "sha256": "0cba44d68cbe312fe682f8e18bdf7ad0a047cdb3e884c30d6cd08588be91e205"
+  },
+  {
+   "path": "LTIntRelease/Chapter01/Section06/Definitions.lean",
+   "sha256": "2d16e950051a96b4ac799d6a27c8bec3b60cfb4d351a786c93d2f6ebe420269a"
+  },
+  {
+   "path": "LTIntRelease/Chapter01/Section06/Lemmas/Bridge.lean",
+   "sha256": "be237a53978776cc47735ce2eec4607aef7cc5be8336542b76dd227a7b4cadec"
+  },
+  {
+   "path": "LTIntRelease/Chapter01/Section06/Lemmas/Comparison.lean",
+   "sha256": "bfc2ee3011ece13159d868ab3ea9881e65b9693b33dc2a31880c26e00e139fae"
+  },
+  {
+   "path": "LTIntRelease/Chapter01/Section06/Lemmas/Interpolation.lean",
+   "sha256": "93d7182714fd1b895fdc569c1c24146676657321344ce2d79f6e1022738ba6c9"
+  },
+  {
+   "path": "LTIntRelease/Chapter01/Section06/Lemmas/LengthStacks.lean",
+   "sha256": "a5fa5120508dc75eac54b76a13d48e2ce9273c8b37366dcf8b84da3b0b206c32"
+  },
+  {
+   "path": "LTIntRelease/Chapter01/Section06/Lemmas/ModernProfile.lean",
+   "sha256": "c241617522c054f19d4ee88f588376c4b0aaf3b6c836207722db7951c7ce89f6"
+  },
+  {
+   "path": "LTIntRelease/Chapter01/Section06/Lemmas/ModernProfileOperate.lean",
+   "sha256": "c768ad644d1da6378d9c05e8c04d1d1daf054b47abaedcc1d54c196d69b2834f"
+  },
+  {
+   "path": "LTIntRelease/Chapter01/Section06/Lemmas/ModernProfileSteps.lean",
+   "sha256": "2e1cf2eae2d14f171a047660638fda25fede1434bf389e0e0d729689b7d7355e"
+  },
+  {
+   "path": "LTIntRelease/Chapter01/Section06/Lemmas/ModernProfileValues.lean",
+   "sha256": "d70ca1c8debd06e0692b56f04581b366021717ba582c58fd7dd8e788979f6687"
+  },
+  {
+   "path": "LTIntRelease/Chapter01/Section06/Lemmas/Posterior.lean",
+   "sha256": "4735fb42118ca0cfa60d0ad5f3311cdcc98314cefa17f22c6048e128a4cb92fe"
+  },
+  {
+   "path": "LTIntRelease/Chapter01/Section06/Lemmas/Profile.lean",
+   "sha256": "36a6ec0b927df303c3ddbcc996f940b476bec62c850e5b87ba0c2eaf493d61bc"
+  },
+  {
+   "path": "LTIntRelease/Chapter01/Section06/Lemmas/Records.lean",
+   "sha256": "31fd6785e20774a198a05991638580a8cc3a42e001b01d60d4ec86306ba091d2"
   },
   {
    "path": "LTIntRelease/Chapter02.lean",
-   "sha256": "f99c0182ecd843678145d6a1157ec382d5235a8bcf3f23f55f1c885134950998"
+   "sha256": "91f2fdcb4e5c1ddf54174d1caffc0b7ece4d1fe7d0586f6b8ed421c78751a6c2"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Core/Grammar.lean",
+   "sha256": "b2e3c19446044ddcaea072aa4180ce112ceaf74d068aef268238c450b9711f47"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Core/Hierarchy.lean",
+   "sha256": "f04fc3d3fdb894c062eb75ae3773463bcfd421adae6c4d4d0c30df112e13deb4"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Core/Language.lean",
+   "sha256": "388540175f954c1b3d7588dc3badf192cde5fb63056eedc78f3e6fb974bd5cd9"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Core/Observation.lean",
+   "sha256": "fffd0632d3597b7255bd20aaaf0c47173d326f3fa262f331645e22e180c50ef5"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Core/Patterns.lean",
+   "sha256": "0be1341d186e175091b262bb7d37d102dbb35e8c9d4b86f87e588754af417097"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Core/Relations.lean",
+   "sha256": "0e08800f5dc84740ce97d3b07889a0a229f03e48399cd312f0a235c2e6fa3796"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Revised/Contrasts.lean",
+   "sha256": "5ce598d1a9c71f9903a4fc1c0ec346fb2670a37018c45292b63d3c13f69fa0a0"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Revised/Demand.lean",
+   "sha256": "0035c33c1247e91dde8b3d940269fce214a70284cf1d94fd924769626bc95aab"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Revised/DepthExample.lean",
+   "sha256": "6d324d3eff056898ae3dd7c4c0e81a189224e78468152da7382e2c69940dbe52"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Revised/Graded.lean",
+   "sha256": "13613bf73622434a3073a46f77b68df9b23ea51b6006c988b6c6a5db930ad571"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Revised/Ident.lean",
+   "sha256": "29a86d826844cc592391b1374c7771d735d54dbbda979db3a8f4745d36f108e9"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Revised/Ladder.lean",
+   "sha256": "25163de4d2839b3ae467de3195add94d51f0aeba83b1cb61ccb849c1747194cc"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Revised/LateContrast.lean",
+   "sha256": "2e7f5058a76bd83cb06e577ca07f895e3393a00bc1f556df1758526201ad1e79"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Revised/Law.lean",
+   "sha256": "0d0e3d2bb6ae9dc8a4a59face298ff6049948076e0569e1004a64b865de68c16"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Revised/Masses.lean",
+   "sha256": "f39fe20e56ef07a34c0e76f2d304a6112c270f70a88358f4598e5fbbe618c9c3"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Revised/Postfix.lean",
+   "sha256": "f898db802537832603d94513be24bab1449caee8c327c0d67fb25ae9db681c15"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Revised/Recognition.lean",
+   "sha256": "8e77193d381fa298922ba194e3da405c186f2be9439db9da7e97f67e0f74f765"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Revised/Semiring.lean",
+   "sha256": "8e1e894e21dde47d94e8f6a24488e4e3fe874277df432393bbe44400e77d35fa"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Revised/Stability.lean",
+   "sha256": "9a21becc5453e6d4a54016849078a2734323d08d8365ba3e7027bb64fbb8b0d3"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Revised/WitnessSig.lean",
+   "sha256": "1d43e9f491e7a04955c22c383de93730a142db5c038dc38e092745b63287a729"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section01.lean",
+   "sha256": "b13e07275d94720485854c6f3d7dd21c75437b76a2d13cfe8c14ac2869cccb8d"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section01/Definitions.lean",
+   "sha256": "e5498c2db97c1d5bf3be7052764125b02f3d1b3906fa074ddb697071e771ebea"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section02.lean",
+   "sha256": "20f1051b3cf86bc8430469406391256902104780a29691acee5ae355a8710ed7"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section02/Definitions.lean",
+   "sha256": "ff3373fd828d6d0efcffbfd8c121e0a38c253d78ee4ee68f8826a25fb3ff608a"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section02/Lemmas.lean",
+   "sha256": "ed1f84533b9a4669944f396a1706d30b081b71bf0810258fb6e4b2a05aca7d14"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section03.lean",
+   "sha256": "92085a70ce8244cf92ec0915e4648b9936a736516ae8e0825503f9a40bffcd1a"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section03/Definitions.lean",
+   "sha256": "7bb8880da5e6adf106b683f5e635093d681dc88ff80970d6abed5d1dfcfa6168"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section03/Lemmas.lean",
+   "sha256": "5cd9981f516f55c21e0ebc91a0c3469731cf2fd8b026fc2bc3fe8528bb3fceb4"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section03/Lemmas/Composition.lean",
+   "sha256": "b274f10cd7c81fe522cdb789c7271c5475dde7589490b65ef8ccd2ab05c6ecd6"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section03/Lemmas/Context.lean",
+   "sha256": "07e7b67ff8e0234c2f27904e0a4dce766f035363de3c25cdee3b3f8c5c3af81c"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section03/Lemmas/Elimination.lean",
+   "sha256": "470a5b17606172b1b07c19233af7c69c77fb91d8baffe9208919723c026ccb58"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section03/Lemmas/Grouping.lean",
+   "sha256": "3d7a41bf916bfd882fa5e5371b41d5e18521904b2fd789a7dd259d65cbda40c4"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section03/Lemmas/Marginal.lean",
+   "sha256": "122ce4a9fe1394f7ea761e1a0431034d156e483eb3da878ecf5961c60a630fe2"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section04.lean",
+   "sha256": "9845d0786d4abf4654d13c89e2709ce4b5dc69ae9529a6793ff3bdad0315998e"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section04/Definitions.lean",
+   "sha256": "e1c19b586c81cc0ac1ad41a2b0816549d2f6d372c825882b596b97f8f60f85ae"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section04/Lemmas.lean",
+   "sha256": "28ce5729b6c2ff3906a46f8bc518c62d36a538dc0b27d19c6246a40823fc3f78"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section05.lean",
+   "sha256": "e6aabce3ec7082de2d2b68d061292b1c8c0d89d444c1ec62000161eb07098dfc"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section05/Definitions.lean",
+   "sha256": "412dcf302c798b5620d727352801b8cebe659c29f92fd6e744e5805253f0516f"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section05/Lemmas.lean",
+   "sha256": "f8889409fc804df9865e9d94a91d3d71479a5df5af78acccde416bb153b00f15"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section06.lean",
+   "sha256": "b2fd06fdabc1797d439291df246f592adc21e9c2a93574831840daf804964f2e"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section06/Definitions.lean",
+   "sha256": "b182ed7bf14514fb5968ea86bf7629657e887c729e18ceda26b9ee1b1a63f805"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section06/Lemmas.lean",
+   "sha256": "975c3190ee3214048c41d581d1865a124dc1f721a2dfab5d3ccbbf1aa582d11d"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section07.lean",
+   "sha256": "d4a71cc07224407bc5e71699cb4a135d4ff91db7fb601283eea8773db6cd165b"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section07/Definitions.lean",
+   "sha256": "024738884c886807c124b9d1462a8af80311c227cdfc84baa959def3b8c45321"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section07/Lemmas.lean",
+   "sha256": "2d9f3ab6f27a49f33b9356d05e0c7a6d4d73a8c87baa56fd8002a87ce36a0d01"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section08.lean",
+   "sha256": "a0c6057a74413416631465b8a05da2ddec5276487bcf6c26cc6b80ced015d95d"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section08/Definitions.lean",
+   "sha256": "7e706f72544a295b10020a115900c301eb07c5b14e1179d9e3b3bf65533be4da"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section08/Lemmas.lean",
+   "sha256": "7c2b2b8d7d90933ac37ec04a88f2e3eded05070316e9b258052a577398e2fafc"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section09.lean",
+   "sha256": "260a9804ebd7232394c17624122fa0a14769f8a8f4827b7b85314c58cb75a367"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section09/Definitions.lean",
+   "sha256": "2e9cac1ac41950e79b4d39c10122193bc2ded3556b9c4a32b882656721550388"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section09/Lemmas.lean",
+   "sha256": "fe1c884e6f0a06aaae3ec997d9ba27aeaf490907d518f4973ef01e90e0efb841"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section10.lean",
+   "sha256": "65c56bd81a2e5df766f0465a45275f82abdda218a021100aeed37b20f1ea7374"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section10/Definitions.lean",
+   "sha256": "bc29108e98b2818c47a88b73abf751e2f7c7d52b4f643ff213a36d62c9ab81c5"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section10/Lemmas.lean",
+   "sha256": "40423d9f9a42e51c17f5c673b59fdcdf89cc5843942034090a069c9ba0f6083d"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section11.lean",
+   "sha256": "0d26a9aa4250fe40ca99c6e115da9ff23160062d5213b266ae3cb2ee4560ece5"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section11/Definitions.lean",
+   "sha256": "a2f9a2a387a34556ede3bf597a98abaa3de1ed723b0df3b31e6fcd18e80f80fa"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section11/Lemmas.lean",
+   "sha256": "69c614cbf93902462249304243fbdb8d592b11f197554b96bcb31ef45c35ec41"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section12.lean",
+   "sha256": "176c64881b53490469785218bc03c26f932b8c7caa0bc28063e850bbf003528e"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section12/Definitions.lean",
+   "sha256": "09ba03ed283ca3d59221f8d2bc63897e384f83e09b1535a7527d5e1219060312"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section12/Lemmas.lean",
+   "sha256": "dcdd968837b4e8f7005b2700072b2e02d03ae8090ded7a29f1ff029b17e56c37"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section13.lean",
+   "sha256": "e9920f5b73b20074d9facee2f0dc2b3b8bad8369ac1fff3cddf8849a9eab2ae7"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section13/Definitions.lean",
+   "sha256": "82c0150ec0efac25a012ef146bc93f06237d35e38d935c0d5921ab6247085615"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section13/Lemmas.lean",
+   "sha256": "8a00f48698bb1275a046935f1779cd7126d604ef989e752cb9307fc40b3c0b5c"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section14.lean",
+   "sha256": "a16829aaf2b39964171ef929b10e9355170415abe2d1729a04e2903fe6b7b034"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section14/Definitions.lean",
+   "sha256": "dafc69cb7e4c070133d9da2312fbe5353e5942e98975ac60be2eacb8ba84ed00"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section14/Lemmas.lean",
+   "sha256": "6a517e68c1e39c2b8642d915236d69cb5cf189d0772c15261ad7bd873d1b86a5"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section15.lean",
+   "sha256": "ebae3b8bdc5284ade8cc91d09fc0ca1088f158ae87adea4e90e832f246395252"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section15/Definitions.lean",
+   "sha256": "c486f7edb93f77cb659fb6e92a67e2a577b4d084bfcc0c7c0d7829ad33c54200"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section15/Lemmas.lean",
+   "sha256": "27418e3d47bdd9f00a84a01068ff7184a4633a6625ddbe20d48f355b1c25e2f2"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section16.lean",
+   "sha256": "0e882cf0fd0734e2ea6812384916845a8c470c8d1eb6b27ff6ca8cef5e20c87b"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section16/Definitions.lean",
+   "sha256": "17a541755586ef15ab4c6c960bb7fb8c6450b6a27444b682d12007c15adb3bcf"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section16/Lemmas.lean",
+   "sha256": "e024611a30dae34feb15b7568dc5d8c2529589edc83d10661eed2e4599cf9c98"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section16/Lemmas/Alphabet.lean",
+   "sha256": "a3da02fd2ed1408bfa289234d8f166f99cce8b1b28847c326f4ab4f892755297"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section16/Lemmas/Canonical.lean",
+   "sha256": "f2be342abc7fbd1e4d3e13723cbb4a2ac264f22c72abd214c204e7385c5ccaa9"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section16/Lemmas/Correctness.lean",
+   "sha256": "0ebcad0aadee6fcefd30838c58f2241def58f069565ba50c80ad18df257e5c38"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section16/Lemmas/Finiteness.lean",
+   "sha256": "378a04663618e6e924c9261e2ae286c88cf322c66ed0ed9544319ceea3908fe5"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section16/Lemmas/Grammar.lean",
+   "sha256": "a799cc4c25ef41932f6c50d665efc62bf5b33925b9e58d36377ca7e9b83db734"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section16/Lemmas/Operations.lean",
+   "sha256": "281a951df99690cc3fa5b1d2dcd18d4f8cc2d0ae48250fb369a2e7b8849afb50"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section16/Lemmas/Trees.lean",
+   "sha256": "64a89a125320e60de4832e4ebb3f75eddc01ccbb351a1f9c2d421f07d84b9952"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section17.lean",
+   "sha256": "df0ac6dc680888aa0cf3407c32857bcc937fe3e16825c931806e0c84531a5298"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section17/Definitions.lean",
+   "sha256": "1e849b476da850c9210297c32c66d27feff41f5e64869de91c8160357f15e5e7"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section17/Lemmas.lean",
+   "sha256": "64d9a5a66994bc82a08a03930745feae59de2a5e957652efda919d0e1eb6f0ef"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section17/Lemmas/Realization.lean",
+   "sha256": "98747a1e1ab05ee89935fbe6ad3a24d154eb2d6b4f1aac6a62f38a39179326ac"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section17/Lemmas/Replace.lean",
+   "sha256": "fb4524bf480beb75666b113422d3d6da82d823e6dd4cc07308517113cb11d45d"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section17/Lemmas/TermGraph.lean",
+   "sha256": "f55b5301b3830e5d1f5029910bcd77506ec1ace7326bf316ebf5b68e9c7f0e97"
+  },
+  {
+   "path": "LTIntRelease/Chapter02/Section17/Lemmas/Terms.lean",
+   "sha256": "01e644ff85038d48667124e7a68c45f8e5c95262214b2a21adc69e0ad98bd36f"
+  },
+  {
+   "path": "LTIntRelease/Chapter03.lean",
+   "sha256": "ba627938717f5845e83b1a2ed1ba2808cbae20dce81c048b12bcf7cd1a0fddc8"
   },
   {
    "path": "LTIntRelease/Chapter03/Core/Attention.lean",
-   "sha256": "d7b7dae36d7a42e39b792dd008942eb82c85359419322776e3c24a7aa3c31dcb"
+   "sha256": "d207750ffa414764be8220ca3ea7f5b4799b5773eaccad437d56a991c248fff9"
   },
   {
    "path": "LTIntRelease/Chapter03/Core/Geometry.lean",
-   "sha256": "4e5b4fcb44012ee94cf37022014da6caf57abdeaac04b95db6d0c79bfa961cdc"
+   "sha256": "b4cc436838e8f2aab2032cd92f12cb8b05310d9e80b46a6d9670529d44d8ecba"
   },
   {
    "path": "LTIntRelease/Chapter03/Core/Interface.lean",
    "sha256": "5f12c68af3aa8f808e69b54d18abc507ff72a7637ae0181c850a2fcb6f878a93"
   },
   {
-   "path": "LTIntRelease/Chapter03.lean",
-   "sha256": "4ead5f55d61d6653c596fdbe0aee89457ca901da4c7da5b33dbe3d97f17021f5"
+   "path": "LTIntRelease/Chapter03/Section01.lean",
+   "sha256": "db37dd11f50d0cdba656229f20e791d5acc3042676b552b7a96d8f71fc75803a"
+  },
+  {
+   "path": "LTIntRelease/Chapter03/Section01/Definitions.lean",
+   "sha256": "1e76a898af4ffaaf00000b4252548eade8cb10d3d6d338cd520f7184eb138da9"
+  },
+  {
+   "path": "LTIntRelease/Chapter03/Section01/Lemmas.lean",
+   "sha256": "820b27fe02a1a2e076bcd817e2053fb14510f44d7ce165d8faaf739f4a7bba98"
+  },
+  {
+   "path": "LTIntRelease/Chapter03/Section02.lean",
+   "sha256": "0e466cd91cf7a5743e68f123123dfd4e7212de9a7352b8b08d1f5beec557f59a"
+  },
+  {
+   "path": "LTIntRelease/Chapter03/Section02/Definitions.lean",
+   "sha256": "db2265d754f2c65c263dddee7190aaeb577accb6f68227822cb2f6943c99b7b8"
+  },
+  {
+   "path": "LTIntRelease/Chapter03/Section02/Lemmas.lean",
+   "sha256": "ef35a069c38b56975d0f0c0c1a5e8427e36b9f98573a9e37c8bcdc68c531e003"
+  },
+  {
+   "path": "LTIntRelease/Chapter03/Section02/Lemmas/Basic.lean",
+   "sha256": "65b4e128aaf20e12171aff962761c96c9a54474bdb4a45398e9ff465bd2c48a3"
+  },
+  {
+   "path": "LTIntRelease/Chapter03/Section02/Lemmas/Distinction.lean",
+   "sha256": "df57a4db50e9f5ac85420f0246a1a8bba178924559840f94aac564d35c7d8fc2"
+  },
+  {
+   "path": "LTIntRelease/Chapter03/Section02/Lemmas/Flag.lean",
+   "sha256": "14b305af9ffefa1399ee80de8c935dbf7ca3175a7480fc78016a6c7eac3a7218"
+  },
+  {
+   "path": "LTIntRelease/Chapter03/Section02/Lemmas/Readings.lean",
+   "sha256": "a711b398e7f986a98e3d57cd10d38daeb902d545652019e604bcd44a088b54f0"
+  },
+  {
+   "path": "LTIntRelease/Chapter03/Section02/Lemmas/Transport.lean",
+   "sha256": "ce6fbee97adb873cd1e3bc5a2ff8894bf66e2bf4f0aa5b88829f35f39584ccb6"
+  },
+  {
+   "path": "LTIntRelease/Chapter03/Section03.lean",
+   "sha256": "dd82bed42b394104680f37217c9bbfc76b9ba82b35c24e8d3ea876b7475e5aa6"
+  },
+  {
+   "path": "LTIntRelease/Chapter03/Section03/Definitions.lean",
+   "sha256": "f949ce10ee477d3d84d99f7c61612c7636c9a41fd3078b7f866039c593b07d97"
+  },
+  {
+   "path": "LTIntRelease/Chapter03/Section03/Lemmas.lean",
+   "sha256": "99f877bbc73210c446ee4d5f056d9126b7aef495df5d73ac6a18329c7f601603"
+  },
+  {
+   "path": "LTIntRelease/Chapter03/Section04.lean",
+   "sha256": "06c7ba63bf1743d906792e1a8d4c0295350bc17a61f6ce31d46878b45f61fefc"
+  },
+  {
+   "path": "LTIntRelease/Chapter03/Section04/Definitions.lean",
+   "sha256": "3a36493eeef0f7e82adbdb5b61a473b4883df1463a63f2fffa6eb72a26e8f8ef"
+  },
+  {
+   "path": "LTIntRelease/Chapter03/Section04/Lemmas.lean",
+   "sha256": "b008e69372d2bd926b024c3c7bd377b74e202a1cc30bc1677efa772cccfaed6b"
+  },
+  {
+   "path": "LTIntRelease/Chapter03/Section04/Lemmas/FlagTransfer.lean",
+   "sha256": "806115884c37c9a519fbc28b63d09fdc135fc9e49acca72af377220015f3b57b"
+  },
+  {
+   "path": "LTIntRelease/Chapter03/Section04/Lemmas/Hull.lean",
+   "sha256": "4b0162164b14fd7fe9b48f035711de7e641366559fe5814fe766748e77a61ad1"
+  },
+  {
+   "path": "LTIntRelease/Chapter03/Section04/Lemmas/Joint.lean",
+   "sha256": "951fd74f6467223dacf9fb0aad8ce1b06a13fbf2463637fd1843448b6d37ad0b"
+  },
+  {
+   "path": "LTIntRelease/Chapter03/Section04/Lemmas/Mixing.lean",
+   "sha256": "1207eeddba741cec65bd22c8154b212c9d60334a9eac60be1bc8e7224fbe142a"
+  },
+  {
+   "path": "LTIntRelease/Chapter03/Section04/Lemmas/Orthogonal.lean",
+   "sha256": "04a0096de8d4d46e2c10ec2d1daca1cbc40079b89e40d2ce81af8ca4d9cc7a65"
+  },
+  {
+   "path": "LTIntRelease/Chapter03/Section04/Lemmas/Relative.lean",
+   "sha256": "dd92f547c9e47e50c3ec943a2334c9eda9334d4288b2eaac1f1e41171c85a1ec"
+  },
+  {
+   "path": "LTIntRelease/Chapter03/Section04/Lemmas/Rigidity.lean",
+   "sha256": "15253a427b19ec1a7cbf7cf277562e5982bee64d52b76bd9f69421844274b8c8"
+  },
+  {
+   "path": "LTIntRelease/Chapter03/Section04/Lemmas/Saturation.lean",
+   "sha256": "0d0e661e107a40e9438e0d65f4739587068f053b2d3164719b967397dfcff355"
+  },
+  {
+   "path": "LTIntRelease/Chapter03/Section04/Lemmas/Shifts.lean",
+   "sha256": "394f81b29e54d522670aacf1c4b8b7a882033f7c1882ec35b3b156b61708d86f"
+  },
+  {
+   "path": "LTIntRelease/Chapter03/Section04/Lemmas/Words.lean",
+   "sha256": "0db14105d51444ca06f08439a4b39142c1aa197ba4f24daa8a87f05ad5f022c3"
+  },
+  {
+   "path": "LTIntRelease/Chapter03/Section05.lean",
+   "sha256": "936b732f64c16c933fb86ca82aaced3b9d50cdd6b3116296fe6952cd77038788"
+  },
+  {
+   "path": "LTIntRelease/Chapter03/Section05/Definitions.lean",
+   "sha256": "b82a32fdca27ca949f47e6698af621ebb12bea89789db7897b6f85c68f599c11"
+  },
+  {
+   "path": "LTIntRelease/Chapter03/Section05/Lemmas.lean",
+   "sha256": "9630a0bf94bb849b5fbc2dbb4845806f8edb487dc33b3853b14d59e28427cd66"
+  },
+  {
+   "path": "LTIntRelease/Chapter03/Section05/Lemmas/Flow.lean",
+   "sha256": "45d0d6b62497478c017873eaf8de82da5d287f800681d7ad386ac89a68636773"
+  },
+  {
+   "path": "LTIntRelease/Chapter03/Section05/Lemmas/Hadamard.lean",
+   "sha256": "22a4e1412e21a17104f8edf1ec0403c938b08a844584495da7b78eafb6316d94"
+  },
+  {
+   "path": "LTIntRelease/Chapter03/Section05/Lemmas/Lift.lean",
+   "sha256": "c0cb173dbdea025cb0f27ef662e5d5e3f3ac1e0011ea90d16dccec3b6837207f"
+  },
+  {
+   "path": "LTIntRelease/Chapter03/Section05/Lemmas/Monotone.lean",
+   "sha256": "0982718cdfff8e66eff2b2b38d75a56522d8cba31f469a89d34d018c954ec1f1"
+  },
+  {
+   "path": "LTIntRelease/Chapter03/Section05/Lemmas/Polynomial.lean",
+   "sha256": "7a8b249d1a845e7b7610ac7bb3e2538cdefd3f73a36dd4e4750df307b00108d4"
+  },
+  {
+   "path": "LTIntRelease/Chapter03/Section05/Lemmas/Residual.lean",
+   "sha256": "b2d6a754a1e2ddf589dd8ba8ab7aa3f0bbbcfc3b20400d1804646f8ebb75b8ec"
+  },
+  {
+   "path": "LTIntRelease/Chapter03/Section05/Lemmas/Smooth.lean",
+   "sha256": "849701b2c4dea2512631d51bf2e21c51aa6fabbd9524d89a28d238c352ff0b57"
+  },
+  {
+   "path": "LTIntRelease/Chapter03/Section05/Lemmas/Tree.lean",
+   "sha256": "fcf175b9381dcc07b889b4ad2207e948802358379d9ab2f165fffc343beb022d"
+  },
+  {
+   "path": "LTIntRelease/Chapter03/Section06.lean",
+   "sha256": "600abdf165c435d849490c8ee00577ed6ffb062b9eb9346dd2abd2b52c97cb7f"
+  },
+  {
+   "path": "LTIntRelease/Chapter03/Section06/Definitions.lean",
+   "sha256": "c353aa5bb195e1f04733c9c00e9fd9a657a4d46e80ed4a73bf88dfbcff4dc6e6"
+  },
+  {
+   "path": "LTIntRelease/Chapter03/Section06/Lemmas.lean",
+   "sha256": "5895f221a276e3c2bfa365e4c637a531bf6340b299a149e79c32673f7c88862d"
+  },
+  {
+   "path": "LTIntRelease/Chapter03/Section06/Lemmas/Collision.lean",
+   "sha256": "12e19f9e91308ba151814dfc0118293778240ec209fffaa597b901b67a4d4949"
+  },
+  {
+   "path": "LTIntRelease/Chapter03/Section06/Lemmas/Prefix.lean",
+   "sha256": "122d1963009943a5ae2a324639a5e398fd3081c423bdbca0e8da23dfd6d96c1a"
+  },
+  {
+   "path": "LTIntRelease/Chapter03/Section07.lean",
+   "sha256": "92f0831fb4fed687bae13d28b8fbd4f87a04217bc7af5d0a1ea2abf61431986a"
+  },
+  {
+   "path": "LTIntRelease/Chapter03/Section07/Definitions.lean",
+   "sha256": "8675ff755fda312a7add988b4ec57920dd66868a7e1ec4a21eff56cf5dd38bc6"
+  },
+  {
+   "path": "LTIntRelease/Chapter03/Section07/Lemmas.lean",
+   "sha256": "8c19f0d068b82f80508be5dd7ec352bd805eaad39e14b19fcab6ab65e994a5e3"
+  },
+  {
+   "path": "LTIntRelease/Chapter03/Section07/Lemmas/Blocks.lean",
+   "sha256": "59eca8bceebff4f63828309b104f571e1f31b8ec011beae7d73f2d73ae0ae306"
+  },
+  {
+   "path": "LTIntRelease/Chapter03/Section07/Lemmas/Compact.lean",
+   "sha256": "7b68fbc8f0d2c483a8a9fdec2bf093665612507bd29e791025d20a468f242e1c"
+  },
+  {
+   "path": "LTIntRelease/Chapter03/Section07/Lemmas/Rigidity.lean",
+   "sha256": "e0972a5874f5eb3a3c6d62e0c880eca9d8178b4c6a2325d5350125d8216f37d2"
+  },
+  {
+   "path": "LTIntRelease/Chapter03/Section07/Lemmas/Transfer.lean",
+   "sha256": "16e81b14a573e29622a3cade30da33d4612db4b357c306954ff1e83caa6f25c0"
+  },
+  {
+   "path": "LTIntRelease/Chapter03/Section07/Lemmas/Wild.lean",
+   "sha256": "86bf99ae8e3b6461fdf3e1bda44ce0710138a0d6993b7305203f31728d58d5f1"
+  },
+  {
+   "path": "LTIntRelease/Chapter04.lean",
+   "sha256": "7556ec8f2582f0697d3da25728cc0a2a678438c48943304c7b2798c2564dd524"
   },
   {
    "path": "LTIntRelease/Chapter04/Core/Abstract.lean",
@@ -130,183 +882,627 @@
   },
   {
    "path": "LTIntRelease/Chapter04/Core/CausalCoefficientCompletion.lean",
-   "sha256": "a90d7bdef5c8468724bae3f702e61ec32441d3b770465e86cfd910b0436e3a0a"
+   "sha256": "7bb6a8c3920c9444fb21087e036523e5fe4f0772149f5a7f49b707139c09849b"
   },
   {
    "path": "LTIntRelease/Chapter04/Core/Core.lean",
-   "sha256": "030cb6ea60a1e87bc127c79f4d2e884761cba3291354702ce244c09c06ee3320"
-  },
-  {
-   "path": "LTIntRelease/Chapter04/Core/EnsembleKernel.lean",
-   "sha256": "b10c27f7cee06132417ab64d59da424a3b02f7c7fb3938ef8e3e474737770610"
-  },
-  {
-   "path": "LTIntRelease/Chapter04/Core/EnsembleRefinement.lean",
-   "sha256": "3f875954a56d6bfd5698d549d06e8501365a7153a5df2c305464bc9ae0c62dff"
-  },
-  {
-   "path": "LTIntRelease/Chapter04/Core/EnsembleRelation.lean",
-   "sha256": "2d395fae9a9c04c2c392bd97fcad970a7b4fc42608fc6ebb36def6045c7bcec9"
+   "sha256": "0e2e4482930d4e4f55a9ea04d106ff88e7b1f24c5684d6addc0cc72f23b867f1"
   },
   {
    "path": "LTIntRelease/Chapter04/Core/Flag.lean",
-   "sha256": "fbb7828992535b429c62c8c1727a0c3fac7b193913b6bae4bdcebda66a53efb1"
+   "sha256": "c04524c6019d4ff39a77bb8338f20f8745568d501f2b4a24722f166d50dcef05"
   },
   {
    "path": "LTIntRelease/Chapter04/Core/FlagCompletion.lean",
-   "sha256": "7b0e0abf0678b8a5cf03161442cb7691f8025e450df9bd009e87e95256db94e0"
+   "sha256": "30627914e8a99579a1461322a61cfc3a6015796283c284da0da898324affe6ed"
   },
   {
    "path": "LTIntRelease/Chapter04/Core/FunctionalCompletion.lean",
-   "sha256": "d80cd207daec25d3e9a31500c8f0a88e40758602b9a7d789bb1d332c1c46bbca"
+   "sha256": "fc6d1706a59ee55c5af657473aa980bb90e66c29c26247b7c317deb52db394cb"
   },
   {
    "path": "LTIntRelease/Chapter04/Core/JointExtension.lean",
-   "sha256": "52fe0b73ac9e42b4afb23d9bdb9eb560cbc470461ecb6729a89446dbc448b98b"
+   "sha256": "3cd88badddff95310433e7f96587a935ee39d91066e8d2ef63455efdd8ba2129"
   },
   {
    "path": "LTIntRelease/Chapter04/Core/MarkedFlagCompletion.lean",
-   "sha256": "3ff89dff8b782e3eb3d612fce2e221b74fb88d542668a9ba6c28bb28022a539b"
-  },
-  {
-   "path": "LTIntRelease/Chapter04/Core/Operational.lean",
-   "sha256": "cbbac865a741ef52eb63026291135393ed1dfd14e1090e1fd0c58c053836187e"
+   "sha256": "a2442803549f356a7ed27b6165fb3cbc5a15f42dad31fbbbc3c00c2dcfa4f644"
   },
   {
    "path": "LTIntRelease/Chapter04/Core/OperationalClosure.lean",
-   "sha256": "bdb9f62da70e5e7479f4e300732792b1b4f2148793774eb093691922a5d3edf2"
+   "sha256": "a6616d5e6eafb53fbb62b9bc6470755b8c90bed3b46cd913b9243adb473c6fc6"
   },
   {
    "path": "LTIntRelease/Chapter04/Core/OperationalExtension.lean",
-   "sha256": "cdd7ebffef33d07d179e6c0f240b2b20feb86b4cc5231fedc3df21071ccbd605"
+   "sha256": "11af187c9378fc82932cefa0563c916cd782488843b98a43de85feacef7d503a"
   },
   {
    "path": "LTIntRelease/Chapter04/Core/OperationalFactor.lean",
-   "sha256": "b4724e93e2dd76f110de285ddbd17a85ae169ca980892abc4f03694847b7f79e"
+   "sha256": "a6880529c0085ff267203a3773f4b286a0b5d92f0ecba9ac75793b767de6ef9c"
   },
   {
    "path": "LTIntRelease/Chapter04/Core/OperationalTransfer.lean",
-   "sha256": "687dc49d33e94d9d677e45ea18c7330b1e45d030f78210e616231f988d689f49"
+   "sha256": "b3966ef6e12d51f1accf3dace31d530e5388a1b2d6ae0bd1bb11374f421d187d"
   },
   {
    "path": "LTIntRelease/Chapter04/Core/Operator.lean",
-   "sha256": "c6e10579ca2aa3410133d6dcab3da1ce5f69d9140a809f77d3a3835e8ede596e"
+   "sha256": "116ab6712c0482167febe9f396aff58bdfa6441775f9225cfab783f148ad93ce"
   },
   {
    "path": "LTIntRelease/Chapter04/Core/RegularityCompletion.lean",
-   "sha256": "b9453cca1d00346230aabdf432490fe13ae797d0dae679ea25e9a26349d526e3"
+   "sha256": "46824b351078d050af8f778733ba1a1fa058c7a964f69da742c5985214c3d7ac"
   },
   {
    "path": "LTIntRelease/Chapter04/Core/RelativeCompletion.lean",
-   "sha256": "817761e06c78c7c0e2fb9fd8b036611b59672c8126e239d6079c044fb2f7c18e"
+   "sha256": "b44d1af411de5c29e0005218d8940e3b343a84834d6029a5215e6cab2d880ba4"
   },
   {
    "path": "LTIntRelease/Chapter04/Core/Saturation.lean",
-   "sha256": "3cb02e97bf6d7e1b38292a1f2cc0e2fd3d835c0e857b453c750829dcafb4f790"
+   "sha256": "cb64435e0736909da5eef7ab0fc1e508cf9a8062220c3605fff25159d41b2f88"
   },
   {
    "path": "LTIntRelease/Chapter04/Core/Suffix.lean",
-   "sha256": "4e85013f53880b89f284c0c111373a7f03004ac64595658234f4936f255fcd84"
+   "sha256": "34543a9660ce0ed8d878197ae612d2b3fdbecf20cb2b9e1c78ea039e2fe96661"
   },
   {
    "path": "LTIntRelease/Chapter04/Core/Supplement.lean",
-   "sha256": "d3644ce344b22bd5fa333b5478f89aae6d7db85268f793a39b599a06ef21126e"
+   "sha256": "2249992303aecb307c5f40bbbc8db44b28b6837dd4420798c62d08a596f759ec"
   },
   {
    "path": "LTIntRelease/Chapter04/Core/Velocity.lean",
-   "sha256": "3d28730db7c70efe4241f15e01a051c2b9964ae28ef09b9f04d42d39453df6dc"
-  },
-  {
-   "path": "LTIntRelease/Chapter04/Core/Witness.lean",
-   "sha256": "4b0163747c1071bb69467ec4540bfd919f6cf3949f6926a9dfa5e748e2deddad"
+   "sha256": "c2b4868d8c228d9259c1d0845d3fc19aece928bc37b95f8126134e62f24cd64e"
   },
   {
    "path": "LTIntRelease/Chapter04/Revised/Contrast.lean",
-   "sha256": "b34a37682a4d64b64635a2c005c30d9e5bf68ed902441c389a003c36d125e437"
+   "sha256": "2ed2276c09b79f183687e8f7cad281e0efd2a45a22a49fc664f89157e9362f60"
   },
   {
    "path": "LTIntRelease/Chapter04/Revised/Shear.lean",
-   "sha256": "8c56dbc35f1f3af2860ae36f45c6fdf5b2595675666432e835e8d899f36759bd"
+   "sha256": "ac582c617a82ff90fb1cc70e693ce768562130230039256053a3b1d224e1e69b"
   },
   {
    "path": "LTIntRelease/Chapter04/Revised/Stabilizer.lean",
-   "sha256": "023ce3a9691f7752af8496be87192ae0417686f35baa906dc73c83c928bf548c"
+   "sha256": "ce1062bf4a411fc78167ea250a0d904049752e5f066ea7e48f4e32cf049bf334"
   },
   {
-   "path": "LTIntRelease/Chapter04.lean",
-   "sha256": "06c17e0aeab62807f414a43b4147c6644212fbf4d93067bb22734776b367c835"
+   "path": "LTIntRelease/Chapter04/Section01.lean",
+   "sha256": "39e139a767471b51fe4ea323ca38bc9bda94b6cd154a4877645a77e3b71d1a8d"
   },
   {
-   "path": "LTIntRelease/Chapter05/Core/CausalUse.lean",
-   "sha256": "ec5b05e04b2957ef73d5432a50ccd3b03eb74ef1af43874b8ead34efaed5bada"
+   "path": "LTIntRelease/Chapter04/Section01/Definitions.lean",
+   "sha256": "2ac020c245ed1ce906201ddb233d2caf7e19308022d720893f0281d7f4d0bf21"
   },
   {
-   "path": "LTIntRelease/Chapter05/Core/LadderBridge.lean",
-   "sha256": "afca6d3e0bb96108093ae49832e79931dd84d0df0203c322af566db0d8cdad4f"
+   "path": "LTIntRelease/Chapter04/Section01/Lemmas.lean",
+   "sha256": "5925c060a660edfb46907f4b9fb3ea1041933e8316b1709dac59779614931896"
   },
   {
-   "path": "LTIntRelease/Chapter05/Core/LadderInformation.lean",
-   "sha256": "810be12c1e1993a4b3c3b03c62b344a0af2be8659f7e4a10e3242b87f2f39b44"
+   "path": "LTIntRelease/Chapter04/Section02.lean",
+   "sha256": "9ffb4fb55fa6d9834b88114d69d044ea99a1607355c9e49712c02cb8ea5fadfb"
   },
   {
-   "path": "LTIntRelease/Chapter05/Core/LadderTraining.lean",
-   "sha256": "28cbe173d01c6de923319d2bcbdd5c99e67d2558bd3c2ef920a085b0149824a0"
+   "path": "LTIntRelease/Chapter04/Section02/Definitions.lean",
+   "sha256": "b5c495345da07dfbed5447f0a84a410a984d4eb60dde659b0a507f7f8ca3e0ac"
   },
   {
-   "path": "LTIntRelease/Chapter05/Core/LadderTree.lean",
-   "sha256": "ad1824106ef5da463d38a4f8912b28ca793cfea90871b238f3a0826d041f6f8d"
+   "path": "LTIntRelease/Chapter04/Section02/Lemmas.lean",
+   "sha256": "cb44a652fc43d5c82939d0b2dcc4de7957add0a746c2e895366f6c79bf60eb08"
   },
   {
-   "path": "LTIntRelease/Chapter05/Core/MetricCoordination.lean",
-   "sha256": "9bd9a343360a27fbe85b06c56367319c67af1c1cab3a0bb9e5e98c6e57bd06b4"
+   "path": "LTIntRelease/Chapter04/Section03.lean",
+   "sha256": "518fee88116fc3ab42370aefb11e8c7c7a2311a0355ca21cab0d9923109e1977"
   },
   {
-   "path": "LTIntRelease/Chapter05/Core/Resource.lean",
-   "sha256": "9cf11f3ae6bad38691e15e1cdfa6344f588d5f5a6186434c5700c39492a03a7c"
+   "path": "LTIntRelease/Chapter04/Section03/Definitions.lean",
+   "sha256": "e74da4aada3cbe213c5d3f1c4cd622b7359cf93f290de8c17becd00345723348"
   },
   {
-   "path": "LTIntRelease/Chapter05/Core/Risk.lean",
-   "sha256": "769e264392823fe760db3a0c197e0d400f69438811ee1b9a06a872102a4a6b48"
+   "path": "LTIntRelease/Chapter04/Section03/Lemmas.lean",
+   "sha256": "0fbfbc6bd820c29ceacd7107fc3a585361129e5eaf6615c3f83fd4f6f370d0dd"
   },
   {
-   "path": "LTIntRelease/Chapter05/Core/Transfer.lean",
-   "sha256": "bd4e38fa19a57fd4a242ed52f99b295db3a534e0d8e29b31848444cc280b091c"
+   "path": "LTIntRelease/Chapter04/Section03/Lemmas/Characters.lean",
+   "sha256": "c2a180a2fb8a4ae7ebf3cbcbf90ee748eca7d8384f25f54834c65c5a2c2810da"
+  },
+  {
+   "path": "LTIntRelease/Chapter04/Section03/Lemmas/Context.lean",
+   "sha256": "d1b0d69d45228f21dd68621aeda2723e630298116aae7d571c52c500788e74f5"
+  },
+  {
+   "path": "LTIntRelease/Chapter04/Section03/Lemmas/Descent.lean",
+   "sha256": "a281fecc358a73648231acda5b9a3f29c1a26b15aa95d135d760375c5882d1f9"
+  },
+  {
+   "path": "LTIntRelease/Chapter04/Section03/Lemmas/Module.lean",
+   "sha256": "081c726b7ef90ffeb22addb3378a78ebded545902e7f326513c3b4f894623a36"
+  },
+  {
+   "path": "LTIntRelease/Chapter04/Section03/Lemmas/Nonlinear.lean",
+   "sha256": "153915101a2b4673314334623bdbfffaa8d1f64972fa0ac33aca3a7627c94b7e"
+  },
+  {
+   "path": "LTIntRelease/Chapter04/Section03/Lemmas/Relations.lean",
+   "sha256": "12003032bf7fcd0e01e882d314e0270d834075affe3663c41fec02d69e8b4a0a"
+  },
+  {
+   "path": "LTIntRelease/Chapter04/Section03/Lemmas/Transport.lean",
+   "sha256": "1d0b87091595c540b85222c95dd51ed44a2f8846ece327cad8a5912725641fdd"
+  },
+  {
+   "path": "LTIntRelease/Chapter04/Section04.lean",
+   "sha256": "e9fc3c87ac8758f21dfd65eac51a4873f7013408651d7666f9f6888a137b3f9e"
+  },
+  {
+   "path": "LTIntRelease/Chapter04/Section04/Definitions.lean",
+   "sha256": "7e8fe98b3fa2bef7071a195b73c23b61e91860e013ccaa27d3334fd2c29e319b"
+  },
+  {
+   "path": "LTIntRelease/Chapter04/Section04/Lemmas.lean",
+   "sha256": "c048c70e5a176baf5316018df669acc5252cd5dd75f184ed4df841909c2a0710"
+  },
+  {
+   "path": "LTIntRelease/Chapter04/Section04/Lemmas/Contracts.lean",
+   "sha256": "dfc46f6aa860fbf072f6c4c750b535df1205b15566bc08bae80af1859bef6d7a"
+  },
+  {
+   "path": "LTIntRelease/Chapter04/Section04/Lemmas/Formation.lean",
+   "sha256": "d8b96acfe73e668f2e2251c1ae3cb3e27842cc6103afe4193ad0018cdcd7a3f8"
+  },
+  {
+   "path": "LTIntRelease/Chapter04/Section04/Lemmas/Hoeffding.lean",
+   "sha256": "c182a2752b83db17966efef8f11a8166550e4ad9064bc49ba42634e665d7b7d0"
+  },
+  {
+   "path": "LTIntRelease/Chapter04/Section04/Lemmas/Order.lean",
+   "sha256": "0f4fb958aa4060551494a9b457b4d17f3382ef55b32b8dcac3bdbb811c6e29f7"
+  },
+  {
+   "path": "LTIntRelease/Chapter04/Section04/Lemmas/Poly.lean",
+   "sha256": "de5d594cc76b7dec89978e12b06ef1ef4ed484bb24fa385505a6e3d57b4ca407"
+  },
+  {
+   "path": "LTIntRelease/Chapter04/Section04/Lemmas/Quadratic.lean",
+   "sha256": "5f560e942bd67924da08d0f36fd2cf701917defd46da234761352849d91369dd"
+  },
+  {
+   "path": "LTIntRelease/Chapter04/Section04/Lemmas/Support.lean",
+   "sha256": "093c2fd00bf63c4ee328b8b52ae401e7a7c84e3972c06338c8d8939037ae09e8"
+  },
+  {
+   "path": "LTIntRelease/Chapter04/Section05.lean",
+   "sha256": "65a9878be4302dc5c3dac2a59ec12aba46fdf4f93b1a3eb2aaeec41343e2c646"
+  },
+  {
+   "path": "LTIntRelease/Chapter04/Section05/Definitions.lean",
+   "sha256": "bc8891ff3e8ee3ac9d368e0d1bc2454347ae289c594bfb8603b349305c32c5b4"
+  },
+  {
+   "path": "LTIntRelease/Chapter04/Section05/Lemmas.lean",
+   "sha256": "39626ad27586c3b6fa9e47b1d9ffe63e66e30e7a21db8077eda6a1beb48e373c"
+  },
+  {
+   "path": "LTIntRelease/Chapter04/Section05/Lemmas/Calculus.lean",
+   "sha256": "721b84c8dd3fe75db9609358234ed53a4a59e7a8bbcf4a54981fac5df4665e7f"
+  },
+  {
+   "path": "LTIntRelease/Chapter04/Section05/Lemmas/Curve.lean",
+   "sha256": "fb48277fd48f0aac2527cb23b3a0b2fe5ee845f2eb4f5a1556ddbe8996ec3a33"
+  },
+  {
+   "path": "LTIntRelease/Chapter04/Section05/Lemmas/Entropy.lean",
+   "sha256": "74465b6bb8ab317d78fd45789d161e06b40014c05d7afece158026577325ae6d"
+  },
+  {
+   "path": "LTIntRelease/Chapter04/Section05/Lemmas/Evaluation.lean",
+   "sha256": "ff168dd49deaab22b21b776772d1739b6c7382456b5300f71e37a49e3d10ff16"
+  },
+  {
+   "path": "LTIntRelease/Chapter04/Section05/Lemmas/Fisher.lean",
+   "sha256": "b3a791fdacc7a9661cf44ab490aa38f9682b6ed6bfc6dd3b987ff78a16984c5a"
+  },
+  {
+   "path": "LTIntRelease/Chapter04/Section05/Lemmas/Gap.lean",
+   "sha256": "79fb6e4347413f6e3bfba4bdf504d872e131b4f71b3ccc946ff4d187464133e1"
+  },
+  {
+   "path": "LTIntRelease/Chapter04/Section05/Lemmas/Metric.lean",
+   "sha256": "7358d6acf4f4ce671461abf1e3c450afe4b8cbda605c1cd6817ee7313d74dbea"
+  },
+  {
+   "path": "LTIntRelease/Chapter04/Section05/Lemmas/Sensitivity.lean",
+   "sha256": "0135bdc134b795672addcca0d8c0e662aa40737fa5e4110478bf3a6d25aba2d6"
+  },
+  {
+   "path": "LTIntRelease/Chapter04/Section05/Lemmas/Variability.lean",
+   "sha256": "bac64f22e5fed99f398db452eceffacf57ffb913f0148acdacfe8f6a28468b64"
+  },
+  {
+   "path": "LTIntRelease/Chapter04/Section06.lean",
+   "sha256": "b83419efa10af2e6b820c5ca9aaa477b6302f8b295b732f0ed8fe99fbba06cfa"
+  },
+  {
+   "path": "LTIntRelease/Chapter04/Section06/Definitions.lean",
+   "sha256": "f4357c1e676f9f6c2256cf6750e35e0138e1ee69fce8c507258c1aa96ae75d32"
+  },
+  {
+   "path": "LTIntRelease/Chapter04/Section06/Lemmas.lean",
+   "sha256": "1685492523c0638ddb005942e3fdc3be219e97985726381df9a939f4820c0598"
+  },
+  {
+   "path": "LTIntRelease/Chapter04/Section06/Lemmas/Estimates.lean",
+   "sha256": "611951ee6806e4cacfdf6f2aaaae061ad1ccb326539cea8d6daaa0f4f443d9ab"
+  },
+  {
+   "path": "LTIntRelease/Chapter04/Section06/Lemmas/Extension.lean",
+   "sha256": "419a01dd3ceccfc0741c8d13146f1907228e9fad693aec0dddf4162f6474f6db"
+  },
+  {
+   "path": "LTIntRelease/Chapter04/Section06/Lemmas/Remainder.lean",
+   "sha256": "06fc580e61f07550ee6fc137598a324999a6b1b5d3a65de696326e51b6b5b7bb"
+  },
+  {
+   "path": "LTIntRelease/Chapter04/Section06/Lemmas/Removal.lean",
+   "sha256": "872e965373d117feb2fb418c554dda3b38c4df9dae0e1b9442f822e2cbd0feeb"
+  },
+  {
+   "path": "LTIntRelease/Chapter04/Section06/Lemmas/Tangent.lean",
+   "sha256": "2a14847b8fd35e3a1df9d4059c68eb35942eda9b93b7a49de03328dbd7cc8754"
+  },
+  {
+   "path": "LTIntRelease/Chapter04/Section06/Lemmas/Transport.lean",
+   "sha256": "c2023757a2f185d84b53542c6c5d53839c65044e1b7ceace052ab2b7717d3038"
+  },
+  {
+   "path": "LTIntRelease/Chapter04/Section07.lean",
+   "sha256": "072c4e1db8c86b4bf0e31e013fba9f269d00c5920c22c3cdaca037d35dad8772"
+  },
+  {
+   "path": "LTIntRelease/Chapter04/Section07/Definitions.lean",
+   "sha256": "6eab10825daa721d58edbc2274f8a319a30d9c8462e202543b0e5679c9c2a052"
+  },
+  {
+   "path": "LTIntRelease/Chapter04/Section07/Lemmas.lean",
+   "sha256": "4a108e3031b40cbdd6544ed9cfd219f6db1bddcc77239ffdcdd557cf7113ea04"
+  },
+  {
+   "path": "LTIntRelease/Chapter04/Section08.lean",
+   "sha256": "1b56fee6df1c07ac6709186a4cd1c914b2ddff8d9ca29c750e68f994fc0131f3"
+  },
+  {
+   "path": "LTIntRelease/Chapter04/Section08/Definitions.lean",
+   "sha256": "c0ab77dc974e21dcda5db9de394c51571ee4726aea1320254bcb261b9323e4b2"
+  },
+  {
+   "path": "LTIntRelease/Chapter04/Section08/Lemmas.lean",
+   "sha256": "9e09e4db6fa2d6d1b3175b7af5eb9a88b8bddb5ad6436dc7c1646cfa32527bc8"
   },
   {
    "path": "LTIntRelease/Chapter05.lean",
-   "sha256": "8179afe4924a1b0b99a639948e1a2d64662fbb16c0be0071689ec99dc7d839c2"
+   "sha256": "6fc8dea0f72e8e973f7d8c896dcb4f58abafff277147399c878d548b202065dd"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Core/CausalUse.lean",
+   "sha256": "1dd784979082e01cb57a304441b2d191003c9e0bb6ab982df40949f055c024c2"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Core/LadderBridge.lean",
+   "sha256": "c14bca4271cc2b1e1aa442e5f425c2adcaf902541745325e27e13e196dea488f"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Core/LadderInformation.lean",
+   "sha256": "9e9d4dbddf4a607d741e1095bbe33508e2708a92a4bbe6613ab73d1543841533"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Core/LadderTraining.lean",
+   "sha256": "4507d46c0ffcaff35da094b4d061398e6e1f00ba797e0e5f8235afdab1b5720e"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Core/LadderTree.lean",
+   "sha256": "c80789fc5cd0eedd0c23233b3dbc4f990318c544c8942453c8361fba5f5725a7"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Core/MetricCoordination.lean",
+   "sha256": "9faa61e268a43d1e17857d3f1e118228306716c9ba92ccbcd8f381e8ff89de92"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Core/Resource.lean",
+   "sha256": "5db0d7cf0b7fb046c08e3120a94fb580fbf21bf4735cf478d6bbacd0d78d6cf0"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Core/Risk.lean",
+   "sha256": "2f976c61a273e1cbee9343075598aa727580edab7b953ea9f6a15c687add482e"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Core/Transfer.lean",
+   "sha256": "b6e23b8de357ba80431cf4a65fc3b48af3bea5866172a81ae50f47d7e15e9553"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section01.lean",
+   "sha256": "ed9ada33846372a57b4d7bd9228246a3b90fc891a6aaaf7bc45455eb2c6a9c54"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section01/Definitions.lean",
+   "sha256": "17ab17158e0081d168d0c1d148d4ad49e63790a0435b062cfefc11c582cf166e"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section01/Lemmas.lean",
+   "sha256": "fb495cec6e4de02be7c295d2b725f61ad7272543efcdc6962cabba19458e13d1"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section02.lean",
+   "sha256": "87098b7b5ba3892419709e0c7e5dd1a13892ef177e02d94abd85edeb241d2eb5"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section02/Definitions.lean",
+   "sha256": "53cb4ccfd0049458b0cb30ff81aecd3d052de6a643270274ccedb68d0a890e29"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section02/Lemmas.lean",
+   "sha256": "e774f2c7547d60c523efcd7441822dd432e4e81bbba02471629aa510f8dce792"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section03.lean",
+   "sha256": "9fa95e2a4d4c173a5458d45f805ca9d65062d31e08c94f6cd94a07ac2f1a762d"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section03/Definitions.lean",
+   "sha256": "31ccc0b4afdd61bb2a2a5d3f29275a27f00b95a35cc5bec3f43d5fc9cb65ebc1"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section03/Lemmas.lean",
+   "sha256": "bcc0ed6cb895a0bd720f6a9891ccb6ab0616c58106d8e80d4a618e53b06e81f6"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section04.lean",
+   "sha256": "88859bab603dbba7af3d9e776fe5df9248540ad7b83793716c9b153d1299f781"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section04/Definitions.lean",
+   "sha256": "b45f2025acda3976d818216d5bfc080361705edbcf9a06c82765ca8ddaa743ea"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section04/Lemmas.lean",
+   "sha256": "268b97761255a4ee9e37c80ee63da3b7a6c9fea2d76de60dda90b0906ae47b9b"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section05.lean",
+   "sha256": "3294190fc2c6bdc5e052202fdcf5d8382d3b3569a70dfd7649208e4543a6e9e5"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section05/Definitions.lean",
+   "sha256": "a417d9fcd93e406a075a7f803d3a6a151de6daa42d7223f4986a06f48734e24b"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section05/Lemmas.lean",
+   "sha256": "de671750f8e3ecbf74f5d2f33c68da25e9fafb45301b53d91894d38311b96e8b"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section05/Lemmas/Content.lean",
+   "sha256": "3e5dee21c5257092c62bacc8bbdbb374d14ae83123059f474a0892e03cf471c1"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section05/Lemmas/Directional.lean",
+   "sha256": "74aaf12a5a665118e1ff8b79fb2afe782072acb9541813553c0a0233e3a6f427"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section05/Lemmas/Directions.lean",
+   "sha256": "afcaff49049a4dc0f0ac5e354a6703da1a95d0f064d4115ff5b841ca592f043f"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section05/Lemmas/Natural.lean",
+   "sha256": "f4593d4d61dcc65666a87527da667f6624f639c4d6a156b0f7d014b428241e06"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section05/Lemmas/Parseval.lean",
+   "sha256": "389bb5ccfa1549c0ba4a1d30c7c981ae3d51a958d1af18fb2072825b84b82fb5"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section05/Lemmas/Projectors.lean",
+   "sha256": "446845b9096e91fe6701d3ee616a97a88a8ad334f99987b31a8aefcdbe58305d"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section05/Lemmas/Reader.lean",
+   "sha256": "5e2f5d5a60b9598d18aee47b47b3807b5d8a358cca778b7f3a3c525109b98aae"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section05/Lemmas/Spectral.lean",
+   "sha256": "95b5acf200dd853ea812bf939b5c54ac17192cb6b05bf15bc56a974fe1c5883f"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section06.lean",
+   "sha256": "e5e0da17ba61ac2003fb8335733ebbfdb722fd60b02b873fbc412006cf4157c5"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section06/Definitions.lean",
+   "sha256": "a66b5de79fa7ec39c328aef274e1cc57ca1520d638592606f168ed262270811b"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section06/Lemmas.lean",
+   "sha256": "6d2e1d05b01392ec5d13cd73585480e17542f3e322397f1ad073c53239e1e8f9"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section06/Lemmas/Curvature.lean",
+   "sha256": "999bacc0329f255f88dba4542e51fccf17b6b0dd775cae659782512dcf4b09f7"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section06/Lemmas/Ensemble.lean",
+   "sha256": "fff80e2ca32c963a2877bcbda44290627583da005e5fdb9601b94f3fe184d2d9"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section06/Lemmas/Hessian.lean",
+   "sha256": "f67a38018559d9c71fdf4369400de0314c6282c533600187d398215ec0a4f237"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section06/Lemmas/LastBoundary.lean",
+   "sha256": "ba3ef792e2f294fd09d6a224fe17931c3053113ef9ae69233233f181fbdffbc6"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section06/Lemmas/StrongHilbertSchmidt.lean",
+   "sha256": "95a66b033d25130fc1f3683d47c3cb2e860a4e2cfd0e5189b478629f715f8ef9"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section06/Lemmas/StrongReader.lean",
+   "sha256": "2c7c33f461ebc9359b9ab450811797ae0d3e6964b0f185d6a00ccd8d1dfecfae"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section06/Lemmas/StrongSingular.lean",
+   "sha256": "030b784d6b0c6394841d19db99390a545c58147976c1960ab6a4319f3f6fb3b7"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section06/Lemmas/StrongTables.lean",
+   "sha256": "8bd6c66edaa6daa2ecf0061649345e99e11300dc0f83d3008364f8421d10933a"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section06/Lemmas/TransferNatural.lean",
+   "sha256": "794485c87a58eff95d777dc9ed02fcf021c814477ccde9072f600e582e4a81e8"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section06/Operators.lean",
+   "sha256": "67550c53f1fcbb14ef102f8a470981dea5b9cc7cdaa58b1c66229d98ee2d65e4"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section07.lean",
+   "sha256": "736686986cc12d4002a2fda8a54722cc45eeb0b1c40cf50ce952acb06d097ec4"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section07/Definitions.lean",
+   "sha256": "0fd4c8ac6f9ecd9216dd93921c2dd0c8748d465177f0cc0328cc05f2a6a73476"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section07/Lemmas.lean",
+   "sha256": "221c1cc5e5d18b2dd69a43bb91b85e72de8df92dc0d26fafb3ddc66ba748b243"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section07/Lemmas/Coverage.lean",
+   "sha256": "7b459463095aa342b29c013f4529aa7d6957f9e94386c08561782342435b8bf6"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section07/Lemmas/Flow.lean",
+   "sha256": "547cb02801a72370e1a0ca7efab0d2093cea5c1fa4941bf8ca799838e2f66ff9"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section07/Lemmas/Information.lean",
+   "sha256": "d46a396de2c2d1ac4b2b5776374dea5afe32dca78152c6299e1e87dd2e8eab04"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section07/Lemmas/Metrics.lean",
+   "sha256": "929daebdd74cf8498b0af9dd21ea37d5412a046efeac8be5c1bcaa81eb8ce42d"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section08.lean",
+   "sha256": "6ffd4ee915ccd9bcae54ccb7a5b64b3231d763d903e4512d26b93e49ece88fe7"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section08/Lemmas.lean",
+   "sha256": "7b708571ce6f3a0d749c728d93cfc1410842196db148f7e76be9dcf935f36818"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section08/Lemmas/Blocks.lean",
+   "sha256": "ad0249b72649737ec6ddacacb320213a9ae455c50bb70161d082a1e6f992c2ee"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section08/Lemmas/Continuation.lean",
+   "sha256": "e0e4c056920df8750a1c310c34627d21fa4fe07da0b1c93953932a3d0e2aa9d4"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section08/Lemmas/Contrast.lean",
+   "sha256": "e694388d14154831fffbc1d2377f0d762c241747b7f45399a64bd8c2297fc5c0"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section08/Lemmas/Cyclic.lean",
+   "sha256": "37f7e312c417fa81aecc568e7cbb360a61d7acdc1f6a8cf3165e146b7f152aea"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section08/Lemmas/LocalOptima.lean",
+   "sha256": "cd501600fd8ff69b7ed086975ff0ae9ab8877056ed935b13e61e382364866e2d"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section08/Lemmas/Network.lean",
+   "sha256": "82ab8565c7c742ac645331d547a4ef2ec931dc3b4e0703811543bb57451d9394"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section08/Lemmas/Optima.lean",
+   "sha256": "783957dfe653ecf650ca956aba911c5f73f91e46c284edf9f8af8e5c37dade94"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section08/Lemmas/Realization.lean",
+   "sha256": "f64d0f6e9fa7374709a5deb7741cd02f5e7575f474d44b8a3d101a35de13cbc1"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section08/Lemmas/Smoothness.lean",
+   "sha256": "7563ddda22ddc2f468efb28fef9b0aa12990ab6f1ded1fe46eb9582dab487f04"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section08/Lemmas/Tangent.lean",
+   "sha256": "d8be22716bd8128df90da4257d562ab594e4ce422ca7ddd6a45fff686ea9649f"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section09.lean",
+   "sha256": "e09a8bb4aef4ead1bf344bc1f39644547140db50cf8fbfd9ea3af266fd09c6ea"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section09/Definitions.lean",
+   "sha256": "257804f8c5e295370b2fedd927681c9fa90fff258fbe3172a136f7313cd3c54f"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section09/Lemmas.lean",
+   "sha256": "e262315072745e04819fc9261712ef28fb062e3f1f8605893baedd910d2de4b9"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section09/Lemmas/Acquire.lean",
+   "sha256": "6e500784007355e957641c0724577c21906cebcd01178b0516170765ca148ebd"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section09/Lemmas/Language.lean",
+   "sha256": "d841ce03bf905fefb76718140e3cd08cea8c091588b49dbeaa17f556b95ff267"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section09/Lemmas/Profile.lean",
+   "sha256": "605859b718713121b9b573d8f5fad61a66f8a1e27b38213c7c5fcce06ea6d288"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section09/Lemmas/Reading.lean",
+   "sha256": "19ac70201ceeff1506a221819869e73086e419bf152e613300dad817b4e09541"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section09/Lemmas/Step.lean",
+   "sha256": "7ff195ab7e2cf4583bc18cbb6c643fbd6c49938acd368438a7540625b801e30f"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section09/Lemmas/Threshold.lean",
+   "sha256": "a5852ca6f949de8c821a36f5cbb9d658ffaf980279ac84c09071a52bd468287b"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section09/Lemmas/TwoStepNet.lean",
+   "sha256": "e6ded4cb0e8ef0512ec936d6c8995dac00c4e01d11f6efd69580f9e45da447c1"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section09/Lemmas/Variation.lean",
+   "sha256": "eeee7aeb44b31b136d270719dc4c8f1195000131ccdff6c25dfb7e2193c53ae6"
+  },
+  {
+   "path": "LTIntRelease/Chapter06.lean",
+   "sha256": "37c23736140d8f52c24f14e4685a9c3021ea89dc82a5d646e3ee62d0c435b913"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/ActualDirectedOmega.lean",
-   "sha256": "998d5070dd9a83206e6d2c580177383f095eecbe62ae8264445887e6b507328e"
-  },
-  {
-   "path": "LTIntRelease/Chapter06/Core/ActualLiveBudget.lean",
-   "sha256": "c59830f42d219809f490e267792da1fcbfcb32c39397658e56bf2679d91125a3"
+   "sha256": "524b0645337d9a0ed65a4de2d68a23547e7ebbe14f119e0318d09bebc615f979"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/ActualMomentSubstitution.lean",
-   "sha256": "336dd6778358a7df07a176e45180d9f12631d9be270bf5c8cbaf5ab93ab9351a"
-  },
-  {
-   "path": "LTIntRelease/Chapter06/Core/ActualNLL.lean",
-   "sha256": "7d62546ccd2d7ee44aafe89dbdc8fa4628b70479d83672bad802bd7eec1981d8"
+   "sha256": "7db382f460e584b5f8461b4e24f6b5f73fd898386f94075fac053a7c3ec13d4b"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/ActualPortResource.lean",
-   "sha256": "65dadda003d8b7e59fb9fb028c2388822c9769435edc720f4b26c9f601d13165"
+   "sha256": "4c02578b43a026c37b506e34b874140c29a8a960675597f79e0f4ac92e749ac4"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/ActualResidualDomain.lean",
-   "sha256": "b0b8ff8703eac4d088ab5c10f2d6c1ae615804b36bc893e46e5217d9da3c6f1b"
+   "sha256": "9bdd7383b316b03b4e8baabf052193028e5c3490d08832df3c0cfc7342889777"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/ActualReuse.lean",
-   "sha256": "33194b707c4e92444c9708c24b95c6f62c5bca16fed65ad432a3f85df04c985b"
-  },
-  {
-   "path": "LTIntRelease/Chapter06/Core/ActualSuffixUse.lean",
-   "sha256": "0efe56236b23903850839ddc98df0fcc1da73cca6171cf40767ccdd7e360b70c"
+   "sha256": "2ea8613fc3c7cb98a0b4968d9c993e6e3e9a871892d911673589b5ae81a82994"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/ActualTangentBudget.lean",
@@ -314,75 +1510,51 @@
   },
   {
    "path": "LTIntRelease/Chapter06/Core/ActualTaylor.lean",
-   "sha256": "1e93527a1ad914f621b5cf904766c30ef49686dd586d530aa9e504ae5bf795e1"
+   "sha256": "ee3ed6ca0c134494f38078a092e4bef2dbc08c7911ecacf60a51ddfd9771a142"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/ActualTransport.lean",
-   "sha256": "e05a9d014c7d329023771fe855e702933b364ff9069a11e6db23841d89b0ae29"
+   "sha256": "4235b10000f170cd3236f40eb7ac48b334a0776ce8f746afc546d2f3c287008f"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/AffineSubstitution.lean",
-   "sha256": "bb0ec2ba223660b25e7b5e2df882d05c9adaa567cc1e9dc00b01ce5109eee0db"
-  },
-  {
-   "path": "LTIntRelease/Chapter06/Core/AnalyticSlot.lean",
-   "sha256": "0063d1b823d4edc9ee9084988698e78f5ed184d3b08955ee815126ac17a9d90b"
+   "sha256": "47e497ca52c82af9fce9bf75d8c9c312d6d887ad6169aa1c08305888a52a4c13"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/BinaryTransport.lean",
-   "sha256": "79a5deb2614eecc328ab5121352f7faa56215a71c35a1817d0825af8c7437645"
-  },
-  {
-   "path": "LTIntRelease/Chapter06/Core/CentralClosure.lean",
-   "sha256": "0491a2810ba8235f131cf4d19ff57ca226fb6a03c05a75c7a1b9a1f4b3a883e5"
-  },
-  {
-   "path": "LTIntRelease/Chapter06/Core/CentralSignalBridge.lean",
-   "sha256": "9deb6c0d86a320592ac6967fc82e00884622d431b74d5141b801de77cc549c6d"
+   "sha256": "bc5e5e863ac5f1d61637809a0f138acefde4688ecbf6ce19c81c1d4bd8575de4"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/ClassKernel.lean",
-   "sha256": "307c6238869119692ddcbd63271016ae729b8f3eb61f8f1dc0d591f3337a259e"
-  },
-  {
-   "path": "LTIntRelease/Chapter06/Core/ClassSignal.lean",
-   "sha256": "6f29026891ef5841969894025a3bdf8ca9a3f0566f924e5108209dbe23070fe8"
+   "sha256": "ed40f4c7c0a6994121f97bcf5401bd0f3ec3569ddd692b405b70c1d5aa5c7e4e"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/ClosureDetection.lean",
-   "sha256": "38e46fcd26e61683ab8956287a98f4ec927241ae25e04e96f33e1a4cd84c1c44"
+   "sha256": "f852d41caeddcf3bda376597c63cf0eec5632a7c932951dfae9e9bc27f9ab449"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/ClosureReach.lean",
-   "sha256": "8f54cacea83f69bfdba36cf614723c30ba8e4a880506efe3fcec246f27645966"
-  },
-  {
-   "path": "LTIntRelease/Chapter06/Core/ConditionalUse.lean",
-   "sha256": "49e82b76dce8fcdc8c3e2e3c2bdc1a4d60200a094cb9006231c12ecd0003e968"
+   "sha256": "cae04f0396bcca15b26b4abb93e9889c0e021e2cabc07fba47053d85a908b35e"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/CoupledSubstitution.lean",
-   "sha256": "141e1ae1b5d3b4972a5898d001a8548678a06d4c6bdd345b71993e5fbd6deb18"
+   "sha256": "0d4246d2517fa498afd23f1dd695635ce41c31431bbc852ce7911cac37c00ab4"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/DirectionalProjection.lean",
-   "sha256": "a892e49cb49c18d11056a7f7f70845cc9ad34b8c901f5c70967a137097b2aa72"
+   "sha256": "3957ea2e64ba53fbf320f31b8f95601f07c07e0ef911cd951bb039bde8256fb0"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/DirectionalSubstitution.lean",
-   "sha256": "cfec85abd7cd3dbce5851831b983d2cf378b8a7a7fdd7c31627ae7de78ee1fb4"
+   "sha256": "49dde45f3bdf3dfc4237f41ceac8bde1b4fab86071d2d1d2511830f79bb93aa1"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/Element.lean",
-   "sha256": "7d77e808ee3c0c0d2df5a1ffdf8a0856fd3eee231c4eac10d745349eeefbe9ba"
-  },
-  {
-   "path": "LTIntRelease/Chapter06/Core/EnsembleEconomicBound.lean",
-   "sha256": "73b10cc15a3ddd1dc0d574e36cadc98531fde251bd246d576b20a83dcda6afb5"
+   "sha256": "22709e9fa9457088a5a57bd5bbf5bf6d1c250f6e5ab7a5a8f3cb0e0d96f3bbb1"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/ExactRegenerationMaximum.lean",
-   "sha256": "1f5b8c74ed8e9c6429bad84d8685b62172028e85372ca0113e0a5b3c41b51c06"
+   "sha256": "5b2714f512c2fe0088b4808d0e6eda4a39d913b61a600a3dcb1ee86495a81b65"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/FiniteFarkas.lean",
@@ -390,139 +1562,59 @@
   },
   {
    "path": "LTIntRelease/Chapter06/Core/FiniteKR.lean",
-   "sha256": "0255b4955e4b8c7febe9545707773dac95cd1bb4b7dfc803f50dbdcb31eaeb41"
+   "sha256": "c4cdc029629aff80994b61c8e41aa7257a71adc67d550b59d7768c47825f25ba"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/FiniteSignal.lean",
-   "sha256": "1bb22e93529ae62a8200f0bfbed8d5bc39db963ad9b1642ea496d72e768f09f9"
+   "sha256": "5ee9bdb88fa858e4f0a4804aeff273f0ca03a03cbb83a4f788d3485111db7abe"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/FiniteTransport.lean",
-   "sha256": "64c611f1520b2abc1854dc4772ba3d730046b8f0b458120bc7bb7ff7b702cfc9"
+   "sha256": "a34c2a9b3e176f78035f615cc7bfc7e75dbb4e9669a76ef66b1aaef9e58bfead"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/FullClassMoment.lean",
-   "sha256": "40090f5b85db592ab19aada8da13527bfea820c5215f4ba63c28a87d352e6d05"
-  },
-  {
-   "path": "LTIntRelease/Chapter06/Core/FullClassQBridge.lean",
-   "sha256": "757efbae07dfea19db65a1fbea95bb20acddca8eec60dc45cb7528fe21697cc0"
-  },
-  {
-   "path": "LTIntRelease/Chapter06/Core/GroupConditionalUse.lean",
-   "sha256": "f2e75c8fe4f45472d3686344f240506b6c2f72143dd722ed42fb836a2334f3b5"
-  },
-  {
-   "path": "LTIntRelease/Chapter06/Core/HeterogeneousPorts.lean",
-   "sha256": "f28a63c81c58771fdb638f43fb9701281d3e5436e6809e3cf572b0387742148d"
-  },
-  {
-   "path": "LTIntRelease/Chapter06/Core/InactiveStep.lean",
-   "sha256": "0bec499655c17b590a7d1e9988bb484d9dd81b3921c073203d35847b38b355ec"
-  },
-  {
-   "path": "LTIntRelease/Chapter06/Core/IndependentSlotClosure.lean",
-   "sha256": "3141cd50f0c13f62424387e8aa667cd07ce792d7e1428aa5b40ba0f429ff2459"
+   "sha256": "7494e8498df09fca5e48f45cf597042c324af0154d968022a67706ae861deb1c"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/KernelResource.lean",
-   "sha256": "3ca773031e98d0a80c11bc7b8e50e19aed5d8478acaf5ff2d0a3667429e48c9b"
-  },
-  {
-   "path": "LTIntRelease/Chapter06/Core/LanguageSignal.lean",
-   "sha256": "5db390f0e7768df9a576622e8d470f0693dada58e937bc12b2bd095026a21674"
-  },
-  {
-   "path": "LTIntRelease/Chapter06/Core/LegacyAccumulatedFormation.lean",
-   "sha256": "73e9a73c3ecd9b86520ad839fbb816c00cf6277f27d8086b733a03b6375a1cf8"
+   "sha256": "03f375735cd32a0316d58ac56fa9afb2aa7ff60ab91c81a6bf3460a292cff1bc"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyActivePorts.lean",
-   "sha256": "7ce60a0942224994c75d06d2b6fb125bb357e15677c4a025426b83163f26cff5"
-  },
-  {
-   "path": "LTIntRelease/Chapter06/Core/LegacyActualContrast.lean",
-   "sha256": "a141b69e837fef7b2c171b86e0d3ef1b69b3bad96fd47de75c30049b4fb3fbb1"
-  },
-  {
-   "path": "LTIntRelease/Chapter06/Core/LegacyActualPortPrice.lean",
-   "sha256": "211ba54bda4306070203e675169c15fe85be436d385ef67f97b133defe759ec7"
-  },
-  {
-   "path": "LTIntRelease/Chapter06/Core/LegacyActualRankReaction.lean",
-   "sha256": "5491c2f39a539e8a8ccaa4d75e481dda0f86574143f7582ad459b6d7303da75f"
-  },
-  {
-   "path": "LTIntRelease/Chapter06/Core/LegacyActualVectorAnchors.lean",
-   "sha256": "531691b95506d3bf45a5424d07c2cfc0aed55c249250c5ef231a2e02a34ac38b"
+   "sha256": "40fb6cab58d0f8cacb231b2d98e03fc06e96e90bde19baa3db3a4ab18f1cea05"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyAdaptiveQueries.lean",
-   "sha256": "4081351998494e09920599af26024b8e2d71ad486a49d62138fc8008852aa5dc"
-  },
-  {
-   "path": "LTIntRelease/Chapter06/Core/LegacyAdditiveActualResource.lean",
-   "sha256": "c0c8c146ec3c50eac434bb0aa525fc66af3b2e969c6da934ab650556d3def01e"
-  },
-  {
-   "path": "LTIntRelease/Chapter06/Core/LegacyAdditiveResource.lean",
-   "sha256": "404915ef70be9a042a05ad58fea9fbfa748c248c8156111f39e4eefa2007f32c"
+   "sha256": "0c34db1f7e3211bfd28cd6374d47ac9c176193f7271f75da50a671053c68eadb"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyAddressInformation.lean",
-   "sha256": "962005794f298dda5d8717f6cfb5484d197ccf48aa891d1d419e2ace47dccf8c"
+   "sha256": "17bf7990840652937e9ee1fe40bb61b74c00ccd7722bbff99c3afcbb01e71c2d"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyAddressReaction.lean",
-   "sha256": "e18cd1dd3c5f2f0f42af74a7cd421281e75c0027b9169719673d73f29bd866e6"
-  },
-  {
-   "path": "LTIntRelease/Chapter06/Core/LegacyAddressSeparation.lean",
-   "sha256": "46980801d04cdd7950e7108cb2c78286562541a4e1c37a9ed5e62e8edfa474d0"
+   "sha256": "45e00ec9f8f737cd1784cbc913ac9cf10548d1ec732ef71f1727293dd2868bb5"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyAnalyticAffineTable.lean",
-   "sha256": "3e98cf47f2e7cd9b31f6aed814cadd97924c5e0c0c148af8ae1c31032f1d907f"
+   "sha256": "0d6701063f70eb1173c238d4b3a83b62af6d92e26ebd8489987bbc4da29196a4"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyAnalyticNull.lean",
-   "sha256": "cb3feb99e750fe5163ffbc36967598509d1ba2294128d03852c558796a1ffabd"
-  },
-  {
-   "path": "LTIntRelease/Chapter06/Core/LegacyAnalyticProfile.lean",
-   "sha256": "a1766c74bb024a532768559db3f60948b1e01f83c12004ea7ea2bbd18c57e5b1"
-  },
-  {
-   "path": "LTIntRelease/Chapter06/Core/LegacyAnchoredKREquality.lean",
-   "sha256": "88cfd1e26e85e59b159ac9307a343c689ee7297108b9f46eee21f34f71b3101b"
-  },
-  {
-   "path": "LTIntRelease/Chapter06/Core/LegacyAnchoredLPDual.lean",
-   "sha256": "4dabc00993c600051e12012704757e6f17cedd1e98a4f60081c790c950c87493"
-  },
-  {
-   "path": "LTIntRelease/Chapter06/Core/LegacyAnchoredLPRows.lean",
-   "sha256": "5028de364e59405c5e9e5114a63aa51fd5dd98c5475061cfb5766a4a51aa6327"
+   "sha256": "50ead106f659bd4186f80f79379aba071109a21c16ca05cce3599dcb6cf64d21"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyAnchoredRiskCertificates.lean",
-   "sha256": "8c8f90d3d4cb904f88a8ff03f9f7d5a71a2f5f3eb0bfeb6090b35477d0770681"
+   "sha256": "628dfd21a1e0b6098d32592bbb25692d6eb1c8a59b0bc570206b4266026529ec"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyCausalSlots.lean",
-   "sha256": "b2e3f627fdb3f44bf951c0f229520118369962ca68f9c4a517adf94f66a2b9af"
-  },
-  {
-   "path": "LTIntRelease/Chapter06/Core/LegacyChainRegressions.lean",
-   "sha256": "8444e2b21897e51c3bb0c2d033819fbd4e1c5e909f66a84fcc37408c2aab5543"
+   "sha256": "801034db09870d6f112ef3e6328dd00ac5fdaeb8ff0a1817a3e49a85005d12cc"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyCommonKernelBasis.lean",
-   "sha256": "9db57dda9a3d843d8849baa4ad7c1a499b566fdeed8ca88ea1835365d9bfa629"
-  },
-  {
-   "path": "LTIntRelease/Chapter06/Core/LegacyDemandActualNLL.lean",
-   "sha256": "6f80fb0bbe7c17d2ae0767e5d26c0eb8ab4c70b40ee59cb494b44f3074d63a89"
+   "sha256": "3c658dd6edba22e12e61e2adf56934bb9a7c75ea230d267c8a5a418a8f2a3b4a"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyDenseBlockStability.lean",
@@ -534,11 +1626,11 @@
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyDenseIndexEnumeration.lean",
-   "sha256": "559cb8188eadfdee64a18f54f4a39c87043f4164194cbd4c14538c20bf1ceaaa"
+   "sha256": "b74d8ab10ffab4f2821edb2eacdf6bb75265bbc80bfefa094f832b2931f35f4c"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyDensePortCover.lean",
-   "sha256": "a793cb188e535d8456a74c7a5b39f188ffc9ac525a74e7596947a086565369ad"
+   "sha256": "cbb814e4eee9544b4e2779df637fa473f88dfec74d0f8feef52cff49d0529997"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyDensePortStability.lean",
@@ -546,59 +1638,39 @@
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyDenseStackStability.lean",
-   "sha256": "d17798f899e80ddbf80fa90fd1195c20c944260ead2b13d45019cb635ff87526"
+   "sha256": "3ec6409682816e8ffef359f1b3cafd27f0b7b38eacf359661fdaf1c58870c4a7"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyDenseSuffixPorts.lean",
-   "sha256": "ad063a380fc7b4495bdd75163a7f9038af180c84e2c2374366fedcff593ff59f"
+   "sha256": "0d3eab41c12d0437112132a127d40467c31a2689d8506259094063d4966f08bf"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyDuplicateRecordCost.lean",
-   "sha256": "643942af77c37b2c5bcc282a1deb912a4335daed8f1b656ee48af68ccacd272e"
+   "sha256": "4a6e9050287c8d7b6c483abb88d53e7e20ebf668609a3410d82743b32be83f3d"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyEntropy.lean",
    "sha256": "2651a1642ef74632dfb3ff91e448fafed6a31f32af932fa68c4fcf62639cb4a1"
   },
   {
-   "path": "LTIntRelease/Chapter06/Core/LegacyExactResourceExchange.lean",
-   "sha256": "5ee905997fc3d4db4a083d2e84b861d5d8b9e68bb44bd46b8704602181c103b8"
-  },
-  {
-   "path": "LTIntRelease/Chapter06/Core/LegacyFiniteCapacity.lean",
-   "sha256": "c7fc3919d56f8b4e6f53408ffcb57daf328c566aada973fe89b4087a5256051e"
-  },
-  {
    "path": "LTIntRelease/Chapter06/Core/LegacyFiniteResourceChain.lean",
-   "sha256": "7d17e62806e8eab8ed60e9d1020259d33052b2c95af0bd1ec6957f13370d4a5b"
-  },
-  {
-   "path": "LTIntRelease/Chapter06/Core/LegacyFixedMinors.lean",
-   "sha256": "2725178ea6b02c935c42b33acb5b41988fb965740a738422971591439b4d5ccf"
+   "sha256": "6736708ad16af21844c02c166c7420f2e69e8b7ab5b22961bba5d402fddcf5b9"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyFixedRole.lean",
-   "sha256": "ff3f6119a24aa311b32287a195496f90b54073dd7b736eb0c70b6668c0d0a57b"
+   "sha256": "52936ae73856c96461097d89becea70997228b715e167c8f4b2128daf2ccd624"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyFreshTable.lean",
-   "sha256": "1672db9a3d681b66f8ae88576189d91a9fdca9db19e681c9c9c57f93c1dfb616"
-  },
-  {
-   "path": "LTIntRelease/Chapter06/Core/LegacyFullLiveCut.lean",
-   "sha256": "874e034538f162688c43481f5a7c891c458b1a25dd3fdef3322856051ecff794"
+   "sha256": "bbfb1de6bc92f85897ec68bffbd6801abd8a0a7d666b30f4692d20c68814a897"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyFunctionalPatternBounds.lean",
-   "sha256": "15ccabbf222de8157464cd6774600f6e0db1ba4895bd8a264e4d0f358aaed383"
+   "sha256": "b2742a622789918b7eeb20ed02271e2500a5ee2c4d60fec8ebb4e8c54cfd158e"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyGeneralResource.lean",
-   "sha256": "ac48a4fbff82434b4c54f3013f531339dad76d5173d599debf8b7c577dec6479"
-  },
-  {
-   "path": "LTIntRelease/Chapter06/Core/LegacyGroupBudget.lean",
-   "sha256": "fbbaea467696732a60e740c8948db175e5a34ebab5eaeef462b254641e947533"
+   "sha256": "f295a693abdf8e2971a8e9207a65f2cf83537c4d556f83aae99dcc34777c40a5"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyHiddenTree.lean",
@@ -606,7 +1678,7 @@
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyIndex.lean",
-   "sha256": "1dbe14079c8ef5a63cb95d0f1ba00da7707c8ad735f959dc16a0c8084ff5edd6"
+   "sha256": "4b9bd2331fc51afb5e0589798371eb8b04f4281be54892a3307edc77486bff37"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyIndexActualExcess.lean",
@@ -622,11 +1694,11 @@
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyIndexActualQuery.lean",
-   "sha256": "5f862c7a9ccc932d7096d7c486a342e9defc588c50bdcc76386d94a758b582ec"
+   "sha256": "c0cf0de9984aa910e0566d5a247baa885a9fb779c56fdd6e784cbb777e420fbe"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyIndexAllNextLaws.lean",
-   "sha256": "34744391a764bdea2eadb55520aaf79c301d06f0a430985072cc9c1264df05a2"
+   "sha256": "86d776d9df2515b892b932c859c9daca79029ad51c3b8f01078a90757a84c0d7"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyIndexAttention.lean",
@@ -634,19 +1706,19 @@
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyIndexCollectiveRisk.lean",
-   "sha256": "42f4306327656944f7a43e61bb3b1c2384e05e08d2ab6cbe3bfec4acf253a3b1"
+   "sha256": "f73a6b4e9ccd0b9a72bcde87f90327a9d51be637a65d639ebc0e7abeedcdcd46"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyIndexDerivation.lean",
-   "sha256": "8c52bb102a1d6b70ef022c59bfb28ac9215064f1e9349b384d71de8fa1cdf30e"
+   "sha256": "03d831db9b0947d0f6b2c1f30ce5a63a824c7b8d05ebc27bcdd72d8cddda64e6"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyIndexFixedReadout.lean",
-   "sha256": "0e6d0a3cff29dfafd4460bfecdb6eab0c43dc38542f66c2e051cba4b1a0dca7a"
+   "sha256": "da82afa13afb4da64464d9ca56931084ca236cc655d224fd28b797454f3f9616"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyIndexLanguage.lean",
-   "sha256": "29c5b29304f2514fc6477647565402188329df9a2e6d48a3d2fcaca1831824e0"
+   "sha256": "ea9eacd3d196e2049062a0be6aa0a544ce8cf9afd1c774d1b3b1ea366b520273"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyIndexLogitContract.lean",
@@ -658,7 +1730,7 @@
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyIndexNLLIdentity.lean",
-   "sha256": "40a4aa084509265bd7e0dc6ed641e332e4863139bd93555cf347e82ce766bbce"
+   "sha256": "21fdabdbe18ef72136432ed1f9205077d9eaa2f59726a5858138c3f4cd6e840f"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyIndexOutputSchedule.lean",
@@ -674,7 +1746,7 @@
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyIndexPhysicalModel.lean",
-   "sha256": "e40f8226379a4fa757cde90435b7e3d6c467ce3b691b87c8385beda1472f7bb7"
+   "sha256": "eab4e5549923d4a3563db98dff47ba43da487a67c729bf241d99c5ff31b2fa50"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyIndexPhysicalRead.lean",
@@ -702,11 +1774,11 @@
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyIndexRegisterRead.lean",
-   "sha256": "2da76c7185d066fce46d9c67699706ea554c74b836ff4c581b774a73e7173363"
+   "sha256": "91857dae9947b4956cc0ec3ad00363265d30795dd168b5f59ee46006e7a36312"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyIndexResourceEnvelope.lean",
-   "sha256": "11d023149dce24653fb0d03b6002b10298265d7c19823e3dd3bfb5ce429dacf4"
+   "sha256": "3c7b6ad0cca933a9c25f3147e7793820d6fdd173d5732f161cf272eb0a1e56bd"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyIndexRisk.lean",
@@ -718,15 +1790,15 @@
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyIndexSchedule.lean",
-   "sha256": "f846f3c77095f668aebf4b60d3b715707acab7b63a8a6520527a6de6de079f4d"
+   "sha256": "f84c6732eab0e07db735c804978a17e1f7dac15ebc3319c788c1d7223165c9b3"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyIndexStrictWitness.lean",
-   "sha256": "9943b2314e8596b699cf50a030a80ba57bfb11ee7957d74dac99db42c85855fc"
+   "sha256": "5fd012297bd8ca6df2653a9b89a13e7aec582a7afbe981bf278bd6f085d9a9c1"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyIndexTolerances.lean",
-   "sha256": "8fe7d5d26798da389b9b99ec7a6ed6926c89812155fc8763aa2892c8c12fe5ee"
+   "sha256": "13037ea7a16bba1711ed782168cb49555f14fdf429c78bae00fa54df8d50fe5c"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyIndexWidthScale.lean",
@@ -734,55 +1806,43 @@
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyIndexWitnessRiskBridge.lean",
-   "sha256": "199f315e203790f9da29f8eefc0dde5fd3a1883f2acf04074beb0ca6a7a397fb"
+   "sha256": "b40ba4a77c498294f677a277cf183c6ad8b6eed99d74dcc09feae87fe94b14d1"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyInformation.lean",
-   "sha256": "2b115f62af3dd464ff73dcbb7d740f2ffcdc2f09e0a844dabbd6af0cd95789f7"
-  },
-  {
-   "path": "LTIntRelease/Chapter06/Core/LegacyLeadingEigenspace.lean",
-   "sha256": "41f01a12471b67ba8344cd74954f91e74119424958329f5afd64b23026dd306f"
+   "sha256": "6ea7030f3d09d7ce05f27515001cd8bc8455b13e8833abee16651ac415b41613"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyLinearResource.lean",
-   "sha256": "587e6ee53212e64faa3106a64be9943aed4ab9c3d11629f0dcc901288ef5b085"
+   "sha256": "3887148afca0b8c2e3e56ae6fa479c1bca8c44fcaedc2de3a53f5c035f6f317a"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyMargin.lean",
-   "sha256": "924b09482c2b74bc7908434d54e13db1ce5df4f6137db89ac1ab3dc748562766"
-  },
-  {
-   "path": "LTIntRelease/Chapter06/Core/LegacyMarkedPrefix.lean",
-   "sha256": "6f855dadedd75381bdd44203874f88800b1c0dfe657f56481148fa3c1c9ddc35"
+   "sha256": "000ca862fe54231100271836b4d262c7049c24f63ac6a5ca366c39441c17a3f5"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyNaturalEconomicSwap.lean",
-   "sha256": "58f5f694299219ee3683d50e4fb066ea75d8179342bc1188f59ffcb027f43caf"
+   "sha256": "212b4589395a81b254ffc8faebbacce44d90a9b69693ec92f3c807203b932752"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyOrderedTree.lean",
    "sha256": "c173aba62975f0b1428d6ac36fcff2bd0af45a6b5855ddc61117e0fada1da58c"
   },
   {
-   "path": "LTIntRelease/Chapter06/Core/LegacyPatternHS.lean",
-   "sha256": "5defb928793a42661fdcc401d4fdb8d24b4a986afd01ec14e1d0c1aebd7132e9"
-  },
-  {
    "path": "LTIntRelease/Chapter06/Core/LegacyPatternRank.lean",
-   "sha256": "a4ee2f8e7eeefed2297cc79187450e65287d2314ae4f2dfd17d4126b237356a9"
+   "sha256": "61fd6720baffa63ddb198579d7652bef952bd57d01580248adb716489329c708"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyPhysicalPorts.lean",
-   "sha256": "9940cd643edfbcaee4fc07778fc8bcd1be66260ae57e7d8c1cb7df44e5fbfd7f"
+   "sha256": "8c9298babdc10216ef05f9ac053e89a439372b1cad96e961e7a4e2235003e1fd"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyPhysicalValueGroup.lean",
-   "sha256": "592824a006275d81043cfc916c7a0ca3b01644117c58fa04e7126c1ea473a82c"
+   "sha256": "c47eb82b3ba7cc0c1a7eadbe61db6578f94b17d7382293ae0aa76e6053784946"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyPolynomialLocalCertificates.lean",
-   "sha256": "bacb68fb2f2367feabded6174dbd689e3e798ce03f7a59f6843510667e01993b"
+   "sha256": "d0634eebecb2f0c8b1229fdd4c6b4da29635144133602c637f87b8ac484998a7"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyPolynomialPerturbation.lean",
@@ -790,47 +1850,39 @@
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyPosteriorActualRisk.lean",
-   "sha256": "f2177fce8c5cb45554a879ada24d9e74469dd3824195f6f2f96ee0977cd4a594"
+   "sha256": "2f804bc7edb2ca599c60f13f50099f7c208f4ad144e708c6a1da946dae84b9f0"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyPosteriorSimplexReading.lean",
-   "sha256": "2bc93f3b63c2992bc69c5008ce000b5272b1a615ec400c627e8caec456227aff"
-  },
-  {
-   "path": "LTIntRelease/Chapter06/Core/LegacyPrefixCode.lean",
-   "sha256": "a83d7df58bc8cb992ad290f0724d425656d29095dba62e749eac21c40beb9f4a"
+   "sha256": "29c7ab11199b7af0c34bf8b43f8f17062835b0e1b68ffd2264d09ea08ca6e9e6"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyPrefixPorts.lean",
-   "sha256": "d70bc08d09ab95da908937fd20d289f7de0619c7a68dfdf2988ef591d223152d"
+   "sha256": "410e99b1e2c2e87b2ae8ce53e8ee6469af4f6073e278b8346f5bf21c61238bf8"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyRead.lean",
-   "sha256": "2ac71d8e73318cf3a11b2c89c320362defe4bc9ca30196f93ec2635daa93cf8f"
+   "sha256": "24d3b96bb9b1bee7a56ee0097c747f58bdb9eb6545080973a6bc837997e0a639"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyRecognition.lean",
-   "sha256": "9f2a8aaf0b92fb0dd7cf4393d18ee5e194fda2a9ff986b9dd1ab2615758aac76"
-  },
-  {
-   "path": "LTIntRelease/Chapter06/Core/LegacyRefinement.lean",
-   "sha256": "4034b94bb98a4c7a243c8c40dde6ce120cbea19b17727d8a254d4091b4d6200a"
+   "sha256": "37a387eeaa976e8385acdcf05ba00eb7e1a51215ced9ec1344d361e49d851b7d"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyResidualMutualInformation.lean",
-   "sha256": "81c6f091f8fc5ffd4e11419e9d853bd09c6ad7b2f47aa126078d01c2403ee91b"
+   "sha256": "0bdc7099c512a6e7d9094c20d97b631ff3f571c33f76584d51c3ed59d2e58204"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyResourceC1Bridge.lean",
-   "sha256": "5e75840ec6f5ee8d9986e4dde106c69bdb35647c7f340960ebbd0aff6af629f8"
+   "sha256": "b12037629e53fb1be5857f78219d3da101fbb84a908bc327c0780d7c71922e2e"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyResourceC1Composition.lean",
-   "sha256": "0735598f73873388655b4dfbdd71db2eddbf5e94ffcefa6403426b96775afe23"
+   "sha256": "6b3538ca515f2b91339748864a242f4dca206676aae4f4fe22d312f8daa13324"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyResourceGram.lean",
-   "sha256": "33da7f55afe6469eede5f4de642d81b5055956d892998ecc67ea768ef27987f6"
+   "sha256": "1f206ab77f80ef243f78cf4794853417e19400c90eb4d9988ad961a39bd8c7d1"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyResourceOrder.lean",
@@ -838,15 +1890,11 @@
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyResourceRegularizedReader.lean",
-   "sha256": "12b832ce29fc90d2c011b2cc0200080e730ff8b297744bbe4f6ed9e93002d095"
+   "sha256": "0cb472a61b8eb3894d60c42b65131ec3764025831d4a6547259d5b12ae2b6014"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyResourceRMSFrechet.lean",
-   "sha256": "f41cd3a4862f6a12833cbfe63a64aeaef154eb7b206b6375683a6ebeca2a4534"
-  },
-  {
-   "path": "LTIntRelease/Chapter06/Core/LegacyRiskToRank.lean",
-   "sha256": "792ce2f9749e5b4459928075d73b85690532e0b3d11e5be6f8bd082a744f926f"
+   "sha256": "79832d7d2634a085ddf587800173bce69fb54c2160ddb42bb91cb5b594d94ef0"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyRmsPhysicalBridge.lean",
@@ -854,71 +1902,47 @@
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyRobustQueryCover.lean",
-   "sha256": "c8956a14de608867c53d71162d679b2cd2bd63206f62cd52dc89b3f7339b3548"
+   "sha256": "439f71e44e3c0efed01a3ab158f1bb6c0b62b40af6c32cd9978125a035590bc7"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyRobustTranscript.lean",
-   "sha256": "3dc8793615f2beada8759e36dcb32fccbcdb8002c35eb0476c23bb9862afe27d"
-  },
-  {
-   "path": "LTIntRelease/Chapter06/Core/LegacyRoleDistance.lean",
-   "sha256": "b7302bd492bf19c4566d296cec451319036079148cd2f332547055717335b5db"
+   "sha256": "47371593a5818fdbb5559f12e8cae565fd532bcd30821c17715e74600516a969"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacySemanticPhysicalInterpolation.lean",
-   "sha256": "c035b44cd8118a694fbf94abc446326d1439ebd1d8184e36e30c2f81727f6ab4"
+   "sha256": "202aa85d3e1ccd77e45ba7fb6a3ac70a2c88d6eb8751ac5fc6d617c44e5a8a96"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacySemanticPhysicalWitness.lean",
-   "sha256": "c61cf0eb88acb63ea51d1a80174683f1c6e848fea0057898a698b7e3c5563a7b"
+   "sha256": "11c385ad89822dde4f978ada0bfa0349e068374c074f640c3136df1e1e65a474"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacySemanticSmoothInterpolation.lean",
-   "sha256": "d73f39e7e0e2ff7071a5489e32c26dddfcbeacde0e826fc9048852482f3f5d89"
-  },
-  {
-   "path": "LTIntRelease/Chapter06/Core/LegacySixBlocks.lean",
-   "sha256": "05d805307a7467b7b0845231180b35f4618c769357ece3b9b7c3668041b86bad"
+   "sha256": "c854dc6217efc146bdccdf4865e562dbff4b8e913c5c450022c6d2d44eabcf4a"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyStagedDonorChain.lean",
-   "sha256": "a3232c84fec897d2661d317b94e9be88818fb0f5746bd22a2ee3bb812e4c02d2"
+   "sha256": "0cdd13ef4c17060c389bb199570e12b343df933d93ef31ef5c6dc877efd5e977"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyStagedDonorContinuity.lean",
-   "sha256": "1f915b77ee920267df4aa0afc50e886479058baa4fec31f99d4a077b6ead1e8d"
+   "sha256": "4c078fc2f843ed46ac620a0cba719d7a8db88d38b1752f0c4d9086562dfd9a50"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyStagedDonorLaw.lean",
-   "sha256": "e0909ea7411661262d27212670b1298d7080eda49183e932ec95ce9b7cfe368b"
-  },
-  {
-   "path": "LTIntRelease/Chapter06/Core/LegacyTrainingEstimates.lean",
-   "sha256": "7153502454d9a9fec71850f2627a50d8e80c0348c910b3a7683a02b972e95811"
-  },
-  {
-   "path": "LTIntRelease/Chapter06/Core/LegacyTrainingNeighborhoods.lean",
-   "sha256": "a764d7ded34c239679cd3fc40330d58c31630a5087a3951acafb3625d2a5a0ca"
+   "sha256": "5b369302181c7f3a6f2a13742b2b90d7c27ef55b699de7d0aa85a9221077f72e"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyTreeActualGridFamily.lean",
    "sha256": "7cc510b280dbcb14246a60940df53a15c8e2794abed75d7b4158696202b58f1d"
   },
   {
-   "path": "LTIntRelease/Chapter06/Core/LegacyTreeActualModelCut.lean",
-   "sha256": "2c5c7843dc338a10b97ef89710a3e3030f57f4f52fad72964c3e0d42e2f8beb9"
-  },
-  {
    "path": "LTIntRelease/Chapter06/Core/LegacyTreeActualReadPath.lean",
    "sha256": "cd9ba981b7e4c89a63c9b07d4892a24d1a5dfa779e7c8ca570b292b6004130bb"
   },
   {
-   "path": "LTIntRelease/Chapter06/Core/LegacyTreeAllSelectedReads.lean",
-   "sha256": "feb60a3a9e23123b6a8dcb7ea0c045e9812a1d1678c7068efbda3ed5c76f82ae"
-  },
-  {
    "path": "LTIntRelease/Chapter06/Core/LegacyTreeAlmostSureSelection.lean",
-   "sha256": "672ed688671d362a92a0946099a6ef543827d52609c42b395eb58e1f358bf77a"
+   "sha256": "b5c9aaed935f707ea938702c38ad417ade457c83540f325d5527f24a79071a73"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyTreeArithmeticGates.lean",
@@ -934,7 +1958,7 @@
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyTreeCommonGridModels.lean",
-   "sha256": "0c6fa64fa37f22042615e2619c50b002959ad52b7f4d09553a33cb7e8336675c"
+   "sha256": "b0ec62bc472d943fcf2c45f2023389ccc7e1bbea7014b39086197ff8035bdf4b"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyTreeCompactConsistency.lean",
@@ -950,7 +1974,7 @@
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyTreeCompletedPairs.lean",
-   "sha256": "10eadee6df7c7efbf9ad6399756bf9a6458fe67f544ced3c9c39e190800cba0a"
+   "sha256": "7bfc3070225a8a79ef2639677246c21d9af3e63a169082bead17d97ed8d5fe36"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyTreeCutCompiler.lean",
@@ -1005,16 +2029,12 @@
    "sha256": "1b97feccba8a06b347e9fe772c849bcaa0f84f34d4267effcc83013e93505825"
   },
   {
-   "path": "LTIntRelease/Chapter06/Core/LegacyTreeJointCommonModels.lean",
-   "sha256": "ea0144314babf8230f8f369bc1e146e9184c65ae70abb2e5341a6537461a779a"
-  },
-  {
    "path": "LTIntRelease/Chapter06/Core/LegacyTreeJointNLLGrid.lean",
    "sha256": "dcf3111a15d41be16858957f2f01eebccc26dfe8a8d8ae8cd7d59a7614e283d3"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyTreeLikelihood.lean",
-   "sha256": "28fdad6f518969a045a1f05659ff7d6725a5bc5abf6df823a25d4828518a1802"
+   "sha256": "8b6b0c20df41aca16b418d83ebb2158796ffd020802ada091724dd4d2f8051d8"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyTreeMarkedPosition.lean",
@@ -1022,7 +2042,7 @@
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyTreeMessageProgram.lean",
-   "sha256": "eac373d0cf4f1f748d8f6d660a832f034f46ea545be1f53ff869649baa6403ff"
+   "sha256": "710cca1fe267544e4edb80bb1faab858c3af26981bda8167be26d1f07f804d83"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyTreeNaturalNLL.lean",
@@ -1042,7 +2062,7 @@
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyTreePhysicalPrefix.lean",
-   "sha256": "1b65b9828b17616408dc6f280abe0ac39dafe97c15fc11bfe8240c13f408213f"
+   "sha256": "09f3ee31b947b8737a3c28425be8a14692ba4221e612f3e5e9a171ba98af0daf"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyTreePhysicalWriteCuts.lean",
@@ -1054,7 +2074,7 @@
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyTreePosterior.lean",
-   "sha256": "03d83bcfb1a1b4a10c52fd384d4f189b005f17a4ae51d276594e6a666adb8c89"
+   "sha256": "dcd4da50d1e7f8187281a996e7bc9e28059018624bb66e2d67be5b73ae62e8a7"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyTreePrediction.lean",
@@ -1062,7 +2082,7 @@
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyTreePrefixPadding.lean",
-   "sha256": "8a7424ff80afb615267371ebb6984bb292c72277c149e9aaaf3b39898ddbaa4c"
+   "sha256": "0523ada1d2e1a9c93a520bdccab554e8283addb0039989a7130cb68099340e27"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyTreePrimitives.lean",
@@ -1079,10 +2099,6 @@
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyTreeReluInterpolation.lean",
    "sha256": "65c4a32eeec4e01c66ca63ddbaa3bf6f9b05751e22e8e072f373bada95256e81"
-  },
-  {
-   "path": "LTIntRelease/Chapter06/Core/LegacyTreeSelectedCommonProfile.lean",
-   "sha256": "d312d2d54e221245e39dfde33a87746451a2cce2c8f8f7bbd54888f455a1032a"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyTreeStagedProgram.lean",
@@ -1118,27 +2134,23 @@
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyTreeTokenLaw.lean",
-   "sha256": "c5cad807b22896054927b584e90f3ce83c0d666676934fae7e4adbff1bce0b47"
+   "sha256": "ee511c58da6dd99e5ab3835caf3c9fa644925784796ba32f21e5c31fd3314172"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyTreeVandermonde.lean",
    "sha256": "f772b69e5d98b3d8bd2243c164b1f7d6a4f86f468310eb0f45c9a45415ff2e05"
   },
   {
-   "path": "LTIntRelease/Chapter06/Core/LegacyTwoReadouts.lean",
-   "sha256": "0b7008eb8bf93c93f4ae5c934fd5b5cd473f8870c4f847e21207cda32cbf9d74"
-  },
-  {
    "path": "LTIntRelease/Chapter06/Core/LegacyTwoStageIndex.lean",
-   "sha256": "4afee37bb6ce5be68c0cae560390790565ad4502e8ff77016e440d1ca1dedf76"
+   "sha256": "a2f1b228c3888c87d4795fc068a731b41bd813ae4875b8528d0b9909c3914c4e"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyVariableRole.lean",
-   "sha256": "469a52cc6b9ab917051ef9af192a49a40695c8e7492760b092242ac19f70bbd6"
+   "sha256": "35831de8a8ff5747d7e2b68c9bc730b0e96cd086941787a31245c5ba6f76b913"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LegacyVolumetricCover.lean",
-   "sha256": "7ffe2a0d41d7bed6914c81a2af3d98136fcd01f3b0c9c013dee1f06489fdf404"
+   "sha256": "2bc587bbdfee3ab0c975618914aafe9431530f217819ffdaf595c061608ef1fe"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/LiveChainCertificate.lean",
@@ -1149,44 +2161,32 @@
    "sha256": "d3ed8dbde44fb5db7f53d89c8b0b83033652af574ee128dfbc4f21ef20da3680"
   },
   {
-   "path": "LTIntRelease/Chapter06/Core/MarkedSuffixAssembly.lean",
-   "sha256": "fa79af8060031deed6bf27bba1bbe7e0a2b13350fd7ed73d4cf55c72ece732e7"
-  },
-  {
    "path": "LTIntRelease/Chapter06/Core/MixedTable.lean",
-   "sha256": "92f766383bd3ecd3ef664970b5f59438df4acd9c62491ef22c604aee4498baed"
+   "sha256": "bc3dd412ba7ca4f4da6059f54a49c767caf6d66c609d68ac3cf08b89e3a02e7e"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/MomentRegeneration.lean",
-   "sha256": "4ad5941745746979ac382614658b857942ca45d4c3a35c887baf256bc986618c"
+   "sha256": "1567ad29c90e173d70625c6b98c8b57db1b6179feba725e3505e57b4824070b9"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/OptimalSubstitution.lean",
-   "sha256": "bf426a17677e8e184aac9887c926737d4a7f415a997648af543df618c99b53ce"
+   "sha256": "9d0a0d48e5c4fac060e353c3afca33ab3e80e4327fa5b36e295c69f57cb87617"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/PartialClassTransport.lean",
-   "sha256": "fb347686aa10113b308423ca4ac3ca3f793b027f26baf29fbb090b1a7cf2ba8c"
-  },
-  {
-   "path": "LTIntRelease/Chapter06/Core/PhysicalGraph.lean",
-   "sha256": "f289cca1950fb9891815afa096954593617e15330577984dcc217a32238910e5"
+   "sha256": "252a0ba59af81a77e4406c0005be47e31d476f4dd89f4cfb56d9569f9f1158b5"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/PhysicalKernel.lean",
-   "sha256": "47b1610f172a83084f559b82d1ce7f200c7a2d8b2b3371222871d879d3486656"
+   "sha256": "14f97b342720a1d649b50872f10746fdcbaf96da8134d6f656c2c165de7e9f33"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/PhysicalOperatorBudget.lean",
-   "sha256": "c73367409ee4d905543ab1f87a863ea42e04000cd774e2cf0db07fa29c0fd586"
-  },
-  {
-   "path": "LTIntRelease/Chapter06/Core/PhysicalQ.lean",
-   "sha256": "c173a286d1a14ff805f359a78e2ca8376c94963fb2ab9d9591f57565eda553b0"
+   "sha256": "d84e394236745d0202af8dfb0e26115ef3ba5e72ecd4f698a404efb8d332ad08"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/PolynomialRegeneration.lean",
-   "sha256": "5a669e7bdd720413abc77f9c21aefd670a2b06ca6224848792037b516ecd0224"
+   "sha256": "ec19316f4c5c40bf30ce41055fcd19022dc96365596033a9798662281ec3f687"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/PortMomentsHessian.lean",
@@ -1194,43 +2194,27 @@
   },
   {
    "path": "LTIntRelease/Chapter06/Core/ProjectionBridge.lean",
-   "sha256": "30990d2d085832ad40fa80f1f15545a676a1b05a88f3d3a59a1abcf8e74ea1e2"
+   "sha256": "faf4e24f15b99f722c2c3731119a04b1e974822fc7bcc8ea9a5f736cf69df89b"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/RegenerationCharacterization.lean",
-   "sha256": "5cfaafe51505e4e9abdcc8908012ad78148bae2c2247022d9bbb233eb7a294ef"
-  },
-  {
-   "path": "LTIntRelease/Chapter06/Core/RegressionFixtures.lean",
-   "sha256": "0b2603e1ce2598d734aefab628d6a142299f2b253532438c78a484ea116a92e2"
+   "sha256": "55db8834f923002eef9c16a7e139aa43b205076f16f2c70c37787210201a8600"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/ResourceConsequences.lean",
-   "sha256": "1e231656bc72c166d2cdec28fa7ecd3b023a7294d10107c3e0cbe85b2f404993"
+   "sha256": "ee505e45a4fbdbdbdbe7c5db170b32a039a63034515da2b6ce2de99f9b69a31d"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/ReuseAssembly.lean",
-   "sha256": "bb8c7c72b1d42fca17afa61a56a46dbf79e7129c5ad16f609c3548bdad3f14b2"
+   "sha256": "94fecb01108ffc9e4122c28150ca12ad4910c6e3f81be213f7368eb64b07d45c"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/ReuseBounds.lean",
-   "sha256": "9af3334dd5affeade8d3890e1c52b185c794e9cc5a6c7299b36cae561391f872"
+   "sha256": "160ea7dd2eaf0cdcf1628bd633338395ab65c89b4c3d5f721fc73fbe710032ab"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/ReuseGraph.lean",
-   "sha256": "b320f629e766d6f6afd9ec85f616d620843824230a7a180983ee91304cc3833c"
-  },
-  {
-   "path": "LTIntRelease/Chapter06/Core/SAssembly.lean",
-   "sha256": "94b363bfe97303fb8e2ea0fc573d262cb0c57a750dad4b305745357847e42507"
-  },
-  {
-   "path": "LTIntRelease/Chapter06/Core/SC4Certificate.lean",
-   "sha256": "ed9bdaa69d4e4c4334772c06980ad8dc6e8d3940b36b6145fee9db4d3da2922a"
-  },
-  {
-   "path": "LTIntRelease/Chapter06/Core/SC6Closure.lean",
-   "sha256": "0e6cebca5e50fe56fead15b08e178db59ecceb1becf5f8dec2141654b655c867"
+   "sha256": "f7f371332b5228f7db8a5604138fef99fcded4396863a883ea2c511e53e58928"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/SharpRegeneration.lean",
@@ -1238,143 +2222,575 @@
   },
   {
    "path": "LTIntRelease/Chapter06/Core/SharpTaylor.lean",
-   "sha256": "2d01a866a07a6defb4b3b00f08762b76e3da49a93cb4ee7b176fc205de60fcdd"
+   "sha256": "352ef8ef63a39895208fb9dfcf04b479af43a531d086ded247aa30836f16bd09"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/SignalModel.lean",
-   "sha256": "4b7a8ce88afa5f42bac33d740db652b715da5f4d6b11eb231f8db55761947f9c"
+   "sha256": "7357e3092c9d3c5fd81ca988a8cdf5167e4e934eb2fa6d77eba6f2c9a5c39bd1"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/SignedKR.lean",
-   "sha256": "e804260ca3175fdfd4a7be7591ccf2909b7c3a3e810f3a41cc9a6fce4a010819"
-  },
-  {
-   "path": "LTIntRelease/Chapter06/Core/SlotBridge.lean",
-   "sha256": "1612231696528c1c4e704e88de5514226ec94579e595af849005895467ff10d9"
+   "sha256": "59b0fc107b3b69ad5bf1d89ff4fbc0096c994e6e267e9055506832c6a07594d6"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/SoftmaxScore.lean",
-   "sha256": "f5c56c10763ff96b96f527e2555a794d58119e9bcbe917a3ddd0abfdd4ef75f9"
+   "sha256": "ed9b7a4f04e42d25b7dc6df58b0ebc436083e82cb6d9d5104757d36efda453e2"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/StructuralReuse.lean",
-   "sha256": "f419f66a922048eacac70384ee7497aea3b74f2945d0fd103e13e1d0d06195a9"
+   "sha256": "7b77d41089588d7a23e9bda2546a57e742059803bfb7b77f934045ef7d61d3a8"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/SubstitutionGap.lean",
-   "sha256": "aa9420d78e08f7568725765587b0ed1ca1b75a7ed566721f83c79e971642de99"
+   "sha256": "c28cd5e7f23f59a5fb2cf33d01d81cd8ef6d8ff5fe2c4f9d0039d63bb74b6825"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/SubstitutionOperatorBudget.lean",
-   "sha256": "0f2bc0ae5855cc37c165a0d3aa2c3bb01b32337307c9911657b5bad70b5b0451"
-  },
-  {
-   "path": "LTIntRelease/Chapter06/Core/TheoremS.lean",
-   "sha256": "4e567704092aac94f0864a5d7883e89e7a30736ee615e938f339abe0b3645bf8"
+   "sha256": "6b0f71b9363d1299c871c66baab83efae189f3009cb77b3430587852756dbffa"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/WeightedHilbert.lean",
-   "sha256": "74bf3cb1a2226840d58b43cb4830c202876b75cf53a0e6b882b0b17fc58e20a9"
+   "sha256": "c28a92b2394d7ab101e3f3908811183a3bc6d5f6123626a4745961a201db2acf"
   },
   {
-   "path": "LTIntRelease/Chapter06.lean",
-   "sha256": "ea590b8bc9997f8bf90c9793dce518bd67028f1e5fa4a5aa0bdeb858bbf2e4da"
+   "path": "LTIntRelease/Chapter06/Section01.lean",
+   "sha256": "a4b33897624f360e2a0ce939df28f22b0dec9d1c28811f3e7ef43e3ec90c2b62"
   },
   {
-   "path": "LTIntRelease/Chapter07/Core/AtomicLocalization.lean",
-   "sha256": "db81b7b890bef54f8aed0850a5ae2b7d29c90f482771a418209e0f4c240865bc"
+   "path": "LTIntRelease/Chapter06/Section01/Definitions.lean",
+   "sha256": "d48a416e4aafba8aac74ff9870e7b2372966ee963223bde4c97c82885e3e3f09"
   },
   {
-   "path": "LTIntRelease/Chapter07/Core/CacheFactor.lean",
-   "sha256": "b2b1f5a02f3a5551597df670cdb7043e3ab60ae0352835f6547129ee2fbc88b0"
+   "path": "LTIntRelease/Chapter06/Section01/Lemmas.lean",
+   "sha256": "661023db7956639b0b5f06e1fdb07c89606cfe44aed0dc0445dc7cee34e4a467"
   },
   {
-   "path": "LTIntRelease/Chapter07/Core/CacheIdentification.lean",
-   "sha256": "517859a030e6cbba1b3c9c31e6e036068379ae7f8cccba3ec37539e8a7f41aff"
+   "path": "LTIntRelease/Chapter06/Section02.lean",
+   "sha256": "4b914fc39901b1780825fccf8c6a61891490025a34816085a568936d2312d249"
   },
   {
-   "path": "LTIntRelease/Chapter07/Core/CatalogueBridges.lean",
-   "sha256": "69b795c9baf6d1ada24ee0b0e788fd303cb01dd2b978845959d5d539bb16c8d3"
+   "path": "LTIntRelease/Chapter06/Section02/Definitions.lean",
+   "sha256": "2473ab9e5736acd0e47aee91e258a6e1fe1c131a25729e7335cadac22e159b7f"
   },
   {
-   "path": "LTIntRelease/Chapter07/Core/Counting.lean",
-   "sha256": "729866235e3aaf6f495d5b530f5bbf5782fcc22198a4cdf77aee956cd9c85bf6"
+   "path": "LTIntRelease/Chapter06/Section02/Lemmas.lean",
+   "sha256": "ef3e319acf2046d561c6b204ef4ed6ceac00b39f420ccd9e3441658a4723eef5"
   },
   {
-   "path": "LTIntRelease/Chapter07/Core/DuplicateWitness.lean",
-   "sha256": "3dd53ce76bf4ea06c498fbfdcf5a28ce8e2f29833e2999b34c5fd7499eb5fd8f"
+   "path": "LTIntRelease/Chapter06/Section03.lean",
+   "sha256": "174b59b06d34f282019a33b6ee50c4eca3226a8d606718119a39516cb49bf01f"
   },
   {
-   "path": "LTIntRelease/Chapter07/Core/ExactReduction.lean",
-   "sha256": "2e980cedf1265e293f34337bb79e4c6dba6cbc45975fe79a38e99dddb7d68321"
+   "path": "LTIntRelease/Chapter06/Section03/Definitions.lean",
+   "sha256": "59b46e84b4196a47ad0ad72e4dcf7fc50a0864d4be8197ad1ed71af8a56d8f0c"
   },
   {
-   "path": "LTIntRelease/Chapter07/Core/Localization.lean",
-   "sha256": "6dd08a5249b747a698761b1b619e1c140a0c394648215d584142ac1f14718009"
+   "path": "LTIntRelease/Chapter06/Section03/Lemmas/Contributions.lean",
+   "sha256": "66b1efa1c27ac53db8d791e768cac1c81067cd2fe41ef276ccd2d5e61f6bf795"
   },
   {
-   "path": "LTIntRelease/Chapter07/Core/PhysicalWitness.lean",
-   "sha256": "9e647c6bbb7359b266e1da2f7c29838efaa566719565f063aa37381d95228bcc"
+   "path": "LTIntRelease/Chapter06/Section03/Lemmas/DescentStep.lean",
+   "sha256": "e3084ddd6c9916e65cecc0c4197cd7f4fc358d94600543d2d9ed8c6ebe6fc710"
   },
   {
-   "path": "LTIntRelease/Chapter07/Core/Reduction.lean",
-   "sha256": "3c3c727a369bada3a557fbd232bc470c57be8e6a55f400a0d1b1fc3c27b8f7a1"
+   "path": "LTIntRelease/Chapter06/Section03/Lemmas/Natural.lean",
+   "sha256": "98e826df6e998dd3d4bd3d8622241b84bfe06c7d1c2aa2f6595c2aae3a62c5ed"
   },
   {
-   "path": "LTIntRelease/Chapter07/Core/Regressions.lean",
-   "sha256": "11c8c07cfd442f1f78484d11f21544f7fbdd774dbf2076e088f81fdf7b8e0058"
+   "path": "LTIntRelease/Chapter06/Section03/Lemmas/Remainder.lean",
+   "sha256": "75bb3517d7433757c73949a063ae7a5f1d910c175243b85c2ba22830931f03fd"
   },
   {
-   "path": "LTIntRelease/Chapter07/Core/SemanticInterface.lean",
-   "sha256": "965f7b78510abcb071b6de5a00691f968c4c70685eeeb5ba756030f737c241a7"
+   "path": "LTIntRelease/Chapter06/Section03/Lemmas/Width.lean",
+   "sha256": "bee1803311f622306015bef4bc1108757d3be98f164746e56ab83a84af6bc575"
   },
   {
-   "path": "LTIntRelease/Chapter07/Core/Specializations.lean",
-   "sha256": "5638760c7f5d412e841c6bbab6fb46245549d5f8b02a0ad5c7b6cfa5c904afac"
+   "path": "LTIntRelease/Chapter06/Section04.lean",
+   "sha256": "e300f8aa39743ead23aa853e4bdcf366cd57f41908977e7953375aa9be374e5a"
+  },
+  {
+   "path": "LTIntRelease/Chapter06/Section04/Definitions.lean",
+   "sha256": "1276bd97131ae381df0d1645f2306d96c3cb182fe3db61cfac73aefc99f54745"
+  },
+  {
+   "path": "LTIntRelease/Chapter06/Section04/Lemmas/Birth.lean",
+   "sha256": "fc9fe1aec54948d46ec3b8b5a09318eead1d64878ed7d81c2edaf12eb041eb5b"
+  },
+  {
+   "path": "LTIntRelease/Chapter06/Section04/Lemmas/Contrasts.lean",
+   "sha256": "9033135a0fb48c6760c02b7c756a3f13f69b678131362259eb26e2f3c39f8a28"
+  },
+  {
+   "path": "LTIntRelease/Chapter06/Section04/Lemmas/FirstEvent.lean",
+   "sha256": "6da4904cb1bf36d0aa71596ed405ec76597549b459f1d2cf710f9ee5eb08ac2f"
+  },
+  {
+   "path": "LTIntRelease/Chapter06/Section04/Lemmas/Rotation.lean",
+   "sha256": "31a2f1e0048ddbcc9379d1162c2681bfe639e04c2fa5d3b2247871af7b251da9"
+  },
+  {
+   "path": "LTIntRelease/Chapter06/Section04/Lemmas/Tables.lean",
+   "sha256": "453dc897ee17a8fe91e1abbe0fac47fb40df01ac80dca6e0cc978e7e45472915"
+  },
+  {
+   "path": "LTIntRelease/Chapter06/Section04/Lemmas/Upstream.lean",
+   "sha256": "142cfaaa922fa78eae6c149283a7a5402b70d7bf42f8947e48edf3781631acf6"
+  },
+  {
+   "path": "LTIntRelease/Chapter06/Section05.lean",
+   "sha256": "32c02d173f677f1a716dffdeb8eb94ffe7863af25e6105a87677de06da4ae810"
+  },
+  {
+   "path": "LTIntRelease/Chapter06/Section05/Definitions.lean",
+   "sha256": "d210e8f82bd3bcbbb784ba0247d332060b404b13a062df8506e7c14b0ebac918"
+  },
+  {
+   "path": "LTIntRelease/Chapter06/Section05/Lemmas.lean",
+   "sha256": "ce7e05a8c639099e1ff0b895afca6c13a6c57fe009e383a307a7c4d009da4bde"
+  },
+  {
+   "path": "LTIntRelease/Chapter06/Section06.lean",
+   "sha256": "4bc019d4e741cadb699d84fd510df0d567d218f5f83975502343c9225357d64d"
+  },
+  {
+   "path": "LTIntRelease/Chapter06/Section06/Definitions.lean",
+   "sha256": "12d2ac8a631d805bbe78036470e84b135687fca02f29a0ddad445945dd18a90e"
+  },
+  {
+   "path": "LTIntRelease/Chapter06/Section06/Lemmas/Invariance.lean",
+   "sha256": "89d0163f7cabe44a8987dd9c86287ec7f105831509b21cfdace9f7c2422405fe"
+  },
+  {
+   "path": "LTIntRelease/Chapter06/Section06/Lemmas/Reading.lean",
+   "sha256": "d341bbcc218df3c67b30e56eb07eea63905a6e617f4a7bd96f487931bde2d76c"
+  },
+  {
+   "path": "LTIntRelease/Chapter06/Section06/Lemmas/SecondOrder.lean",
+   "sha256": "32ef703a7fd8ac4598a21cfbbce72f9eed8780fd229477fde7f03f45d9510358"
+  },
+  {
+   "path": "LTIntRelease/Chapter06/Section06/Lemmas/Tangent.lean",
+   "sha256": "4b9bea9dc1b771648967bac6928517b6bd5b70e620b0e51601b51c120a1a45e6"
+  },
+  {
+   "path": "LTIntRelease/Chapter06/Section06/Lemmas/Width.lean",
+   "sha256": "176c3c8e27014bd53817bbf461cb7c2cd2b5067971b739c1cce683ce5e5f5c41"
+  },
+  {
+   "path": "LTIntRelease/Chapter06/Section07.lean",
+   "sha256": "596d5f8151b799ac75f7e41e0d530a3e45698897798c9a2188e2efce41320038"
+  },
+  {
+   "path": "LTIntRelease/Chapter06/Section07/Definitions.lean",
+   "sha256": "13883218d481d3a54c24a703e7c1c9abb1bcf3121b33c2bdc41da9a09067900f"
+  },
+  {
+   "path": "LTIntRelease/Chapter06/Section07/Lemmas/Directions.lean",
+   "sha256": "161d6aa17538a0dcb94407f56ba2ac6e60b0c709ee11e0e5c8de618ab2e17084"
+  },
+  {
+   "path": "LTIntRelease/Chapter06/Section07/Lemmas/Substitution.lean",
+   "sha256": "20fd6b3e11babdc27ecfa5d7492d0854afc75b9fd132f9b47ac7dc6e2f98087a"
+  },
+  {
+   "path": "LTIntRelease/Chapter06/Section07/Lemmas/Taylor.lean",
+   "sha256": "040eba8fe3b3156e8a5ffe07b2adf4b1d46199aeec372ef0b1a473b1e547a8c1"
+  },
+  {
+   "path": "LTIntRelease/Chapter06/Section07/Lemmas/Transport.lean",
+   "sha256": "535d1760c017c8b8d8e8215510622a0eae2c1021cc7ad6390f4e8f8f0252dcb5"
+  },
+  {
+   "path": "LTIntRelease/Chapter06/Section08.lean",
+   "sha256": "19a811c7403c80cc99a88e5df36b40304b7871bfec7800a48a06d0adb8cade02"
+  },
+  {
+   "path": "LTIntRelease/Chapter06/Section08/Definitions.lean",
+   "sha256": "8fe7f9a966d259036d989c37d6f19ce14e82f063da16009ab67881cf83e31ac9"
+  },
+  {
+   "path": "LTIntRelease/Chapter06/Section08/Lemmas/Joint.lean",
+   "sha256": "1157d2b050fa35d72773e02da74d16b39f0c0c5f80b8fed31320f8ab9e8baefb"
+  },
+  {
+   "path": "LTIntRelease/Chapter06/Section08/Lemmas/Price.lean",
+   "sha256": "4fe6e9fcf96f5230102e654e207a0dcd1098fc62e0ca11b31a69ee3ce1b7d2d1"
+  },
+  {
+   "path": "LTIntRelease/Chapter06/Section08/Lemmas/Reading.lean",
+   "sha256": "e7f94ec9ecaea86460a48d2cb52ff0efd24bacc763e9a00cc77a9359db675d3b"
+  },
+  {
+   "path": "LTIntRelease/Chapter06/Section09.lean",
+   "sha256": "58843e38b5cee011cc9b5e688ae245a2fae3359644836cc85ec9d417f37f36da"
+  },
+  {
+   "path": "LTIntRelease/Chapter06/Section09/Definitions.lean",
+   "sha256": "2b07632680cf4b7e1620e9ce262d71dc790272a96788a70b4d23a5032161dfad"
+  },
+  {
+   "path": "LTIntRelease/Chapter06/Section09/Lemmas.lean",
+   "sha256": "2efc546d09b73daebf3c32b8a8130b4c43caa4dfe05600e30138cfebfb3a11cb"
   },
   {
    "path": "LTIntRelease/Chapter07.lean",
-   "sha256": "076241f49b48c7938f5e9bc1c8cbfdf0ccde1f45699ff068ad693cd2bd8f08b9"
+   "sha256": "e064f0f00a22ec11819e6a447b8da2f0d691dcaf8298c1675927d0bb113d2d10"
   },
   {
-   "path": "LTIntRelease/Chapter08/Core/Asymptotic.lean",
-   "sha256": "c18e8abf77f4ac5d5aa091e1c629976d40f762a83c8ae899a5dab5d33178b9f9"
+   "path": "LTIntRelease/Chapter07/Core/AtomicLocalization.lean",
+   "sha256": "7fba02a6115789763669ade9e344454cb2a32a5e627ed4c3a5af951414019436"
   },
   {
-   "path": "LTIntRelease/Chapter08/Core/AsymptoticConnections.lean",
-   "sha256": "ad1e19cf3fecccd9cf3d31ff82492691edf222b8d41beee10cf34b66284761e8"
+   "path": "LTIntRelease/Chapter07/Core/CacheFactor.lean",
+   "sha256": "e179726eef3f93eb26b257e76ff981089f8655a2f2472481e765d6ceafe997a1"
   },
   {
-   "path": "LTIntRelease/Chapter08/Core/Core.lean",
-   "sha256": "bdd56d50723a28d867ad8a3a0e2c58148cb1c2d3cf12e8647075510e27249c15"
+   "path": "LTIntRelease/Chapter07/Core/CacheIdentification.lean",
+   "sha256": "1ffa0f7cf7564599c438f5e2e41f8199cf24751ff6e0a97da8bf84d66db439b3"
   },
   {
-   "path": "LTIntRelease/Chapter08/Core/EnsembleRegression.lean",
-   "sha256": "e9ae6348746b9d9f2182f52335cb84334714c1bb51636242b6c86f02fa96013f"
+   "path": "LTIntRelease/Chapter07/Core/Counting.lean",
+   "sha256": "3cfb9663b4aafd57221a1763aefc18244dad7b4a2f73e237758b4246474c4bb1"
   },
   {
-   "path": "LTIntRelease/Chapter08/Core/EnsembleSignatureBound.lean",
-   "sha256": "9e775afe3903c96c65ab721bd540c6dd193c327cba3ca633bc24a57bf028dd2e"
+   "path": "LTIntRelease/Chapter07/Core/DuplicateWitness.lean",
+   "sha256": "d6b79d81fcd2114dbba65a064eac4878b05754cba5fecf20a5ac8e06f51201d1"
+  },
+  {
+   "path": "LTIntRelease/Chapter07/Core/ExactReduction.lean",
+   "sha256": "aa8a89bce0334ce25d2b4e03cb80b55b9e7f1b6835369864664455de2c250aaa"
+  },
+  {
+   "path": "LTIntRelease/Chapter07/Core/Localization.lean",
+   "sha256": "79c18b57afe06bc47384c4b8623ac05e338b379403068ef411f40d4ab36d4e61"
+  },
+  {
+   "path": "LTIntRelease/Chapter07/Core/PhysicalWitness.lean",
+   "sha256": "59a87f97d78a414061a2630c46bba9c6c966701ff0ca3bb61aad1fccd5adb615"
+  },
+  {
+   "path": "LTIntRelease/Chapter07/Core/Reduction.lean",
+   "sha256": "576fe43c5033b4cc292f488422a4868e85d022b12c1177fc16e9f179b9bea7a7"
+  },
+  {
+   "path": "LTIntRelease/Chapter07/Core/SemanticInterface.lean",
+   "sha256": "96637526dd0fc34a9acbdbe4572ff5f0ad803672822a6d6367ef0a0118789a3e"
+  },
+  {
+   "path": "LTIntRelease/Chapter07/Section01.lean",
+   "sha256": "03f165e695251b6f9eeeee265682c051b0c94b6cf215956002cd432d077c097a"
+  },
+  {
+   "path": "LTIntRelease/Chapter07/Section01/Definitions.lean",
+   "sha256": "6be086b659c265293938f7b6511a36b8bb2bd55340fc2fc12bf48c8e80ff7e31"
+  },
+  {
+   "path": "LTIntRelease/Chapter07/Section01/Lemmas.lean",
+   "sha256": "52acbdfb4958993462c7dcdb4387581713bb25493769981de1614487ea94e1ab"
+  },
+  {
+   "path": "LTIntRelease/Chapter07/Section02.lean",
+   "sha256": "9fa1defc2f232f3e7603adaac59e4209af5c0bd7e6d8c2ac4af949a15e7fbb35"
+  },
+  {
+   "path": "LTIntRelease/Chapter07/Section02/Definitions.lean",
+   "sha256": "2bebaea11fc2f179e52e7408b9708e6fd48f91ec1457a0740cfc273672670cb8"
+  },
+  {
+   "path": "LTIntRelease/Chapter07/Section02/Lemmas.lean",
+   "sha256": "c2d506955c0716e07aadce92ee1a3617348ea16d6ddeee40a9ea54696e2b9629"
+  },
+  {
+   "path": "LTIntRelease/Chapter07/Section03.lean",
+   "sha256": "a04fc41c76717de6337c10ebaf1fdf362a346a56bde4486b13bc83009ae3fdcf"
+  },
+  {
+   "path": "LTIntRelease/Chapter07/Section03/Lemmas.lean",
+   "sha256": "2223a8bccf915a6a42a0a17943540ea4fd5a64660d13e4f2516853f2071a9b1d"
+  },
+  {
+   "path": "LTIntRelease/Chapter07/Section04.lean",
+   "sha256": "f5d1acce25c084ed8e2ad4748c1ceb3cd6ce65905ac3191afe39da17deecf5ac"
+  },
+  {
+   "path": "LTIntRelease/Chapter07/Section04/Definitions.lean",
+   "sha256": "6d60fed837a72f31d52bd9e664c374a108da3ab935c0923d78a16dd4575e40db"
+  },
+  {
+   "path": "LTIntRelease/Chapter07/Section04/Lemmas.lean",
+   "sha256": "d531b72fb27955a122ff351f371140373c97a705009ee2ea89e35547a5366155"
+  },
+  {
+   "path": "LTIntRelease/Chapter07/Section05.lean",
+   "sha256": "e6eb6e09461fe4e55d9ad313daa8b26df8c4142b49a1a8b4a32c9db89e201b25"
+  },
+  {
+   "path": "LTIntRelease/Chapter07/Section05/Definitions.lean",
+   "sha256": "5f584bf122de1c66ff2deb2ac9d1a4d3af354ec786d9321defc441c2ebeae314"
+  },
+  {
+   "path": "LTIntRelease/Chapter07/Section05/Lemmas.lean",
+   "sha256": "b452f278114e3156a310baeff284fa52d4c93ce7ad22b6946419166b35fb5f60"
+  },
+  {
+   "path": "LTIntRelease/Chapter07/Section06.lean",
+   "sha256": "1242fa39415b21ba7a27abf5124d5577134ffbb3e78bed720457d8402768e20e"
+  },
+  {
+   "path": "LTIntRelease/Chapter07/Section06/Definitions.lean",
+   "sha256": "35d49e88604bbb7b2935a3b91d7e55ef2c62938882c5bfd679ef7643de0da370"
+  },
+  {
+   "path": "LTIntRelease/Chapter07/Section06/Lemmas.lean",
+   "sha256": "073d605566c3ab98d46824b8d14dc2cc5534c15d92466982a08188cfb202f6d4"
   },
   {
    "path": "LTIntRelease/Chapter08.lean",
-   "sha256": "574113c7f2e17143bdd4819bc7d57459493bcdc7fa89fef5ea17096965a21cd9"
+   "sha256": "c8f11a8acb3d6e456ff97a682989f6b38c6b0046dd3a50ef2c51b056d8741765"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Core/Asymptotic.lean",
+   "sha256": "a0f85243b8c5b03792859cb0750594464375a88d7a8a6f1338be62c5e7bdd29b"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Core/AsymptoticConnections.lean",
+   "sha256": "4a4aa7ce19bf69aed96e8c3cd4ee701d3e684c77f6fdb5401545a649c14f3fe1"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Core/Core.lean",
+   "sha256": "ff7aa42c44f888d4fb3d830010fe4586e17298733cd7c4b715c562d7906a6e6b"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Section01.lean",
+   "sha256": "6ad261020833add116186a85ce8d3196c8f8b0976d844242768a1db831ba045a"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Section01/Definitions.lean",
+   "sha256": "56469046d65d4f3b72ff06c98eec263986cc6c71e0c1629b36d90ecabb87ce51"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Section01/Lemmas.lean",
+   "sha256": "b38d251e9b15db475ed69f41c0fd6fa400bc5fa9aa4f439d5efdad1b3094aa58"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Section02.lean",
+   "sha256": "8a327479e3d40bd324f6b8ce7e45c32bc05a553f13ee3eb8d30e99d2df0437e6"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Section02/Definitions.lean",
+   "sha256": "d4ef65796261b3d12b12b99ab52d158fbaa779cad9c92b3a12a90804ab198d9f"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Section02/Lemmas.lean",
+   "sha256": "72f7353dd9416d9eb5773961de3a4fb2238c88fe71029066e84738fba4a2f91f"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Section03.lean",
+   "sha256": "ec066d492d58a0e90f67330054b731e387a26044cc21b20c5854a14b7286c05a"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Section03/Definitions.lean",
+   "sha256": "6b799827ee410b641f7b4e28b37534ed4fdc9740c7618952ef1530178fe83626"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Section03/Lemmas.lean",
+   "sha256": "affeed5f37da0230d83f52c2fce2bf33b6d3aad08ac530007d5d0517720ea5af"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Section04.lean",
+   "sha256": "a6e5eeb07788ee71d95c2fd53224b9915ddc20fca9297bb7f053d3d3c19475dd"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Section04/Definitions.lean",
+   "sha256": "557f64dc7e628f82276365f4225de3cf6d045b8acfed49b1f34702058fb7881c"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Section04/Lemmas/Approximation.lean",
+   "sha256": "a97bb39fb1d4e1323df681768195346fe3f4c084f1514c82be25732e9a4bf0ef"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Section04/Lemmas/Construction.lean",
+   "sha256": "ce27fe9d4593e2858070921473245e3d1ebe49e86a775896234861e7f8b2e5a4"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Section04/Lemmas/Laws.lean",
+   "sha256": "b161986accef614b84d20d65fa98846aeb9edd78c17df2cd8f40411f19c03b1d"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Section04/Lemmas/Layers.lean",
+   "sha256": "16135df5be98b597e955ba41945b5b5f1a41853e51c6012dd6c40233c69d4978"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Section04/Lemmas/MassError.lean",
+   "sha256": "adf39f71e2b9b77290e3457afc699bbc57086ab78b54043adb067297b9f7daf9"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Section04/Lemmas/Masses.lean",
+   "sha256": "aeed6341333c78cdef096324471afccf0026142f46ee8c82d2f3d440f38a9ad0"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Section04/Lemmas/OutRun.lean",
+   "sha256": "7ba818984615a7015635d34b37aad0c839aba11eb79bdbdd21885f34838c0750"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Section04/Lemmas/Registers.lean",
+   "sha256": "5b70ca67c8f80825e72887c5a65f71d8b5c2aa265aa658374e54c5c5166c17d3"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Section04/Lemmas/Semantics.lean",
+   "sha256": "588a67b8f8911918c36e309b5db581f8f15bc72f6ed763c22762eefdefe172ca"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Section04/Lemmas/TableLayer.lean",
+   "sha256": "07049de2119cd9f4c99a3b49859b9cfa68e0123ca147fbfedff40f7f4630d2dc"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Section04/Lemmas/TextActs.lean",
+   "sha256": "ccd387a617deea24b4d44efda9c442f814ed76ebb3d6b75621fbe6e158c66b7a"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Section04/Lemmas/TextExact.lean",
+   "sha256": "246dfefd2ced4be9237750ae060da970e4a0a0a85fd5d74d21bfce6bdeccc068"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Section04/Lemmas/TextStatic.lean",
+   "sha256": "0c11bec31ec8a1fa1ccf900edac8a65ebd3dcbdc992ad887cc7f7ba44de174bd"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Section04/Lemmas/TextValues.lean",
+   "sha256": "2de013f463825f98a65b677407420d9a9f9b747dda9445adca7866d6e5e9a91c"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Section05.lean",
+   "sha256": "c599cbe606ebb0b60d5a62bec1ab1847a83b310e4c3a480c83fbbf76d47b78e5"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Section05/Definitions.lean",
+   "sha256": "65d215ced839b7b723cae7dd0caaf7b1ecef5ffca76cdc93d9582794741e2617"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Section05/Lemmas.lean",
+   "sha256": "18660f564528a657a9bb5f6d8f626cd82a6c6f1caed124f0b5976d1bcbaca352"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Section06.lean",
+   "sha256": "ff767b7a369bd146a3da0ac192ecd01017d0deba3ca0c38e40f3049998c7ddba"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Section06/Definitions.lean",
+   "sha256": "7b429b9b10cbeaa141be60f3784f66b2c9f5ab92163bff4dfa6784ead3e110d1"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Section06/Lemmas.lean",
+   "sha256": "fce58e4a51db24487d282ab9c8afeebc408b80ed142989c11a3cab147571993e"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Section07.lean",
+   "sha256": "db787b09224b99b9b20751453ff01747a83b769c958bddf40d073f5eeb59fbf9"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Section07/Definitions.lean",
+   "sha256": "f2b3fcea2aa3a834802660c6ec5863f75d90eaa899fa398bf024391ef6519400"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Section08.lean",
+   "sha256": "e54f3d72d715fd9b21c67d674cbd8dcce724fa0374196006eb7f619ddae9c33c"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Section08/Definitions.lean",
+   "sha256": "b8633a3e6e58e845b6db447d9e3a0f5b16033e39c0670a8815f11857e99b2c81"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Section08/Lemmas.lean",
+   "sha256": "4b1b8ddb4dfa6f66f851c4b2fdda5147782e831af2e23683baff4410a6dae437"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Section09.lean",
+   "sha256": "f0d356d14a1fcb6f1ab559af5a74e409fb62969178133440fc0576c93c1ea381"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Section09/Definitions.lean",
+   "sha256": "38ae0e2582aa9070397c60868d4da485cffeaace1ce8aaf3464d43c8d56a1ce0"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Section09/Lemmas.lean",
+   "sha256": "9a5544637c0f4fd326a28967a364722d0f5426b55b6969317e9db33f87f495cf"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Section10.lean",
+   "sha256": "6caeed7b82d75dde9959e61fd67442e714e5de42353f7c41f22777cd629813a4"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Section10/Definitions.lean",
+   "sha256": "69803aadf3bbdcdf3cac01ac1a5c664401aa8c38813427b879b7668d29631ca6"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Section10/Lemmas.lean",
+   "sha256": "6f9978d61a2ae6411b1f7bd6e27f095097b18f647cf65471d732753e92687a0a"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Section11.lean",
+   "sha256": "89d5a450a92c4b7ef43bd657d0cc2fac83eae00f853ff866e9f6b16ee5e0231c"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Section11/Definitions.lean",
+   "sha256": "cbf15b632d2e48e2a8d895359a0bad73d5af7fcafbe0d23866d6f8d011ceec72"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Section11/Lemmas.lean",
+   "sha256": "6dd0ab18abad828bde713a2635011d8ad185c24a1a1b4f29b4e5bfa6771b0fc6"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Section12.lean",
+   "sha256": "387f2dc5c69906ded4fee642dc3690bf70a0ac33a0a5d7c2f7df390bdb055b2c"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Section12/Definitions.lean",
+   "sha256": "c2d95b639bba0be8de97a6d72e947d71bf096b1be4fe5a89eb3f37ebbbd6b307"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Section12/Lemmas.lean",
+   "sha256": "a33373e7e67fa3dc21982689049799b30349d08a9bf28eb4b50142928ad024a0"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Section13.lean",
+   "sha256": "a5e538b0e7120c764fc15dc8e0480ad934f53f4d84890dd34f3cd8d5653e7293"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Section13/Definitions.lean",
+   "sha256": "4a6f14f1faaf52970bd8d0cd1c78d1769914ec0930974275b44d32fa0f1c9d6a"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Section13/Lemmas.lean",
+   "sha256": "fbf796cba6d98818cb2538a82f727df91f39ad26a75d9cdc820af3778e402a5e"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Section14.lean",
+   "sha256": "ffe6e0d8db5c3788692fe5da209c2aef3332330538808ab03a1470f85ccff81e"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Section14/Definitions.lean",
+   "sha256": "1a3642cbb46fa456b5a3a58ebe7f8c2c4bfe32656f4b2f9caa2df865af81f576"
+  },
+  {
+   "path": "LTIntRelease/Chapter08/Section14/Lemmas.lean",
+   "sha256": "8645dc2d43dbd4ee4b98ef3dd06c91c6ddb8e226cfefe200e2d1f4c522c9b4ba"
   },
   {
    "path": "LTIntRelease/Support/Accuracy.lean",
-   "sha256": "663b73990302b05b96ac3d83016e86b39e25fcaacdef84fcbaaa50c7afde1cad"
+   "sha256": "dde115b5bc2e6085d35e7a9b766daf54d3088b3a28a291649d774382512eebb4"
   },
   {
    "path": "LTIntRelease/Support/Architecture.lean",
-   "sha256": "9785d3c58214836488e16df1517ce7b032831cd590c759bd71a44c228bfdb58f"
+   "sha256": "55585c61ec2431f81980856cfcd2c0df73101819c1b4d4ef11ee72a908822a60"
   },
   {
    "path": "LTIntRelease/Support/Core.lean",
-   "sha256": "918e0cb70b08c0b4b580a10712ccc889867289965a4eaa88882188227c7c4128"
+   "sha256": "1d9a3ede330a61364bd4623eeee8d357b17395590bbe824bc3bae3fef01598dd"
   },
   {
    "path": "LTIntRelease/Support/Literature/Basic.lean",
-   "sha256": "9fe87c2e9508532eea7930d4497ca20bae6d806edbd14c9e21a025aa42b7146f"
+   "sha256": "ec0cdc4406c17f358b26496c598e2a4a3243537a36cc6783e76c6bb34ffab29c"
   },
   {
    "path": "LTIntRelease/Support/Literature/CausalPredictionCore.lean",
@@ -1382,7 +2798,7 @@
   },
   {
    "path": "LTIntRelease/Support/Literature/CausalResourceAttention.lean",
-   "sha256": "a5b32321cf0bd1be1b862a5436aee6dd80ec1e2e2f9da619a27760f0810b9dab"
+   "sha256": "e71452283266b69736498e3977c62c39da652c75085b160b92b179da43085a78"
   },
   {
    "path": "LTIntRelease/Support/Literature/CausalResourceCore.lean",
@@ -1390,7 +2806,7 @@
   },
   {
    "path": "LTIntRelease/Support/Literature/Measures.lean",
-   "sha256": "8fdd8075f8c2de84425331c0a54783a0752a3a46518319268892742259c920b6"
+   "sha256": "e9c38eab9bf0a260c04e69e5b11afc764e2529e29b442ff8f75a7c384e0df09e"
   },
   {
    "path": "LTIntRelease/Support/Literature/ModernAnchorSimulation.lean",
@@ -1406,7 +2822,7 @@
   },
   {
    "path": "LTIntRelease/Support/Literature/ModernCausalSemantics.lean",
-   "sha256": "3ae355115d97247e88e44e2eedeb4c39ca77a61032bcc2a5869b3d15c548e750"
+   "sha256": "4e3b4caaa33a1001c51666427a6e0632514d4f0c430b6c5802b0da1b4ac36985"
   },
   {
    "path": "LTIntRelease/Support/Literature/ModernDenseDecoder.lean",
@@ -1430,7 +2846,7 @@
   },
   {
    "path": "LTIntRelease/Support/Literature/ModernHeadKernel.lean",
-   "sha256": "802e807683553eac41e973262281a32cb380df490aaeedeb5f698e47477a2610"
+   "sha256": "f0a13db867426d98c33d74fce8656eab59cef0068796d1e72ea8eaeaacb0dbad"
   },
   {
    "path": "LTIntRelease/Support/Literature/ModernLocalMaps.lean",
@@ -1474,23 +2890,27 @@
   },
   {
    "path": "LTIntRelease/Support/Literature/S4RBridge.lean",
-   "sha256": "500733f2928946e4e6d015a6a5add1745e5de5006f92aadf30924046877b9329"
+   "sha256": "b9f5a63f7c44415174a350a86c286bfd87fbb59462d723b364266ec36abe1cdd"
   },
   {
    "path": "LTIntRelease/Support/Literature/S5RBridge.lean",
-   "sha256": "744aaa6a29678b377a8e13fc82a4b4393dc99b7317461c60f821b2ad194d8eb1"
+   "sha256": "c3bcd7c4a544814e400652d1cec683f4622a60ce9e253fe07ae14ac8da628c5f"
   },
   {
    "path": "LTIntRelease/Support/Literature/S7Structural.lean",
    "sha256": "7e96c7133d9b6a3d386947317927f129eb38c698f009cb70292562d9f4890488"
   },
   {
+   "path": "LTIntRelease/Support/LTabs/A01.lean",
+   "sha256": "158ecbe72cb639e5723160fce3df5ef628c8c61d08ad2c623b560c4681405f1c"
+  },
+  {
    "path": "LTIntRelease/Support/LTabs/A01/Algebra.lean",
-   "sha256": "1d4752267120bb812a641da05a2d643c67ae8439097ef175ac37321d5ae541dd"
+   "sha256": "2f746257185bb22a4990e2d436aadb0b578e2104b43a4276e912aa8e0f5ef6b6"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A01/Audit.lean",
-   "sha256": "b6465cfbbeba7c6af46c96f2cb2d11ea25a0c7dc1162d5c64a8361db8660886b"
+   "sha256": "d6c31e574a0472a4040fa9239f17af0cf7b64ec111bf6fbb9d2ba6c3bfb93ec2"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A01/Bounds.lean",
@@ -1502,7 +2922,7 @@
   },
   {
    "path": "LTIntRelease/Support/LTabs/A01/Differential.lean",
-   "sha256": "b12f5c67f217579eb31794f36ea9adf2f47fa512f156746742eb8208f0442cf2"
+   "sha256": "61ac67c639f24f8cead474190e59d799796742abcf9b2ce31b81c67010d2c750"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A01/Norms.lean",
@@ -1510,23 +2930,19 @@
   },
   {
    "path": "LTIntRelease/Support/LTabs/A01/Spaces.lean",
-   "sha256": "3f22d34ed6e25ff4c2a13bc99f5041050ea5c7542853308825f5cd8aa1f71b19"
+   "sha256": "ee534e692b6907c0daa37313da410ffd699403e5b4c6d77a3d7b3e0664a840a3"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A01/Transfer.lean",
-   "sha256": "82ab6e9ae0bcd624178d12372ed0dc56fe3d9a8bcaea6d2d668bb17a213bf6d0"
-  },
-  {
-   "path": "LTIntRelease/Support/LTabs/A01.lean",
-   "sha256": "158ecbe72cb639e5723160fce3df5ef628c8c61d08ad2c623b560c4681405f1c"
+   "sha256": "ec2557ee5e7b83b7dd38fb3b7f55c743ba5ad515770ffcd27edc4b78e809f68a"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A02/Coordinates.lean",
-   "sha256": "ae31b312e56eee8fa0a64558ad9e20843d9d223d690c79aef2a3ce3a9e587318"
+   "sha256": "f00d85f2646b7cd856277ae0809044df0a1baf691df0961c1a00a3ead958cb31"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A02/Correction.lean",
-   "sha256": "b4bc7d693832ee482afda85e3b1e980a25971b80d8d10967056f119bdd5ee586"
+   "sha256": "c43168749821fc6723d606051d0631588e4e6e19735ba96a7e74c68c65f0d904"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A02/Differential.lean",
@@ -1538,15 +2954,15 @@
   },
   {
    "path": "LTIntRelease/Support/LTabs/A02/Norms.lean",
-   "sha256": "a92d512a1d43a3d361105876d46a2882a02b6302ec8eaeea34541599d91605df"
+   "sha256": "038b140ef5c2c24868d8f13ad41b720e6b4d7f7d9d6cf5eae852b82bc164dfeb"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A02/Regression.lean",
-   "sha256": "2e87047e7a7b243a1c4eeaf898a8e20680f533496c13cae85eeef1b007daff2c"
+   "sha256": "011c2efa21a4e24448e8d39be691afc3c3e71405065cb9cf935197200da25082"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A02/Reparam.lean",
-   "sha256": "0c95a7f770a128dbe0f8fab9c20f11803d9edd41eadd3971ee350dab4237fc74"
+   "sha256": "ad3d54a36d7a23781635961b6a926c7dfd9ea809df85f0bba5bd0ddf4ece8482"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A02/Transfer.lean",
@@ -1554,7 +2970,7 @@
   },
   {
    "path": "LTIntRelease/Support/LTabs/A03/Homogeneity.lean",
-   "sha256": "19618a32f13546806f897313d27f1869aeddac0ad8c0fbd1d6ef6362e3f4897c"
+   "sha256": "fdc53e19973280a410f7d1fd872a09e6ad5e803315065bf6cf0dce3a64ced51f"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A03/Margin.lean",
@@ -1562,7 +2978,7 @@
   },
   {
    "path": "LTIntRelease/Support/LTabs/A03/Modern.lean",
-   "sha256": "2e971a41145514ca2f6411076b740fa18a308177253ee3b04f09a1bbd200dbbf"
+   "sha256": "f6b73c5da5c93bc3524c01d02cc7373895aff1fd42d100fc7b418381ffd20535"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A03/Observation.lean",
@@ -1570,15 +2986,19 @@
   },
   {
    "path": "LTIntRelease/Support/LTabs/A03/Position.lean",
-   "sha256": "28bed93289471a5f282b23ed6a09c38fb95ada94e625762f5ff4c380f0036a2d"
+   "sha256": "541f6d7329b19d6f264ec8509c198fa6a017d01ad899b9e2d457e7558a6884cf"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A03/Relative.lean",
-   "sha256": "f2c7f60f8056018ef4013f6aea15983bc4ddc80eae2e57f0f554705b8d6c460a"
+   "sha256": "094b981166a881bd1e6c6b21323d5f200e69be6bc307ad0de717de50ba84191f"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A03/RoPE.lean",
    "sha256": "7d88bec0ee2f29387f19c26c76366dacd7593d6030f091d48d9bfdd2026673b8"
+  },
+  {
+   "path": "LTIntRelease/Support/LTabs/A04.lean",
+   "sha256": "dd6a70e4dce03fd70c16740fc985b83b816cbf510287ef0b1ae02c048e2eccac"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A04/AsymptoticSensitivity.lean",
@@ -1590,7 +3010,7 @@
   },
   {
    "path": "LTIntRelease/Support/LTabs/A04/Bridges.lean",
-   "sha256": "d14f190c341e82cf0353560a9f5e8e6c4b2ea0239d6e6cc805b277b29b8d7577"
+   "sha256": "fc716c2d2271ddd28f386a5c48226931223e6f161d6e9c33e102bf8bb26bafdc"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A04/Closure.lean",
@@ -1602,19 +3022,19 @@
   },
   {
    "path": "LTIntRelease/Support/LTabs/A04/Contracts.lean",
-   "sha256": "9ad89029bce2282a96aa450d2ea869d870e04e641807e22f1e97748167ceb8cb"
+   "sha256": "4f3cb5a1f15b03997c4d00004efda0d63714d2d206b80c7e4d51fc7ecaa56b30"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A04/Core.lean",
-   "sha256": "a1c86a5a0a0dd96994a5f1a49ccde89b6af3fcb3aeeb076df427400b4a4e6c65"
+   "sha256": "c26402842c7b3f316c70dd09ceeb75de8b8762636cad0594ed3d1ebc23a250c9"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A04/Density.lean",
-   "sha256": "a3b67cc849571303ff4ddd61c8a09454d57d0fbadca2508ed314373f2af971d2"
+   "sha256": "61285c041bab7cdd0ab055f94a58147b9607780a2c98eb52e73e705d399fd340"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A04/Differential.lean",
-   "sha256": "b745584a6d50ee0ed1d9ef2d38ffa4a7b7fe30793e74ba5838109d8430fcda4b"
+   "sha256": "a0645e93b26a6027370c85133e8526f715fd2606d76527ae3dd2bb0baaea5905"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A04/Estimates.lean",
@@ -1626,7 +3046,7 @@
   },
   {
    "path": "LTIntRelease/Support/LTabs/A04/FiniteTanh.lean",
-   "sha256": "a853ca2b82912f3ce31e3fab691388802b06c1d4b09dd43fd85b023a5c2b2c73"
+   "sha256": "9329633c5ad687b10e4061f8bcf0d89a5b80cfdca593602ed284b3035c09ccf6"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A04/ImplementationBridges.lean",
@@ -1634,27 +3054,23 @@
   },
   {
    "path": "LTIntRelease/Support/LTabs/A04/Measure.lean",
-   "sha256": "52cf3c0e18d34c4ab331e225c365d8a4ad944f8b476e4d29a00d0b7332f49856"
+   "sha256": "b221b071d57b84c3ad8c296f2b77e522edfee9d01d2a1e82401cf54a6ce73c18"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A04/Modern.lean",
-   "sha256": "694d7e54623392968299841fc8ae74a24a6be04e934b93e362f167f079d35332"
+   "sha256": "b8b0a4b17bf648025fca85fb0e931c559d3ea8a33b1bf17f10dd80510b5f4cda"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A04/Normalizer.lean",
-   "sha256": "d3727f0e3b5ad2b0ceb7ae5ae97c4fa35882460756e97ab428b533574495ff61"
+   "sha256": "d615eb5ea1a69d3848672e7c5cb3704772819a4e52e5a9acc2a45e595bc88fd9"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A04/Scores.lean",
-   "sha256": "2133eed7936573ff09c8280d44deceb1e1bac8c09632df335244dc54b7aefe6d"
+   "sha256": "d1261dd7cddcac92b715498b347266fa21b0423a5ff22ac75db3444f305c0cce"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A04/Witness.lean",
    "sha256": "4fd1b2544f7e2ccd901068fe8068c01c04baad32c76a626116c9964b67757336"
-  },
-  {
-   "path": "LTIntRelease/Support/LTabs/A04.lean",
-   "sha256": "dd6a70e4dce03fd70c16740fc985b83b816cbf510287ef0b1ae02c048e2eccac"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A05/Core.lean",
@@ -1666,19 +3082,11 @@
   },
   {
    "path": "LTIntRelease/Support/LTabs/A06/Configuration.lean",
-   "sha256": "a67e09b8e1b5730ba9307b3815323446a962855cad200fef2d6e073117cbf9be"
-  },
-  {
-   "path": "LTIntRelease/Support/LTabs/A06/Modern.lean",
-   "sha256": "600d6634736d6bfdda2bb9f10da3fb32cff976fcae290874c2eba7d868dcaa8b"
+   "sha256": "052e55b0d9f0869a383737ba6fe7ad363a21c5f43c00a2ebb7123cd2e6db1ef2"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A06/Operations.lean",
-   "sha256": "1cb595e0dad7286ffa72f2792ada563b8cadaecb37c536be34f83f8610e5324a"
-  },
-  {
-   "path": "LTIntRelease/Support/LTabs/A06/Quantitative.lean",
-   "sha256": "ef1795a86c68ec1c9fc8cb5647d6e78a775f3febea16978d3b7120a2c7f89433"
+   "sha256": "14873dab1ff02c6e2861ff7b1a4a87829208df4a7c8b2bd2367565df85a9aadc"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A07/Affine.lean",
@@ -1686,15 +3094,15 @@
   },
   {
    "path": "LTIntRelease/Support/LTabs/A07/Core.lean",
-   "sha256": "854168ba686336dba17e43b146af7f66ea8ca496a5d8ec25d54715cd848f12bc"
+   "sha256": "f3dcfec2877d64afa2dfd3af0fa70b6627a96906bc02d5e2211ceecf1eee7bb0"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A07/Decoders.lean",
-   "sha256": "d432061c3e3b8251380dd0cb66ed2f23c35660923d636fe6451c903915d991af"
+   "sha256": "700f036fad74e46f5fc6ccf877cf306e2554b8009639af7ead9a43af40b41199"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A07/Geometry.lean",
-   "sha256": "8a25d1c813fce9baed141e8fdc7017812602d247d575a9c75b70e676ee8dd8cd"
+   "sha256": "1e79ad6444f1e667ca18dac01e269f0214743db81d5ab6f43f59c356f1a06717"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A07/Interfaces.lean",
@@ -1702,7 +3110,7 @@
   },
   {
    "path": "LTIntRelease/Support/LTabs/A08/Compatibility.lean",
-   "sha256": "04fa1c4681600447fae2a10ccc40e759518a13cf4832920a53063109ddd7b92b"
+   "sha256": "6d6616ef40ed0f33eb9b172dcddcfa37d9b11827b0d72577707b9827f992f230"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A08/Complements.lean",
@@ -1710,19 +3118,11 @@
   },
   {
    "path": "LTIntRelease/Support/LTabs/A08/Core.lean",
-   "sha256": "299ba157810be4a3bf822202f0e78e3fac37efaa6832be42a5d282af88b4228e"
-  },
-  {
-   "path": "LTIntRelease/Support/LTabs/A08/CurveKernel.lean",
-   "sha256": "87d2d5efbb096be32459fa4562c56b9422553f58ff0d0a74d009d5fc0ce551ee"
-  },
-  {
-   "path": "LTIntRelease/Support/LTabs/A08/Differential.lean",
-   "sha256": "ef92161df00f8088284aa9e5fbeee07666640d52996040110692e3911ea28b7d"
+   "sha256": "ec5ee39439a519b1335a82fc854c5ab6063052e92022ee3f91d5fd0a162bb9e0"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A08/ExactNormalization.lean",
-   "sha256": "84bcd55371751bf3af218eb257278922cc26aab89dff5d91bc04cbe9e457d1bf"
+   "sha256": "ba665be0956451b0f20e1a7481a9d38d176841d29a0a936693f1040c50ae2c48"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A08/Factorization.lean",
@@ -1730,35 +3130,27 @@
   },
   {
    "path": "LTIntRelease/Support/LTabs/A08/Fiber.lean",
-   "sha256": "341f77023ef4f377a82c97a2f99911f20f57d2066d1d988fe169a914126c8a72"
+   "sha256": "e447c1a65ca12cc124ee39cc3276d963044196cee0f7b3efccad324521402cd0"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A08/Mechanisms.lean",
-   "sha256": "4ebd058bb5d3bc6fdd42154ce2187b48dc0b3d228c93970e99a3f787b82f2675"
+   "sha256": "825a9339ded38f447afa1aa18e2e88830d53ce6b504a9e85b48ee42c1126f214"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A08/Normalization.lean",
-   "sha256": "9f368d18dc2fea3306ee9294c93ebf6533df43838e7a240eadf0a02f66aff4fb"
-  },
-  {
-   "path": "LTIntRelease/Support/LTabs/A09/Ablations.lean",
-   "sha256": "f1504b93a69bdada071ddcbbaea4812c4694107814ade08d22f4201b10507456"
+   "sha256": "4614f026fd606b4b6c68637f5f458512eed8ae89e2cafe67f6fbdbde83f37b9b"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A09/Configurations.lean",
-   "sha256": "931fa64556e0982768a941616b6d1f81ca13842173d7a8fbf8481e93d559c7e6"
+   "sha256": "1771494a6d44ad6e7010c57c5447184fd08e2ada3d509facafb4e6bc044cb181"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A09/Interactions.lean",
    "sha256": "e5db104ddc743f018d21725cceba715e5c8a469c7be61c4ef1cc0e74bb67e082"
   },
   {
-   "path": "LTIntRelease/Support/LTabs/A09/Intrinsic.lean",
-   "sha256": "2f3c96cc85f4a1a4c81ee10951edd93372a3c8615e8b61b4b209b591ea9d566f"
-  },
-  {
    "path": "LTIntRelease/Support/LTabs/A09/Operations.lean",
-   "sha256": "fd171787867b7d00dea535f32a7fdb1a45acd4873c464fb45b2f199d5128f44f"
+   "sha256": "9c9879b78f10a11f3a555c2be6c66b515de28b4dc088b3725271cc1014b9597f"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A09/Orbits.lean",
@@ -1770,7 +3162,7 @@
   },
   {
    "path": "LTIntRelease/Support/LTabs/A10/Accumulation.lean",
-   "sha256": "ab427508742ba0372ac2cb3593fc6f5988ae148b12c7395552a45e582471a4f3"
+   "sha256": "db5c91a8e02bc79eb1bb20a851357f5a6923d8cfa6c0ca480401b9ddcbcc324a"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A10/Compare.lean",
@@ -1778,7 +3170,7 @@
   },
   {
    "path": "LTIntRelease/Support/LTabs/A10/ComparisonBridges.lean",
-   "sha256": "55c5638872dedaa1151bd31a9ab54db1905173221486dc7c75cf426a10828997"
+   "sha256": "8bf133fca35f263291262046d25ab39fbd2705ff3e5fd9a1eb71915b334215a0"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A10/Configurations.lean",
@@ -1790,11 +3182,11 @@
   },
   {
    "path": "LTIntRelease/Support/LTabs/A10/Joint.lean",
-   "sha256": "c8b9dce8259f466f56cdb04fc7264774640786769dba32c371b24114f1bfa9a1"
+   "sha256": "7b153caf40788d2aba3fcb83b5c195b30d9fe4e98b253121728c5e443d0aa458"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A10/JointBridges.lean",
-   "sha256": "ef342b0accab83182f70fdec6d584adf5c2e5246432f5e09afa98920378b5dd6"
+   "sha256": "645214c6a0e71c9ba9774135e6f8470df7b4a68294da65ee414edf9c1c2ae7c6"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A10/Mixtures.lean",
@@ -1810,27 +3202,27 @@
   },
   {
    "path": "LTIntRelease/Support/LTabs/A10/PathJoint.lean",
-   "sha256": "f89233ed80369e1de04ac5e02915b9766e5ea2220b73bf46899b02033b463a50"
+   "sha256": "33562e62ceef65782ecbd3ed034f99508f8d1f6cad2779389f05632b9b634ee1"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A10/Paths.lean",
-   "sha256": "d8bf520e765c55af40c37b2712832357ffbcf56db7f7cc07fb9669bc231156dd"
+   "sha256": "c5a4081b9c916b565e1121168086e280ffd4b07989539ab3faa48eb99f8cac15"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A10/ProbabilityClosure.lean",
-   "sha256": "2a6fa06e79c898bfcca64032eae2c4521f29d57f213ef4476ccfe3c34ca8b82e"
+   "sha256": "724cf8479761d3b668f1a4c7255c6fc03ab68253a849580b31a5bb09407bb7a5"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A11/Code.lean",
-   "sha256": "63831f3b42693ddeaa85d5548f0f8fe3df0867434556384a77d003f56ea15f80"
+   "sha256": "9f6e56c84a788ca3d2a7654c5cea769f706058745c47544b10cd3c3e023d7385"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A11/Composition.lean",
-   "sha256": "481a886e3120da38e65e9f8143a4985f5a347edf7683e4cee01822cf1ca707cf"
+   "sha256": "372a702b902645c417b1c8c18ecfaecb01d0d51e862fc5e03909c06dc8421c51"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A11/Contracts.lean",
-   "sha256": "5f325cd899bfca33b8b141c56d0b9aea623a285b69bd129095d7dae0005e8d9f"
+   "sha256": "3bd0ca7a37725483dd28859ad8712501548541f47ed19260a9518568f79e1d0d"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A11/FiniteSpline.lean",
@@ -1838,23 +3230,23 @@
   },
   {
    "path": "LTIntRelease/Support/LTabs/A11/Interpolation.lean",
-   "sha256": "9a50ec72e4e8693f8a61273651459fdbabc14e374084ce4d8c5920fb16f221d3"
+   "sha256": "5565c1eea28db022d84f238c32973e29478991097a668bb3f2c216055f330535"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A11/ModernBridge.lean",
-   "sha256": "81c43c5225d93a3c28254d789eb5c9fbdca457188300fe315640e59f0d984fb1"
+   "sha256": "8ae6500556f00bac4dd5135846bb4c3d518155e624e124cff0f1ff1beea5823e"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A11/Numeric.lean",
-   "sha256": "f47df793c1b8faa7b898a1619ae28ba20e8d05aef8d88b5758ca06ba234a202b"
+   "sha256": "1b0a9fd9d84d4ecadc282b964549c1afe42cdf1b5b62a7608e68fca6ba2d7bb7"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A11/ParameterProfile.lean",
-   "sha256": "d22c92c4ec238399577797a108325a7fa0b0e61feafb428247201f99afdcc7d1"
+   "sha256": "214f4bfcbf3dd1315a6b8c2e24da77a4d667b0a16669cec340a2f6cb960c1ff3"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A11/Primitive.lean",
-   "sha256": "645f6adcd6a22650867f643234f1bcc0584436f68a60b37a98963ce96da53101"
+   "sha256": "c0b7e2c6c697a91114b42a3b0535fe23524b79be1721a605b58ce1654a8e9271"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A11/PrimitiveBounds.lean",
@@ -1866,11 +3258,11 @@
   },
   {
    "path": "LTIntRelease/Support/LTabs/A11/ProfileSmooth.lean",
-   "sha256": "f3351059813650133dc65755f23d0369ac4c5ce0e1d544d61e3a63f3062dccfe"
+   "sha256": "34d6e668c6a2a8501dd1e90bdb44fe5948f3aeabbc0873cea9d37e71a286fbcb"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A11/Projection.lean",
-   "sha256": "ac36244e6cd30553b023b727318d929919f059451396de2f0d0999bd361ed61e"
+   "sha256": "f8d5d782dafda69a78d584ecb87f582c176d1cf8850be1ecceb4e4985d2e06b8"
   },
   {
    "path": "LTIntRelease/Support/LTabs/A11/ReferenceProgram.lean",
@@ -1890,47 +3282,239 @@
   },
   {
    "path": "LTIntRelease/Support/Propagation.lean",
-   "sha256": "cf24138d84e7e92351a409911e2d207cfd9bcb63b86f235decf93b594500915c"
+   "sha256": "8f5bd30ac03712e9cd5854be8b5534490b95e3e9c665e00aef50ae6106d8ec7d"
+  },
+  {
+   "path": "LTIntRelease/Support/Pseudoinverse.lean",
+   "sha256": "af78400f35adadc69c8e0191dd3c5ab37fd1155dc5a26b322dce999cdb55b0b4"
   },
   {
    "path": "LTIntRelease/Support/ScalingBounds.lean",
-   "sha256": "15de00a821fd20a2d33a3ff10f81e96fab6b7782a2406dbe240442728a476ebd"
+   "sha256": "95c0019116d6d65f7b9cf5fd8f69b6ed7b79d996c8b7df9a2b6771515c9425c9"
   },
   {
    "path": "LTIntRelease/Support/Trace.lean",
-   "sha256": "def1a739dbd28a052e72698bfc6724ac073bf4ff071e3553c42149605d932f1b"
+   "sha256": "51b1c756a0381716f9c665e07cab835156a8950f5e71d8e4e82830078b42e8f0"
   },
   {
    "path": "LTIntRelease/Support/VarianceScaling.lean",
-   "sha256": "02fc09ad29e114023153be8e64797ac57decf454038a972ae2e20a1acff75109"
+   "sha256": "70698ec96d3dbc43aee11be96d5cd5af36bb82f449b1184449cb9b952a6bae8f"
   },
   {
-   "path": "LTIntRelease.lean",
-   "sha256": "7c4f1f6aebc22919e350ccba558c9ac06d1ccadba4528d0ad5af7068eff93bd3"
+   "path": "paper/how-transformers-learn-semantic-structure.pdf",
+   "sha256": "bd2ef56af5e3a57f577c05514bff885ad7fb7563486800169440f8d439c7a42f"
+  },
+  {
+   "path": "paper/src/appendices/appendix-01-abstract-transformer-proofs.tex",
+   "sha256": "f944332cc049daf6fad73945a2d7543c3df52a5835c4abb8c8107859adca662f"
+  },
+  {
+   "path": "paper/src/appendices/appendix-02-patterns-proofs.tex",
+   "sha256": "a486a861f6721bbefe77578015e201cef896e65286c181b8f473e9f90147989d"
+  },
+  {
+   "path": "paper/src/appendices/appendix-03-invariants-proofs.tex",
+   "sha256": "6f16391272394fd52b9e33afa6d56a23cd539383fdeae7898556f177b2e75403"
+  },
+  {
+   "path": "paper/src/appendices/appendix-04-operational-proofs.tex",
+   "sha256": "e83ed0e2f80e93dcb99c1cc45da5eef87efcbaabc8170ba12e047aaa007c254c"
+  },
+  {
+   "path": "paper/src/appendices/appendix-05-trained-proofs.tex",
+   "sha256": "f59307fe496c55278767325912ffb02ad017cb9be5ebcf749026fe7818b52478"
+  },
+  {
+   "path": "paper/src/appendices/appendix-06-formation-proofs.tex",
+   "sha256": "47059bd0b3e6c3614d96d15a4a14dd3a799d7083db13de5a091fe41a54e08c87"
+  },
+  {
+   "path": "paper/src/appendices/appendix-07-semantic-invariants-proofs.tex",
+   "sha256": "c1ae1a192043bc939018c80d708ec705148d6397e29e8f24d349779b092162a2"
+  },
+  {
+   "path": "paper/src/appendices/appendix-08-homomorphism-proofs.tex",
+   "sha256": "80865776e1130491db84ab5caab75ecc8d1aafb75261fe6a9ddcef6f543c916e"
+  },
+  {
+   "path": "paper/src/figures/fig-01-map.pdf",
+   "sha256": "b4f37361f3093c0307ad6bf41d6044e60043bcb6921d2bbff255d98aea5807cd"
+  },
+  {
+   "path": "paper/src/figures/fig-02-grid.pdf",
+   "sha256": "63e9a4130282c0ef7b3131dac09f393adfe0887ea4580600cb743629abf6e0f4"
+  },
+  {
+   "path": "paper/src/figures/fig-03-ensembles.pdf",
+   "sha256": "9f0c7ff8e7871ecbbfd90fadf20917adb546f8ece0556719392970abed2ed9e5"
+  },
+  {
+   "path": "paper/src/figures/fig-04-substitution.pdf",
+   "sha256": "617fee17447b6d8e66ad895251029f43ea4becc86dc2a5f5eff037d18b726f55"
+  },
+  {
+   "path": "paper/src/figures/fig-05-homomorphism.pdf",
+   "sha256": "fdf81ddec74304f86e60b09253e62e0ef9579853a5caa5b932e8a2cac23e5a28"
+  },
+  {
+   "path": "paper/src/main.bbl",
+   "sha256": "f5afdcbe4f5b3894586eb5040b456dfb25e522f213b921878edbb0fd3cdb91f9"
+  },
+  {
+   "path": "paper/src/main.tex",
+   "sha256": "e61a50a44c97dabb20a9e4039062bec9c1d3cdfb8b434c80d89d6c27d54b86e7"
+  },
+  {
+   "path": "paper/src/preamble.tex",
+   "sha256": "4b46e8e704430bdd7f44b71290700d70fbf88b7d3c585aaf66b214bfa3b0f77e"
+  },
+  {
+   "path": "paper/src/sections/abbreviations.tex",
+   "sha256": "c716ced22904401050d4058a2bbc6b6dff19f1adb948f8dbcd17bad969aea29a"
+  },
+  {
+   "path": "paper/src/sections/abstract.tex",
+   "sha256": "45e30538bed29fb4d4271caaf4211eb0e2a5787ff3246182cf167e0781c8dc43"
+  },
+  {
+   "path": "paper/src/sections/acknowledgments.tex",
+   "sha256": "ba017ab259746e0c973443735ec00bcf4f8e952e088158ed214abe7cfda09aa1"
+  },
+  {
+   "path": "paper/src/sections/background.tex",
+   "sha256": "a2bf98e5b059752181b15e825209e1ca56dd3c9e103774709fc650a17a55cfb1"
+  },
+  {
+   "path": "paper/src/sections/chapter-01-abstract-transformer.tex",
+   "sha256": "d4ee17716a3bbd30698b62dc9539aa5526750e4786359df79c31019a22a78724"
+  },
+  {
+   "path": "paper/src/sections/chapter-01-opening.tex",
+   "sha256": "2dc1291c507574af86a471bee2c5cbef4e6ba07c0cc9ed10ee8ca14d67aa02dd"
+  },
+  {
+   "path": "paper/src/sections/chapter-02-opening.tex",
+   "sha256": "f3492906714b489e92f71d94472f1187b91176beb16c7b5abb5353cc2e331305"
+  },
+  {
+   "path": "paper/src/sections/chapter-02-patterns-witness.tex",
+   "sha256": "fcf8b2748524a6dd25e4f0f0afeff916178ea52b4ab4a699fe193587e8e2d10c"
+  },
+  {
+   "path": "paper/src/sections/chapter-02-patterns.tex",
+   "sha256": "8653937e6c88b6a9ed0668052e843ee241ee46686f424e0137e6d25613d70c72"
+  },
+  {
+   "path": "paper/src/sections/chapter-03-invariants.tex",
+   "sha256": "6998b2aeb3922254a0a25e06969c9e69fd9fd6044cfddcd9bd8b781895819a62"
+  },
+  {
+   "path": "paper/src/sections/chapter-03-opening.tex",
+   "sha256": "fc436f541ff429fcc42717f3c822cf64ded3b4a2c3dcd571e90f61c454ebc446"
+  },
+  {
+   "path": "paper/src/sections/chapter-04-opening.tex",
+   "sha256": "8e55bf31a8ad45e9f1c30f2532d6b9a3e6a37b1021d2ed6ab3e4b65c42485dcd"
+  },
+  {
+   "path": "paper/src/sections/chapter-04-operational-continued.tex",
+   "sha256": "96d1cee1805fb3c77883f2e9d638b5b42c978cf9ef7ecb0c9f0bdc85fa119772"
+  },
+  {
+   "path": "paper/src/sections/chapter-04-operational.tex",
+   "sha256": "f4e70662c335135763f6d38c34ea186bb4fcad43acac15b06429e7cf0d8510c1"
+  },
+  {
+   "path": "paper/src/sections/chapter-05-opening.tex",
+   "sha256": "670de66c81d2f3482c859afddfcaef0c25e422368e279a633715e6b4169c10ad"
+  },
+  {
+   "path": "paper/src/sections/chapter-05-trained-ladder.tex",
+   "sha256": "b12534069cb534757a0d810250d9ca7c94fa393e2505bcf80040c352a9084062"
+  },
+  {
+   "path": "paper/src/sections/chapter-05-trained.tex",
+   "sha256": "4c687a673b85e5650c11f603d6da5584da1148de13203d274f710787e9e91942"
+  },
+  {
+   "path": "paper/src/sections/chapter-06-formation.tex",
+   "sha256": "ede7c9652b1f40c1652f3151d5759f935f8b402afe603c20f2c0e213c8f6ca6c"
+  },
+  {
+   "path": "paper/src/sections/chapter-06-opening.tex",
+   "sha256": "8bb88968467d942fd3561a44a10f14b782d4b739cfe9a0d18cbc3ff654e74060"
+  },
+  {
+   "path": "paper/src/sections/chapter-07-opening.tex",
+   "sha256": "8eb72e405919cdf6cf20e21740b367ac4e837a8f482dfbce322559bacb3b89e7"
+  },
+  {
+   "path": "paper/src/sections/chapter-07-semantic-invariants.tex",
+   "sha256": "8003e30ac63967857f7f3cb7a6a5cfd97c723be2da1fc7151f935df70b2a183c"
+  },
+  {
+   "path": "paper/src/sections/chapter-08-accommodation.tex",
+   "sha256": "4b7873238a139346f9f55074c565613eb3cf0392e53581986b9d4af27de8ad13"
+  },
+  {
+   "path": "paper/src/sections/chapter-08-homomorphism.tex",
+   "sha256": "9a436393b17ad4458db1544cd03cc4a2d2ab047c20137665de02fca1ed011171"
+  },
+  {
+   "path": "paper/src/sections/chapter-08-opening.tex",
+   "sha256": "11ff60d6f795757f2bdd3b94b0ecaada2eb1b739582b9e2fbe8d7c81004df671"
+  },
+  {
+   "path": "paper/src/sections/conclusion.tex",
+   "sha256": "7d2c582bb99a0b1958d87b427c232fae32fd738b5d42b1a6857aea27bd5ef8f3"
+  },
+  {
+   "path": "paper/src/sections/declarations.tex",
+   "sha256": "4d60edacb3b1058ea18b7993cd98cb5c9bf9ff8e8bd1d011d711fb0b89acb59e"
+  },
+  {
+   "path": "paper/src/sections/front-matter.tex",
+   "sha256": "ade85a51dacadf42761eb97587c7d2883a3e01d71a53ba591ac9b972ed1a1cb6"
+  },
+  {
+   "path": "paper/src/sections/introduction.tex",
+   "sha256": "f344b7f76b87d704642e2f2ccd176d2d31177ff27f148da5760065718969ddea"
+  },
+  {
+   "path": "paper/src/sections/lean-refs.tex",
+   "sha256": "22677f999b4d2dd1c94f52e7eef7aa85ae68e2b5cd2ec6a5743712e356549a71"
+  },
+  {
+   "path": "paper/src/sections/main-results.tex",
+   "sha256": "d4cb02a2457e39932ec94b79e1a3fb728c0af2b2f0bdf0a1bbb1b7041e05b184"
+  },
+  {
+   "path": "paper/src/sections/notation.tex",
+   "sha256": "3c863a4c031f904bbb04d1b446ec0e224c703ca8b34efdc5db9da7c4d4e53f2a"
   },
   {
    "path": "PaperIndex.lean",
-   "sha256": "57a7da325cf339ada04e2d4c4c856894cb7ae3ffc4659701405786e332752954"
+   "sha256": "803da686d0678217f0f4a051b384d2025aa6e7b2d7bff8c8612cb4f525341824"
   },
   {
    "path": "README.md",
-   "sha256": "48314b49cbef736e67a1ff93feefdda4e9147b1f96b7869e17ef10e4136c6142"
+   "sha256": "d52bc94f40fd559f8de65ee2403a36fd33d3c2311a3971b2e06416dd22ae3315"
   },
   {
    "path": "verification/audit-expected.json",
-   "sha256": "e89a04bdadee57e24a858f8e9a5e3eec11eb08f8db6e5f0bc680d8d22d367079"
+   "sha256": "a3df8a370df637c29a69e008feefb8c552a25b091e4d882411529ad1d9fe7c65"
   },
   {
    "path": "verification/axioms-report.txt",
-   "sha256": "320f3cbec560b7152ff890124e5748328dc2db67dcd9f0d9f3f7bdce495df1bd"
+   "sha256": "d6c0e91462f8cd891c7187f0a0832ffd83880998a74b8640bf04123d3bf378c7"
   },
   {
    "path": "verification/build-and-audit.json",
-   "sha256": "89f4c2f8746fb081209822f14641c42961ea13a3a188c630d51b154e35668906"
+   "sha256": "22b4d1c51c1ddc3279e1dfb232c0260a84adf0e2e5ea07ae5f31fac009133fd2"
   },
   {
    "path": "verification/paper-map.json",
-   "sha256": "5f6d5acc7bf31aa97c10a4a46e670926c723ae5972a4d4dcf8029933bc560943"
+   "sha256": "0998a3319c5d013b1bd964e5a29e4ac03bf3d421fece91e7b959f9f17ec42c95"
   }
  ]
 }

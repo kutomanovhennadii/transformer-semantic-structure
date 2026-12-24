@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 386. -/
+In the paper: Section 6.9.
+Related paper statements: Proposition 669. -/
 import Mathlib
 
 namespace LTIntRelease.LTInt.P05
@@ -26,13 +27,13 @@ theorem lineShift_realize (b v : B) (h : ⟪v,b⟫ ≠ 0) :
   field_simp
   ring
 
-/- Paper statement 386 (full). -/
+/- Paper: Proposition 669 "Detection of dependence" (Section 6.9). -/
 theorem lineShift_diameter (b v : B) :
     ‖v - (2:ℝ)⁻¹ • b‖ ^ 2 = ‖v‖^2 - ⟪v,b⟫ + (‖b‖/2)^2 := by
   rw [norm_sub_sq_real, real_inner_smul_right, norm_smul, Real.norm_eq_abs, abs_of_pos (by norm_num)]
   ring
 
-/- Paper statement 386 (full). -/
+/- Paper: Proposition 669 "Detection of dependence" (Section 6.9). -/
 theorem deletion_sphere [FiniteDimensional ℝ B] (b v : B) :
     (∃ U : Submodule ℝ B, (U.orthogonalProjection b : B) = v) ↔
       ‖v - (2:ℝ)⁻¹ • b‖ = ‖b‖/2 := by
@@ -52,7 +53,7 @@ theorem deletion_sphere [FiniteDimensional ℝ B] (b v : B) :
     obtain ⟨a,rfl⟩ := Submodule.mem_span_singleton.mp hw
     rw [real_inner_smul_right,inner_sub_left,real_inner_self_eq_norm_sq,real_inner_comm,h,sub_self,mul_zero]
 
-/- Paper statement 386 (full). -/
+/- Paper: Proposition 669 "Detection of dependence" (Section 6.9). -/
 theorem attenuation_ball (b v : B) (hb : b ≠ 0) :
     (∃ f : B, ‖f‖ = 1 ∧ ∃ t ∈ Icc (0:ℝ) 1, lineShift b f t = v) ↔
       ‖v - (2:ℝ)⁻¹ • b‖ ≤ ‖b‖/2 := by
@@ -71,7 +72,7 @@ theorem attenuation_ball (b v : B) (hb : b ≠ 0) :
     exact ⟨f,hf,_,⟨sub_nonneg.mpr ((div_le_one hp).mpr (by linarith)),
       sub_le_self _ (by positivity)⟩,e⟩
 
-/- Paper statement 386 (full). -/
+/- Paper: Proposition 669 "Detection of dependence" (Section 6.9). -/
 theorem lineShift_dense (b : B) (hb : b ≠ 0) :
     Dense {v | ∃ f : B, ‖f‖ = 1 ∧ ∃ t, lineShift b f t = v} := by
   intro v

@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 380. -/
+In the paper: Section 6.8.
+Related paper statements: Proposition 660. -/
 import LTIntRelease.Chapter06.Core.LegacyLinearResource
 
 import LTIntRelease.Support.Literature.ModernDenseDecoder
@@ -74,7 +75,7 @@ theorem physical_replacement_head_preserved {d : ℕ} (h : Head d)
   exact congrArg (fun a : V d=>physicalWeights (Hardy.mask i)
     (fun j=>score h i j (x i) (x j)) j • a) hc
 
-/- Paper statement 380 (partial). -/
+/- Paper: Proposition 660 "Free coordinates of an actual channel" (Section 6.8). -/
 theorem physical_common_value_head_preserved {d : ℕ} {H J : Type*}
     [AddCommGroup H] [Module ℝ H] (h : Head d)
     (P : V h.vdim →ₗ[ℝ] V h.vdim) (L : V d →ₗ[ℝ] V h.vdim)
@@ -93,7 +94,7 @@ def replaceBlockValues {d : ℕ} (B : DenseDecoder.Block d)
     (L : (j : Fin B.count) → V d →ₗ[ℝ] V (B.heads j).vdim) : DenseDecoder.Block d :=
   {B with heads:=fun j=>replaceValue (B.heads j) (L j)}
 
-/- Paper statement 380 (partial). -/
+/- Paper: Proposition 660 "Free coordinates of an actual channel" (Section 6.8). -/
 theorem physical_block_replacement_preserved {d : ℕ} (B : DenseDecoder.Block d)
     (L : (j : Fin B.count) → V d →ₗ[ℝ] V (B.heads j).vdim)
     (h : ∀ j x i,headEval (replaceValue (B.heads j) (L j)) x i=headEval (B.heads j) x i)

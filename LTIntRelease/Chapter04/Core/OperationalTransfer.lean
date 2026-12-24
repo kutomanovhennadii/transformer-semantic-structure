@@ -1,13 +1,18 @@
 /- Operational factorization and semantic capacity.
-Related numbered paper statements: 204, 205, 219, 220, 223, 224, 228, 231, 235, 236, 238, 240, 241, 243, 253, 275, 278, 281, 467, 468, 497. -/
+In the paper: Sections 4.2, 4.4, 4.5, 4.6, 4.8, 5.4, 5.5; Appendices G.3, H.3.
+Related paper statements: Proposition 342, Theorem 343, Definition 367, Theorem 368, Theorem 376,
+  Theorem 379, Proposition 387, Theorem 394, Theorem 405, Theorem 408, Theorem 412, Theorem 418,
+  Theorem 421, Theorem 426, Theorem 444, Theorem 480, Definition 485, Theorem 488,
+  Proposition 820, Proposition 821, Proposition 850. -/
 import LTIntRelease.Chapter04.Core.OperationalClosure
 
 namespace LTIntRelease.LTInt.P03
 noncomputable section
 open scoped BigOperators
 
--- B2.4: exact sum collisions with independently varying summands.
-/- Paper statements 204 (partial), 205 (partial). -/
+-- Exact sum collisions with independently varying summands.
+/- Paper: Proposition 342 "Operator criteria of equality" (Section 4.2);
+   Theorem 343 "Classification of accessible invariant structures" (Section 4.2). -/
 theorem operationalSum_fiber {V : Type*} [AddCommGroup V]
     (u v u' v' : V) :
     u + v = u' + v' ↔ (u-u') + (v-v') = 0 := by
@@ -15,8 +20,10 @@ theorem operationalSum_fiber {V : Type*} [AddCommGroup V]
   congr 1
   abel
 
--- B2.4: bilinear map on its actual pair of arguments.
-/- Paper statements 204 (partial), 205 (partial), 224 (partial). -/
+-- Bilinear map on its actual pair of arguments.
+/- Paper: Proposition 342 "Operator criteria of equality" (Section 4.2);
+   Theorem 343 "Classification of accessible invariant structures" (Section 4.2);
+   Theorem 379 "Operator laws of order and localization" (Section 4.4). -/
 theorem operationalBilinear_difference {U V W : Type*}
     [AddCommGroup U] [Module ℝ U] [AddCommGroup V] [Module ℝ V]
     [AddCommGroup W] [Module ℝ W]
@@ -27,7 +34,10 @@ theorem operationalBilinear_difference {U V W : Type*}
 
 -- Exact zero criterion for birth in a declared quotient class.
 -- Same mathematical definition of relative quotient as in Core and in an earlier chapter of the paper.
-/- Paper statements 219 (partial), 220 (partial), 224 (partial), 253 (partial). -/
+/- Paper: Definition 367 "Formation module" (Section 4.4);
+   Theorem 368 "Formation criterion and transport of the denominator" (Section 4.4);
+   Theorem 379 "Operator laws of order and localization" (Section 4.4);
+   Theorem 444 "Completeness of the operational system of invariant structures of an abstract causal transformer" (Section 4.8). -/
 theorem operationalBirth_zero_iff {H : Type*} [AddCommGroup H] [Module ℝ H]
     (U V : Submodule ℝ H) :
     (U ⊔ V).map U.mkQ = ⊥ ↔ V ≤ U := by
@@ -38,9 +48,9 @@ theorem operationalBirth_zero_iff {H : Type*} [AddCommGroup H] [Module ℝ H]
   · intro h
     exact sup_le le_rfl h
 
--- B4.3: two pure supports remain independent in the quotient precisely
+-- Two pure supports remain independent in the quotient precisely
 -- when cancellation modulo the denominator is componentwise.
-/- Paper statement 223 (partial). -/
+/- Paper: Theorem 376 "Overlap and independent accessibility of coordinate supports" (Section 4.4). -/
 theorem operationalSupport_disjoint_iff {H : Type*} [AddCommGroup H] [Module ℝ H]
     (U S T : Submodule ℝ H) :
     Disjoint (S.map U.mkQ) (T.map U.mkQ) ↔
@@ -77,8 +87,10 @@ theorem operationalSupport_disjoint_iff {H : Type*} [AddCommGroup H] [Module ℝ
     exact (Submodule.mem_bot ℝ).2 (hzs.symm.trans
       ((Submodule.Quotient.mk_eq_zero U).2 h0))
 
--- B5.1: separated target distinctions cannot collapse under smaller error.
-/- Paper statements 231 (partial), 275 (partial), 468 (partial). -/
+-- Separated target distinctions cannot collapse under smaller error.
+/- Paper: Theorem 394 "Preservation of distinguishability with a gap" (Section 4.5);
+   Theorem 480 "Distinguishing sets of ports" (Section 5.4);
+   Proposition 821 "Distinction by contexts" (Appendix G.3). -/
 theorem operationalGap_preserves {O P Y : Type*} [PseudoMetricSpace Y]
     (p : O → P) (r0 r : O → Y) (γ e : ℝ)
     (hsep : ∀ a b, p a ≠ p b → γ ≤ dist (r0 a) (r0 b))
@@ -94,8 +106,8 @@ theorem operationalGap_preserves {O P Y : Type*} [PseudoMetricSpace Y]
   have hc := hsep a b hp
   linarith
 
--- B5.4: the parwise squared transfer law; weights and summation analytic.
-/- Paper statement 235 (partial). -/
+-- The parwise squared transfer law; weights and summation analytic.
+/- Paper: Theorem 405 "Transport of within-fiber variability" (Section 4.5). -/
 theorem operationalPair_square_bound (a b m M : ℝ)
     (ha : 0 ≤ a) (hm : 0 ≤ m) (hl : m*a ≤ b) (hu : b ≤ M*a) :
     m^2*a^2 ≤ b^2 ∧ b^2 ≤ M^2*a^2 := by
@@ -106,15 +118,22 @@ theorem operationalPair_square_bound (a b m M : ℝ)
   · nlinarith [mul_nonneg (sub_nonneg.mpr hl) (add_nonneg hb hma)]
   · nlinarith [mul_nonneg (sub_nonneg.mpr hu) (add_nonneg hMa hb)]
 
--- B5.5: reader pseudometric preserved along an actual suffix.
-/- Paper statements 236 (partial), 467 (full). -/
+-- Reader pseudometric preserved along an actual suffix.
+/- Paper: Theorem 408 "Observational transport and diagram defect" (Section 4.5);
+   Proposition 820 "Residual observation" (Appendix G.3). -/
 theorem operationalSuffix_distance {X Y Z : Type*} [PseudoMetricSpace Z]
     (F : X → Y) (r : Y → Z) (a b : X) :
     dist ((r ∘ F) a) ((r ∘ F) b) = dist (r (F a)) (r (F b)) := rfl
 
 -- Telescope in the common observation space; all actual intermediate
 -- observations are supplied, not constructed by an external decoder.
-/- Paper statements 228 (partial), 236 (partial), 238 (partial), 243 (partial), 281 (partial), 467 (full), 497 (partial). -/
+/- Paper: Proposition 387 "Participation under different backgrounds" (Section 4.4);
+   Theorem 408 "Observational transport and diagram defect" (Section 4.5);
+   Theorem 412 "Estimate of the complete response along an admissible change" (Section 4.5);
+   Theorem 426 "Finite and tangent mixed response" (Section 4.6);
+   Theorem 488 "Forced use of a difference" (Section 5.5);
+   Proposition 820 "Residual observation" (Appendix G.3);
+   Proposition 850 "Transfer of the estimate to the contrast" (Appendix H.3). -/
 theorem operationalDefect_telescope {Y : Type*} [PseudoMetricSpace Y]
     (y : ℕ → Y) (n : ℕ) :
     dist (y 0) (y n) ≤ ∑ j ∈ Finset.range n, dist (y j) (y (j+1)) := by
@@ -124,10 +143,10 @@ theorem operationalDefect_telescope {Y : Type*} [PseudoMetricSpace Y]
     rw [Finset.sum_range_succ]
     exact (dist_triangle (y 0) (y n) (y (n+1))).trans (add_le_add_right ih _)
 
--- B6.2: exact determination by observations on a smaller domain.
+-- Exact determination by observations on a smaller domain.
 -- General linear version. The algebra of functions is supplied as the
 -- domain H, the actual restriction as r, and response as a linear map.
-/- Paper statement 240 (partial). -/
+/- Paper: Theorem 418 "Natural remainder and definability of the response" (Section 4.6). -/
 theorem operationalResponse_determined_iff {H T Y : Type*}
     [AddCommGroup H] [Module ℝ H] [AddCommGroup T] [Module ℝ T]
     [AddCommGroup Y] [Module ℝ Y]
@@ -148,8 +167,11 @@ theorem operationalResponse_determined_iff {H T Y : Type*}
     rw [map_sub, sub_eq_zero] at hzero
     exact hzero
 
--- B6.5: finite mixed contrast is zero for an affine operator.
-/- Paper statements 241 (partial), 243 (partial), 278 (partial), 281 (partial). -/
+-- Finite mixed contrast is zero for an affine operator.
+/- Paper: Theorem 421 "Consistent removal and mixed contrasts" (Section 4.6);
+   Theorem 426 "Finite and tangent mixed response" (Section 4.6);
+   Definition 485 "Directional effect" (Section 5.5);
+   Theorem 488 "Forced use of a difference" (Section 5.5). -/
 theorem operationalMixed_affine_zero {H Y : Type*}
     [AddCommGroup H] [Module ℝ H] [AddCommGroup Y] [Module ℝ Y]
     (A : H →ₗ[ℝ] Y) (b : Y) (x u v : H) :
@@ -158,9 +180,9 @@ theorem operationalMixed_affine_zero {H Y : Type*}
   simp only [map_sub]
   abel
 
--- E194: exact algebraic difference of two mixed derivative responses,
+-- Exact algebraic difference of two mixed derivative responses,
 -- assuming the actual bilinear Hessian and linear derivative supplied.
-/- Paper statement 243 (partial). -/
+/- Paper: Theorem 426 "Finite and tangent mixed response" (Section 4.6). -/
 theorem operationalMixed_tangent_difference {H Y : Type*}
     [AddCommGroup H] [Module ℝ H] [AddCommGroup Y] [Module ℝ Y]
     (D : H →ₗ[ℝ] Y) (B : H →ₗ[ℝ] H →ₗ[ℝ] Y)
@@ -172,7 +194,7 @@ theorem operationalMixed_tangent_difference {H Y : Type*}
 
 
 
--- B5.3: the residual row space is invariant under an invertible change
+-- The residual row space is invariant under an invertible change
 -- of row coordinates and shifts killed by the denominator projection.
 theorem operationalRelativeRows_transport {H V W : Type*}
     [AddCommGroup H] [Module ℝ H] [AddCommGroup V] [Module ℝ V]
@@ -194,7 +216,7 @@ theorem operationalRelativeRows_transport {H V W : Type*}
   · rintro ⟨v, hv⟩
     exact ⟨A.symm v, (key (A.symm v)).trans (by simpa using hv)⟩
 
--- B5.3: shift rows belonging to D₀ annihilate every relative direction.
+-- Shift rows belonging to D₀ annihilate every relative direction.
 theorem operationalAffineDirection_transport {H ι κ : Type*}
     [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     (D₀ : Submodule ℝ H) (X : H →ₗ[ℝ] (ι → ℝ))

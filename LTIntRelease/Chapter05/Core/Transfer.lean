@@ -1,5 +1,6 @@
 /- Training risk and causal use.
-Related numbered paper statements: 264, 265, 273, 274, 302. -/
+In the paper: Sections 5.3, 5.4, 5.8.
+Related paper statements: Theorem 462, Proposition 464, Theorem 476, Corollary 477, Theorem 530. -/
 import LTIntRelease.Chapter05.Core.Risk
 
 import LTIntRelease.Chapter05.Core.LadderBridge
@@ -15,7 +16,7 @@ open InformationTheory
 -- The raw log sum in the cut algebra and the canonical finite KL agree
 -- on equal masses with support inclusion, even at a common zero.
 
-/- Paper statement 264 (partial). -/
+/- Paper: Theorem 462 "Two components of the error" (Section 5.3). -/
 theorem cutLogSum_eq_finiteKL {I : Type*} [Fintype I] (p q : I → ℝ)
     (hs : ∀ i, q i = 0 → p i = 0) (hm : ∑ i, p i = ∑ i, q i) :
     cutLogSum p q = finiteKL p q := by
@@ -31,10 +32,11 @@ theorem cutLogSum_eq_finiteKL {I : Type*} [Fintype I] (p q : I → ℝ)
         field_simp [h]
     _ = _ := by rw [Finset.sum_sub_distrib, Finset.sum_add_distrib, hm]; ring
 
--- A3 at a common response q. The two weighted terms are part of
+-- Transfer of the excess risk at a common response q. The two weighted terms are part of
 -- the actual excess. The bound is derived, not an input about a collision.
 
-/- Paper statements 273 (partial), 274 (full). -/
+/- Paper: Theorem 476 "Obstruction to merging" (Section 5.4);
+   Corollary 477 "Number of recoverable classes" (Section 5.4). -/
 theorem common_response_price {I : Type*} [Fintype I] (p r m q : I → ℝ)
     (a b loss : ℝ) (ha : 0 < a) (hb : 0 < b)
     (hp : ∀ i, 0 ≤ p i) (hr : ∀ i, 0 ≤ r i)
@@ -69,7 +71,7 @@ variable {A Z : Type*} [Fintype A] [Fintype Z]
 -- The diagonal has zero cost. D is a squared distance and d2
 -- is its minimum off the diagonal. Do not assume a bound on Bayes error.
 
-/- Paper statement 265 (partial). -/
+/- Paper: Proposition 464 "Sufficient boundary" (Section 5.3). -/
 theorem posterior_pair_bound (p : A → ℝ) (D : A → A → ℝ) (d2 : ℝ)
     (hp : ∀ a, 0 ≤ p a) (hm : ∑ a, p a = 1)
     (hdiag : ∀ a, D a a = 0) (hd : ∀ a b, a ≠ b → d2 ≤ D a b) :
@@ -103,7 +105,7 @@ theorem posterior_pair_bound (p : A → ℝ) (D : A → A → ℝ) (d2 : ℝ)
           · rw [if_neg h, sub_zero]
             exact mul_le_mul_of_nonneg_left (hd a b (Ne.symm h)) (hp b)
 
-/- Paper statement 265 (partial). -/
+/- Paper: Proposition 464 "Sufficient boundary" (Section 5.3). -/
 theorem posterior_error_le (p : A → ℝ) (M : ℝ)
     (hp : ∀ a, 0 ≤ p a) (hm : ∑ a, p a = 1) (hb : ∀ a, p a ≤ M) :
     1 - M ≤ 1 - ∑ a, (p a)^2 := by
@@ -116,7 +118,7 @@ theorem posterior_error_le (p : A → ℝ) (M : ℝ)
       exact mul_le_mul_of_nonneg_left (hb a) (hp a)
     _ = _ := by rw [← Finset.sum_mul, hm, one_mul]
 
-/- Paper statement 265 (partial). -/
+/- Paper: Proposition 464 "Sufficient boundary" (Section 5.3). -/
 theorem posterior_risk_lower (w : Z → ℝ) (p : Z → A → ℝ) (M : Z → ℝ)
     (D : A → A → ℝ) (d2 loss : ℝ) (hw : ∀ z, 0 ≤ w z)
     (hp : ∀ z a, 0 ≤ p z a) (hm : ∀ z, ∑ a, p z a = 1)
@@ -140,7 +142,7 @@ theorem posterior_risk_lower (w : Z → ℝ) (p : Z → A → ℝ) (M : Z → �
       exact mul_le_mul_of_nonneg_left (posterior_pair_bound _ _ _ (hp z) (hm z) hdiag hd) (hw z)
     linarith only [h]
 
-/- Paper statement 265 (partial). -/
+/- Paper: Proposition 464 "Sufficient boundary" (Section 5.3). -/
 theorem fano_input_cap (d2 loss pe n : ℝ) (hd : 0 < d2)
     (h : d2 / 4 * pe ≤ loss) (hu : pe ≤ 1 - 1 / n) :
     pe ≤ min (4 * loss / d2) (1 - 1 / n) := by
@@ -155,7 +157,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 -- E is the centered space. The admissible residuals need only meet each ray.
 
-/- Paper statement 302 (partial). -/
+/- Paper: Theorem 530 "Tangent directions of the prediction" (Section 5.8). -/
 theorem score_cover_iff (S W : Submodule ℝ E) (A : Set E)
     (hr : ∀ u : E, ∃ t : ℝ, 0 < t ∧ t • u ∈ A) :
     (∀ r ∈ A, r ∈ Sᗮ → r ∈ Wᗮ) ↔ W ≤ S := by
@@ -170,7 +172,7 @@ theorem score_cover_iff (S W : Submodule ℝ E) (A : Set E)
   · intro h _ _ hu
     exact Submodule.orthogonal_le h hu
 
-/- Paper statement 302 (partial). -/
+/- Paper: Theorem 530 "Tangent directions of the prediction" (Section 5.8). -/
 theorem score_equivalence_iff (S W : Submodule ℝ E) (A : Set E)
     (hr : ∀ u : E, ∃ t : ℝ, 0 < t ∧ t • u ∈ A) :
     (∀ r ∈ A, r ∈ Sᗮ ↔ r ∈ Wᗮ) ↔ S = W := by
@@ -185,7 +187,7 @@ variable {X Y : Type*} [Fintype X] [Fintype Y]
 
 -- The same positive t works at all inputs and all outputs.
 
-/- Paper statement 302 (partial). -/
+/- Paper: Theorem 530 "Tangent directions of the prediction" (Section 5.8). -/
 theorem positive_residual_ray (q : X → Y → ℝ) (hq : ∀ x y, 0 < q x y)
     (hm : ∀ x, ∑ y, q x y = 1) (ev : E →ₗ[ℝ] (X → Y → ℝ))
     (hc : ∀ u x, ∑ y, q x y * ev u x y = 0) (u : E) :
@@ -212,7 +214,7 @@ theorem positive_residual_ray (q : X → Y → ℝ) (hq : ∀ x y, 0 < q x y)
     field_simp [(hq x y).ne']
     ring
 
-/- Paper statement 302 (partial). -/
+/- Paper: Theorem 530 "Tangent directions of the prediction" (Section 5.8). -/
 theorem score_laws_iff (S W : Submodule ℝ E)
     (q : X → Y → ℝ) (hq : ∀ x y, 0 < q x y) (hm : ∀ x, ∑ y, q x y = 1)
     (ev : E →ₗ[ℝ] (X → Y → ℝ)) (hc : ∀ u x, ∑ y, q x y * ev u x y = 0) :
@@ -223,7 +225,7 @@ theorem score_laws_iff (S W : Submodule ℝ E)
     (∀ x, ∑ y, p x y = 1) ∧ ∀ x y, ev r x y = p x y / q x y - 1}
     (positive_residual_ray q hq hm ev hc)
 
-/- Paper statement 302 (partial). -/
+/- Paper: Theorem 530 "Tangent directions of the prediction" (Section 5.8). -/
 theorem score_ratio_iff (p q a b : ℝ) (ha : 0 < a) (hb : 0 < b) (hq : 0 < q) :
     (p / q - 1) - (a / b - 1) = 0 ↔ p / a = q / b := by
   have h : (p / q - 1) - (a / b - 1) = 0 ↔ p / q = a / b := by
@@ -240,7 +242,7 @@ variable {X A Y H : Type*}
 
 -- Only a collision price for the actual observable response is acceptable.
 
-/- Paper statement 274 (full). -/
+/- Paper: Corollary 477 "Number of recoverable classes" (Section 5.4). -/
 theorem collision_reads (I : X → A) (O : X → Set Y) (p : A → H)
     (J : X → X → ℝ) (loss : ℝ)
     (price : ∀ x z, p (I x) ≠ p (I z) → (O x ∩ O z).Nonempty → J x z ≤ loss)
@@ -251,7 +253,7 @@ theorem collision_reads (I : X → A) (O : X → Set Y) (p : A → H)
   by_contra bad
   exact (not_le_of_gt (budget x z bad)) (price x z bad ⟨y, hx, hz⟩)
 
-/- Paper statement 274 (full). -/
+/- Paper: Corollary 477 "Number of recoverable classes" (Section 5.4). -/
 theorem exact_collision_classes [Finite A] (I : X → A) (R : X → Y) (p : A → H)
     (J : X → X → ℝ) (loss : ℝ) (hp : Function.Surjective p)
     (price : ∀ x z, p (I x) ≠ p (I z) → R x = R z → J x z ≤ loss)

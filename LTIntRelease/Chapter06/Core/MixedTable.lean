@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 349. -/
+In the paper: Section 6.4.
+Related paper statements: Definition 607. -/
 import LTIntRelease.Chapter06.Core.WeightedHilbert
 import LTIntRelease.Chapter04.Core.OperationalTransfer
 
@@ -111,7 +112,7 @@ variable {X S C E H : Type*} [Fintype X] [Fintype S] [DecidableEq S]
 -- This records the actual full early boundary, not merely a value extracted
 -- by a probe. The same Comp is used on the natural and every mixed state.
 -- Domain membership is explicit; values outside D never enter the theorem.
-/- Paper statement 349 (partial). -/
+/- Paper: Definition 607 "Early boundary and record of the value" (Section 6.4). -/
 structure MarkedMix (sigma : X → S) where
   z0 : E
   value : Option S → E
@@ -131,7 +132,7 @@ def naturalResponse {sigma : X → S} (M : MarkedMix (C:=C) (E:=E) (H:=H) sigma)
     (x : X) (c : C) : H :=
   M.comp ⟨(M.actual x,c),by rw [M.natural_eq x]; exact M.valid _ x c⟩
 
-/- Paper statement 349 (partial). -/
+/- Paper: Definition 607 "Early boundary and record of the value" (Section 6.4). -/
 theorem mixed_natural_diagonal {sigma : X → S}
     (M : MarkedMix (C:=C) (E:=E) (H:=H) sigma) (x : X) (c : C) :
     mixedResponse M (some (sigma x)) x c = naturalResponse M x c := by
@@ -180,7 +181,7 @@ theorem mean_response_by_classes {sigma : X → S}
 
 -- Natural diagonal conditional expectation equals m(s,s). This is the
 -- actual table, not a selected donor-specific redefinition.
-/- Paper statement 349 (partial). -/
+/- Paper: Definition 607 "Early boundary and record of the value" (Section 6.4). -/
 theorem natural_class_diagonal {sigma : X → S}
     (M : MarkedMix (C:=C) (E:=E) (H:=H) sigma)
     (mu : X → ℝ) (nu : C → ℝ) (s : S) :

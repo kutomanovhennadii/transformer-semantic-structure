@@ -1,5 +1,7 @@
 /- Training risk and causal use.
-Related numbered paper statements: 254, 255, 256, 257, 258, 259, 302. -/
+In the paper: Sections 5.1, 5.8.
+Related paper statements: Definition 447, Lemma 449, Definition 450, Lemma 451, Lemma 452,
+  Definition 453, Theorem 530. -/
 import LTIntRelease.Chapter05.Core.LadderTree
 
 /-! Chapter 5 of the paper: weighted log score and standard differentiable optimization.
@@ -12,12 +14,13 @@ open scoped RealInnerProductSpace Topology
 section Risk
 variable {W : Type*} [Fintype W]
 
-/- Paper statement 254 (partial). -/
+/- Paper: Definition 447 "Expected risk and excess risk" (Section 5.1). -/
 def crossEntropy (p q : W → ℝ) : ℝ := ∑ w, p w * (-Real.log (q w))
-/- Paper statement 254 (partial). -/
+/- Paper: Definition 447 "Expected risk and excess risk" (Section 5.1). -/
 def entropy (p : W → ℝ) : ℝ := crossEntropy p p
 
-/- Paper statements 254 (partial), 255 (partial). -/
+/- Paper: Definition 447 "Expected risk and excess risk" (Section 5.1);
+   Lemma 449 "Decomposition of the risk over prefixes" (Section 5.1). -/
 theorem excess_eq_KL (p q : W → ℝ) (hq : ∀ w, 0 < q w)
     (hm : ∑ w, p w = ∑ w, q w) :
     crossEntropy p q - entropy p = finiteKL p q := by
@@ -28,7 +31,8 @@ theorem excess_eq_KL (p q : W → ℝ) (hq : ∀ w, 0 < q w)
   intro w _
   ring
 
-/- Paper statements 254 (partial), 255 (partial). -/
+/- Paper: Definition 447 "Expected risk and excess risk" (Section 5.1);
+   Lemma 449 "Decomposition of the risk over prefixes" (Section 5.1). -/
 /-- Reorder loss by prefix and next symbol, retaining unnormalized visit weights. -/
 theorem risk_regroup {X A : Type*} [Fintype X] [Fintype A]
     [DecidableEq X] [DecidableEq A]
@@ -49,7 +53,8 @@ theorem risk_regroup {X A : Type*} [Fintype X] [Fintype A]
       intro z _
       rw [Finset.sum_mul, Finset.sum_filter]
 
-/- Paper statements 254 (partial), 255 (partial). -/
+/- Paper: Definition 447 "Expected risk and excess risk" (Section 5.1);
+   Lemma 449 "Decomposition of the risk over prefixes" (Section 5.1). -/
 theorem expected_length_regroup {X A : Type*} [Fintype X] [Fintype A]
     [DecidableEq X] [DecidableEq A]
     (p : W → ℝ) (trace : W → Finset (X × A)) :
@@ -57,7 +62,9 @@ theorem expected_length_regroup {X A : Type*} [Fintype X] [Fintype A]
       ∑ z : X × A, ∑ w ∈ univ.filter (fun w => z ∈ trace w), p w := by
   simpa using risk_regroup p trace (fun _ => (1:ℝ))
 
-/- Paper statements 256 (full), 257 (partial), 302 (partial). -/
+/- Paper: Definition 450 "Training" (Section 5.1);
+   Lemma 451 "Gradient as a sum over repetitions" (Section 5.1);
+   Theorem 530 "Tangent directions of the prediction" (Section 5.8). -/
 theorem weighted_risk_derivative {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (θ : E) (p : W → ℝ) (loss : W → E → ℝ) (d : W → E →L[ℝ] ℝ)
     (hd : ∀ w, HasFDerivAt (loss w) (d w) θ) :
@@ -69,15 +76,15 @@ end Risk
 section Training
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
 
-/- Paper statement 256 (full). -/
+/- Paper: Definition 450 "Training" (Section 5.1). -/
 def gradientStep (η : ℝ) (g : E → E) (x : E) : E := x - η • g x
 
-/- Paper statement 259 (partial). -/
-/-- O5: stopped configuration with local minimality, not merely stationarity. -/
+/- Paper: Definition 453 "Trained transformer" (Section 5.1). -/
+/-- Stopped configuration with local minimality, not merely stationarity. -/
 def Trained (R : E → ℝ) (g : E → E) (η : ℝ) (x : E) : Prop :=
   gradientStep η g x = x ∧ IsLocalMin R x
 
-/- Paper statement 259 (partial). -/
+/- Paper: Definition 453 "Trained transformer" (Section 5.1). -/
 theorem local_min_stationary (R : E → ℝ) (g : E → E) (x : E)
     (hmin : IsLocalMin R x) (hgrad : HasGradientAt R (g x) x) :
     g x = 0 := by
@@ -88,8 +95,8 @@ theorem local_min_stationary (R : E → ℝ) (g : E → E) (x : E)
   have h0 : ‖g x‖ = 0 := by nlinarith
   exact norm_eq_zero.mp h0
 
-/- Paper statement 258 (full). -/
-/-- O4: the descent lemma along the actual segment, proved via the one-variable
+/- Paper: Lemma 452 "Decrease of the risk under gradient descent" (Section 5.1). -/
+/-- The descent lemma along the actual segment, proved via the one-variable
 derivative. The Lipschitz hypothesis is used only on that segment. -/
 theorem gradient_descent_step (R : E → ℝ) (g : E → E) (x : E)
     (η L : ℝ) (hη : 0 < η) (hL : 0 ≤ L) (hstep : L*η ≤ 1)
@@ -144,8 +151,8 @@ theorem gradient_descent_step (R : E → ℝ) (g : E → E) (x : E)
   have hmul := mul_le_mul_of_nonneg_right hstep (show 0 ≤ η/2*‖g x‖^2 by positivity)
   nlinarith
 
-/- Paper statement 258 (full). -/
-/-- O4: summing the descent inequalities with a lower bound for risk. -/
+/- Paper: Lemma 452 "Decrease of the risk under gradient descent" (Section 5.1). -/
+/-- Summing the descent inequalities with a lower bound for risk. -/
 theorem descent_sum_bound (R : E → ℝ) (g : E → E) (θ : ℕ → E)
     (η B : ℝ) (hη : 0 < η) (hB : ∀ n, B ≤ R (θ n))
     (h : ∀ n, R (θ (n+1)) ≤ R (θ n) - η/2*‖g (θ n)‖^2)
@@ -161,21 +168,21 @@ theorem descent_sum_bound (R : E → ℝ) (g : E → E) (θ : ℕ → E)
   apply (le_div_iff₀ hη).2
   nlinarith [hs n, hB n]
 
-/- Paper statement 258 (full). -/
+/- Paper: Lemma 452 "Decrease of the risk under gradient descent" (Section 5.1). -/
 theorem descent_squared_gradient_summable (R : E → ℝ) (g : E → E) (θ : ℕ → E)
     (η B : ℝ) (hη : 0 < η) (hB : ∀ n, B ≤ R (θ n))
     (h : ∀ n, R (θ (n+1)) ≤ R (θ n) - η/2*‖g (θ n)‖^2) :
     Summable (fun n => ‖g (θ n)‖^2) :=
   summable_of_sum_range_le (fun n => sq_nonneg _) (descent_sum_bound R g θ η B hη hB h)
 
-/- Paper statement 258 (full). -/
+/- Paper: Lemma 452 "Decrease of the risk under gradient descent" (Section 5.1). -/
 theorem descent_squared_gradient_tends_zero (R : E → ℝ) (g : E → E) (θ : ℕ → E)
     (η B : ℝ) (hη : 0 < η) (hB : ∀ n, B ≤ R (θ n))
     (h : ∀ n, R (θ (n+1)) ≤ R (θ n) - η/2*‖g (θ n)‖^2) :
     Tendsto (fun n => ‖g (θ n)‖^2) atTop (𝓝 0) :=
   (descent_squared_gradient_summable R g θ η B hη hB h).tendsto_atTop_zero
 
-/- Paper statement 258 (full). -/
+/- Paper: Lemma 452 "Decrease of the risk under gradient descent" (Section 5.1). -/
 /-- Every convergent subsequence of the iterates has zero gradient if the
 squared gradient tends to zero and the gradient is continuous at its limit. -/
 theorem limit_stationary (g : E → E) (θ : ℕ → E) (x : E)

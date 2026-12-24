@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 491. -/
+In the paper: Appendix G.5.
+Related paper statements: Proposition 844. -/
 import LTIntRelease.Chapter06.Core.LegacyDenseBlockStability
 
 namespace LTIntRelease.LTInt.P05
@@ -35,7 +36,7 @@ def polynomialSilu {I : Type*} [Fintype I] (f : Scalar I) : Scalar I where
     exact H.trans ((mul_le_mul_of_nonneg_left (f.delta R h x y hx hy)
       (by linarith [f.radius_nonneg R h])).trans_eq (by ring))
 
-/- Paper statement 491 (partial). -/
+/- Paper: Proposition 844 "Two attention blocks" (Appendix G.5). -/
 theorem polynomial_silu_eval_exact {I : Type*} [Fintype I] (f : Scalar I)
     (x : LocalMaps.Vec I) : (polynomialSilu f).eval x=(silu f).eval x := by
   rw [silu_eval]
@@ -45,7 +46,7 @@ def polynomialSwiGLU {I J K : Type*} [Fintype I] [Fintype J]
     (gate up : LocalMap I J) (down : LocalMap J K) : LocalMap I K :=
   compose down (fun j=>mul (polynomialSilu (gate j)) (up j))
 
-/- Paper statement 491 (partial). -/
+/- Paper: Proposition 844 "Two attention blocks" (Appendix G.5). -/
 theorem polynomial_swiglu_eval_exact {I J K : Type*} [Fintype I] [Fintype J]
     (gate up : LocalMap I J) (down : LocalMap J K) (x : LocalMaps.Vec I) :
     evalMap (polynomialSwiGLU gate up down) x=evalMap (swiglu gate up down) x := by

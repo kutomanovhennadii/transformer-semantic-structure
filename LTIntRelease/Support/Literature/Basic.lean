@@ -11,7 +11,7 @@ theorem weighted_constant {I : Type} (s : Finset I) (z : I → ℝ)
     (∑ j ∈ s, weight s z j * v) = v := by
   rw [← Finset.sum_mul, weight_sum s z hs, one_mul]
 
--- LT-07 A.2/A.3: arbitrary positional scores, but identical values.
+-- Arbitrary positional scores, but identical values.
 noncomputable def normalizedValues {I : Type} {d : Nat}
     (s : I → Finset I) (z : I → I → ℝ) (v : I → Vec d)
     (i : I) : Vec d :=
@@ -31,7 +31,7 @@ theorem clock_endpoint_bound (a b c e : ℝ)
   have h₂ := (abs_le.mp hc).1
   linarith
 
--- LT-03 A.1: exact decomposition admitting a pointwise
+-- Exact decomposition admitting a pointwise
 -- lower bound of the denominator instead of a false ratio of L²-norms.
 theorem ratio_difference (a b c d : ℝ) (ha : a ≠ 0) (hc : c ≠ 0) :
     b/a - d/c = (b-d)/a + d*(c-a)/(a*c) := by
@@ -45,7 +45,7 @@ theorem ratio_l2_counterexample :
       (3^2+0^2 : ℝ)/(3^2+4^2) := by
   norm_num
 
--- LT-01 B.6: locally corrected formula for conditional
+-- Locally corrected formula for conditional
 -- on a bounded range; not a full compilation of C-RASP.
 noncomputable def gate (p v : ℝ) : ℝ := max 0 (v-p)
 
@@ -70,7 +70,7 @@ theorem printed_gate_counterexample :
     gate 0 1 + gate (-0) 1 ≠ (1 : ℝ) := by
   norm_num [gate]
 
--- LT-01/LT-06: a finite family of already given hypotheses.
+-- A finite family of already given hypotheses.
 -- Finiteness does not follow from boundedness of the real weights.
 theorem finite_identification {P X Y : Type}
     (S : Finset P) (eval : P → X → Y)
@@ -117,7 +117,7 @@ theorem half_gap_decode {T : Type} {d : Nat}
   rw [hs, sub_zero]
   exact lt_of_lt_of_le close (sep u hu)
 
--- S1: exact metric version at an arbitrary reference point.
+-- Exact metric version at an arbitrary reference point.
 theorem metric_margin_decode {T X : Type} [MetricSpace X]
     (e : T → X) (decode : X → T) (w₀ w : X) (t : T)
     (hn : ∀ v u, dist v (e (decode v)) ≤ dist v (e u))
@@ -130,7 +130,7 @@ theorem metric_margin_decode {T X : Type} [MetricSpace X]
   rw [dist_comm w₀ w] at h₂
   linarith [hgap (decode w) hwrong, hn w t]
 
--- S1: a finite set of witnesses for every distinct pair,
+-- A finite set of witnesses for every distinct pair,
 -- including the empty family and an empty input type.
 theorem finite_distinguish {X Y : Type} (F : Finset (X → Y)) :
     ∃ S : Finset X, ∀ f ∈ F, ∀ g ∈ F, f ≠ g →

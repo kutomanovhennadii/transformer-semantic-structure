@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 368. -/
+In the paper: Section 6.7.
+Related paper statements: Proposition 644. -/
 import LTIntRelease.Chapter06.Core.FiniteKR
 import LTIntRelease.Chapter06.Core.PhysicalKernel
 
@@ -97,7 +98,7 @@ theorem signedKR_response_bound (eta : D→ℝ) (e : D→E) (hz : ∑ d,eta d=0)
   rw [signed_integral_parts]
   exact finiteW1_response_bound _ _ e e G G (signedCoupling eta hz) L hL hlip
 
-/- Paper statement 368 (partial). -/
+/- Paper: Proposition 644 "Estimate by directions" (Section 6.7). -/
 theorem signedKR_attained [Nonempty D] (eta : D→ℝ) (e : D→E)
     (hz : ∑ d,eta d=0) :
     ∃ phi : D→ℝ,(∀ i j,|phi i-phi j|≤dist (e i) (e j)) ∧
@@ -169,7 +170,7 @@ variable {X I C D E H : Type*} [Fintype X] [Fintype I] [Fintype C]
 def residualDirection (mu : X→ℝ) (f : X→ℝ) (R : X→D) : D→ℝ :=
   residualLaw (fun x=>mu x*f x) R
 
-/- Paper statement 368 (partial). -/
+/- Paper: Proposition 644 "Estimate by directions" (Section 6.7). -/
 theorem residualDirection_mass_zero (mu : X→ℝ) (f : X→ℝ) (R : X→D)
     (hf : ∑ x,mu x*f x=0) : ∑ d,residualDirection mu f R d=0 := by
   unfold residualDirection residualLaw
@@ -188,7 +189,7 @@ def directionalTable (mu : X→ℝ) (h : I→X→ℝ) (nu : C→ℝ)
   weightedL2 (fun _ : I=>1)
     (fun i=>contextCentered nu (fun c=>basisCoeff mu h (fun x=>F x c) i))
 
-/- Paper statement 368 (partial). -/
+/- Paper: Proposition 644 "Estimate by directions" (Section 6.7). -/
 theorem directed_transport_bound (mu : X→ℝ) (h : I→X→ℝ) (nu : C→ℝ)
     (hc : ∀ i,∑ x,mu x*h i x=0)
     (hn : ∀ c,0≤nu c) (hn1 : ∑ c,nu c=1)

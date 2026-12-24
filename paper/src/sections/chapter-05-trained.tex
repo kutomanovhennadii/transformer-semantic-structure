@@ -2,66 +2,73 @@
 
 \input{sections/chapter-05-opening.tex}
 
+In this chapter the parameters of the transformer are obtained by training on a given language, and we determine what trainedness and a small excess risk say about the internal computation. Subsection~\ref{p04:training} defines the expected risk, training, and the trained transformer, and Subsection~\ref{p04:ladder} connects a small risk with the recognition of a hierarchy of semantic patterns. Subsection~\ref{c4:loss} divides the excess loss at an intermediate complete live boundary (Definition~\ref{ltint:p00:boundary}) into the loss of information and the reading error (Definition~\ref{c4:r-excess}) and describes the sensitivity of the prediction to a small change of the argument. Subsection~\ref{c4:ports} finds the differences that the boundary must transmit and the sets of ports that carry them; a port is defined in Definition~\ref{p03b:d-probes}. Subsection~\ref{c4:use} gives sufficient conditions under which a preserved difference is actually used by the subsequent computation. Subsection~\ref{c4:spectral} estimates which directions of differences are transmitted through the linear and the nonlinear parts of the reading and connects them with the curvature of the risk. Subsection~\ref{c4:geometry} compares the geometry of the representation with the geometry of the reading and transfers the natural estimates to mixed inputs (Definitions~\ref{c4:r-realizations} and~\ref{c4:r-substitution}). Subsection~\ref{c4:limits} shows what cannot be inferred from trainedness alone: two computations with identical predictions can use an intermediate result differently. Subsection~\ref{c4:resource} analyzes this on a finite language of two steps: it states the conditions under which accuracy and bounded sensitivity force the second step to use the result of the first, and it compares such use with direct reading along the bypass branch.
+
 \input{sections/chapter-05-trained-ladder.tex}
 
 \subsection{Loss of information inside the computation}\label{c4:loss}
 
-The hierarchy theorem concerns the prediction of the model. We now fix
-an intermediate boundary of the computation and ask whether a correct prediction can still be obtained
-at it. We divide the error into the part that the continuation
-of the computation can no longer correct and the part that it introduces itself.
+Theorem~\ref{p04:ladder-L} on the hierarchy of recognition concerns the prediction of the model. In this subsection we fix an intermediate boundary of the computation and determine whether a correct prediction can still be obtained at it. First we introduce the complete state at a complete live boundary and the prediction from it (Definition~\ref{c4:cut}), as well as the decomposition of the complete state over ports and the reader of the boundary (Definition~\ref{c4:r-port}). Then the excess of the logarithmic loss is divided into the loss of information, which the subsequent computation can no longer correct, and the reading error, which it introduces itself (Definition~\ref{c4:r-excess} and Theorem~\ref{c4:t90}). Proposition~\ref{c4:t60} describes a boundary without loss of information, Corollary~\ref{c4:a2} describes the transfer of the loss to the next boundary, and Proposition~\ref{c4:alg-C3} and Theorem~\ref{c4:alg-E1} describe the spread of responses over different realizations of one semantic object. Subsubsection~\ref{c4:score} describes the response of the prediction to a small change of the argument.
 
-\begin{definition}[Complete boundary and observations]\label{c4:cut}
-Let $X$ range over a finite domain of prefixes of positive mass,
-let $Y$ be the predicted continuation, and let $C$ denote the known
-context. We call the \emph{complete boundary} the collection $Z$ of all messages
-from the already executed part of the computation that can still be read.
-In particular, it includes the keys and values used later,
-the residual connections, and every bypass path. For fixed parameters
-the model produces the distribution $q_Z^C$ from these data and the context.
+To speak about the loss of information inside the computation, we must state what exactly the computation passes on at a given place. This is the complete state at a complete live boundary (Definition~\ref{ltint:p00:boundary}), that is, all the live arguments that the already executed part of the computation passes to the remaining part. The prediction of the model after the boundary depends only on this state and on the known context. The following definition makes the prefix of the text, the context, and the complete state random variables and fixes the levels of detail at which the continuation is observed.
 
-Denote by $C_0,\ldots,C_m$ a sequence of
-\emph{observations} of the continuation. The initial observation is constant,
-each subsequent one determines the previous one, and $C_m=Y$.
-For example, first the class to which the continuation belongs is known,
-then the continuation itself becomes known. The external context $C$
-is fixed separately from this sequence.
+\begin{definition}[Complete state and the prediction from it]\label{c4:cut}
+Let
+\begin{itemize}
+\item $X$~--- be the random prefix of the text, which ranges over a finite domain of prefixes of positive mass (Subsection~\ref{p04:training});
+\item $Y$~--- be the predicted continuation;
+\item $C$~--- be the known context, for example a text context of Definition~\ref{p01:d18}.
+\end{itemize}
+Fix a complete live boundary of the computation (Definition~\ref{ltint:p00:boundary}) and denote by $Z$ the complete state at it, that is, the collection of all live arguments from the already executed part of the computation. In particular, it includes the keys and values used later, the residual connections, and every bypass branch. For fixed parameters the model produces from this state and the context a prediction~--- the distribution $q_Z^C$ on continuations.
+
+Also fix a hierarchy of observations of the continuation $C_0,\ldots,C_m$ (Definition~\ref{p01:d19}), in which the last observation is the continuation itself, $C_m=Y$. The initial observation is constant, and each subsequent one determines the previous one. The external context $C$ is fixed separately from this sequence.
 \end{definition}
 
-The complete computational boundary is understood in the sense of Definition~\ref{ltint:p00:f01}; its causality and prefix consistency are distinguished according to Definition~\ref{ltint:p00:causality}. Here the representation of the boundary is fixed for the trained instance.
+The complete live boundary and the complete state are understood in the sense of Definition~\ref{ltint:p00:boundary}. The causality of the steps is given by Definition~\ref{ltint:p00:causality}, and prefix consistency by Definition~\ref{ltint:p00:prefix}. Here the representation of the complete state is fixed for the trained instance.
 
+\begin{example}
+In an ordinary transformer it is convenient to draw the boundary between two blocks. Then $Z$ consists of the hidden states of all positions of the prefix after the first of them, and, when the text is generated with a cache, also of the cache of keys and values. The simplest hierarchy of observations has $m=2$: first it becomes known to which class the continuation belongs, then the continuation itself becomes known.
+\end{example}
 
-We write $p_x^c=P(Y\in\cdot\mid X=x,C=c)$. Logarithms are natural.
-For probability distributions $p,q$ on a common finite set we put
+The complete state is made up of the values that different operations pass to each other. To say which parts of the state carry the needed difference, we give names to the places where values are passed. The part of the computation after the boundary receives the complete state and produces the prediction; it is also convenient to name it separately.
+
+\begin{definition}[Ports of the boundary and the reader of the boundary]\label{c4:r-port}
+A port and a message are defined in Definitions~\ref{p03b:d-probes} and~\ref{p03b:d-homogeneous}: a port is a place of the computation graph (Definition~\ref{ltint:p00:f01}) at which the result of an operator is taken, and a message is a value passed along an arrow of the graph. The \emph{message of a port} is the value taken at this port and passed to the following operations. The complete state at a complete live boundary is the collection of the messages of its ports:
+\[
+ Z=(z_e)_{e\in E},
+\]
+where $E$ is the set of ports of the boundary and $z_e$ is the message of the port~$e$.
+
+A reader is defined in Definition~\ref{p03a:d4} as an actual reading operator. The \emph{reader} of a complete live boundary is the special case of a reader that consists of the entire part of the computation after the boundary together with the output readout (Definition~\ref{ltint:p00:f13}). The reader of the boundary receives the complete state and possibly other arguments and produces the prediction. The map that it computes is a reading in the sense of Definition~\ref{p03b:d-probes}.
+\end{definition}
+
+It is convenient to measure the error of a prediction by the relative entropy between the true continuation law and the prediction of the model. The following definition fixes the true law and this measure of discrepancy.
+
+\begin{definition}[True continuation law and relative entropy]\label{c4:r-info}
+The true continuation law for a given prefix and context is denoted
+\[
+ p_x^c=P(Y\in\cdot\mid X=x,C=c).
+\]
+For probability distributions $p,q$ on a common finite set the \emph{relative entropy} is
 \[
  D(p\|q)=\sum_{y:p(y)>0}p(y)\ln\frac{p(y)}{q(y)}.
 \]
-In sums over the true distribution we omit events of zero mass.
-If $q(y)=0<p(y)$, the loss is infinite. In formulas with differences of finite
-losses it is assumed that the model probabilities are positive on
-the true support. The quantities $H$ and $I$ denote entropy and mutual
-information. We use the chain rules for relative entropy and
-information \cite[Ch.~2]{p01-cover2006}.
+\end{definition}
 
-If a prediction is built from a part of the available information, its error can be
-divided into the loss of information and the error of the prediction itself given the remaining
-data. Such a division is studied in the theory of proper loss functions
-\cite[Secs.~2--3]{c4-broecker} and in the grouping of predictions
-\cite[Lemma~4.1]{c4-perez}. Charpentier and Fernandes Machado
-\cite[Thm.~2.2, Cor.~2.8]{c4-charpentier} give a decomposition for
-nested information sets. For deterministic encoding such a decomposition of the excess logarithmic loss is given by Silva et al. \cite[Thm.~7, Eq.~(32)]{g10-silva2024}. Chedid \cite[Sec.~7.4, Eq.~(22)]{p03b-chedid2026} applies an analogous decomposition to attention under additional assumptions of the probabilistic model. In Wang and Dai \cite[Sec.~III, Thm.~3]{g10-wang-dai2026} the prediction error is further divided into the error of the family of predictors and the error of the chosen predictor. Below the known decomposition is used for the complete computational boundary and for each level of observation of the continuation.
+Logarithms are natural. In sums over the true distribution we omit events of zero mass. If $q(y)=0<p(y)$, the loss is infinite. In formulas with differences of finite losses it is assumed that the model probabilities are positive on the true support. The quantities $H$ and $I$ denote entropy and mutual information. We use the chain rules for relative entropy and information \cite[Ch.~2]{p01-cover2006}.
 
-\begin{theorem}[Two components of the error]\label{c4:t90}
-Let $Y$ and $Z$ be conditionally independent given $X,C$. Then
-\begin{equation}\label{c4:a1-t60-26-1-}
- \Delta=I(Y;X\mid Z,C)+
- \mathbb E D\bigl(P(Y\in\cdot\mid Z,C)\|q_Z^C\bigr),
-\end{equation}
-where $\Delta=\mathbb E D(p_X^C\|q_Z^C)$ is the excess of the logarithmic
-loss over the conditional entropy.
+If a prediction is built from a part of the available information, its error can be divided into the loss of information and the error of the prediction itself given the remaining data. Such a division is studied in the theory of proper loss functions \cite[Secs.~2--3]{c4-broecker} and in the grouping of predictions \cite[Lemma~4.1]{c4-perez}. Charpentier and Fernandes Machado \cite[Thm.~2.2, Cor.~2.8]{c4-charpentier} give a decomposition for nested information sets. For deterministic encoding such a decomposition of the excess logarithmic loss is given by Silva et al. \cite[Thm.~7, Eq.~(32)]{g10-silva2024}. Chedid \cite[Sec.~7.4, Eq.~(22)]{p03b-chedid2026} applies an analogous decomposition to attention under additional assumptions of the probabilistic model. In Wang and Dai \cite[Sec.~III, Thm.~3]{g10-wang-dai2026} the prediction error is further divided into the error of the family of predictors and the error of the chosen predictor. Below the known decomposition is used for the complete state at a complete live boundary and for each level of the hierarchy of observations.
 
-For a deterministic complete boundary $Z_l=f_l(X)$ with a fixed
-context we introduce
+A prediction from the complete state falls short of the true law for two reasons: the complete state may have lost information about the prefix, and the reader may have used the remaining information inaccurately. The following definition introduces the total excess loss and its shares at the separate levels of the hierarchy of observations.
+
+\begin{definition}[Excess loss and its components]\label{c4:r-excess}
+The \emph{excess of the logarithmic loss} at a complete live boundary is the quantity
+\[
+ \Delta=\mathbb E D(p_X^C\|q_Z^C),
+\]
+that is, the amount by which the mean logarithmic loss of the prediction $q_Z^C$ exceeds the conditional entropy $H(Y\mid X,C)$. The prediction from the complete state is called \emph{exact} if $\Delta=0$.
+
+Now let the complete state at the complete live boundary with number~$l$ be deterministic, $Z_l=f_l(X)$, and let the context be fixed. We introduce
 \begin{align*}
  \Delta_j&=\mathbb E\ln
  \frac{P(C_j\mid X,C_{j-1})}{q_l(C_j\mid Z_l,C_{j-1})},\\
@@ -69,18 +76,36 @@ context we introduce
  E_{j,l}&=\mathbb E\ln
  \frac{P(C_j\mid Z_l,C_{j-1})}{q_l(C_j\mid Z_l,C_{j-1})}.
 \end{align*}
-Here $q_l$ on events denotes the conditional distribution induced by
-the prediction of the continuation. We have
+Here
+\begin{itemize}
+\item $q_l$~--- is the prediction of the reader of the boundary~$l$; on the events $C_j$ it denotes the conditional distribution induced by the prediction of the continuation;
+\item $\Delta_j$~--- is the excess loss at the level~$j$ of the hierarchy of observations;
+\item $I_{j,l}$~--- is the \emph{loss of information} at the level~$j$: the information about the prefix that is needed for the observation $C_j$ and lost by the complete state $Z_l$;
+\item $E_{j,l}$~--- is the \emph{reading error} at the level~$j$: the shortfall of the prediction $q_l$ relative to the conditional law given the information that has been preserved.
+\end{itemize}
+\end{definition}
+
+The following theorem shows that the excess loss is made up of exactly these two components, both at each level and in total.
+
+\begin{theorem}[Two components of the error]\label{c4:t90}
+Let $Y$ and $Z$ be conditionally independent given $X,C$.
+\begin{enumerate}
+\item The excess loss decomposes into the loss of information and the reading error:
+\begin{equation}\label{c4:a1-t60-26-1-}
+ \Delta=I(Y;X\mid Z,C)+
+ \mathbb E D\bigl(P(Y\in\cdot\mid Z,C)\|q_Z^C\bigr).
+\end{equation}
+\item For a deterministic complete state $Z_l=f_l(X)$ with a fixed context
 \[
  \Delta=\sum_{j=1}^m\Delta_j,\qquad
  \Delta_j=I_{j,l}+E_{j,l}.
 \]
-All summands are nonnegative. The first part of $\Delta_j$ is unavoidable
-under any reading of the boundary; the second vanishes under exact calibration
-on its attained values.
+\item All summands in items~1 and~2 are nonnegative.
+\item The first part of $\Delta_j$ is unavoidable under any reading of the boundary. The second part vanishes under exact calibration on the attained values of the boundary, that is, when on them the prediction $q_l$ coincides with the conditional law $P(C_j\mid Z_l,C_{j-1})$.
+\end{enumerate}
 \end{theorem}
 \begin{proof}
-In Theorem~2.2 of~\cite{c4-charpentier} take
+\textit{Item~1.} In Theorem~2.2 of~\cite{c4-charpentier} take
 $\mathcal A=\sigma(Z,C)$, $\mathcal B=\sigma(X,Z,C)$ and the prediction
 $q_Z^C$. The best predictions given this information are respectively
 $P(Y\in\cdot\mid Z,C)$ and $p_X^C$. The second equality uses
@@ -89,37 +114,23 @@ of the corresponding conditional entropies equals $I(Y;X\mid Z,C)$
 \cite[Cor.~2.8]{c4-charpentier}.
 Subtracting $H(Y\mid X,C)$, we obtain~\eqref{c4:a1-t60-26-1-}.
 
-For a fixed context we apply the same decomposition to the prediction of
+\textit{Item~2.} For a fixed context we apply the same decomposition to the prediction of
 $C_j$. We include $C_{j-1}$ in both information sets and obtain
 $\Delta_j=I_{j,l}+E_{j,l}$. Since $C_0$ is constant and $C_m=Y$,
 the product of the successive conditional probabilities equals the probability
 of the complete continuation. Hence summation over $j$ gives $\Delta$.
+
+\textit{Items~3 and~4.} Conditional mutual information and mean relative entropy are nonnegative. The quantity $I_{j,l}$ does not depend on the prediction $q_l$, while $E_{j,l}$ is the mean relative entropy between $P(C_j\mid Z_l,C_{j-1})$ and the prediction $q_l$, and it vanishes when they coincide on the attained values.
 \end{proof}
 
 We pass to the predictive factor $\mathsf S$ from
 Definition~\ref{p01:d25} and Proposition~\ref{p01:t36}.
 Its value determines the entire family of distributions $p_x^c$.
-This makes it possible to bound the number of errors of recovering $\mathsf S$
-from a single boundary simultaneously for all contexts.
+This makes it possible to bound the probability of an error in recovering $\mathsf S$
+from a single boundary simultaneously for all contexts. For this we need a measure of the separation of the classes and the error probability itself.
 
-\begin{proposition}[Sufficient boundary]\label{c4:t60}
-Under the conditions of Theorem~\ref{c4:t90}, let $C$ be independent of $(X,Z)$
-and have a positive distribution $\nu$ on the set of contexts.
-The equality $\Delta=0$ is equivalent to the fulfillment of two conditions.
-\begin{enumerate}
-\item The factor $\mathsf S$ is determined by $Z$ almost surely.
-\item For every attained $(z,c)$ the model produces the true
-conditional distribution given these data.
-\end{enumerate}
-Always
-\[
- I(X;Z)=H(\mathsf S)-H(\mathsf S\mid Z)+I(X;Z\mid\mathsf S).
-\]
-Under exactness, $I(X;Z)\ge H(\mathsf S)$. If in addition the boundary is deterministic,
-then $H(Z)=H(\mathsf S)+H(Z\mid\mathsf S)$, and when the entropies are equal
-the partitions by $Z$ and $\mathsf S$ coincide on the support.
-
-Let $n$ be the number of attained classes of $\mathsf S$, $n\ge2$. Put
+\begin{definition}[Separation of classes and recovery error]\label{c4:r-separation}
+Let the context $C$ have a positive distribution $\nu$ on the set of contexts, and let $n$ be the number of attained classes of $\mathsf S$, that is, of attained values of the predictive factor, $n\ge2$. Put
 \begin{align*}
  d^2&=\min_{s\ne t}\sum_c\nu(c)\|p_s^c-p_t^c\|_2^2,\\
  \pi_s&=P(\mathsf S=s\mid Z),\\
@@ -127,33 +138,57 @@ Let $n$ be the number of attained classes of $\mathsf S$, $n\ge2$. Put
 \end{align*}
 Here
 \begin{itemize}
-\item $p_s^c$ --- the continuation distribution common to the class $s$ in the context $c$,
-\item $d$ --- the smallest distance between two profiles of distributions,
-\item $\pi_s$ --- the conditional probability of the class $s$ given the observed boundary,
-\item $P_e$ --- the smallest error probability in recovering the class.
+\item $p_s^c$~--- is the continuation law common to the class $s$ in the context $c$;
+\item $d$~--- is the smallest root-mean-square distance between the families of laws $(p_s^c)_c$ of two different classes;
+\item $\pi_s$~--- is the conditional probability of the class $s$ given the observed boundary;
+\item $P_e$~--- is the smallest error probability in recovering the class.
 \end{itemize}
-Then $d^2>0$ and
+By $h(t)=-t\ln t-(1-t)\ln(1-t)$ with continuous extension at the endpoints we denote the binary entropy.
+\end{definition}
+
+\begin{proposition}[Sufficient boundary]\label{c4:t60}
+Under the conditions of Theorem~\ref{c4:t90}, let $C$ be independent of $(X,Z)$
+and have a positive distribution $\nu$ on the set of contexts.
+\begin{enumerate}
+\item The equality $\Delta=0$ is equivalent to the fulfillment of two conditions:
+\begin{enumerate}
+\item the factor $\mathsf S$ is determined by $Z$ almost surely;
+\item for every attained $(z,c)$ the model produces the true
+conditional law given these data.
+\end{enumerate}
+\item Always
+\[
+ I(X;Z)=H(\mathsf S)-H(\mathsf S\mid Z)+I(X;Z\mid\mathsf S).
+\]
+\item If the prediction is exact, then $I(X;Z)\ge H(\mathsf S)$.
+\item If the prediction is exact and the boundary is deterministic,
+then $H(Z)=H(\mathsf S)+H(Z\mid\mathsf S)$, and when the entropies are equal
+the partitions by $Z$ and $\mathsf S$ coincide on the support.
+\item If $n\ge2$, then $d^2>0$ and
 \begin{equation}\label{c4:bayes}
  \Delta\ \ge\ \frac{d^2}2\,\mathbb E\left(1-\sum_s\pi_s^2\right)
  \ \ge\ \frac{d^2}2 P_e .
 \end{equation}
-In particular,
+\item In particular,
 \[
  H(\mathsf S\mid Z)\le h(e)+e\ln(n-1),\qquad
- e=\min\{2\Delta/d^2,1-1/n\},
+ e=\min\{2\Delta/d^2,1-1/n\}.
 \]
-where $h(t)=-t\ln t-(1-t)\ln(1-t)$ with continuous extension at the endpoints.
+\end{enumerate}
 \end{proposition}
 \begin{proof}
-With zero loss on every positive pair $(x,z)$
+\textit{Item~1.} With zero loss on every positive pair $(x,z)$
 the distributions $p_x^c$ coincide with $q_z^c$ for all $c$, since every
 context has positive conditional weight. This gives both conditions.
 The converse follows from the constancy of $p_x^c$ on each fiber.
-For the identity on information we decompose $I((X,\mathsf S);Z)$, taking into account
-that $\mathsf S$ is determined by $X$. Under exactness and a deterministic
+
+\textit{Item~2.} For the identity on information we decompose $I((X,\mathsf S);Z)$, taking into account
+that $\mathsf S$ is determined by $X$.
+
+\textit{Items~3 and~4.} For an exact prediction, by item~1 we have $H(\mathsf S\mid Z)=0$, and item~3 follows from item~2. For an exact prediction and a deterministic
 boundary we apply the chain rule to $H(Z,\mathsf S)$.
 
-Distinct classes differ in at least one context, whence $d^2>0$.
+\textit{Item~5.} Distinct classes differ in at least one context, whence $d^2>0$.
 Fix $z,c$. By Pinsker's inequality
 \cite{ltint-training-fedotov2003}
 $D(p\|q)\ge\|p-q\|_1^2/2$. Since the coordinates of $p-q$ sum to zero, the positive and negative parts have the same mass $a=\|p-q\|_1/2$. The sum of squares of each part does not exceed $a^2$. Therefore
@@ -168,21 +203,23 @@ $\bar p=\sum_s\pi_s p_s^c$ is chosen. Expanding the scalar products, we obtain
 \]
 Averaging over $c$ and $z$ gives the first estimate of~\eqref{c4:bayes}.
 For the second it suffices that $\sum_s\pi_s^2\le\max_s\pi_s$.
-We apply Fano's inequality \cite[Sec.~2.10]{p01-cover2006}
+
+\textit{Item~6.} We apply Fano's inequality \cite[Sec.~2.10]{p01-cover2006}
 to the rule of the largest conditional probability. Since $\max_s\pi_s\ge1/n$
 and $h(t)+t\ln(n-1)$ increases up to $1-1/n$, in the right-hand side one can
 replace $P_e$ by $e$.
 \end{proof}
 
 For a single class the conditional entropy and the error are zero.
-For a random boundary the equality $I(X;Z)=H(\mathsf S)$ under exactness
-admits, for example, $Z=(\mathsf S,N')$ with independent noise $N'$.
+If the boundary is random and the prediction is exact, the equality $I(X;Z)=H(\mathsf S)$
+does not mean that $Z$ coincides with $\mathsf S$: for example, it holds
+for $Z=(\mathsf S,N')$ with independent noise $N'$.
 The question of the realization of such a code by the operators of the model remains separate.
 
-What happens to the two components of the loss at the next boundary?
+If between two successive boundaries the computation receives no new external arguments, then the next complete state is a function of the previous one and can only lose information about the prefix. The corollary shows that the loss of information grows by exactly as much as the reading error decreases.
 
 \begin{corollary}[Transfer of the loss]\label{c4:a2}
-Consider two successive boundaries of one computation
+Consider two successive complete live boundaries of one computation
 with one and the same final prediction. If $Z_{l+1}=F_l(Z_l)$ and there are no new external
 arguments between the boundaries, then
 \[
@@ -193,67 +230,122 @@ arguments between the boundaries, then
 \end{corollary}
 \begin{proof}
 Given $Z_{l+1}$ and $C_{j-1}$ we decompose the mutual information
-between $C_j$ and the pair $(X,Z_l)$ in two ways. Both boundaries are determined by $X$,
+between $C_j$ and the pair $(X,Z_l)$ in two ways. Both complete states are determined by $X$,
 and the next one is determined by the previous one. This gives the first equality.
 The second follows from the invariance of $\Delta_j$.
 \end{proof}
 Parts of one computation are compared at unchanged weights.
 
-Theorem~\ref{c4:t90} concerns the loss of information at the complete boundary. For different realizations of one joint semantic object a different question arises: how much do their actual responses differ, even if the mean prediction of the class is correct.
+Theorem~\ref{c4:t90} concerns the loss of information at a complete live boundary. For different realizations of one joint semantic object a different question arises: how much do their actual responses differ, even if the mean prediction of the class is correct. To pose it, we must name the realizations, the measure on them, and the signatures that are compared.
+
+\begin{definition}[Catalog of realizations and functional variability]\label{c4:r-realizations}
+\emph{Natural} are the inputs of positive mass under the law of the language, as well as the states and responses that the instance computes on them without intervention. The states and responses obtained after an intervention (Definition~\ref{ltint:p00:f11}) are called \emph{altered}. The natural states form the natural domain of Definition~\ref{p03b:d-residual}.
+
+A \emph{joint semantic object} is a semantic object formed jointly by several roles, for example the class of the result of the first constructor (Definition~\ref{p01:d27}). A \emph{semantic label} is a function of the input that is given by the law of the language independently of the model. A semantic label is called \emph{sufficient} for an observation if the true law of this observation on the input depends only on its value, and \emph{joint} if its value is a joint semantic object. The \emph{realizations} of a value of the label are the different inputs with this value, for example different texts with one content.
+
+A \emph{catalog} is a finite set of inputs, called rows, with a measure that is fixed before the responses of the model are evaluated. A catalog is called \emph{natural} if its rows are natural inputs with positive weights.
+
+Let $S$ be an independently given sufficient joint semantic label of the target observation together with the necessary context. Put
+\[
+ \bar Q(S)=\mathbb E_\nu[Q\mid S],
+\]
+where
+\begin{itemize}
+\item $\nu$~--- is the measure of realizations in the catalog, fixed before the responses are evaluated;
+\item $P(S)$~--- is the \emph{true signature} of the value $S$, that is, the collection of the true laws of the target observation (a signature in the sense of Definition~\ref{p01:d16});
+\item $Q$~--- is the \emph{comparable actual signature} of a row, that is, the collection of the laws that the model produces for the same observation on this row;
+\item $\bar Q(S)$~--- is the mean actual signature of the realizations of one value $S$.
+\end{itemize}
+Refusals and unknown rows have a separate status and are not included in the comparable part of the catalog. The \emph{functional variability} of realizations is the quantity $\mathbb E_\nu\|Q-\bar Q(S)\|^2$.
+\end{definition}
+
+\begin{example}
+Let the content ``object~$1$'' be expressed by two phrases with different word order, and let each enter the catalog with weight $1/2$. If the model produces identical continuation laws on them, the functional variability of this value of the label is zero, however much the hidden states on the two phrases differ.
+\end{example}
 
 \begin{proposition}[Functional variability of realizations]\label{c4:alg-C3}
-Let $S$ be an independently given sufficient joint label of the target observation together with the necessary context, let $P(S)$ be its true signature, and let $Q$ be a comparable actual signature. The measure of realizations $\nu$ is fixed before the responses are evaluated; refusals and unknown strings have a separate status. For the comparable part of the catalog, with $\bar Q(S)=\mathbb E_\nu[Q\mid S]$, we have
-\begin{align}
+For the comparable part of the catalog
+\begin{enumerate}
+\item the squared error of the actual signature decomposes into the error of the mean and the functional variability:
+\begin{equation}\label{c4:alg-C3-eq}
  \mathbb E_\nu\|Q-P(S)\|^2
- &=\mathbb E_\nu\|\bar Q(S)-P(S)\|^2
-   +\mathbb E_\nu\|Q-\bar Q(S)\|^2,\label{c4:alg-C3-eq}\\
+ =\mathbb E_\nu\|\bar Q(S)-P(S)\|^2
+   +\mathbb E_\nu\|Q-\bar Q(S)\|^2;
+\end{equation}
+\item for two conditionally independent statistical samples $Q,Q'$ of realizations of the same $S$
+\begin{equation}\label{c4:alg-C4}
  \mathbb E[\|Q-Q'\|^2\mid S]
- &=2\mathbb E[\|Q-\bar Q(S)\|^2\mid S],\label{c4:alg-C4}
-\end{align}
-where $Q,Q'$ in the second equality are two conditionally independent statistical samples of realizations of the same $S$.
+ =2\mathbb E[\|Q-\bar Q(S)\|^2\mid S].
+\end{equation}
+\end{enumerate}
 \end{proposition}
 \begin{proof}
-We expand the square of the first equality with respect to $\bar Q$. The cross term vanishes after conditional averaging. The second equality is obtained by the same expansion for two samples with the same conditional distribution.
-\end{proof}
-The conditional independence of the samples does not mean the independence of the mechanisms inside the transformer. Their comparison becomes a causal experiment only when the corresponding substitution is admissible. The spread of physical states by itself does not enter into~\eqref{c4:alg-C3-eq}; nor does the entropy of the true probabilistic meaning.
+\textit{Item~1.} We expand the square with respect to $\bar Q$. The cross term vanishes after conditional averaging.
 
-\begin{theorem}[Expected risk and consistency of functional responses]\label{c4:alg-E1}
-On a natural catalog with weights $w_x>0$ let $s(x)$ be a sufficient joint label of the distribution of the given observation, $p_s$ the true distribution, and $q_x$ the actual prediction. Denote
+\textit{Item~2.} The equality is obtained by the same expansion for two samples with the same conditional law.
+\end{proof}
+The conditional independence of the samples does not mean the independence of the components of the computation inside the transformer. Their comparison becomes a causal experiment only when the corresponding substitution is admissible. The spread of physical states by itself does not enter into~\eqref{c4:alg-C3-eq}; nor does the entropy of the true probabilistic meaning.
+
+On a natural catalog the same functional variability is bounded by the natural risk. The following definition introduces the three quantities that Theorem~\ref{c4:alg-E1} compares.
+
+\begin{definition}[Natural risk and spread of responses]\label{c4:r-natural-risk}
+Let on a natural catalog with weights $w_x>0$ a sufficient joint semantic label $s(x)$ of the law of the given observation be given. Denote
 \begin{align*}
  L_N&=\sum_x w_x D_{\rm KL}(p_{s(x)}\|q_x),\\
  V_N&=\sum_x w_x\|q_x-\bar q_{s(x)}\|^2,\\
  D_N&=\sum_x w_x\|q_x-p_{s(x)}\|^2 ,
 \end{align*}
-where $\bar q_s$ is the conditional mean of $q_x$ and $w_s$ is the mass of the class.
-Then
+where
+\begin{itemize}
+\item $p_s$~--- is the true law of the observation at the value $s$ of the label;
+\item $q_x$~--- is the actual prediction on the row $x$;
+\item $\bar q_s$~--- is the conditional mean of $q_x$ given $s(x)=s$, and $w_s$ is the mass of the class $s$;
+\item $D_{\rm KL}$~--- is the relative entropy $D$ of Definition~\ref{c4:r-info};
+\item $L_N$~--- is the \emph{natural excess risk};
+\item $V_N$~--- is the \emph{natural functional variability};
+\item $D_N$~--- is the \emph{natural squared error}.
+\end{itemize}
+\end{definition}
+
+\begin{theorem}[Expected risk and consistency of functional responses]\label{c4:alg-E1}
+Under the conditions of Definition~\ref{c4:r-natural-risk}
+\begin{enumerate}
+\item the natural squared error is bounded by twice the natural excess risk:
 \begin{equation}\label{c4:alg-E1-eq}
  V_N\leq D_N=V_N+\sum_s w_s\|\bar q_s-p_s\|^2
- \leq 2L_N.
+ \leq 2L_N;
 \end{equation}
-For any fixed measure $\lambda$ of comparable natural pairs with a common label $s$, whose marginals are dominated by $c_1w$ and $c_2w$, we obtain
+\item for any fixed measure $\lambda$ of comparable natural pairs with a common label $s$, whose marginals are dominated by $c_1w$ and $c_2w$,
 \begin{equation}\label{c4:alg-E2}
  \mathbb E_\lambda\|q_x-q_y\|^2
- \leq 2(c_1+c_2)V_N\leq4(c_1+c_2)L_N.
+ \leq 2(c_1+c_2)V_N\leq4(c_1+c_2)L_N;
 \end{equation}
-If the measure of the natural tests themselves satisfies $\nu_M\leq cw$, then
+\item if the measure of the natural tests themselves satisfies $\nu_M\leq cw$, then
 \begin{equation}\label{c4:alg-E3}
  \mathbb E_{\nu_M}\|q_x-p_{s(x)}\|^2\leq 2cL_N.
 \end{equation}
+\end{enumerate}
 \end{theorem}
 \begin{proof}
-The first equality follows from~\eqref{c4:alg-C3-eq}, and the estimate from Pinsker's inequality for each natural prediction. For a pair we add and subtract $\bar q_s$ and apply $\|a+b\|^2\leq2(\|a\|^2+\|b\|^2)$, then the domination of the marginals. The last bound follows directly from the domination of the natural weights.
+\textit{Item~1.} The equality follows from~\eqref{c4:alg-C3-eq}, and the estimate from Pinsker's inequality for each natural prediction.
+
+\textit{Item~2.} For a pair we add and subtract $\bar q_s$ and apply $\|a+b\|^2\leq2(\|a\|^2+\|b\|^2)$, then the domination of the marginals.
+
+\textit{Item~3.} The bound follows directly from the domination of the natural weights.
 \end{proof}
-For conditionally independent samples with a common natural label the exact mean equals $2V_N$ by~\eqref{c4:alg-C4}. For several comparable distributions the estimates are summed with weights given in advance. In the case of finite continuations the risk is taken by Theorem~\ref{p04:ladder-L}, including the necessary conditional masses. If the hidden joint distribution is not determined by the natural observations used, its recovery from the NLL does not follow. Therefore it is precisely the naturally covered functional variability, and not the variability of the physical carriers, that is controlled by the first summand of the future defect.
+For conditionally independent samples with a common natural label the exact mean equals $2V_N$ by~\eqref{c4:alg-C4}. For several comparable laws the estimates are summed with weights given in advance. In the case of finite continuations the risk is taken by Theorem~\ref{p04:ladder-L}, including the necessary conditional masses. If the hidden joint law is not determined by the natural observations used, its recovery from the NLL does not follow. Therefore it is precisely the naturally covered functional variability, and not the variability of the physical carriers, that is controlled by the first summand of the future defect.
 
 \subsubsection{Sensitivity to the refinement of the observation}\label{c4:score}
 The preservation of information on the set of natural inputs does not yet describe
-the response of the continuation to a change of the message. We consider this response
-to first order.
+the response of the prediction to a change of the message. Here this response is considered
+to first order: score functions are introduced (Definition~\ref{c4:score-def}), the Fisher information is decomposed over the levels of the hierarchy of observations (Proposition~\ref{c4:t91}), and this decomposition is transferred along an actual transition between boundaries (Corollary~\ref{c4:t92}).
+
+A score function shows how the logarithm of the probability of an observed outcome changes under a small shift of the argument of the prediction; in mathematical statistics it is called the score function. The mean square of the score function~--- the Fisher information~--- measures how well the outcomes distinguish close values of the argument.
 
 \begin{definition}[Score function]\label{c4:score-def}
-Let on an open domain of arguments $z$ the distribution $Q_z$ be positive
-and differentiable. The argument may be the parameters, the complete boundary,
-or a single port with the other inputs fixed.
+Let on an open domain of arguments $z$ the law $Q_z$ be positive
+and differentiable. The argument may be the parameters, the complete state,
+or the message of a single port with the other inputs fixed.
 For a direction $v$ we put
 \begin{align*}
  s(v)&=\partial_v\ln Q_z(Y),\\
@@ -261,35 +353,53 @@ For a direction $v$ we put
  \Pi_j f&=\mathbb E_{Q_z}[f\mid C_j],\qquad D_j=\Pi_j-\Pi_{j-1}.
 \end{align*}
 The operators $\Pi_j$ act in $L^2(Q_z)$. Denote by $K_j$
-the set of directions that preserve the distribution of $C_j$ to first order.
+the set of directions that preserve the law of $C_j$ to first order.
+Here
+\begin{itemize}
+\item $Q_z$~--- is the continuation law that the reader produces at the argument $z$;
+\item $v$~--- is a direction in the space of arguments;
+\item $s(v)$~--- is the \emph{score function} of the complete continuation;
+\item $s_j(v)$~--- is the score function of the level $j$ of the hierarchy of observations;
+\item $\Pi_j$~--- is the conditional mean given the known observation $C_j$, an orthogonal projector in $L^2(Q_z)$;
+\item $D_j$~--- is the increment of the projector between the levels $j-1$ and $j$.
+\end{itemize}
 \end{definition}
 
+The following proposition decomposes the Fisher information into a sum of contributions of the levels. The contribution of the level $j$ accounts only for what the observation $C_j$ adds to $C_{j-1}$.
+
 \begin{proposition}[Decomposition of the Fisher information]\label{c4:t91}
-For nested observations the following equalities hold:
+For nested observations
+\begin{enumerate}
+\item the following equalities hold:
 \begin{align*}
  s_j(v)&=D_js(v),\\
  \mathcal I(v,w)&=\mathbb E_{Q_z}s(v)s(w)
                  =\sum_{j=1}^m\mathcal I_j(v,w),\\
  \mathcal I_j(v,w)&=\mathbb E_{Q_z}s_j(v)s_j(w),\\
- K_j&=\bigcap_{i\le j}\ker\mathcal I_i .
+ K_j&=\bigcap_{i\le j}\ker\mathcal I_i ;
 \end{align*}
-The form $\mathcal I_j$ is positive definite on $K_{j-1}/K_j$.
-For the true distribution $P$ we have
+\item the form $\mathcal I_j$ is positive definite on $K_{j-1}/K_j$;
+\item for the true law $P$
 \[
- D_v\mathbb E_P[-\log Q_z(Y)]=-\sum_j\mathbb E_P s_j(v).
+ D_v\mathbb E_P[-\log Q_z(Y)]=-\sum_j\mathbb E_P s_j(v);
 \]
-At a point where $P=Q_z$, for a twice continuously differentiable
-distribution $Q_z$ the Hessian of the risk of level $j$ equals $\mathcal I_j$.
-In the differentiation the true distribution $P$ is fixed.
+\item at a point where $P=Q_z$, for a twice continuously differentiable
+law $Q_z$ the Hessian of the risk of level $j$ equals $\mathcal I_j$.
+\end{enumerate}
+In the differentiation in items~3 and~4 the true law $P$ is fixed. Here $\mathcal I$ is the Fisher information and $\mathcal I_j$ is its contribution of the level $j$.
 \end{proposition}
 \begin{proof}
-Differentiating the finite sum of probabilities inside a class and dividing
+\textit{Item~1.} Differentiating the finite sum of probabilities inside a class and dividing
 by its mass, we obtain $\partial_v\ln Q_z(C_j)=\Pi_j s(v)$.
 We subtract the expression for the parent class. By normalization $\Pi_0s=0$,
 and $\Pi_ms=s$. The differences of nested orthogonal projectors have pairwise
 orthogonal images. Hence the decomposition and the description of the kernels.
-On $K_{j-1}$ the kernel of the next form equals $K_j$.
-The formula for the derivative follows from the chain rule. For the Hessian
+
+\textit{Item~2.} On $K_{j-1}$ the kernel of the next form equals $K_j$.
+
+\textit{Item~3.} The formula for the derivative follows from the chain rule.
+
+\textit{Item~4.} For the Hessian
 we differentiate twice the sum of conditional probabilities inside each
 parent class. On average the term with the second derivative of the probability
 vanishes, and the product of score functions remains.
@@ -297,23 +407,31 @@ This is a conditional version of the chain rule for the Fisher information
 \cite[Thms.~5--6]{c4-zegers}.
 \end{proof}
 
+If two computations are connected by a smooth transition $F$ and produce identical laws, then the decomposition of the Fisher information is transferred along the differential of the transition.
+
 \begin{corollary}[Transfer along an actual transition]\label{c4:t92}
-If $z'=F(z)$ and $Q_z^{\,1}=Q_{F(z)}^{\,2}$ in a neighborhood of the point,
-then
+Let $z'=F(z)$ and $Q_z^{\,1}=Q_{F(z)}^{\,2}$ in a neighborhood of the point.
+\begin{enumerate}
+\item The forms and the kernels of the levels are connected by the equalities
 \begin{align*}
  \mathcal I_j^{\,1}(v,w)
  &=\mathcal I_j^{\,2}(DF_zv,DF_zw),\\
  K_j^{\,1}&=(DF_z)^{-1}K_j^{\,2}.
 \end{align*}
-At each level $[v]\mapsto[DF_zv]$ defines an isometric embedding
-of the corresponding quotient spaces. For successive transitions
+\item At each level $[v]\mapsto[DF_zv]$ defines an isometric embedding
+of the corresponding quotient spaces.
+\item For successive transitions
 these embeddings are compatible with the composition.
+\end{enumerate}
 \end{corollary}
 \begin{proof}
-We apply the chain rule to each conditional distribution.
+\textit{Item~1.} We apply the chain rule to each conditional law.
 The second equality follows from the first by the description of the kernels.
-The preimage of $K_j^{\,2}$ in $K_{j-1}^{\,1}$ is exactly $K_j^{\,1}$,
-which gives injectivity. The composition follows from the rule of differentiation
+
+\textit{Item~2.} The preimage of $K_j^{\,2}$ in $K_{j-1}^{\,1}$ is exactly $K_j^{\,1}$,
+which gives injectivity.
+
+\textit{Item~3.} The composition follows from the rule of differentiation
 of a composite function.
 \end{proof}
 
@@ -324,35 +442,48 @@ the reading law as well. Then the embedding becomes an isomorphism.
 
 \subsection{Which differences the boundary must transmit}\label{c4:ports}
 
-Consider two phrases that require different predictions. If at the boundary
-they received the same state, the remaining part of the model will produce
-the same response. We compute the smallest price of this coincidence.
-Then we find the sets of ports that preserve the necessary differences.
+Two phrases that require different predictions must receive different complete states at a complete live boundary: given the same state, the reader will produce the same response. In this subsection we compute the smallest price of such a coincidence (Definition~\ref{c4:price} and Theorem~\ref{c4:a3}) and derive how many classes are recovered from the response (Corollary~\ref{c4:a3-b7}). Then the complete state is decomposed over ports, and the sets of ports that preserve the necessary differences are found (Definition~\ref{c4:r-diff} and Theorem~\ref{c4:t93}). Proposition~\ref{c4:t104} gives conditions under which computational contexts preserve semantic operations.
+
+If two prefixes with different laws of the observation receive a common prediction, then at least one of them is predicted incorrectly. The smallest weighted price of such an error is called the merging cost; it depends only on the law of the language.
 
 \begin{definition}[Merging cost]\label{c4:price}
 Fix a context and an observation $C_j$. The weights below include
 the contribution of the chosen context to the risk. If the risk is conditional, we use
 conditional weights. For two prefixes $x,x'$ with masses
-$a,b>0$ let the distributions of the observation be $p,p'$. We introduce
+$a,b>0$ let the laws of the observation be $p,p'$. We introduce
 \begin{align*}
  m&=\frac{ap+bp'}{a+b},\\
  J_j(x,x')&=aD(p\|m)+bD(p'\|m).
 \end{align*}
-This is the weighted Jensen--Shannon divergence with the factor $a+b$
+Here
+\begin{itemize}
+\item $a,b$~--- are the masses of the prefixes $x,x'$;
+\item $p,p'$~--- are the true laws of the observation $C_j$ after $x$ and after $x'$;
+\item $m$~--- is their mixture with the weights of the prefixes;
+\item $J_j(x,x')$~--- is the \emph{merging cost} of the prefixes $x,x'$ at the level~$j$.
+\end{itemize}
+\end{definition}
+
+The merging cost is the weighted Jensen--Shannon divergence with the factor $a+b$
 \cite{p03b-lin1991}. In the method of the agglomerative information
 bottleneck such a quantity measures the decrease of information
 upon merging two classes \cite[Sec.~2]{c4-slonim}.
-\end{definition}
+
+\begin{example}
+Let $a=b=1/2$, $p=(1,0)$ and $p'=(0,1)$. Then $m=(1/2,1/2)$, each of the summands $aD(p\|m)$ and $bD(p'\|m)$ equals $(\ln2)/2$, and the merging cost equals $\ln2$. If instead $p=p'$, then $m=p$ and the merging cost is zero.
+\end{example}
+
+The following theorem shows that the merging cost bounds the excess loss from below if two prefixes receive a common prediction, and bounds the distance between their complete states from below if the prediction depends smoothly on the state.
 
 \begin{theorem}[Obstruction to merging]\label{c4:a3}
-If the actual prediction of the observation at $x,x'$ is one and the same, then
+\begin{enumerate}
+\item If the actual prediction of the observation at $x,x'$ is one and the same, then
 \[
  \Delta\ge\sum_{i\le j}\Delta_i\ge J_j(x,x').
 \]
-Therefore, if $\Delta<J_j(x,x')$, these prefixes are distinguished at every
-complete boundary through which the given prediction is computed.
-
-If the predictions $q,q'$ are different, suppose that on the domain under consideration
+\item Therefore, if $\Delta<J_j(x,x')$, the prefixes $x,x'$ receive different complete states at every
+complete live boundary through which the given prediction is computed.
+\item Let the predictions $q,q'$ be different, and suppose that on the domain under consideration
 for every outcome $y$ of the observation
 \[
  |\ln q(y\mid z)-\ln q(y\mid z')|\le\Lambda\|z-z'\|.
@@ -362,9 +493,11 @@ Then for $\Lambda>0$
  \|Z(x)-Z(x')\|\ge
  \frac{\max\{0,J_j(x,x')-\Delta\}}{\min\{a,b\}\Lambda}.
 \]
+\end{enumerate}
+Here $q(\cdot\mid z)$ is the prediction of the reader at the complete state $z$, and $Z(x)$ is the complete state after the prefix $x$.
 \end{theorem}
 \begin{proof}
-For a common response $r$ the exact price of the two summands equals
+\textit{Items~1 and~2.} For a common response $r$ the exact price of the two summands equals
 \[
  aD(p\|r)+bD(p'\|r)=J_j(x,x')+(a+b)D(m\|r).
 \]
@@ -374,19 +507,18 @@ the excess risk of the accumulated observation. The others are nonnegative.
 The minimum over all common responses is attained at $r=m$. The realizability
 of this response by the given profile requires a separate check.
 
-For different responses we replace $q'$ by $q$. The price of the pair increases
+\textit{Item~3.} For different responses we replace $q'$ by $q$. The price of the pair increases
 by at most $b\Lambda\|Z(x)-Z(x')\|$. The reverse replacement gives
 the same result with the coefficient $a$. We take the smaller of the two
 upper bounds of the increment. For $\Lambda=0$ the predictions coincide
-and the first part of the theorem applies.
+and item~1 applies.
 \end{proof}
 
-We relate this estimate to extraction on the whole domain from
-Definition~\ref{p03b:b7-domain}. In it one label admits several
+We relate this estimate to the observation of the output at a given boundary (Definition~\ref{p03b:b7-domain}) and to extraction on the whole domain (Theorem~\ref{p03b:b7-factor}). In these statements one label admits several
 realizations, and one response can occur for different labels.
 
 \begin{corollary}[Number of recoverable classes]\label{c4:a3-b7}
-Let $I(x)$ be the label, $f(I(x))$ the required class, and $O(x)$ the
+Let $I(x)$ be the label in the sense of Definition~\ref{p03b:b7-domain}, $f(I(x))$ the required class, and $O(x)$ the
 set of possible observable responses. We consider only the
 attained labels and classes. For each pair of realizations with different
 required classes suppose a number $J(x,x')$ is known for which
@@ -395,43 +527,63 @@ both conditions hold:
  O(x)\cap O(x')\ne\varnothing &\ \Longrightarrow\ \Delta\ge J(x,x'),\\
  \Delta &<J(x,x').
 \end{align*}
-Then the class is recoverable from the response, and the number of classes does not exceed
-the number of components of the overlap graph of the responses of the labels.
+Then
+\begin{enumerate}
+\item the class is recoverable from the response;
+\item the number of classes does not exceed
+the number of components of the overlap graph of the responses of the labels (Theorem~\ref{p03b:b7-factor}).
+\end{enumerate}
 \end{corollary}
 \begin{proof}
 Let the sets of responses of two labels intersect. We choose realizations
 of the labels with a common response. Different classes would lead to a contradiction.
 Consequently $f$ is constant on each edge and on each component.
-We apply Theorem~\ref{p03b:b7-factor}. In particular, the chain of
-responses $\{0\}$, $\{0,1\}$, $\{1\}$ links all three labels,
-although the extreme labels have no common response.
+We apply Theorem~\ref{p03b:b7-factor}; this gives both items.
 \end{proof}
 
-For the exact observation of the model distribution one can take $J=J_j$
-if different classes require different distributions. If the label is a state of the boundary, one must first
-establish the uniqueness of the true distribution on each set of
+A component of the overlap graph may also link labels without a common response. For example, the chain of
+responses $\{0\}$, $\{0,1\}$, $\{1\}$ links all three labels,
+although the extreme labels have no common response.
+
+For the exact observation of the model law one can take $J=J_j$
+if different classes require different laws. If the label is the complete state of the boundary, one must first
+establish the uniqueness of the true law on each set of
 realizations of this label. It suffices to verify the strict bound of
-Theorem~\ref{c4:a3} for each pair with different distributions. For an observation with error
+Theorem~\ref{c4:a3} for each pair with different laws. For an observation with error
 the price of the intersection of the sets of possible responses is needed. A prohibition
 of equality of states alone is no longer sufficient
 (Proposition~\ref{p03b:b7-precision}).
 
-We now decompose the complete boundary into ports. A port is a single
-labeled place of message transfer between operations.
+Now the complete state is decomposed into the messages of ports (Definition~\ref{c4:r-port}). For a pair of input configurations it matters at which ports their messages differ: only these ports can transmit the difference of the laws.
 
-\begin{theorem}[Distinguishing sets of ports]\label{c4:t93}
+\begin{definition}[Distinguishing ports]\label{c4:r-diff}
 Let $A$ be a finite domain of admissible configurations with positive
-masses $\mu(a)$, and let $Z=(z_e)_{e\in E}$ be the complete boundary. We compare
+masses $\mu(a)$, and let $Z=(z_e)_{e\in E}$ be the complete state at a complete live boundary. We compare
 configurations in one external context. Denote
 \begin{align*}
  D(a,b)&=\{e\in E:z_e(a)\ne z_e(b)\},\\
  \delta_j(a,b)&=\operatorname{TV}\bigl(p_j(a),p_j(b)\bigr).
 \end{align*}
-Here $p_j(a)$ and $q_j(a)$ are the true and the actual distributions
-of the observation $C_j$ in the configuration $a$, and $\Delta$ is the mean excess
-risk on the given domain. Then
+Here
+\begin{itemize}
+\item $D(a,b)$~--- is the \emph{set of distinguishing ports} of the pair $a,b$, that is, the ports whose messages in these configurations are different;
+\item $p_j(a)$ and $q_j(a)$~--- are the true and the actual laws
+of the observation $C_j$ in the configuration $a$;
+\item $\operatorname{TV}$~--- is the total variation distance, and $\delta_j(a,b)$ is the total variation distance between the true laws of the pair;
+\item $\Delta$~--- is the mean excess risk on the given domain.
+\end{itemize}
+\end{definition}
+
+\begin{example}
+Let the complete state have two ports, and let the configurations $a,b$ differ only in the message of the first port. Then $D(a,b)=\{1\}$. If the true laws of the observation in $a$ and $b$ are different, then no set of ports that does not contain the first port determines the law $p_j$.
+\end{example}
+
+The following theorem describes the sets of ports from which the true law can be determined, and the sets that an exact prediction must read.
+
+\begin{theorem}[Distinguishing sets of ports]\label{c4:t93}
+Under the conditions of Definition~\ref{c4:r-diff}
 \begin{enumerate}
-\item The distribution $p_j$ is determined by the ports $S\subseteq E$ exactly
+\item The law $p_j$ is determined by the ports $S\subseteq E$ exactly
 when $S$ intersects $D(a,b)$ for every pair with
 $\delta_j(a,b)>0$.
 \item If the actual prediction $q_j$ is computed from $S$, such an
@@ -447,9 +599,10 @@ $\varepsilon<m/4$, then the threshold $m/2$ for $d_Q$ recovers these classes.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-Coincidence on $S$ is equivalent to $S$ not intersecting $D(a,b)$.
-This proves the first item, including the case of empty $D(a,b)$.
-Denote the errors of the observation by $u=\operatorname{TV}(p_j(a),q_j(a))$ and $v=\operatorname{TV}(p_j(b),q_j(b))$. By Theorem~\ref{c4:t90} and Pinsker's inequality, for two different configurations we have
+\textit{Item~1.} Coincidence on $S$ is equivalent to $S$ not intersecting $D(a,b)$.
+This proves the item, including the case of empty $D(a,b)$.
+
+\textit{Item~2.} Denote the errors of the observation by $u=\operatorname{TV}(p_j(a),q_j(a))$ and $v=\operatorname{TV}(p_j(b),q_j(b))$. By Theorem~\ref{c4:t90} and Pinsker's inequality, for two different configurations we have
 \[
  2\mu(a)u^2+2\mu(b)v^2\leq\Delta.
 \]
@@ -462,8 +615,9 @@ Now from the triangle inequality we obtain
 \[
  \operatorname{TV}\bigl(q_j(a),q_j(b)\bigr)\geq\delta_j(a,b)-u-v .
 \]
-A positive right-hand side excludes an identical input to the continuation.
-Finally, $|d_Q-d|\le 2\varepsilon$. Within a class $d_Q<m/2$,
+A positive right-hand side excludes an identical input to the reader.
+
+\textit{Item~3.} We have $|d_Q-d|\le 2\varepsilon$. Within a class $d_Q<m/2$,
 between classes $d_Q>m/2$.
 \end{proof}
 
@@ -474,38 +628,46 @@ this port is obtained. Without such a restriction the conclusion refers to the c
 messages. From the intersection of sets it does not follow that every port
 is used causally.
 
+The external factor of Theorem~\ref{p01:t06} is given by the language. The following proposition states when the factor of the complete states by the responses of the readers coincides with it together with the operations. Here the \emph{standard reader} of a context is a reader (Definition~\ref{c4:r-port}) that computes the observation of this context by the original computation graph.
+
 \begin{proposition}[When computational contexts preserve operations]
 \label{c4:t104}
-For each type consider the attained messages $Z(x)$
+For each type consider the attained complete states $Z(x)$
 and the corresponding external objects $s(x)$. Suppose that for every
-permitted linguistic context there is a standard continuation of the graph
+permitted linguistic context there is a standard reader
 which, with the other arguments fixed, on natural inputs
 exactly reproduces the observation of this context, including definedness.
 Assume that the external contexts separate the classes
-of Theorem~\ref{p01:t06}. Then the factor of the messages by equality of the
-responses of all the indicated continuations is canonically identified with the external
+of Theorem~\ref{p01:t06}.
+\begin{enumerate}
+\item The factor of the complete states by equality of the
+responses of all the indicated readers is canonically identified with the external
 factor on the attained domain.
-
-If the actual operations on admissible tuples represent
-the corresponding external operations and the system of continuations is closed
+\item If the actual operations on admissible tuples represent
+the corresponding external operations and the system of readers is closed
 under substitution of these operations, the identification preserves
 the operations and their definedness.
+\end{enumerate}
 \end{proposition}
 \begin{proof}
-To the class $Z(x)$ we assign the class $s(x)$. Both equivalence relations
+\textit{Item~1.} To the class $Z(x)$ we assign the class $s(x)$. Both equivalence relations
 coincide on the indices $x$ by virtue of the exactness of all observations and the separation.
-We obtain a well-defined bijection. To verify an operation we replace one
+We obtain a well-defined bijection.
+
+\textit{Item~2.} To verify an operation we replace one
 argument by an equivalent one. The composition of the operation with any observing
-continuation is a permitted context of the argument. Its response
+reader is a permitted context of the argument. Its response
 is preserved. Changing the arguments successively, we obtain the same class
 of the result, including the case of undefinedness.
 \end{proof}
 
-For an incomplete set of continuations only the corresponding
+For an incomplete set of readers only the corresponding
 observational factor is distinguishable. From exactness over the full cache
 the realization of each operation on a separate group of ports does not follow automatically.
 
 \subsection{When a preserved difference affects the response}\label{c4:use}
+
+In this subsection we determine when a difference preserved at a complete live boundary actually affects the response. We introduce the interaction projector (Definition~\ref{c4:joint}), the observation table of the reader (Definition~\ref{c4:r-table}), and the directional effect of the removal of a difference (Definition~\ref{c4:e115-e228-e236-45-1-}). Subsubsection~\ref{c4:budget} estimates the nonlinear part of the reading and gives sufficient conditions for the use of a difference (Theorems~\ref{c4:t171} and~\ref{c4:t172}). Subsubsection~\ref{c4:r-content} translates the prediction error into a content error, Subsubsection~\ref{c4:r-directions} considers the simultaneous removal of several directions, and Theorems~\ref{c4:alg-G2} and~\ref{c4:alg-G3} and Proposition~\ref{c4:alg-G5a} estimate the sensitivity to a joint group of data through the natural risk.
 
 The removal of a difference is regarded as a structural intervention in the sense of Definition~\ref{ltint:p00:f11}, with the transfer of admissible operations according to Definition~\ref{ltint:p00:f12}. Its causal effect on the expected risk is established below and does not follow from the definition of the intervention.
 
@@ -513,36 +675,56 @@ Consider two successive operations. The first binds several
 roles into one value. The second uses this value in a new context.
 We single out the part of the response that depends jointly on the first binding and the context.
 The admissibility conditions, the semantic classes, and the target observations are given
-by the law of the language before any reference to the states of the model.
+by the law of the language before any reference to the states of the model. The joint part of the response is singled out by the following projector.
 
 \begin{definition}[Interaction projector]\label{c4:joint}
-Let $x\in X$ and $c\in\mathcal C$ be independent, with distributions $\mu,\nu$
+Let $x\in X$ and $c\in\mathcal C$ be independent, with laws $\mu,\nu$
 positive on finite sets. We fix
 \begin{itemize}
-\item $H\subset L^2_0(\mu)$ --- the space of centered contrasts
-of the first result, given externally;
-\item $0\ne U\subseteq H$ --- the subspace under test;
-\item $P_U$ --- the orthogonal projector onto $U$ in the variable $x$;
-\item $P_{\mathcal C}^0$ --- subtraction of the mean over the context;
-\item $Q_U=P_U\otimes P_{\mathcal C}^0$ --- the projector onto the joint part.
+\item $H\subset L^2_0(\mu)$~--- the space of centered contrasts
+of the first result, given externally, that is, the independent contrast space of Definition~\ref{p01:d27}; here $L^2_0(\mu)$ denotes the centered functions of the variable $x$;
+\item $0\ne U\subseteq H$~--- the subspace under test;
+\item $P_U$~--- the orthogonal projector onto $U$ in the variable $x$;
+\item $P_{\mathcal C}^0$~--- subtraction of the mean over the context;
+\item $Q_U=P_U\otimes P_{\mathcal C}^0$~--- the \emph{interaction projector}, that is, the projector onto the joint part.
 \end{itemize}
 On vector tables the projectors act coordinatewise.
 For a conclusion about the appearance of a new binding we additionally require the orthogonality of
-$H$ to all functions of each original role separately.
+$H$ to all functions of each original role separately, that is, orthogonality to the functions of the separate roles in the sense of Definition~\ref{p01:d27}.
 \end{definition}
 
-Let at the complete boundary $Z(x)=(Z_i(x))_i$ enter the continuation
+\begin{example}
+Let $x=(u,v)$ be a pair of independent equiprobable signs, let $H=U=\operatorname{span}\{\chi\}$ with $\chi=uv$, and let $\zeta$ be a function of the context with zero mean. For the table $\chi(x)\zeta(c)$ the projector $Q_U$ leaves it unchanged. For the table $u+\zeta(c)$ it gives zero: subtraction of the mean over the context leaves $\zeta(c)$, and this function is constant in $x$ and orthogonal to $\chi$.
+\end{example}
+
+Next, the complete state enters the reader together with arguments that depend only on the context. The responses of the reader on all pairs $(x,c)$ form a table, which is compared with the target given by the language.
+
+\begin{definition}[Observation table of the reader]\label{c4:r-table}
+Let at a complete live boundary the complete state $Z(x)=(Z_i(x))_i$ enter the reader
 together with independent arguments $B(c)$. We write
-$G_c(z)=G(z,B(c))$. All positions used, masks, and port types
-are fixed. Denote by $Y(x,c)=G_c(Z(x))$ the table of observations,
-and by $F_*(x,c)$ its external target. Here and below the norms of tables
+\[
+ G_c(z)=G(z,B(c)).
+\]
+All positions used, masks, and port types
+are fixed. The \emph{observation table} is $Y(x,c)=G_c(Z(x))$,
+and its \emph{external target} is the table $F_*(x,c)$ given by the law of the language. Here
+\begin{itemize}
+\item $Z_i(x)$~--- is the message of the port $i$ at the input $x$;
+\item $B(c)$~--- are the arguments of the reader that depend only on the context;
+\item $G$~--- is the reading (Definition~\ref{c4:r-port}), and $G_c$ is the reading at the context $c$.
+\end{itemize}
+Here and below the norms of tables
 are taken in $L^2(\mu\otimes\nu)$, while the norms of ports and of values of the observation
 are Euclidean. For tables without context $L^2(\mu)$ is used.
+\end{definition}
+
 Together with the change of coordinates, the metric and the intervention are transferred.
+
+The removal of a difference replaces the complete state by its part orthogonal to the subspace under test. The directional effect measures how much the joint part of the response decreases after the removal, and it measures this along the joint part itself.
 
 \begin{definition}[Directional effect]\label{c4:e115-e228-e236-45-1-}
 Put $Z^-=(I-P_U)Z$, $\bar B=\mathbb E_\nu B$. The removal acts
-simultaneously on all live messages, including bypass paths.
+simultaneously on all live arguments, including bypass branches.
 Here and below, for the directional effect we assume that for
 each $U$ under consideration all four computations
 of Theorem~\ref{p03b:b6-3} are defined. Their mixed difference equals
@@ -555,12 +737,21 @@ Denote
  Y_U^-&=G_c(Z^-), & a_U&=\|Q_UY\|,\\
  a_{*U}&=\|Q_U F_*\|, & e&=\|Y-F_*\|.
 \end{align*}
-For $a_U>0$ we define the \emph{directional effect}
+Here
+\begin{itemize}
+\item $Z^-$~--- is the complete state after the removal of the component $U$;
+\item $\bar B$~--- is the mean over the context of the arguments $B$;
+\item $C_U$~--- is the mixed difference of the four computations;
+\item $Y_U^-$~--- is the observation table after the removal;
+\item $a_U$ and $a_{*U}$~--- are the norms of the joint part of the response and of the target;
+\item $e$~--- is the prediction error.
+\end{itemize}
+For $a_U>0$ the \emph{directional effect} is
 \begin{equation}\label{c4:effect}
  j_U=\left\langle\frac{Q_UY}{a_U},Q_U C_U\right\rangle
      =a_U-\left\langle\frac{Q_UY}{a_U},Q_UY_U^-\right\rangle .
 \end{equation}
-The last two terms of the mixed difference vanish upon centering
+The second equality holds because the last two terms of the mixed difference vanish upon centering
 over the context. We say that the difference is \emph{used} if $j_U>0$.
 The strengthened condition has the form $j_U>a_U/2$.
 When the intervention is transferred to an earlier boundary with a proved
@@ -581,15 +772,17 @@ code from the feature is required. Zeroing a single projection does not
 guarantee such independence. Methods of consistent substitutions
 \cite{p03b-geiger2025,c5-geiger-das} also require an explicit specification of the
 intervention. Below its result will be bounded in terms of the derivatives
-of the continuation itself.
+of the reader itself.
 
 \subsubsection{Independent estimate of the nonlinear part}\label{c4:budget}
-For a linear continuation the removal completely destroys the chosen
-part of the response. A nonlinear continuation can restore it from other
-differences. We estimate how large this contribution is, without substituting into the estimate
-a previously measured response.
+For a linear reader the removal completely destroys the chosen
+part of the response. A nonlinear reader can restore it from other
+differences. In this subsubsection we estimate how large this contribution is, without substituting into the estimate
+a previously measured response. We introduce the message domain with bounds on the derivatives (Definition~\ref{c4:domains}) and the remainder estimates (Definition~\ref{c4:bounds}), and Theorems~\ref{c4:t171} and~\ref{c4:t172} give sufficient conditions for the use of a difference.
 
 For smooth segments of the subsequent computation we use the exact transfer of Theorem~\ref{ltint:p00:f09} and the mixed difference of Theorem~\ref{ltint:p00:src:a01:thm:mixed} on the declared domains. These general formulas do not give the required smallness of the nonlinear remainder without additional estimates.
+
+The nonlinear part of the reading is estimated through second derivatives. For this we need a domain that contains all the messages and all the segments between them, and second-order bounds on this domain.
 
 \begin{definition}[Message domain and derivative bounds]\label{c4:domains}
 For each port put
@@ -608,10 +801,21 @@ remainder estimate
  \|G_c(z_0+r)-G_c(z_0)-DG_c(z_0)r\|
  \le\frac12\sum_{i,k}M_{ik}(c)\|r_i\|\|r_k\|.
 \end{equation}
-The numbers $M_{ik}(c)$ are nonnegative. In particular, for a twice continuously
+The numbers $M_{ik}(c)$ are nonnegative. Here
+\begin{itemize}
+\item $z_{i0}$~--- is the mean message of the port $i$, and $z_0$ is the collection of mean messages;
+\item $S_i^2$~--- is the mean square deviation of the message of the port $i$ from the mean;
+\item $\mu_0$~--- is the smallest mass of an input;
+\item $R_{i,U}$~--- is the deviation of the message of the port $i$ after the removal of the component $U$, and $R_U$ is the collection of these deviations;
+\item $\mathcal D_i$~--- is the \emph{message domain} of the port $i$;
+\item $M_{ik}(c)$~--- are the \emph{derivative bounds}: the coefficients of the first-order remainder estimate for the ports $i,k$.
+\end{itemize}
+In particular, for a twice continuously
 differentiable $G_c$ one can take the upper bounds of the norms of the blocks of the
 second derivative with respect to the ports $i,k$.
 \end{definition}
+
+From the derivative bounds and the spread of the messages two remainder estimates are formed: one takes into account which part of the messages is preserved after the removal, and the other is common to all subspaces.
 
 \begin{definition}[Remainder estimates]\label{c4:bounds}
 Put
@@ -621,27 +825,32 @@ Put
  B_0&=\frac{1}{2\sqrt{\mu_0}}
   \left\|\sum_{i,k}M_{ik}(c)S_i S_k\right\|_{L^2(\nu)} .
 \end{align*}
-The estimate $B_0$ is the same for all $U$. The quantity $B_U$ takes into account
+Here $T_{ik}(U)$ is the mixed moment of the deviations of the ports $i,k$ after the removal, $B_U$ is the remainder estimate that takes the removal into account, and $B_0$ is the uniform estimate. The estimate $B_0$ is the same for all $U$. The quantity $B_U$ takes into account
 which part of the messages will be preserved after the removal.
 \end{definition}
 
+If the nonlinear remainder is smaller than the margin by which the joint part of the target exceeds the prediction error, then the removal of the difference must decrease the joint part of the response. The following theorem records this quantitatively.
+
 \begin{theorem}[Forced use of a difference]\label{c4:t171}
-Under the conditions of Definitions~\ref{c4:joint}--\ref{c4:bounds} we have
+Under the conditions of Definitions~\ref{c4:joint}--\ref{c4:bounds}
+\begin{enumerate}
+\item the remainder after the removal and the joint part of the response are bounded as follows:
 \[
- \|Q_UY_U^-\|\le B_U\le B_0,\qquad a_U\ge a_{*U}-e.
+ \|Q_UY_U^-\|\le B_U\le B_0,\qquad a_U\ge a_{*U}-e;
 \]
-If $e+B_U<a_{*U}$, then
+\item if $e+B_U<a_{*U}$, then
 \begin{equation}\label{c4:gap}
- j_U\ge a_{*U}-e-B_U>0,\qquad P_U Z\ne0 .
+ j_U\ge a_{*U}-e-B_U>0,\qquad P_U Z\ne0 ;
 \end{equation}
-If in addition $G_c$ is Lipschitz with a constant $L_U>0$ common over $c$
+\item if in addition $G_c$ is Lipschitz with a constant $L_U>0$ common over $c$
 in the norm of the direct sum of the ports, then
 \[
  \|P_U Z\|\ge\frac{a_{*U}-e-B_U}{L_U}.
 \]
+\end{enumerate}
 \end{theorem}
 \begin{proof}
-The projector $I-P_U$ contracts the norm, hence
+\textit{Item~1.} The projector $I-P_U$ contracts the norm, hence
 $\mathbb E_\mu\|R_{i,U}\|^2\le S_i^2$.
 At every point $\|R_{i,U}(x)\|\le S_i/\sqrt{\mu_0}$.
 The same estimate holds for $Z_i-z_{i0}$. Both inputs lie in the
@@ -656,9 +865,11 @@ $\frac12\sum_{i,k}M_{ik}(c)T_{ik}(U)$. Averaging the squares over $c$,
 we obtain the first estimate. The contractivity of $Q_U$ gives
 $a_U\ge a_{*U}-e$.
 
-With a strict margin $a_U>0$. From~\eqref{c4:effect} by the Cauchy--Schwarz
+\textit{Item~2.} With a strict margin $a_U>0$. From~\eqref{c4:effect} by the Cauchy--Schwarz
 inequality we have $j_U\ge a_U-B_U$. If $P_U Z=0$, two inputs to one
-and the same continuation would coincide and $j_U$ would be zero. Finally,
+and the same reader would coincide and $j_U$ would be zero.
+
+\textit{Item~3.} We have
 \[
  a_{*U}-e\le a_U
  \le\|Q_U(Y-Y_U^-)\|+B_U
@@ -688,16 +899,20 @@ put
  K^\circ(t,x,c)&=K(t,x,c)-\mathbb E_x K(t,x,c),\\
  B_{\rm dir}(U)&=\tfrac12\bigl(\mathbb E_{t,x,c}\|K^\circ(t,x,c)\|^2\bigr)^{1/2}.
 \end{align*}
-Then
+Here $K$ is the second derivative along the path from the mean state to the state after the removal, $K^\circ$ is its part centered in $x$, and $B_{\rm dir}(U)$ is the \emph{directional estimate} of the remainder. Then
+\begin{enumerate}
+\item the directional estimate is no worse than the earlier ones:
 \[
- \|Q_UY_U^-\|\le B_{\rm dir}(U)\le B_U\le B_0 .
+ \|Q_UY_U^-\|\le B_{\rm dir}(U)\le B_U\le B_0 ;
 \]
-In Theorem~\ref{c4:t171} one can use throughout, in place of $B_U$,
-$B_{\rm dir}(U)$. A separately justified integral
+\item in Theorem~\ref{c4:t171} one can use throughout, in place of $B_U$,
+$B_{\rm dir}(U)$.
+\end{enumerate}
+A separately justified integral
 formula for the remainder and the stated bounds on the derivatives along the paths also suffice.
 \end{theorem}
 \begin{proof}
-The integral remainder $r(x,c)$ equals $\frac12\mathbb E_t K(t,x,c)$.
+\textit{Item~1.} The integral remainder $r(x,c)$ equals $\frac12\mathbb E_t K(t,x,c)$.
 We include the mean $\mathbb E_x r(x,c)$ in the part of the expansion
 that is constant in $x$.
 It is still annihilated by $Q_U$, and the remaining part equals
@@ -710,106 +925,186 @@ the contraction under centering and the estimate
 It remains to apply the triangle inequality, as in the preceding
 proof. An additional centering over $c$ is also admissible,
 since $Q_U$ annihilates functions of $x$ alone.
+
+\textit{Item~2.} In the proof of Theorem~\ref{c4:t171} the quantity $B_U$ is used only as an upper bound for $\|Q_UY_U^-\|$, and item~1 gives such a bound for $B_{\rm dir}(U)$.
 \end{proof}
 
 In Appendix~\ref{c4:app-a} we give the computation through the operators of the
 transformer, the control of the numerical integration, and the transfer of the
 intervention to an earlier boundary.
 
-\subsubsection{From prediction to content}
+\subsubsection{From prediction to content}\label{c4:r-content}
+The directional effect and the error $e$ are defined through the observation table. In this subsubsection the error $e$ is estimated through the excess of the logarithmic risk, for the case where the observation is the entire probability vector or the logarithms of chosen probabilities, and we derive when the external class is recovered from the observation table (Lemma~\ref{c4:r-content-lemma}). Corollary~\ref{c4:r-two-ops} applies Theorem~\ref{c4:t171} to two successive operations.
+
+\begin{lemma}[From prediction error to content error]\label{c4:r-content-lemma}
 Let the observation of the model be the entire probability vector $q$, and let the target
 be the true vector $p$. Denote by $\Delta$ the mean excess
-of the logarithmic risk over $\mu\otimes\nu$. Then by Pinsker's
+of the logarithmic risk over $\mu\otimes\nu$.
+\begin{enumerate}
+\item By Pinsker's
 inequality in the refined form used in the proof of Proposition~\ref{c4:t60},
 \[
  e^2=\mathbb E\|p-q\|_2^2\le \Delta .
 \]
-For an estimate by a broader
-distribution with risk $R$ a lower bound $R\ge\omega\Delta$,
-$\omega>0$, is needed. Then $e\le\sqrt{R/\omega}$. For logarithms of probabilities
-there is one more condition. Let the chosen probabilities $p_i$ be at least
+\item If the estimate is made by a broader
+law with risk $R$ and $R\ge\omega\Delta$,
+$\omega>0$, then $e\le\sqrt{R/\omega}$.
+\item Let the chosen probabilities $p_i$ be at least
 $p_0>0$, and let the smallest weight of a pair be $\rho_0>0$. Then
 \[
  |q_i-p_i|\le\sqrt{D(p\|q)/2}\le\sqrt{\Delta/(2\rho_0)} .
 \]
-Let $m=p_0-\sqrt{\Delta/(2\rho_0)}>0$. Then both $p_i$ and $q_i$
-belong to the interval $[m,1]$.
-The logarithm on $[m,1]$ has Lipschitz constant $1/m$, hence for
-a matrix of fixed contrasts $N$ it suffices to take
-$e\le\|N\|\sqrt{\Delta}/m$ on the chosen outcomes.
-
-Let $F_*(x,\cdot)$ be given by an external class $S(x)$ and let the minimal
+\item Let, in addition, $m=p_0-\sqrt{\Delta/(2\rho_0)}>0$. Then both $p_i$ and $q_i$
+belong to the interval $[m,1]$. If the observation is the logarithms of the chosen probabilities multiplied by
+a matrix of fixed contrasts $N$, then on the chosen outcomes it suffices to take
+$e\le\|N\|\sqrt{\Delta}/m$.
+\item Let $F_*(x,\cdot)$ be given by an external class $S(x)$ and let the minimal
 distance between different profiles in $L^2(\nu)$ be $d_S>0$.
 For $e<\sqrt{\mu_0}\,d_S/2$ the profile nearest to $Y(x,\cdot)$
-belongs to the class $S(x)$ for every $x$. Indeed, the error of
-one row does not exceed $e/\sqrt{\mu_0}$. For the second result
+belongs to the class $S(x)$ for every $x$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\textit{Item~1.} The inequality $\|p-q\|_2^2\le D(p\|q)$ from the proof of Proposition~\ref{c4:t60} is averaged over $\mu\otimes\nu$.
+
+\textit{Item~2.} By item~1, $e^2\le\Delta\le R/\omega$.
+
+\textit{Item~3.} The deviation of one coordinate does not exceed the total variation distance, which by Pinsker's inequality is at most $\sqrt{D(p\|q)/2}$. The weight of a pair is at least $\rho_0$, hence $D(p\|q)\le\Delta/\rho_0$.
+
+\textit{Item~4.} By item~3, $q_i\ge p_i-\sqrt{\Delta/(2\rho_0)}\ge m$.
+The logarithm on $[m,1]$ has Lipschitz constant $1/m$, and item~1 gives the estimate of $e$.
+
+\textit{Item~5.} The error of
+one row does not exceed $e/\sqrt{\mu_0}$, that is, it is less than half the distance between different profiles.
+\end{proof}
+
+For the second result
 on a separate pair one should take $\rho_0$ in place of $\mu_0$ and the intrinsic
 distance between the responses. The accuracy of the prediction at the first step
 is checked separately. The comparison with the profiles is performed by the researcher.
 
-Now suppose that the original messages each depend on a single
-role and are orthogonal to $H$. If the condition of
-Theorem~\ref{c4:t171} holds for $U=H$, then in passing from the original messages to $Z$
-a nonzero projection onto $H$ has arisen. Further, neither $Z(x)$ nor
-$B(c)$ separately has the joint component $Q_H$.
-$Y$ has it, and the removal of the previously arisen difference has a
-positive effect. This is how two successive operations are verified
+If the original messages each depend on a single role, the joint part can appear only as a result of the first operation. The following corollary shows how Theorem~\ref{c4:t171} verifies both successive operations.
+
+\begin{corollary}[Two successive operations]\label{c4:r-two-ops}
+Suppose that the original messages each depend on a single
+role and are orthogonal to $H$, and that the condition of
+Theorem~\ref{c4:t171} holds for $U=H$. Then
+\begin{enumerate}
+\item in passing from the original messages to $Z$
+a nonzero projection onto $H$ has arisen;
+\item neither $Z(x)$ nor
+$B(c)$ separately has the joint component $Q_H$, while $Y$ has it;
+\item the removal of the previously arisen difference has a
+positive effect.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+\textit{Item~1.} By~\eqref{c4:gap} $P_HZ\ne0$, while the projections of the original messages onto $H$ are zero.
+
+\textit{Item~2.} Subtraction of the mean over the context annihilates functions of $x$ alone, and $P_H$ annihilates functions of $c$ alone, since they are constant in $x$ and orthogonal to $H$. By item~1 of Theorem~\ref{c4:t171}, $a_H\ge a_{*H}-e>0$.
+
+\textit{Item~3.} By~\eqref{c4:gap} $j_H>0$.
+\end{proof}
+This is how two successive operations are verified
 in the given computation. This conclusion refers to the declared differences.
 It leaves open their localization over ports and the time of their appearance
 in the course of training.
 
-\subsubsection{One removal and several directions}
+\subsubsection{One removal and several directions}\label{c4:r-directions}
+Until now a single subspace $U$ was removed. In this subsubsection all of $H$ is removed at once, and the sign of the effect in all directions is determined from one removal. For this the tables are turned into operators from $H$ (Definition~\ref{c4:r-ops} and Lemma~\ref{c4:r-parseval}), and the sign of the effect is expressed through a symmetrized operator (Definition~\ref{c4:r-effect-ops} and Theorem~\ref{c4:t140}).
+
+A table $T(x,c)$ assigns to each contrast $f$ of the first result the mean $\mathbb E_x[f(x)T(x,\cdot)]$~--- a function of the context. In this way the table becomes an operator, and the joint part of the table is expressed through its norm.
+
+\begin{definition}[Operators of tables]\label{c4:r-ops}
 Consider outputs in a Euclidean space $E$. For each table $T$
 we introduce the operator from $H$ to $V=L^2_0(\nu;E)$
 \[
  K_T f=P_{\mathcal C}^0\mathbb E_x[f(x)T(x,\cdot)] .
 \]
-The subscript $0$ of the space denotes zero mean. We also introduce
-$Jf=\mathbb E_x[f(x)Z(x)]$. From Parseval's equality over an
-orthonormal basis of $U$ the identities follow
+We also introduce the operator of the complete state
+\[
+ Jf=\mathbb E_x[f(x)Z(x)].
+\]
+Here
+\begin{itemize}
+\item $V$~--- are the functions of the context with values in $E$ and zero mean; the subscript $0$ of the space denotes zero mean;
+\item $K_T$~--- is the \emph{operator of the table} $T$;
+\item $J$~--- is the \emph{operator of the complete state};
+\item $\|\cdot\|_{\rm HS}$~--- is the Hilbert--Schmidt norm; the norm
+of an operator without a subscript denotes the operator norm.
+\end{itemize}
+\end{definition}
+
+\begin{lemma}[Parseval identities]\label{c4:r-parseval}
+For every subspace $U\subseteq H$
 \begin{equation}\label{c4:parseval}
  \|K_T P_U\|_{\rm HS}=\|Q_U T\|,\qquad
  \|JP_U\|_{\rm HS}=\|P_U Z\|.
 \end{equation}
-Here $\|\cdot\|_{\rm HS}$ is the Hilbert--Schmidt norm. The norm
-of an operator without a subscript denotes the operator norm.
+\end{lemma}
+\begin{proof}
+Let $(f_k)$ be an orthonormal basis of $U$. Then $Q_UT=\sum_kf_k\,K_Tf_k$ and $P_UZ=\sum_kf_k\,Jf_k$. By Parseval's equality the squares of the norms of these sums equal $\sum_k\|K_Tf_k\|^2$ and $\sum_k\|Jf_k\|^2$, that is, the squares of the Hilbert--Schmidt norms of the operators $K_TP_U$ and $JP_U$.
+\end{proof}
 
-\begin{theorem}[Sign after a joint removal]\label{c4:t140}
+Under the simultaneous removal of all of $H$ the effect in the direction $f$ is the inner product of the response in this direction and its change. This is a quadratic form in $f$, and its sign is described by a symmetrized operator.
+
+\begin{definition}[Removal operators]\label{c4:r-effect-ops}
 Remove all of $H$ at once and put
 \begin{align*}
  A&=K_Y,\qquad A^-=K_{Y_H^-},\qquad D=A-A^-,\qquad A_*=K_{F_*},\\
  M&=\tfrac12(A^*D+D^*A),\qquad M_*=\tfrac12(A_*^*D+D^*A_*).
 \end{align*}
-For a unit $f\in H$ with $Af\ne0$ and for all of $H$ with $A\ne0$
+Put also
+\[
+ s_*=\inf_{\|f\|=1}\|A_*f\|.
+\]
+Here
+\begin{itemize}
+\item $A$ and $A^-$~--- are the operators of the observation table before and after the removal of all of $H$;
+\item $D$~--- is the operator of the change under the removal;
+\item $A_*$~--- is the operator of the external target;
+\item $M$ and $M_*$~--- are the symmetrized effect operators for the response and for the target;
+\item $s_*$~--- is the smallest singular value of the operator of the target on $H$.
+\end{itemize}
+\end{definition}
+
+\begin{theorem}[Sign after a joint removal]\label{c4:t140}
+Under the conditions of Definition~\ref{c4:r-effect-ops}
+\begin{enumerate}
+\item for a unit $f\in H$ with $Af\ne0$ and for all of $H$ with $A\ne0$
 we respectively have
 \[
  j_{H,f}:=\frac{\langle Af,Df\rangle}{\|Af\|}
  =\frac{\langle f,Mf\rangle}{\|Af\|},\qquad
- j_H=\frac{\operatorname{tr}M}{\|A\|_{\rm HS}} .
+ j_H=\frac{\operatorname{tr}M}{\|A\|_{\rm HS}} ;
 \]
-A positive effect in at least one direction is equivalent to $\lambda_{\max}(M)>0$.
-The effect is defined and positive in all nonzero directions if and only if $M>0$. If positivity is required only in those directions where the effect is defined, another criterion is necessary and sufficient:
+\item a positive effect in at least one direction is equivalent to $\lambda_{\max}(M)>0$;
+\item the effect is defined and positive in all nonzero directions if and only if $M>0$;
+\item if positivity is required only in those directions where the effect is defined, another criterion is necessary and sufficient:
 \[
- M\geq0,\qquad \ker M=\ker A.
+ M\geq0,\qquad \ker M=\ker A;
 \]
-Both extreme eigenvalues, in passing from $M_*$ to $M$,
-change by at most $\|A-A_*\|\,\|D\|$.
-
-Let $s_*=\inf_{\|f\|=1}\|A_*f\|$. Under the conditions
+\item both extreme eigenvalues, in passing from $M_*$ to $M$,
+change by at most $\|A-A_*\|\,\|D\|$;
+\item under the conditions of
 Theorem~\ref{c4:t171} and $e+B_0<s_*$ the operator $J$ is injective,
 $M>0$, and for every $0\ne U\subseteq H$, upon the removal of precisely $U$,
 \[
  j_U\ge\sqrt{\dim U}\,s_*-e-B_0>0 .
 \]
+\end{enumerate}
+Here $j_{H,f}$ is the directional effect of the removal of all of $H$ in the direction $f$.
 \end{theorem}
 \begin{proof}
-Symmetrization preserves the quadratic form. If $Af=0$, the value
-of the form is zero, and the normalization is undefined. Therefore the existence of a positive value of the form is equivalent to the existence of a positive defined effect. If the form is positive on all nonzero vectors, the kernel of $A$ is zero and the effect is defined everywhere. If positivity is required only outside $\ker A$, the form is nonnegative on the whole space and vanishes exactly on $\ker A$. For a nonnegative self-adjoint form the set of zeros coincides with the kernel of its operator. This gives the third criterion. The sum of the numerators over the basis is
+\textit{Items~1--4.} Symmetrization preserves the quadratic form. If $Af=0$, the value
+of the form is zero, and the normalization is undefined. Therefore the existence of a positive value of the form is equivalent to the existence of a positive defined effect. If the form is positive on all nonzero vectors, the kernel of $A$ is zero and the effect is defined everywhere. If positivity is required only outside $\ker A$, the form is nonnegative on the whole space and vanishes exactly on $\ker A$. For a nonnegative self-adjoint form the set of zeros coincides with the kernel of its operator. This gives the criterion of item~4. The sum of the numerators over the basis is
 the trace and, by~\eqref{c4:parseval}, the inner product in the numerator
-of the group effect. The perturbation estimate follows from the fact that
+of the group effect.
+
+\textit{Item~5.} The perturbation estimate follows from the fact that
 the symmetrization of $(A-A_*)^*D$ does not increase the operator norm.
 
-By~\eqref{c4:parseval} we have $a_{*U}^2\ge(\dim U)s_*^2$.
+\textit{Item~6.} By~\eqref{c4:parseval} we have $a_{*U}^2\ge(\dim U)s_*^2$.
 We apply Theorem~\ref{c4:t171}. For the line spanned by $f\ne0$,
 the equality $Jf=0$ would mean that the removal leaves all messages
 in place. This contradicts $j_U>0$. For a single removal of all of $H$
@@ -842,92 +1137,145 @@ $1$ and $1/2$, we have $B_0=0$, $e=s_*=1/2$. Although $j_H=1$,
 $Jv=0$. Thus, in the rank completeness condition strictness is also needed.
 \end{remark}
 
-The preceding criteria refer to chosen causal changes. The conditional relevance of a joint object additionally gives a lower bound on the necessary reading of already formed data.
+The preceding criteria refer to chosen causal changes. The conditional relevance of a joint object (Definition~\ref{p01:d28}) additionally gives a lower bound on the necessary reading of already formed data. For this the arguments of the reader must be divided into the joint group and all the others.
 
-\begin{theorem}[Price of insensitivity to a joint group]\label{c4:alg-G2}
-Consider a finite natural labeled sample with normalized weights of one format. Let $S$ be an independent joint semantic object, $U$ the remaining essential semantic roles and the context, $Y$ the observed outcome, $p_x=P(Y\mid x)=P(Y\mid S(x),U(x))$ on the complete natural labeled sample. The coincidence of the distribution for a given signature is verified independently, and is not derived from the coincidence of a separate semantic attribute. Let $A$ be the complete joint group of previously formed data, and $B$ all the remaining live arguments of the actual receiver, including the preserved bypasses. The origin of $A$ is established separately; the label $U$ serves for selecting comparisons and is not added to the physical input. For deterministic data $B$ from a natural row, under the stated sufficiency, $Y\perp B\mid S,U$ holds; under random actions this independence is required for the conditional distribution under consideration. We introduce
+\begin{definition}[Joint group and the remaining arguments of the reader]\label{c4:r-group}
+Consider a finite natural catalog (Definition~\ref{c4:r-realizations}) with normalized weights, the states of all rows of which have one format, that is, the same dimensions and the same arrangement of data (Definition~\ref{p03b:alg-joint}). Let
+\begin{itemize}
+\item $S$~--- be an independent joint semantic object;
+\item $U$~--- be the remaining essential semantic roles and the context;
+\item $Y$~--- be the observed outcome, and $p_x=P(Y\mid x)=P(Y\mid S(x),U(x))$ on the complete natural catalog;
+\item $A$~--- be the \emph{complete joint group} of previously formed data;
+\item $B$~--- be all the remaining live arguments of the actual reader, including the preserved bypass branches;
+\item $q_x=G(A_x,B_x)$~--- be the complete response of the actual reader.
+\end{itemize}
+The coincidence of the law for a given signature is verified independently, and is not derived from the coincidence of a separate semantic attribute. The origin of $A$ is established separately. The semantic label $U$ serves for selecting comparisons and is not added to the physical input. We introduce
 \begin{align*}
  K&=I(S;Y\mid U),\\
  K_A&=I(S;Y\mid B,U),\\
- L&=\mathbb E_w D_{\rm KL}(p_x\|q_x),
+ L&=\mathbb E_w D_{\rm KL}(p_x\|q_x).
 \end{align*}
-where $q_x=G(A_x,B_x)$ is the complete response of the actual reader. Then
+Here $K$ is the conditional relevance of $S$ given the known $U$, $K_A$ is the relevance of $S$ that remains after accounting for all other live arguments, and $L$ is the natural excess risk.
+\end{definition}
+
+\begin{theorem}[Price of insensitivity to a joint group]\label{c4:alg-G2}
+Under the conditions of Definition~\ref{c4:r-group}, for deterministic data $B$ from a natural row, under the stated sufficiency, $Y\perp B\mid S,U$ holds; under random actions this independence is required for the conditional law under consideration. Then
+\begin{enumerate}
+\item the remaining relevance is bounded from below:
 \begin{equation}\label{c4:alg-G1}
- K_A=K-I(B;Y\mid U)\geq(K-I(S;B\mid U))_+.
+ K_A=K-I(B;Y\mid U)\geq(K-I(S;B\mid U))_+;
 \end{equation}
-If $q_x=q_0(B_x,U_x)$ on the natural catalog, then
+\item if $q_x=q_0(B_x,U_x)$ on the natural catalog, then
 \begin{equation}\label{c4:alg-G2-eq}
  L=K_A+\mathbb E_{B,U}
- D_{\rm KL}(P(Y\mid B,U)\|q_0(B,U))\geq K_A.
+ D_{\rm KL}(P(Y\mid B,U)\|q_0(B,U))\geq K_A;
 \end{equation}
-Consequently, $L<K_A$ excludes insensitivity to $A$ on this entire labeled sample.
+\item consequently, $L<K_A$ excludes insensitivity to $A$, that is, the equality $q_x=q_0(B_x,U_x)$, on this entire natural catalog.
+\end{enumerate}
 \end{theorem}
 \begin{proof}
-The first equality follows from the chain rule for mutual information and conditional independence; the inequality follows from data processing and nonnegativity. The second equality is a specialization of Theorem~\ref{c4:t90}: we add and subtract the logarithm of the conditional distribution given $B,U$.
+\textit{Item~1.} The equality follows from the chain rule for mutual information and conditional independence; the inequality follows from data processing and nonnegativity.
+
+\textit{Item~2.} The equality is a specialization of Theorem~\ref{c4:t90}: we add and subtract the logarithm of the conditional law given $B,U$.
+
+\textit{Item~3.} It follows from item~2.
 \end{proof}
-$K_A$ characterizes the conditional relevance that remains after accounting for all other live data. A duplicating representation can give $K_A=0$ with a nonzero causal effect of $A$. The semantic label $U$ is used for matching rows, not as an additional argument of the network. For $L<K_A$ the causal reading is certified only after verifying the formation of $A$ and the admissibility of the corresponding replacement; the presence of a predictive dependence does not replace these conditions.
+$K_A$ characterizes the conditional relevance that remains after accounting for all other live data. A duplicating representation can give $K_A=0$ with a nonzero causal effect of $A$. The semantic label $U$ is used for matching rows, not as an additional argument of the network. For $L<K_A$ the causal reading is certified only after verifying the formation of $A$ and the admissibility of the corresponding replacement. The presence of a predictive dependence does not replace these conditions.
+
+If the reading is sensitive to $A$, then two natural rows with the same remaining arguments must receive different responses when their true laws differ. The following theorem estimates the size and the direction of these differences.
 
 \begin{theorem}[Natural joint contrast]\label{c4:alg-G3}
-Under the conditions of the preceding theorem put $Z=(B,U)$. We choose two conditionally independent natural rows $x,x'$ at one $Z$, with $Z$ itself drawn from the natural measure. Denote
+Under the conditions of Theorem~\ref{c4:alg-G2} put $Z=(B,U)$; here $Z$ denotes this pair and not the complete state. We choose two conditionally independent natural rows $x,x'$ at one $Z$, with $Z$ itself drawn from the natural measure. Denote
 \[
  d_p=p_x-p_{x'},\quad d_q=q_x-q_{x'},\quad
  V_p=\mathbb E\|p_x-\mathbb E[p_x\mid Z]\|^2 .
 \]
-Then
+Here $d_p$ and $d_q$ are the differences of the true laws and of the responses of the reader on a pair of rows, and $V_p$ is the spread of the true laws at fixed $Z$. Then
+\begin{enumerate}
+\item the differences of the responses are bounded from below through the spread of the true laws:
 \begin{align}
  \mathbb E\|d_p\|^2&=2V_p,\\
  \mathbb E\|d_q-d_p\|^2&\leq4L,\\
  \sqrt{\mathbb E\|d_q\|^2}
- &\geq(\sqrt{2V_p}-2\sqrt L)_+ .\label{c4:alg-G3-eq}
+ &\geq(\sqrt{2V_p}-2\sqrt L)_+ ;\label{c4:alg-G3-eq}
 \end{align}
-Let $\alpha>0$ be a lower bound for the positive components of $m_Z=P(Y\mid Z)$. For a finite labeled sample one can take $\alpha=w_{\min}p_{\min}$ with the minimal positive natural weight and true probability. Then $V_p\geq\alpha K_A$ and
+\item let $\alpha>0$ be a lower bound for the positive components of $m_Z=P(Y\mid Z)$. For a finite catalog one can take $\alpha=w_{\min}p_{\min}$ with the minimal positive natural weight and true probability. Then $V_p\geq\alpha K_A$ and
 \begin{equation}\label{c4:alg-G4}
  \sqrt{\mathbb E\|d_q\|^2}\geq
- (\sqrt{2\alpha(K-I(S;B\mid U))_+}-2\sqrt L)_+ .
+ (\sqrt{2\alpha(K-I(S;B\mid U))_+}-2\sqrt L)_+ ;
 \end{equation}
-For any $\tau>0$
+\item for any $\tau>0$
 \begin{equation}\label{c4:alg-G5}
  \Pr\{\|d_p\|\geq\tau,\ \langle d_q,d_p\rangle\leq0\}
  \leq4L/\tau^2.
 \end{equation}
+\end{enumerate}
 \end{theorem}
-The proof is given in Appendix~\ref{c4:alg-contrast-proof}. If the substitution of a previously formed group $A$ between such rows is admissible, its complete input coincides with the natural input of the donor. For inadmissible pairs the estimate is applied to the unrenormalized admissible mass or is divided by its mass under conditional normalization; skipped tests are not counted as successful.
+The proof is given in Appendix~\ref{c4:alg-contrast-proof}.
+
+The comparison of the responses on two rows is connected with an intervention that transfers the group $A$ from one row to the other. Such interventions are used further on, so it is worth naming them.
+
+\begin{definition}[Substitution of a group and mixed input]\label{c4:r-substitution}
+The \emph{substitution} of the group $A$ from a natural row $d$, called the \emph{donor}, into a natural row $r$ is the intervention (Definition~\ref{ltint:p00:f11}) that replaces the group $A$ of the row $r$ by the group $A$ of the row $d$ and keeps the other arguments of the row $r$. The resulting input of the reader is called \emph{mixed}. A substitution is called \emph{admissible} if the mixed input belongs to the declared domain of the intervention. A \emph{protocol} is a fixed measure on the admissible mixed inputs.
+
+A \emph{trial} is an input of the reader, natural or mixed, together with a weight; the input of the trial itself is called a \emph{history}. The \emph{natural support} of a history $h$ is an independently verified natural row $h^0$ with the same target law for the same actual reader.
+\end{definition}
+
+If the substitution of a previously formed group $A$ between the rows of Theorem~\ref{c4:alg-G3} is admissible, its complete input coincides with the natural input of the donor. For inadmissible pairs the estimate is applied to the unrenormalized admissible mass or is divided by its mass under conditional normalization. Skipped trials are not counted as successful.
 
 \begin{proposition}[Directionality of the natural logit contrast]\label{c4:alg-G5a}
 For finite actual logits, $m_Z=\mathbb E[p_x\mid Z]$ and under the conditions of Theorem~\ref{c4:alg-G3}
-\begin{align}
- L&=K_A+\mathbb E D_{\rm KL}(m_Z\|q_x)
-       -\mathbb E\langle p_x-m_Z,\log q_x\rangle,
-       \label{c4:alg-G5a-eq}\\
+\begin{enumerate}
+\item the natural risk decomposes as follows:
+\begin{equation}
+ L=K_A+\mathbb E D_{\rm KL}(m_Z\|q_x)
+       -\mathbb E\langle p_x-m_Z,\log q_x\rangle;
+       \label{c4:alg-G5a-eq}
+\end{equation}
+\item the mean contrast of the logarithms of the responses is directed along the contrast of the true laws:
+\begin{equation}
  \mathbb E\langle p_x-p_{x'},\log q_x-\log q_{x'}\rangle
- &\geq2(K_A-L).\label{c4:alg-G5b}
-\end{align}
-In the last expression the difference of the logarithms of probabilities can be replaced by the difference of the actual centered logits.
+ \geq2(K_A-L);\label{c4:alg-G5b}
+\end{equation}
+\item in the last expression the difference of the logarithms of probabilities can be replaced by the difference of the actual centered logits.
+\end{enumerate}
 \end{proposition}
-The proof is likewise given in Appendix~\ref{c4:alg-contrast-proof}. If the mass of inadmissible pairs equals $\delta$, and the norm of the actual difference of logits on them is bounded by $M$, the positivity of the contrast on the remaining unrenormalized admissible mass follows from $2(K_A-L)>\sqrt2 M\delta$. Without a uniform bound the actual integral over the inadmissible mass is used. This direction is determined by the natural logarithmic loss itself; the additional conditions of formation and preservation of the complete $B$ are not lifted.
+The proof is likewise given in Appendix~\ref{c4:alg-contrast-proof}. If the mass of inadmissible pairs equals $\delta$, and the norm of the actual difference of logits on them is bounded by $M$, the positivity of the contrast on the remaining unrenormalized admissible mass follows from $2(K_A-L)>\sqrt2 M\delta$. Without a uniform bound the actual integral over the inadmissible mass is used. This direction is determined by the natural logarithmic loss itself. The additional conditions of formation and preservation of the complete $B$ are not lifted.
 
 \subsection{Which differences the network must transmit}\label{c4:spectral}
 
 A language task may have several strong contrasts and many
-weak ones. We find out which of them must be preserved at each cut,
-and then compare two moments of training. In all comparisons the target,
+weak ones. In this subsection we find out which of them must be preserved at each complete live boundary,
+and compare two moments of training. Subsubsection~\ref{c4:r-linear} estimates the transmission through the linear part of the reading (Theorem~\ref{c4:sa}), Subsubsection~\ref{c4:r-nonlinear} the transfer of differences by a nonlinear reader (Theorem~\ref{c4:sr}), and Subsubsection~\ref{c4:r-last} the last boundary before the output and the curvature of the risk (Proposition~\ref{c4:late}, Theorem~\ref{c4:hessian}, and Corollary~\ref{c4:volume}). At the end of the subsection Proposition~\ref{c4:alg-H1} singles out the contrasts not explained by the remaining ports of an affine reader. In all comparisons the target,
 the measures, the observation, and the metrics are fixed.
 
-\subsubsection{The linear part of the reading}
-To compare different boundaries, we expand the actual continuation
-at the mean state of each of them. Denote
+\subsubsection{The linear part of the reading}\label{c4:r-linear}
+To compare different boundaries, we expand the actual reading
+at the mean complete state of each of them. The linear part of such an expansion is a composition of two operators: the first maps a contrast to the change of the complete state, and the second reads this change over the contexts.
+
+\begin{definition}[Linear part of the reading]\label{c4:r-linear-def}
+For a complete live boundary $l$ denote
 \begin{align*}
  z_l&=\mathbb E Z_l,\\
  J_l f&=\mathbb E[fZ_l],\\
  D_l w&=P_{\mathcal C}^0[DG_{l,c}(z_l)w],\\
  M_l&=D_l J_l .
 \end{align*}
-Here $J_l$ maps an input contrast to a message vector,
-$D_l$ describes the linear part of its reading over the contexts,
-and $M_l$ is their composition. Let $b_l$ bound in $L^2(\mu\nu)$
+Here
+\begin{itemize}
+\item $z_l$~--- is the mean complete state at the boundary $l$;
+\item $J_l$~--- is the operator that maps an input contrast to a vector of the complete state;
+\item $D_l$~--- is the \emph{linear part of the reading} over the contexts;
+\item $M_l$~--- is their composition;
+\item $b_l$~--- is a number that bounds in $L^2(\mu\nu)$
 the remainder of the first-order expansion of $G_{l,c}(Z_l)$ at the point $z_l$.
-For its estimate in~\eqref{c4:remainder} one takes $Z_l-z_l$ in full.
+\end{itemize}
+\end{definition}
+
+For the estimate of $b_l$ in~\eqref{c4:remainder} one takes $Z_l-z_l$ in full.
 After the removal another remainder arises, depending on $U$.
+
+The following theorem shows that the strong directions of the target, that is, the right singular vectors of the operator $A_*$ with large singular values, cannot be suppressed either by the representation $J_l$ or by the reading $D_l$.
 
 \begin{theorem}[Transmission of strong directions]\label{c4:sa}
 Denote $\delta_l=e+b_l$, $d_l=\|D_l\|$.
@@ -935,44 +1283,56 @@ Let $\sigma_i$ be the decreasing singular values of $A_*$,
 and $v_i$ and $u_i$ the right and left singular vectors.
 Denote by $V_k,W_k$ the spaces of the first $k$ right and left
 vectors, $\sigma_k>0$. Then
+\begin{enumerate}
+\item for any orthogonal projector $P$ in $H$
 \begin{align}
  \|A_*-M_l\|_{\rm HS}&\le\delta_l,\label{c4:factor}\\
  \left(\sum_i\sigma_i^2\|Pv_i\|^2\right)^{1/2}
- &\le\delta_l+d_l\|J_lP\|_{\rm HS}\label{c4:weight}
+ &\le\delta_l+d_l\|J_lP\|_{\rm HS};\label{c4:weight}
 \end{align}
-for any orthogonal projector $P$ in $H$. If the rank of at least one
-factor is at most $h$, we have $\sum_{i>h}\sigma_i^2\le\delta_l^2$.
-If $P$ selects the eigenvalues of $J_l^*J_l$ at most $\tau^2$,
+\item if the rank of at least one
+factor is at most $h$, we have $\sum_{i>h}\sigma_i^2\le\delta_l^2$;
+\item if $P$ selects the eigenvalues of $J_l^*J_l$ at most $\tau^2$,
 $\tau\ge0$, then
 \[
- \|P P_{V_k}\|\le(\delta_l+d_l\tau)/\sigma_k .
+ \|P P_{V_k}\|\le(\delta_l+d_l\tau)/\sigma_k ;
 \]
-For $\delta_l<\sigma_k$ on all of $V_k$ we have
+\item for $\delta_l<\sigma_k$ on all of $V_k$ we have
 \[
- d_l\|J_l f\|\ge\|M_l f\|\ge(\sigma_k-\delta_l)\|f\| .
+ d_l\|J_l f\|\ge\|M_l f\|\ge(\sigma_k-\delta_l)\|f\| ;
 \]
-Dual estimates hold for $D_l^*$ on $W_k$ with the factor
+\item dual estimates hold for $D_l^*$ on $W_k$ with the factor
 $\|J_l\|$.
+\end{enumerate}
 \end{theorem}
 \begin{proof}
-The constant term of the expansion vanishes upon multiplication by $f$ and
+\textit{Item~1.} The constant term of the expansion vanishes upon multiplication by $f$ and
 averaging. The linear one gives $D_lJ_l f$, and the contribution of the remainder is bounded by
 $b_l$ by~\eqref{c4:parseval}. Taking into account the prediction error
 we obtain~\eqref{c4:factor}. Applying $P$ on the right, we obtain
 \eqref{c4:weight}, since on the left stands $\|A_*P\|_{\rm HS}$.
-The tail estimate is the Eckart--Young theorem \cite{c4-ey}.
-For the projector onto small eigenvalues $\|J_lP\|\le\tau$,
+
+\textit{Item~2.} The tail estimate is the Eckart--Young theorem \cite{c4-ey}.
+
+\textit{Item~3.} For the projector onto small eigenvalues $\|J_lP\|\le\tau$,
 hence $\|A_*P\|\le\delta_l+d_l\tau$, and
 $\|A_*g\|\ge\sigma_k\|P_{V_k}g\|$. We take $g=Pf$ and pass
-to the adjoint product of projectors. On $V_k$ itself it suffices to
-subtract the error from $\|A_* f\|$. For the dual estimates we apply
+to the adjoint product of projectors.
+
+\textit{Item~4.} On $V_k$ itself it suffices to
+subtract the error from $\|A_* f\|$.
+
+\textit{Item~5.} For the dual estimates we apply
 the same reasoning to $J_l^*D_l^*$.
 \end{proof}
 
 We compare this estimate with the perturbation theorem for singular subspaces
 \cite{p03b-wedin1972}. Here we fix $V_k$ even for a repeated
 $\sigma_k$ and estimate which part of the chosen space
-the representation can suppress. To verify the causal contribution we denote
+the representation can suppress.
+
+\begin{remark}[Verification of the causal contribution]\label{c4:r-sa-causal}
+Denote
 $e_U=\|Q_U(Y-F_*)\|$ and let $b_l^-(U)$ bound
 $\|Q_UY_U^-\|$. With the Lipschitz constant $L_{l,U}$ from
 Theorem~\ref{c4:t171} we obtain
@@ -981,13 +1341,14 @@ Theorem~\ref{c4:t171} we obtain
 \]
 If $b_l^-(U)\le b$ for all nonzero $U\subseteq V_k$ and
 $e+b<\sigma_k$, then $j_U\ge\sqrt{\dim U}\,\sigma_k-e-b>0$.
+\end{remark}
 
-\paragraph{Relation between layers.}
+\begin{remark}[Relation between layers]\label{c4:r-layers}
 By~\eqref{c4:factor} and the triangle inequality
 \[
  \|D_l J_l-D_m J_m\|_{\rm HS}\le\delta_l+\delta_m .
 \]
-The estimate compares the responses of two linear approximations. For the transfer of the messages themselves
+The estimate compares the responses of two linear approximations. For the transfer of the complete states themselves
 an actual transition $Z_m=T_{ml}(Z_l)$ without new inputs
 depending on $x$ or $c$ is required. Let $L_{ml}=DT_{ml}(z_l)$,
 and let the remainder be bounded in $L^2$ by the number $b_{ml}$. Then
@@ -999,8 +1360,9 @@ $f\in V_k$, $w=J_l f$,
  \ge(q-b_{ml})\|w\|/\|J_l\| .
 \]
 The positivity of the first margin for $f\ne0$ excludes $J_l=0$.
+\end{remark}
 
-\paragraph{What changed during training.}
+\begin{remark}[What changed during training]\label{c4:r-training}
 We omit the index of the boundary. Comparing the states at the moments $0$ and $t$,
 put $D_0'=(\|A_*-M_0\|_{\rm HS}-\delta_t)_+$, where
 $z_+=\max\{z,0\}$. By the triangle inequality
@@ -1030,51 +1392,71 @@ the right-hand side is replaced by
 $2(R_0-R_t)\sum_{n<t}\eta_n L_{M,n}^2$. Here $L_{M,n}$ bounds
 the derivative at the step, and the decrease of the risk at the step is at least
 $\eta_n\|\nabla R_n\|^2/2$ by Taylor's formula.
+\end{remark}
 
-\subsubsection{Transfer of differences by a nonlinear continuation}
+\subsubsection{Transfer of differences by a nonlinear reader}\label{c4:r-nonlinear}
 Different groups of states may have the same mean.
 Then the first moment $J_l f$ for the corresponding contrast is zero,
-although the groups themselves are distinguishable. Instead of it we transfer the signed measure itself. For a measure of zero
+although the groups themselves are distinguishable. Therefore, instead of the first moment we transfer the signed measure itself that the contrast defines on the complete states. Its size is measured by the cost of transport.
+
+\begin{definition}[Kantorovich--Rubinstein norm]\label{c4:r-kr}
+For a measure of zero
 mass on a finite metric space denote by
 $\|\cdot\|_{\rm KR}$ the minimal cost of transporting the positive
-part to the negative one with a price equal to the distance.
+part to the negative one with a price equal to the distance. This quantity is called the \emph{Kantorovich--Rubinstein norm}.
+\end{definition}
+
+\begin{example}
+For two points $z\ne z'$ the measure $\delta_z-\delta_{z'}$ has norm $d(z,z')$: a unit of mass must be transported from $z$ to $z'$.
+\end{example}
 
 \begin{theorem}[Transfer over natural states]\label{c4:sr}
-Let on the complete boundary $l$ with metric $d$ be given
+Let on the complete live boundary $l$ with a metric $d$ on the complete states be given
 \[
  \Lambda_l f=\sum_x\mu(x)f(x)\delta_{Z_l(x)},\qquad
  g_l(z)=P_{\mathcal C}^0[G_{l,c}(z)] .
 \]
 Denote by $L_l$ the Lipschitz constant of $g_l$ on the set of
-actual states. Then
+actual states. Here $\Lambda_l f$ is the signed measure that the contrast $f$ defines on the complete states, and $g_l$ is the reading centered over the context. Then
+\begin{enumerate}
+\item the reading of a contrast is the integral over this measure, and
 \[
  Af=\int g_l\,d(\Lambda_l f),\qquad
- \|A_*f\|\le e\|f\|+L_l\|\Lambda_l f\|_{\rm KR}.
+ \|A_*f\|\le e\|f\|+L_l\|\Lambda_l f\|_{\rm KR};
 \]
-If $\sigma_k>e$, then $L_l>0$ and
+\item if $\sigma_k>e$, then $L_l>0$ and
 \[
  \|\Lambda_l f\|_{\rm KR}\ge
- \frac{\sigma_k-e}{L_l}\|f\|,\qquad f\in V_k .
+ \frac{\sigma_k-e}{L_l}\|f\|,\qquad f\in V_k ;
 \]
-In particular, at each such boundary there are at least $k+1$ distinct
-states. For an orthonormal basis $(f_j)$ of the space $U$
+\item in particular, at each such boundary there are at least $k+1$ distinct
+states;
+\item for an orthonormal basis $(f_j)$ of the space $U$
 \[
  \|A_*P_U\|_{\rm HS}\le e_U+
  L_l\left(\sum_j\|\Lambda_l f_j\|_{\rm KR}^2\right)^{1/2}.
 \]
+\end{enumerate}
 \end{theorem}
 \begin{proof}
-Coinciding states enter the sum with the common mass. The sum equals
+\textit{Item~1.} Coinciding states enter the sum with the common mass. The sum equals
 $Af$ by definition. For any transport plan $\pi$ between the positive
 and negative parts of the measure the integral equals
 $\sum_{z,z'}\pi(z,z')(g_l(z)-g_l(z'))$. We bound its norm by the cost of the
 plan multiplied by $L_l$, and take the minimum. Adding the error
-$A_*-A$, we obtain the first estimates. The space of measures of zero mass on
+$A_*-A$, we obtain the estimates.
+
+\textit{Item~2.} On $V_k$ we have $\|A_*f\|\ge\sigma_k\|f\|$, and item~1 gives $(\sigma_k-e)\|f\|\le L_l\|\Lambda_lf\|_{\rm KR}$.
+
+\textit{Item~3.} The space of measures of zero mass on
 $n$ points has dimension $n-1$, and $\Lambda_l$ is injective on
-$V_k$. Finally, we add the squares of the estimates for $Af_j$ and add
+$V_k$.
+
+\textit{Item~4.} We add the squares of the estimates for $Af_j$ and add
 $\|(A_*-A)P_U\|_{\rm HS}$.
 \end{proof}
 
+\begin{remark}[Transfer through subsequent steps and over the course of training]\label{c4:r-sr-transfer}
 For $Z_m=T_{ml}(Z_l)$ without new arguments
 $\Lambda_m f=(T_{ml})_\#\Lambda_l f$, where the sign $\#$ denotes the image of a measure.
 We choose a state $z_0$ at the first boundary and put
@@ -1095,9 +1477,12 @@ for a unit $f\in V_k$ with $e_t<\sigma_k$ we have
 \]
 Such a transfer is possible already when the entire prefix is stored. For a conclusion
 about the acquisition of a difference a positive initial deficit is needed.
+\end{remark}
 
-\subsubsection{The last boundary and the curvature of the risk}
-After the complete prefix $\xi=(x,c)$ there is a particularly simple cut.
+\subsubsection{The last boundary and the curvature of the risk}\label{c4:r-last}
+After the complete prefix $\xi=(x,c)$ there is a particularly simple complete live boundary (Definition~\ref{ltint:p00:boundary})~--- the last boundary before the output; the complete state at it is read affinely. In this subsubsection we introduce the target and the actual operators of the last boundary (Definition~\ref{c4:r-last-def}). Proposition~\ref{c4:late} describes the affine reading, Theorem~\ref{c4:hessian} estimates the curvature of the risk, and Corollary~\ref{c4:volume} estimates the contraction of the volume of the ensemble of parameters.
+
+\begin{definition}[Operators of the last boundary]\label{c4:r-last-def}
 We include the last normalization in $z(\xi)$, so that the logits equal $Wz+b$.
 We choose the subspace $E$ of zero-sum contrasts on the tokens
 $S$ with positive target probabilities. On the remaining tokens
@@ -1108,32 +1493,49 @@ $U_0\subseteq L^2_0(\mu\nu)$ we define
  T_*f=\mathbb E[f F_*],\quad T f=\mathbb E[fY],\quad
  J f=\mathbb E[f z],\quad W_E=P_E W,\quad w=\|W_E\|.
 \]
+Here
+\begin{itemize}
+\item $z(\xi)$~--- is the last complete state after the prefix $\xi$, and $W,b$ are the matrix and the bias of the output;
+\item $Y$ and $F_*$~--- are the actual and the target logarithms of probabilities, projected onto $E$;
+\item $T_*$ and $T$~--- are the target and the actual operators on $U_0$;
+\item $J$~--- is the operator of the last complete state;
+\item $W_E$~--- is the output matrix projected onto $E$, and $w$ is its norm.
+\end{itemize}
+\end{definition}
+
 For $U_0=H\otimes L^2_0(\nu)$ the Hilbert--Schmidt norms of $T_*$
 and $A_*$ for one observation are equal. A regrouping of the indices of the tensor
 may change the rank.
 
 \begin{proposition}[Affine reading]\label{c4:late}
-We have $T=W_EJ$ and $\|T-T_*\|_{\rm HS}\le e=\|Y-F_*\|$.
-If at least one factor has rank at most $h$, then
-$e^2\ge\sum_{i>h}s_i^2$, where $s_i$ are the singular values of $T_*$.
-For $w>0$
+Under the conditions of Definition~\ref{c4:r-last-def}
+\begin{enumerate}
+\item $T=W_EJ$ and $\|T-T_*\|_{\rm HS}\le e=\|Y-F_*\|$;
+\item if at least one factor has rank at most $h$, then
+$e^2\ge\sum_{i>h}s_i^2$, where $s_i$ are the singular values of $T_*$;
+\item for $w>0$
 \[
  \sigma_i(J)\ge(s_i-e)_+/w,\qquad
- \|J\|_{\rm HS}\ge(\|T_*\|_{\rm HS}-e)_+/w .
+ \|J\|_{\rm HS}\ge(\|T_*\|_{\rm HS}-e)_+/w ;
 \]
-Denote by $P_U$ the orthogonal projection over the complete prefix
-$\xi$ onto $U\subseteq U_0$. Replacing $z$ by $z-P_Uz$ we obtain
-$P_UY^-=0$.
-If $\|T_*P_U\|_{\rm HS}>\|P_U(Y-F_*)\|$, the directional effect
+\item denote by $P_U$ the orthogonal projection over the complete prefix
+$\xi$ onto $U\subseteq U_0$; replacing $z$ by $z-P_Uz$ we obtain
+$P_UY^-=0$;
+\item if $\|T_*P_U\|_{\rm HS}>\|P_U(Y-F_*)\|$, the directional effect
 equals $\|P_UY\|>0$.
+\end{enumerate}
 \end{proposition}
 \begin{proof}
-The projection annihilates the common shift of the logits, and the centeredness of $f$
-annihilates the bias $b$. We obtain an exact factorization. We apply
+\textit{Item~1.} The projection annihilates the common shift of the logits, and the centeredness of $f$
+annihilates the bias $b$. We obtain an exact factorization.
+
+\textit{Items~2 and~3.} We apply
 \eqref{c4:parseval} in the variable $\xi$ and the variational principle
 $s_i\le\sigma_i(T)+e\le w\sigma_i(J)+e$. The remaining estimates
-follow as in Theorem~\ref{c4:sa}. Under the removal the projector commutes
-with the common matrix and annihilates the constant bias.
+follow as in Theorem~\ref{c4:sa}.
+
+\textit{Items~4 and~5.} Under the removal the projector commutes
+with the common matrix and annihilates the constant bias. Therefore by~\eqref{c4:effect} the directional effect equals $\|P_UY\|$, and by~\eqref{c4:parseval} and the triangle inequality it is at least $\|T_*P_U\|_{\rm HS}-\|P_U(Y-F_*)\|$.
 \end{proof}
 
 This is a variant of the rank restriction of the softmax output
@@ -1143,27 +1545,32 @@ is reused. It is precisely this difference between the reading of a code
 and its subsequent use that Wang and coauthors test in experiments
 with repeated application of a block \cite[Appendix~E.3]{c5-wang}.
 
+If the output matrix is trained freely, the strong contrasts of the target force the risk to be convex in many directions. The following theorem gives the number of such directions and a lower bound for the curvature.
+
 \begin{theorem}[Curvature with a free output]\label{c4:hessian}
 Let the matrix $W$ vary independently, let all parameters be trained
 jointly in Euclidean coordinates, and let $R$ be a twice continuously
 differentiable mean logarithmic risk. The training measure
 dominates the diagnostic one with the factor $\omega>0$. Let
 $m=\dim E>0$, $a_\theta=\min_{\xi,i\in S}q_i(\xi)>0$.
-If $s_k>e$, the Hessian of the entire risk has at least $km$ eigenvalues
+\begin{enumerate}
+\item If $s_k>e$, the Hessian of the entire risk has at least $km$ eigenvalues
 not less than
 \[
  \omega a_\theta ((s_k-e)/w)^2 .
 \]
-At an attained interior local minimum $\theta_*$, for
+\item At an attained interior local minimum $\theta_*$, for
 $\|T_*\|_{\rm HS}>e_*$ we have
 \[
  \operatorname{tr}\nabla^2 R(\theta_*)\ge
  \gamma_*:=\omega a_{\theta_*}m
  \frac{(\|T_*\|_{\rm HS}-e_*)^2}{w_*^2}>0 .
 \]
+\end{enumerate}
+Here $e_*$ and $w_*$ are the values of $e$ and $w$ at the point $\theta_*$.
 \end{theorem}
 \begin{proof}
-Along the line $W+tB$ with the image of $B$ in $E$ the second derivative of the loss
+\textit{Item~1.} Along the line $W+tB$ with the image of $B$ in $E$ the second derivative of the loss
 equals the variance of the components of $Bz$ with respect to $q$. For $v\in E$
 \[
  \operatorname{Var}_q(v)=\min_\lambda\sum_i q_i(v_i-\lambda)^2
@@ -1175,7 +1582,9 @@ $\mathbb E zz^*\ge JJ^*$, whence the second derivative of the risk is at least
 $\omega a_\theta\|BJ\|_{\rm HS}^2$. We restrict $B$ to the first $k$
 left directions of $J$, setting it equal to zero on the complement.
 We apply Proposition~\ref{c4:late} and the min-max principle on the resulting
-$km$-dimensional space. At a minimum the Hessian is positive
+$km$-dimensional space.
+
+\textit{Item~2.} At a minimum the Hessian is positive
 semidefinite. Summation over all matrix units with values
 in $E$ gives the factor $m\|J\|_{\rm HS}^2$, and on the complement the diagonal
 entries are nonnegative.
@@ -1190,86 +1599,132 @@ and a numerical bound in terms of the contrasts of the language task.
 
 \begin{corollary}[Volume of the ensemble]\label{c4:volume}
 Let the initial parameters have a density with compact support
-and finite differential entropy $h$. In some neighborhood
+and finite differential entropy $h$. Consider a neighborhood of the minimum of Theorem~\ref{c4:hessian}.
+\begin{enumerate}
+\item In some neighborhood
 of such a minimum, as long as the whole ensemble remains in it, for
 $\dot\theta=-\nabla R$ we have
 \[
  h(\Theta_t)-h(\Theta_0)=-\int_0^t\mathbb E\operatorname{tr}
  \nabla^2R(\Theta_s)\,ds\le-\gamma_*t/2 .
 \]
-For a step $\eta>0$ from a convex ball in this neighborhood, for
+\item For a step $\eta>0$ from a convex ball in this neighborhood, for
 $\eta\sup\|\nabla^2R\|<1$ the change of entropy is at most $-\eta\gamma_*/2$.
+\end{enumerate}
 \end{corollary}
 \begin{proof}
-By continuity one can ensure a trace of at least $\gamma_*/2$.
+\textit{Item~1.} By continuity one can ensure a trace of at least $\gamma_*/2$.
 The differential of the flow satisfies $\dot L=-\nabla^2R\,L$, $L_0=I$.
 Jacobi's formula for $\log\det L$ and the change of variables give the equality.
-For a step the map is injective, since distances contract
+
+\textit{Item~2.} For a step the map is injective, since distances contract
 no more strongly than by the factor $1-\eta\sup\|\nabla^2R\|>0$.
 The logarithm of the determinant of its Jacobian equals the sum of $\log(1-\eta\lambda_i)$
 over the eigenvalues of the Hessian. Each summand is at most
 $-\eta\lambda_i$. Repeating the estimate requires control of the support.
 \end{proof}
 
-The spectral estimates characterize the differences that the reader can transmit. For an actual affine receiver the natural table also allows one to single out all contrasts not explained by the remaining ports, even when no concrete natural remainders coincide for any pair of rows.
+The spectral estimates characterize the differences that the reader can transmit. For an actual affine reader the natural table also allows one to single out all contrasts not explained by the remaining ports, even when no concrete natural remainders coincide for any pair of rows.
 
 \begin{proposition}[Natural cancellation of the remaining arguments]\label{c4:alg-H1}
-Let the actual complete reader have the form $\ell(a,b)=W_Aa+W_Bb+b_0$; $A$ and $B$ form a jointly admissible partition of its input ports, and not an independent partition of the network. Denote by
+Let the actual complete reader have the form $\ell(a,b)=W_Aa+W_Bb+b_0$. The groups $A$ and $B$ form a jointly admissible partition of its input ports, and not an independent partition of the network. Denote by
 \[
  H_A=(\sqrt{w_x}a_x)_x,\quad H_B=(\sqrt{w_x}b_x)_x,\quad
  L=W_AH_A+W_BH_B
 \]
-the natural tables with the same positive weights $w_x$, including a unit coordinate in $B$ for the bias (the corresponding column of the matrix $W_B$ includes $b_0$). Here the actual logits and the reading matrices are centered over the output coordinates. Let $L^*=(\sqrt{w_x}\ell_x^*)_x$ be the weighted table of independently defined centered logits of the positive target distributions, and let $\mu>0$ be a lower bound of the Hessian of logsumexp on the centered subspace along the corresponding segments from the targets to the actual logits. Put
+the natural tables with the same positive weights $w_x$, including a unit coordinate in $B$ for the bias (the corresponding column of the matrix $W_B$ includes $b_0$). Here the actual logits and the reading matrices are centered over the output coordinates. Let $L^*=(\sqrt{w_x}\ell_x^*)_x$ be the weighted table of independently defined centered logits of the positive target laws, and let $\mu>0$ be a lower bound of the Hessian of logsumexp on the centered subspace along the corresponding segments from the targets to the actual logits. Put
 \[
  P_B=I-H_B^+H_B,\qquad J=H_AP_B.
 \]
-Then
-\begin{align}
- W_AJ&=LP_B,\label{c4:alg-H1-eq}\\
- \|W_AJ-L^*P_B\|_F&\leq\sqrt{2L_N/\mu}.
+Here $P_B$ is the projector that annihilates everything explained by the arguments $B$, and $J$ is the part of the table $A$ that $B$ does not explain. Then
+\begin{enumerate}
+\item the response on the unexplained part equals
+\begin{equation}
+ W_AJ=LP_B;\label{c4:alg-H1-eq}
+\end{equation}
+\item its deviation from the target is bounded by the natural excess risk:
+\begin{equation}
+ \|W_AJ-L^*P_B\|_F\leq\sqrt{2L_N/\mu};
  \label{c4:alg-H2}
-\end{align}
-If $\|L^*P_B\|_F>\sqrt{2L_N/\mu}$, then $W_AJ$ cannot be zero.
+\end{equation}
+\item if $\|L^*P_B\|_F>\sqrt{2L_N/\mu}$, then $W_AJ$ cannot be zero.
+\end{enumerate}
 \end{proposition}
 \begin{proof}
-We multiply the table $L$ on the right by the orthogonal projector $P_B$; we have $H_BP_B=0$. We apply the contractivity of the projector and the quadratic lower bound of the logarithmic risk.
+\textit{Item~1.} We multiply the table $L$ on the right by the orthogonal projector $P_B$; we have $H_BP_B=0$.
+
+\textit{Items~2 and~3.} We apply the contractivity of the projector and the quadratic lower bound of the logarithmic risk.
 \end{proof}
 This criterion concerns the accessible class of precisely affine readings, and not all functions of $B$. It can be nonzero even for $K_A=0$.
 
-In particular, let each block of $B$ be a function of one of the original roles of the joint construction of Chapter~\ref{sec:p01}. For a centered class function $k(S)$ with zero conditional mean over each of these roles
+If the remaining arguments each depend on a single original role, then the joint contrasts pass through the projector $P_B$ without loss. The following lemma records this equality.
+
+\begin{lemma}[Cancellation of the contribution of separate roles]\label{c4:r-H3}
+Let each block of $B$ be a function of one of the original roles of the joint construction of Chapter~\ref{sec:p01}. Then for a centered class function $k(S)$ with zero conditional mean over each of these roles
 \begin{equation}\label{c4:alg-H3}
  H_Bc=0,\qquad c_x=\sqrt{w_x}k(S(x)).
 \end{equation}
-Indeed, each block of the product is $\mathbb E_w[b(x)k(S(x))]$ and equals zero by the conditional expectation; the same holds for the unit coordinate. This condition does not presuppose the absence of information about the joint meaning in the complete $B$. If $B$ already contains another joint reader, its contribution must be taken into account, and~\eqref{c4:alg-H3} may fail. If the means of all $B$-blocks over two classes are equal, the difference of their means gives an admissible natural contrast with a canceled contribution of $B$.
+\end{lemma}
+\begin{proof}
+Each block of the product is $\mathbb E_w[b(x)k(S(x))]$ and equals zero by the conditional expectation; the same holds for the unit coordinate.
+\end{proof}
+This condition does not presuppose the absence of information about the joint meaning in the complete $B$. If $B$ already contains another joint reader, its contribution must be taken into account, and~\eqref{c4:alg-H3} may fail. If the means of all $B$-blocks over two classes are equal, the difference of their means gives an admissible natural contrast with a canceled contribution of $B$.
 
 \subsection{Consistency of representation and reading}\label{c4:geometry}
 
 From one and the same prediction two descriptions of the distances
-between contrasts can be obtained. The first is built from the states of the network, the second
-from the target logits and the output matrix. We study how exactly they
-must coincide.
+between contrasts can be obtained. The first is built from the complete states of the network, the second
+from the target logits and the output matrix. In this subsection we determine how exactly they
+must coincide. Two metrics on contrasts are introduced (Definitions~\ref{c4:r-norm} and~\ref{c4:r-metrics}). Theorem~\ref{c4:gc-r-a} counts the number of constraints that their equality imposes, Theorem~\ref{c4:gc-r-b} connects the closeness of the metrics with information, and Theorem~\ref{c4:gc-r-c} connects it with the course of the gradient flow. Then Theorems~\ref{c4:alg-E11} and~\ref{c4:alg-F9} and Propositions~\ref{c4:alg-H6}, \ref{c4:alg-H7}, and~\ref{c4:alg-H9} transfer the natural estimate to mixed inputs (Definition~\ref{c4:r-substitution}).
 
+The last complete state is obtained by normalization and is read by the output matrix. The following definition fixes this part of the computation in the form in which its parameters are divided into two blocks: before the normalization and after it.
+
+\begin{definition}[Normalization and reading of the output]\label{c4:r-norm}
 We use the base normalization
-$N(x)=x/\sqrt{\varepsilon+\|x\|^2/d}$, $\varepsilon>0$.
+\[
+ N(x)=x/\sqrt{\varepsilon+\|x\|^2/d},\qquad \varepsilon>0 .
+\]
 The parameters $a$ determine the input $x_a$ of the normalization and thereby $z_a=N(x_a)$.
 The block $b$ includes the scales of the normalization and the free output matrix.
 Denote by $W$ their product after projection onto the contrasts
-of the vocabulary, and require full column rank $d$. By default we take
+of the vocabulary, and require full column rank $d$. Here
+\begin{itemize}
+\item $d$~--- is the dimension of the normalized vector;
+\item $a$~--- are the parameters on which the input $x_a$ of the normalization depends;
+\item $z_a$~--- is the last complete state;
+\item $b$~--- is the block of parameters of the reading, and $W$ is the reading matrix after projection onto the contrasts of the vocabulary.
+\end{itemize}
+\end{definition}
+
+By default we take
 the whole centered logit vector and strictly positive $p$.
 For a smaller projection injectivity is needed after the same projection
 in which the target is given.
 
+The metric of the representation measures the distances between contrasts by the complete states, and the metric of the reading measures them by the target logits recomputed through the output matrix. For an exact prediction they coincide.
+
+\begin{definition}[Metrics of the representation and of the reading]\label{c4:r-metrics}
 On a fixed space of centered functions of the prefix
 $U_1$ of dimension $r>0$ let $T f=\mathbb E[f P_E\log p]$
 be injective. Here $T$ denotes the target operator constructed by the same
-formula as $T_*$ in Proposition~\ref{c4:late}, on the space $U_1$. Put
+formula as $T_*$ in Definition~\ref{c4:r-last-def}, on the space $U_1$. Put
 \[
  J(a)f=\mathbb E[f z_a],\qquad
  G_A=J^*J,\quad G_B=T^*(WW^*)^+T,\quad s=r(r+1)/2 .
 \]
-The superscript $+$ denotes the Moore--Penrose pseudoinverse.
+Here
+\begin{itemize}
+\item $J(a)$~--- is the operator of the complete state at the parameters $a$;
+\item $G_A$~--- is the \emph{metric of the representation};
+\item $G_B$~--- is the \emph{metric of the reading};
+\item the superscript $+$ denotes the Moore--Penrose pseudoinverse;
+\item $s$~--- is the dimension of the space of symmetric matrices of order $r$.
+\end{itemize}
 Symmetric matrices of order $r$ form a Euclidean space
-of dimension $s$ with the Frobenius norm. Under the alignments of Chapter~\ref{p03b:chapter}
+of dimension $s$ with the Frobenius norm.
+\end{definition}
+
+Under the alignments of Chapter~\ref{p03b:chapter}
 that preserve the marked normalization on the whole space and the standard
 reading, an orthogonal change of coordinates $z\mapsto Oz$ replaces
 $W$ by $WO^*$ and leaves both matrices unchanged. The equality of
@@ -1280,11 +1735,12 @@ admissible real input matrices under additional
 conditions on the parameters.
 
 \begin{theorem}[Number of constraints]\label{c4:gc-r-a}
-For an exact prediction $T=WJ$, $G_A=G_B>0$. Near each such point,
+\begin{enumerate}
+\item For an exact prediction $T=WJ$, $G_A=G_B>0$.
+\item Near each such point,
 for smoothness of class $C^j$, $j\ge1$, the equality of metrics defines
 a $C^j$-submanifold of codimension $s$ containing all exact solutions.
-
-Suppose that the local spaces of functional classes
+\item Suppose that the local spaces of functional classes
 $N_A,N_B$ are smooth, the quotient projections are submersions,
 and the set of exact pairs has a smooth branch $\mathcal M$ with projections
 onto embedded submanifolds $P_A,P_B$ that are also
@@ -1293,9 +1749,10 @@ submersions. If the rank of the common metric on the branch equals $k$, then
  \operatorname{codim}_{P_A\times P_B}\mathcal M\ge k,\qquad
  \operatorname{codim}_{N_B}P_B\ge s-k .
 \]
+\end{enumerate}
 \end{theorem}
 \begin{proof}
-From $W^+W=I$ it follows that $J=W^+T=:T_B$ in an exact solution.
+\textit{Items~1 and~2.} From $W^+W=I$ it follows that $J=W^+T=:T_B$ in an exact solution.
 The injectivity of $T_B$ is preserved in a neighborhood.
 For fixed nonzero scales one can replace $W$ by $WC^{-1}$
 for any matrix $C$ near the identity. Then $T_B$ is replaced by
@@ -1304,7 +1761,7 @@ rule $K\mapsto T_B^*(K^*+K)T_B$. For a symmetric matrix $S$
 take $K=(T_B^+)^*S T_B^+/2$. Hence the difference of the metrics is a
 submersion, and the regular level set theorem applies.
 
-After factorization the surjectivity of the differential of $G_B$ is preserved.
+\textit{Item~3.} After factorization the surjectivity of the differential of $G_B$ is preserved.
 On $P_A,P_B$ the images of the differentials coincide with the image of the common
 metric on the branch by virtue of the condition on the projections. Therefore on the product
 of constraints the difference has rank $k$, and its kernel contains
@@ -1313,44 +1770,55 @@ lowered the rank from $s$ to $k$, which requires the loss of at least $s-k$
 dimensions.
 \end{proof}
 
-Fixing each block separately is possible. For example, for
-independent signs $u,v$ take $h=4+u+2v$, $g(h)=h/\sqrt{1+h^2}$,
+The branch of exact solutions may be smaller than the count of the codimension allows: fixing each block separately is possible.
+
+\begin{example}
+For independent signs $u,v$ take $h=4+u+2v$, $g(h)=h/\sqrt{1+h^2}$,
 a single output contrast $w g(ah)$ with $a,w>0$ and the target $g(h)$.
 On the line $uv$ the target is nonzero by the strict concavity of $g$ for $h>0$.
 For different $h_i,h_j$ the ratio $g(ah_i)/g(ah_j)$ is strictly monotone
 in $a$, so an exact solution fixes $a=1$, and then $w=1$.
 In this scalar profile $s=1$, but the branch is the entire product
 of two one-point projections.
+\end{example}
+
+If the risk is small, the metrics are close, and the observation of one metric carries much information about the other. The following theorem measures this information by the relative entropy of the joint law.
 
 \begin{theorem}[Information about the metric]\label{c4:gc-r-b}
 Let the parameters of the ensemble at each moment belong to one compact set
 in the domain of injectivity of $W$. Let $R=\mathbb E D(p\|q)$ be the
-excess risk on a distribution covering the diagnostic with weight $\omega>0$.
-There exists a finite $K_0$ such that
-$\|G_A-G_B\|_F^2\le K_0R$. Let $X_t=G_A(a_t)$, $Y_t=G_B(b_t)$,
+excess risk on a law covering the diagnostic with weight $\omega>0$.
+Let $X_t=G_A(a_t)$, $Y_t=G_B(b_t)$,
 and let $\nu$ be a fixed probability on symmetric matrices
-with a smooth positive bounded density. Then
+with a smooth positive bounded density.
+\begin{enumerate}
+\item There exists a finite $K_0$ such that
+$\|G_A-G_B\|_F^2\le K_0R$.
+\item There exists a constant $C$ that does not depend on time and for which
 \begin{align*}
  C_t&=D(P_{X_tY_t}\|P_{X_t}\otimes\nu)\\
     &=I(X_t;Y_t)+D(P_{Y_t}\|\nu)
  \ge \tfrac{s}{2}\log(1/\mathbb E R_t)-C .
 \end{align*}
-The constant $C$ does not depend on time. For zero mean risk
-$C_t=+\infty$. For finite differential entropies also
+\item For zero mean risk
+$C_t=+\infty$.
+\item For finite differential entropies also
 \[
  I(X_t;Y_t)+h(Y_0)-h(Y_t)
  \ge \tfrac{s}{2}\log(1/\mathbb E R_t)-C' .
 \]
+\end{enumerate}
+Here $X_t$ and $Y_t$ are the metrics of the representation and of the reading at the moment $t$, and $C_t$ is the \emph{information about the metric}.
 \end{theorem}
 \begin{proof}
-On the compact set denote by $m_0>0$ the minimum of the observed probabilities
+\textit{Item~1.} On the compact set denote by $m_0>0$ the minimum of the observed probabilities
 $p,q$, and by $L,M$ the maxima of $\|W^+\|$ and $\|WJ\|_F+\|T\|_F$.
 The estimate of logarithms and Bessel's inequality give
 $\|WJ-T\|_F^2\le R/(\omega m_0^2)$. Subtracting the Gram matrices for
 $W^+WJ$ and $W^+T$, we obtain the required bound with
 $K_0=L^4 M^2/(\omega m_0^2)$.
 
-We apply the chain rule for relative entropy and the Gaussian
+\textit{Items~2--4.} We apply the chain rule for relative entropy and the Gaussian
 bound used in rate--distortion theory
 \cite[Ch.~10]{p01-cover2006}, \cite[Thm.~1]{c4-riegler}. For finite $C_t$ we compare the joint
 measure with $P_{X_t}(dx)\varphi_\sigma(y-x)\,dy$, where $\varphi_\sigma$
@@ -1368,6 +1836,7 @@ zero measure for $P_{X_t}\otimes\nu$. The last estimate of the theorem
 follows from the boundedness of the logarithm of the density of $\nu$ on the support.
 \end{proof}
 
+\begin{remark}
 The quantity $C_t$ can grow because of the concentration of a single metric.
 If $C_0<\infty$ and $\mathbb E R_t\to0$, then by
 Theorem~\ref{c4:gc-r-b} the quantity $C_t-C_0$ grows without bound.
@@ -1377,13 +1846,18 @@ densities on a small compact set from Theorem~\ref{c4:gc-r-a} suffice.
 In local coordinates of the submersion the density of $Y_0$ is obtained by
 integrating a bounded density over bounded sections.
 The compact set is covered by a finite number of such charts.
+\end{remark}
+
+Near an exact solution the rate of decrease of the risk along the gradient flow is given by the \L{}ojasiewicz inequality. This gives the rate at which the information about the metric grows.
 
 \begin{theorem}[Local acquisition of information]\label{c4:gc-r-c}
 Let the complete risk $R$ be analytic in a neighborhood of a finite interior
-exact solution $\theta_*$ in the indicated domain. For the Euclidean
+exact solution $\theta_*$ in the indicated domain.
+\begin{enumerate}
+\item For the Euclidean
 gradient flow of all parameters there exists a common initial
 neighborhood from which the trajectories converge to exact solutions.
-For an ensemble with compact support in it and $C_0<\infty$ there exist
+\item For an ensemble with compact support in it and $C_0<\infty$ there exist
 $c>0$, $\eta\in[1/2,1)$ and a constant $C$ such that
 \[
  C_t\ge
@@ -1392,16 +1866,19 @@ $c>0$, $\eta\in[1/2,1)$ and a constant $C$ such that
  s\log(1+t)/(2(2\eta-1))-C,&\eta>1/2.
  \end{cases}
 \]
+\end{enumerate}
 \end{theorem}
 \begin{proof}
-We use the \L{}ojasiewicz gradient inequality
+\textit{Item~1.} We use the \L{}ojasiewicz gradient inequality
 $\|\nabla R\|\ge c R^\eta$ near a zero minimum
 \cite{c4-absil}. Before leaving a small closed ball the length of the path
 does not exceed $R_0^{1-\eta}/(c(1-\eta))$. This follows
 by differentiating $R^{1-\eta}$ for $R>0$. Upon reaching zero
 the motion stops. We shrink the initial ball so that the length
 does not suffice to reach the boundary. Now the flow continues for all $t\ge0$
-and has a limit. Integrating $\dot R\le-c^2 R^{2\eta}$ gives
+and has a limit.
+
+\textit{Item~2.} Integrating $\dot R\le-c^2 R^{2\eta}$ gives
 $R_t\le R_0\exp(-c^2t)$ for $\eta=1/2$, and for $p=2\eta-1>0$
 and $R_0>0$ gives $R_t\le(R_0^{-p}+pc^2t)^{-1/p}$.
 We substitute the common upper bound for $R_0$ and apply
@@ -1412,54 +1889,61 @@ The estimates refer to a continuous flow in a neighborhood of an attainable
 target. They leave open the entry into this neighborhood from afar
 and the monotonicity of $C_t$.
 
-The geometry of consistency of representation and reading considered here does not require the coincidence of all physical realizations of one distribution. To transfer a natural estimate to a mixed input one must establish which of its differences the receiver actually reads.
+The geometry of consistency of representation and reading considered here does not require the coincidence of all physical realizations of one law. To transfer a natural estimate to a mixed input one must establish which of its differences the reader actually reads. The following theorem shows that what is essential is the coverage of the complete difference between the mixed and the natural input by natural intraclass differences.
 
 \begin{theorem}[Natural contrast coverage]\label{c4:alg-E11}
-Let $\ell_x=Wa_x+b$ be the complete centered affine reading after all preceding computations, and let $m_s$ be the natural conditional mean of $a_x$ for a sufficient label $s$. We introduce the natural table of intraclass differences and the table of mixed contrasts:
+Let $\ell_x=Wa_x+b$ be the complete centered affine reading after all preceding computations, and let $m_s$ be the natural conditional mean of $a_x$ for a sufficient semantic label $s$. We introduce the natural table of intraclass differences and the table of mixed contrasts:
 \[
  X=(\sqrt{w_x}(a_x-m_{s(x)}))_x,\qquad
  D=(\sqrt{\mu_h}(a_h-a_{h^0}))_h.
 \]
-Here $h^0$ is the independently verified natural anchor of the history $h$ of the same target distribution for one actual reader, and $\mu_h$ are fixed weights of the tests. Denote $C=X^+D$, $U_D=(I-XX^+)D$, $V_\ell=\|WX\|_F^2$, and by $B_{\rm act}$ the weighted sum of squares of the differences of the probabilistic responses of $h,h^0$. Then
+Here $h^0$ is the natural support of the history $h$ (Definition~\ref{c4:r-substitution}) with the same target law for one actual reader, and $\mu_h$ are fixed weights of the trials. Denote $C=X^+D$, $U_D=(I-XX^+)D$, $V_\ell=\|WX\|_F^2$, and by $B_{\rm act}$ the weighted sum of squares of the differences of the probabilistic responses of $h,h^0$. Here $U_D$ is the part of the mixed contrasts not covered by the natural ones, and $V_\ell$ is the natural intraclass spread of the reading. Then
+\begin{enumerate}
+\item the differences of the responses are bounded as follows:
 \begin{equation}\label{c4:alg-E11-eq}
  \sqrt{B_{\rm act}}\leq \|C\|_{\rm op}\sqrt{V_\ell}
-                          +\|WU_D\|_F.
+                          +\|WU_D\|_F;
 \end{equation}
-If $\operatorname{im}D\subseteq\operatorname{im}X$, the remainder $U_D$ is zero. Under this coverage condition, if in addition logsumexp has a lower bound $\mu>0$ of the Hessian on the centered subspace along the segments from the means to the natural centered logits, then
+\item if $\operatorname{im}D\subseteq\operatorname{im}X$, the remainder $U_D$ is zero;
+\item under this coverage condition, if in addition logsumexp has a lower bound $\mu>0$ of the Hessian on the centered subspace along the segments from the means to the natural centered logits, then
 \begin{equation}\label{c4:alg-E12}
  B_{\rm act}\leq\|X^+D\|_{\rm op}^2 V_\ell
- \leq \frac{2\|X^+D\|_{\rm op}^2}{\mu}L_N.
+ \leq \frac{2\|X^+D\|_{\rm op}^2}{\mu}L_N;
 \end{equation}
-For a nontrivial space of centered outputs the condition
+\item for a nontrivial space of centered outputs the condition
 \[
  WX=0\ \Longrightarrow\ WD=0
  \quad\text{for all linear }W
 \]
-is equivalent to $\operatorname{im}D\subseteq\operatorname{im}X$. For one fixed $W$, $WU_D=0$ suffices.
+is equivalent to $\operatorname{im}D\subseteq\operatorname{im}X$; for one fixed $W$, $WU_D=0$ suffices.
+\end{enumerate}
 \end{theorem}
-The proof is given in Appendix~\ref{c4:alg-cover-proof}. A mixed state may coincide with no natural state. What is essential is the coverage of its complete difference, and not the coincidence of coordinates; only the action $WU_D$ of the part not covered by natural contrasts requires a separate estimate. Nonlinear preceding segments are already included in the actual inputs $a$. For different formats the comparison is carried out at a common actual receiver.
+The proof is given in Appendix~\ref{c4:alg-cover-proof}. A mixed state may coincide with no natural state. What is essential is the coverage of its complete difference, and not the coincidence of coordinates. Only the action $WU_D$ of the part not covered by natural contrasts requires a separate estimate. Nonlinear preceding segments are already included in the actual inputs $a$. If the mixed and the natural inputs have different formats (Definition~\ref{p03b:alg-joint}), their responses at a common actual reader are compared.
 
-For positive target distributions one can use the entire natural table instead of the intraclass differences.
+For positive target laws one can use the entire natural table instead of the intraclass differences.
 
 \begin{theorem}[Identifiability of the mixed contrast]\label{c4:alg-F9}
-We include the unit coordinate for the bias in $a_x$. Let $H=(\sqrt{w_x}a_x)_x$, $L^*=(\sqrt{w_x}\ell_x^*)_x$, where $\ell_x^*$ are the independently defined centered logarithms of the true distributions. For the table $D$ of the preceding theorem put
+We include the unit coordinate for the bias in $a_x$. Let $H=(\sqrt{w_x}a_x)_x$, $L^*=(\sqrt{w_x}\ell_x^*)_x$, where $\ell_x^*$ are the independently defined centered logarithms of the true laws. For the table $D$ of Theorem~\ref{c4:alg-E11} put
 \[
  C_*=H^+D,\quad U_*=(I-HH^+)D,\quad T_*=L^*C_*.
 \]
-Then
+Here $U_*$ is the part of the mixed contrasts not covered by the natural table, and $T_*$ is the contrast that the true language table requires. Then
+\begin{enumerate}
+\item the response on the mixed contrasts decomposes as follows:
 \begin{equation}\label{c4:alg-F7}
- WD=(WH-L^*)C_*+T_*+WU_* .
+ WD=(WH-L^*)C_*+T_*+WU_* ;
 \end{equation}
-Under a lower bound $\mu>0$ of the Hessian on the centered subspace along the natural segments from the target to the actual logits
+\item under a lower bound $\mu>0$ of the Hessian on the centered subspace along the natural segments from the target to the actual logits
 \begin{equation}\label{c4:alg-F8}
  \sqrt{B_{\rm act}}\leq
- \sqrt{2L_N/\mu}\|C_*\|_{\rm op}+\|T_*+WU_*\|_F .
+ \sqrt{2L_N/\mu}\|C_*\|_{\rm op}+\|T_*+WU_*\|_F ;
 \end{equation}
-If the set of free centered readings $W$ with $WH=L^*$ is nonempty and the space of output contrasts is nonzero, then
+\item if the set of free centered readings $W$ with $WH=L^*$ is nonempty and the space of output contrasts is nonzero, then
 \begin{equation}\label{c4:alg-F9-eq}
  WD=0\ \text{for all such }W
  \quad\Longleftrightarrow\quad U_*=0,\ T_*=0 .
 \end{equation}
+\end{enumerate}
 \end{theorem}
 $T_*$ is determined by the true language table and the actual geometry of the natural inputs, independently of the correctness of the mixed output. For zero target probabilities infinite logits are not introduced, and the criterion~\eqref{c4:alg-E12} remains. For a tied matrix only the complete admissible parametric contract applies, and not the assumption of a free change of $W$.
 
@@ -1470,29 +1954,39 @@ We use the tables $H_A,H_B,P_B,J,L,L^*$ from Proposition~\ref{c4:alg-H1}. Let $D
 \[
  C=J^+D_A,\quad U_A=(I-JJ^+)D_A,\quad T_0=L^*P_BC.
 \]
-Then
-\begin{align}
- W_AD_A-T^*&=(L-L^*)P_BC+(T_0-T^*)+W_AU_A,
-       \label{c4:alg-H4}\\
+Here $U_A$ is the part of the changes of $A$ not covered by the unexplained part of the natural table, and $T_0$ is the contrast that the true table gives on these changes. Then
+\begin{enumerate}
+\item the deviation of the response from the required contrast decomposes as follows:
+\begin{equation}
+ W_AD_A-T^*=(L-L^*)P_BC+(T_0-T^*)+W_AU_A;
+       \label{c4:alg-H4}
+\end{equation}
+\item it is bounded by the natural excess risk and the uncovered part:
+\begin{equation}
  \|W_AD_A-T^*\|_F
- &\leq\sqrt{2L_N/\mu}\|C\|_{\rm op}
-       +\|(T_0-T^*)+W_AU_A\|_F.\label{c4:alg-H5}
-\end{align}
-For a nonempty set of exact free affine readings with $L=L^*$ and a nonzero space of output contrasts
+ \leq\sqrt{2L_N/\mu}\|C\|_{\rm op}
+       +\|(T_0-T^*)+W_AU_A\|_F;\label{c4:alg-H5}
+\end{equation}
+\item for a nonempty set of exact free affine readings with $L=L^*$ and a nonzero space of output contrasts
 \begin{equation}\label{c4:alg-H6-eq}
  W_AD_A=T^*\ \text{for all such readings}
  \quad\Longleftrightarrow\quad
  \operatorname{im}D_A\subseteq\operatorname{im}J,\ T_0=T^*.
 \end{equation}
+\end{enumerate}
 \end{proposition}
-The proofs of the last two statements are given in Appendix~\ref{c4:alg-cover-proof}. The natural rows can determine a mixed contrast jointly, without a separate natural witness for each physical mixed configuration. The conditions do not assert the freedom of the matrices under their parametric tying and do not replace the verification of the formation of $A$. For the passage to probabilities the natural error of the original receiver is added and the Lipschitz property of softmax is applied; the softmax of a difference of logits is not a difference of probabilities.
+The proofs of Theorem~\ref{c4:alg-F9} and Proposition~\ref{c4:alg-H6} are given in Appendix~\ref{c4:alg-cover-proof}. The natural rows can determine a mixed contrast jointly, without a separate natural witness for each physical mixed configuration. The conditions do not assert the freedom of the matrices under their parametric tying and do not replace the verification of the formation of $A$. For the passage to probabilities the natural error of the original reader is added and the Lipschitz property of softmax is applied. The softmax of a difference of logits is not a difference of probabilities.
+
+The error of an affine reader is made up of the contributions of two groups and their covariance. The following proposition shows how a mixed input changes this error.
 
 \begin{proposition}[Joint compensation under affine reading]\label{c4:alg-H7}
-Let, for a fixed context and natural class $s$, the read contributions $X=W_AA$, $Z=W_BB$ have means $x_s,z_s$, variances $V_X(s),V_Z(s)$ and covariance $C_s=\mathbb E\langle X-x_s,Z-z_s\rangle$. For the true target $\ell_s^*$ denote $m_s=x_s+z_s+b_0-\ell_s^*$. Then
+Let, for a fixed context and natural class $s$, the read contributions $X=W_AA$, $Z=W_BB$ have means $x_s,z_s$, variances $V_X(s),V_Z(s)$ and covariance $C_s=\mathbb E\langle X-x_s,Z-z_s\rangle$. For the true target $\ell_s^*$ denote $m_s=x_s+z_s+b_0-\ell_s^*$. Here $m_s$ is the bias of the mean response relative to the target, and $E_{\rm nat}(s)$ and $E_{\rm mix}(s,t)$ are the mean squares of the error of the response on natural and on mixed inputs.
+\begin{enumerate}
+\item The natural error decomposes as follows:
 \begin{equation}\label{c4:alg-H7-eq}
  E_{\rm nat}(s)=\|m_s\|^2+V_X(s)+V_Z(s)+2C_s .
 \end{equation}
-If a mixed admissible protocol preserves the marginal distributions of the contribution $X$ from $s$ and of $Z$ from $t$, the target distribution remains $\ell_s^*$, and $\Delta z=z_t-z_s$, then
+\item If a mixed admissible protocol preserves the marginal laws of the contribution $X$ from $s$ and of $Z$ from $t$, the target law remains $\ell_s^*$, and $\Delta z=z_t-z_s$, then
 \begin{align}
  E_{\rm mix}(s,t)-E_{\rm nat}(s)
  &=2\langle m_s,\Delta z\rangle+\|\Delta z\|^2\\
@@ -1500,48 +1994,65 @@ If a mixed admissible protocol preserves the marginal distributions of the contr
  \label{c4:alg-H8}
 \end{align}
 where $C_{s,t}^{\rm mix}$ is the covariance of the read contributions in the actual mixed protocol.
+\end{enumerate}
 \end{proposition}
 \begin{proof}
 In each case we expand the square with respect to the conditional means. The single centered terms vanish upon averaging; the mixed term is preserved.
 \end{proof}
 Therefore the smallness of the natural spread of the complete response does not require the smallness of each contribution. The destruction of their dependence can change the mixed response. The preservation of the mean, variance, and covariance of the retained contribution suffices for the preservation of this quadratic error only in the given affine contract, and not for an arbitrary nonlinear function.
 
+Under the substitution of the group $A$ from a donor, the change of the response of an affine reader depends only on the read difference of the remaining arguments. Therefore physically different remainders can be functionally equivalent.
+
 \begin{proposition}[Functional equivalence of donor remainders]\label{c4:alg-H9}
-For the same affine receiver, for an admissible mixed input $(a_d,b_r)$ and a natural donor row $(a_d,b_d)$ with the same independent target, we have
+For the same affine reader, for an admissible mixed input $(a_d,b_r)$ and a natural donor row $(a_d,b_d)$ with the same independent target
+\begin{enumerate}
+\item the change of the response equals the read difference of the remainders:
 \begin{equation}\label{c4:alg-H9-eq}
- \ell(a_d,b_r)-\ell(a_d,b_d)=W_B(b_r-b_d).
+ \ell(a_d,b_r)-\ell(a_d,b_d)=W_B(b_r-b_d);
 \end{equation}
-For fixed marginal distributions $\nu_{s,u},\nu_{t,u}$ of the remainders the minimal mean-square cost of the right-hand side over all free couplings equals
+\item for fixed marginal laws $\nu_{s,u},\nu_{t,u}$ of the remainders the minimal mean-square cost of the right-hand side over all free couplings equals
 \begin{equation}\label{c4:alg-H10}
  W_2^2((W_B)_*\nu_{s,u},(W_B)_*\nu_{t,u}),
 \end{equation}
-where $W_2$ is the quadratic transport distance. The equality refers to a finite catalog: any coupling of the read values lifts by conditional sampling of the physical remainders within the corresponding preimages. Under physical admissibility constraints this quantity is a lower bound of the minimum, and not an upper estimate of the actual protocol. If the marginal of the natural donor is dominated by $c_dw$, then for a fixed admissible protocol $\lambda$
+where $W_2$ is the quadratic transport distance;
+\item if the marginal of the natural donor is dominated by $c_dw$, then for a fixed admissible protocol $\lambda$
 \begin{equation}\label{c4:alg-H11}
  \sqrt{D_{\rm mix}^{\rm prob}}\leq\sqrt{2c_dL_N}
        +\sqrt{\mathbb E_\lambda\|W_B(B_r-B_d)\|^2}.
 \end{equation}
+\end{enumerate}
+The equality of item~2 refers to a finite catalog: any coupling of the read values lifts by conditional sampling of the physical remainders within the corresponding preimages. Under physical admissibility constraints this quantity is a lower bound of the minimum, and not an upper estimate of the actual protocol. Here $D_{\rm mix}^{\rm prob}$ is the mean over the protocol of the squared deviation of the probabilities on the mixed input from the target law.
 \end{proposition}
-The proof is given in Appendix~\ref{c4:alg-cover-proof}. When the distributions of the read remainders coincide and the corresponding coupling is admissible, the second term can be zero although the physical remainders differ. For a general nonlinear response $G(a,b)$ an analogous exact coincidence follows only under an independently established actual factor $r(b)$ through which all influences of $b$ pass for the necessary $a$. Its universal existence is not assumed. For recursive use the descent of the relation and the lifting of each subsequent operation by Theorem~\ref{p03b:alg-rel-desc} are required.
+The proof is given in Appendix~\ref{c4:alg-cover-proof}. When the laws of the read remainders coincide and the corresponding coupling is admissible, the second term can be zero although the physical remainders differ. For a general nonlinear response $G(a,b)$ an analogous exact coincidence follows only under an independently established actual factor $r(b)$ through which all influences of $b$ pass for the necessary $a$. Its universal existence is not assumed. For recursive use the descent of the relation and the lifting of each subsequent operation by Theorem~\ref{p03b:alg-rel-desc} are required.
 
 \subsection{Limits of inference from trainedness}\label{c4:limits}
 
-\subsubsection{What stationarity gives}
+In this subsection we determine what can and what cannot be inferred from the sole fact of trainedness. Subsubsection~\ref{c4:r-stationarity} compares the stationarity of the risk with the accuracy of the prediction at chosen levels (Theorem~\ref{c4:t160}). Subsubsection~\ref{c4:r-two} is built on a finite language: two computations give one and the same table of predictions but use an intermediate result differently (Proposition~\ref{c4:t21}, Theorem~\ref{c4:t22}, Corollaries~\ref{c4:t23} and~\ref{c4:t33}). Subsubsection~\ref{c4:r-reach} shows that training can arrive at each of these computations (Theorems~\ref{c4:t36} and~\ref{c4:t37}), and Subsubsection~\ref{c4:r-risk} compares the deterioration of the risk after the removal with the directional effect (Theorem~\ref{c4:t141}).
+
+\subsubsection{What stationarity gives}\label{c4:r-stationarity}
+The trained transformer (Definition~\ref{p04:o5}) is at a stationary point of the risk. To find out what follows from this for the prediction, we must name the accuracy of the prediction at a separate level of the hierarchy of observations.
+
+\begin{definition}[Accuracy at a level]\label{c4:r-levels}
 On finite inputs $X$ with a positive measure $\mu$ and outcomes $Y$
 consider nested partitions of the outcomes $C_0,\ldots,C_n$ from coarse
-to fine, with $C_0$ constant. Denote by $\mathcal P_j$
-the exactness of the conditional prediction of $C_j$ given the data $X,C_{j-1}$.
+to fine, with $C_0$ constant, that is, the hierarchy of observations of Definition~\ref{p01:d19}. Denote by $\mathcal P_j$
+the \emph{accuracy} of the conditional prediction of $C_j$ given the data $X,C_{j-1}$: the condition that the prediction of the model for $C_j$ given the data $X,C_{j-1}$ coincides with the true conditional law.
+\end{definition}
+
 If the reader sees only $Z=f_\theta(X)$ and $C_{j-1}$, then the excess
 risk at the step equals
 \[
  I(C_j;X\mid Z,C_{j-1})+
  \mathbb E D\big(p(C_j\mid Z,C_{j-1})\|q(C_j\mid Z,C_{j-1})\big).
 \]
-This is obtained by inserting the true conditional distribution given $Z,C_{j-1}$
-into the logarithm of the ratio. For exactness both terms must vanish.
+This is obtained by inserting the true conditional law given $Z,C_{j-1}$
+into the logarithm of the ratio, as in Theorem~\ref{c4:t90}. For accuracy both terms must vanish.
 For calibration it remains to check the first.
 
+Stationarity means that the relative deviation of the true law from the prediction is orthogonal to all admissible directions of change of the logarithm of the prediction. Accuracy at the levels from a set $J$ means orthogonality to another subspace. The following theorem compares these two subspaces.
+
 \begin{theorem}[Tangent directions of the prediction]\label{c4:t160}
-Fix the parameters, a positive distribution $q$, and two-sided
+Fix the parameters, a positive law $q$, and two-sided
 admissible variations $v$. In $L^2(\mu q)$ put
 \begin{align*}
  \mathcal U&=\{f:\mathbb E_q[f\mid X]=0\},&
@@ -1549,10 +2060,20 @@ admissible variations $v$. In $L^2(\mu q)$ put
  \Pi_j f&=\mathbb E_q[f\mid X,C_j],&
  W_J&=\bigoplus_{j\in J}\operatorname{im}(\Pi_j-\Pi_{j-1}).
 \end{align*}
-For all positive true distributions $p$ the stationarity
+Here
+\begin{itemize}
+\item $\mathcal U$~--- are the functions with zero conditional mean at a given input;
+\item $\mathcal S$~--- are the tangent directions of the prediction generated by admissible variations;
+\item $\Pi_j$~--- is the conditional mean given the known input and the observation $C_j$;
+\item $W_J$~--- is the sum of the contributions of the levels from the set $J$.
+\end{itemize}
+Then
+\begin{enumerate}
+\item for all positive true laws $p$ the stationarity
 of the logarithmic risk implies $\mathcal P_j$ for all $j\in J$
-if and only if $W_J\subseteq\mathcal S$.
-The converse implication for all $p$ is equivalent to $\mathcal S\subseteq W_J$.
+if and only if $W_J\subseteq\mathcal S$;
+\item the converse implication for all $p$ is equivalent to $\mathcal S\subseteq W_J$.
+\end{enumerate}
 \end{theorem}
 \begin{proof}
 Differentiating the normalization, we obtain $\mathcal S\subseteq\mathcal U$.
@@ -1561,46 +2082,58 @@ For $r=p/q-1\in\mathcal U$ we have
  dR(v)=-\langle r,D_v\log q\rangle,\qquad
  \Pi_jr=p(C_j\mid X)/q(C_j\mid X)-1.
 \]
-Therefore stationarity means $r\perp\mathcal S$, and exactness
+Therefore stationarity means $r\perp\mathcal S$, and accuracy
 at all chosen levels means $r\perp W_J$. The inclusions are sufficient.
-If $w\in W_J\setminus\mathcal S$, then
+
+\textit{Item~1.} If $w\in W_J\setminus\mathcal S$, then
 $u=(I-P_{\mathcal S})w\in\mathcal U$ is orthogonal to $\mathcal S$,
 but $\langle u,w\rangle=\|u\|^2>0$. For sufficiently small $t\ne0$
-the distribution $p=q(1+tu)$ is positive and normalized at each input.
-It refutes the first implication. Interchanging the subspaces
-gives the necessity for the second.
+the law $p=q(1+tu)$ is positive and normalized at each input.
+It refutes the first implication.
+
+\textit{Item~2.} Interchanging the subspaces
+gives the necessity for the second implication.
 \end{proof}
 
-The condition on all distributions is essential. For $p=q$ both checks pass
-for any subspaces. Consider one input, three outcomes, and
+The condition on all laws is essential. For $p=q$ both checks pass
+for any subspaces. The following example shows that for a fixed $p$ one check does not replace the other.
+
+\begin{example}
+Consider one input, three outcomes, and
 $q=\operatorname{softmax}(\theta v)$ at $\theta=0$, $v=(1,-1,0)$.
 Let the first level single out the class $\{1,2\}$ and its complement.
 Its direction $(1,1,-2)$ is orthogonal to $v$.
 For $p=(5/12,5/12,1/6)$ the derivative is zero, but the mass of the first
 class equals $5/6$ instead of $2/3$. For $p=(5/12,1/4,1/3)$
 the mass is correct, but the derivative equals $-1/6$.
+\end{example}
+
 Both checks leave open the way in which the prediction is obtained.
 
-\subsubsection{One distribution and two ways of computation}
+\subsubsection{One law and two ways of computing}\label{c4:r-two}
 The relation between the successive appearance of pairwise and triple
 dependencies and their use in prediction was studied on
-cyclic tasks by Arora and coauthors \cite[Secs.~2.2, 4.1--4.2 and Fig.~3]{c4-arora}, using a functional decomposition and interventions at a chosen position. For a conclusion about the actual use of the record on the entire boundary, control of the remaining live paths is additionally required.
+cyclic tasks by Arora and coauthors \cite[Secs.~2.2, 4.1--4.2 and Fig.~3]{c4-arora}, using a functional decomposition and interventions at a chosen position. For a conclusion about the actual use of the record on the entire boundary, control of the remaining paths through which live arguments are passed is additionally required.
 Here one can specify the complete table of responses and compare different ways
-of obtaining it.
+of obtaining it. The following definition fixes two prefixes, the contrast of the prediction, and the computations that produce it.
 
+\begin{definition}[Two prefixes and the removal contrast]\label{c4:r-two-def}
 Consider three independent signs $u,v,w$. In the first prefix $x_1$
 $u,v$ are already known. In the second $x_2$ the sign $w$ is added to them.
 Let $\chi=uv$, $\tau=\chi w$. The eight second prefixes are distinct,
 and all four first ones have the same length and end with a common word.
-The specific language is constructed in Subsection~\ref{c4:resource}.
 Let $Y$ be the fixed difference of the logits of two responses in the chosen
-units. Denote its value after the removal by $Y^-$. Denote
+units. Denote its value after the removal by $Y^-$; the component $\chi$ is removed from all live arguments of the prefix before $w$ arrives. Denote
 \[
  \alpha=\mathbb E[\tau Y(x_2)]>0,\qquad
  \beta=\mathbb E[\tau Y^-(x_2)],\qquad j=\alpha-\beta .
 \]
-The component $\chi$ is removed from all live messages of the prefix before $w$ arrives.
-In this one-dimensional case $j$ is~\eqref{c4:effect}, and the strengthened
+Here $\alpha$ is the natural contrast of the response along $\tau$, $\beta$ is the same contrast after the removal, and $j$ is the effect of the removal.
+
+A \emph{causal program with local updates and prefix averages} is a sequence of blocks each of which either transforms the state of each position separately or writes into a position the mean of the values over its prefix. Such blocks are causal with respect to full prefix dependence (Definition~\ref{ltint:p00:causality}).
+\end{definition}
+
+The specific language is constructed in Subsection~\ref{c4:resource}. In this one-dimensional case $j$ is~\eqref{c4:effect}, and the strengthened
 sign is determined by the quantity $\alpha/2-\beta$.
 
 \begin{proposition}[Two computations on a finite language]\label{c4:t21}
@@ -1632,7 +2165,7 @@ Any such finite assignment is realized by interpolation by a linear
 form separating a finite set.
 
 In the second program the fourth and fifth writes are zero, and the sixth
-depends only on $b$. All live messages across the boundary are preserved under
+depends only on $b$. All live arguments across the boundary are preserved under
 the removal, hence $\beta=\alpha$.
 \end{proof}
 
@@ -1661,13 +2194,15 @@ matrix on the side of the node index gives the exact output.
 For the two programs we take common sizes, padding the smaller blocks with zeros.
 \end{proof}
 
+The table of probabilities of the two programs is one and the same, so external observation does not distinguish them.
+
 \begin{corollary}[External criterion]\label{c4:t23}
 No functional of the complete table of probabilities on $\mathcal P$
 distinguishes these two mechanisms.
 \end{corollary}
 \begin{proof}
 The tables coincide row by row, including on prefixes to which
-the training distribution assigns zero mass.
+the training law assigns zero mass.
 \end{proof}
 
 A similar question arises when the researcher sees only a part of the
@@ -1695,16 +2230,20 @@ under a change of coordinates, we also preserve the sign. An independent replace
 itself in Corollary~\ref{c4:t33} permits a change of sign.
 \end{remark}
 
-\subsubsection{Attainment of different mechanisms in training}
+\subsubsection{Attainment of different mechanisms in training}\label{c4:r-reach}
+Corollary~\ref{c4:t33} gives exact solutions with different values of $\beta$. In this subsubsection we show that gradient training on the complete law can arrive at each of them: the set of optima near them is smooth (Theorem~\ref{c4:t36}), and solutions with opposite signs have their own basins of attraction (Theorem~\ref{c4:t37}).
 
 \begin{theorem}[Local set of optima]\label{c4:t36}
 Assign positive weights on all $p\in\mathcal P$ and strictly
-positive target distributions with $\alpha>0$. Near each
-of the exact solutions of Corollary~\ref{c4:t33} the set of minima of the
+positive target laws with $\alpha>0$. Let $O$ be the output vocabulary. Near each
+of the exact solutions of Corollary~\ref{c4:t33}
+\begin{enumerate}
+\item the set of minima of the
 excess risk $L$ is smooth and has codimension
-$|\mathcal P|(|O|-1)$, where $O$ is the output vocabulary.
-All critical points in this neighborhood lie on this set,
-and the kernel of the Hessian at each of them equals the tangent space.
+$|\mathcal P|(|O|-1)$;
+\item all critical points in this neighborhood lie on this set;
+\item the kernel of the Hessian at each of them equals the tangent space.
+\end{enumerate}
 \end{theorem}
 \begin{proof}
 Let $F$ map all parameters to the space of centered
@@ -1713,16 +2252,21 @@ logarithms of the target probabilities. In the proof of
 Theorem~\ref{c4:t22} the variations of the independent output already cover
 $\mathcal Y$. The surjectivity of $dF$ is preserved locally.
 We write $L=\ell\circ F$, where $\ell$ is the weighted sum of divergences
-from the softmax distributions. On $\mathcal Y$ its Hessian is positive
+from the softmax laws. On $\mathcal Y$ its Hessian is positive
 definite as a sum of variances over rows with positive weights.
-Consequently, $\nabla L=0$ is equivalent to $F=y_*$ by the injectivity
-of $dF^*$. We apply the regular level set theorem. On this level
+
+\textit{Item~2.} Consequently, $\nabla L=0$ is equivalent to $F=y_*$ by the injectivity
+of $dF^*$.
+
+\textit{Item~1.} We apply the regular level set theorem.
+
+\textit{Item~3.} On this level
 $\nabla^2 L=dF^*\nabla^2\ell\,dF$, which gives the statement on the kernel.
 \end{proof}
 
 \begin{theorem}[Two basins of attraction]\label{c4:t37}
 Under the conditions of Theorem~\ref{c4:t36}, with simultaneous training of all
-parameters on the complete distribution,
+parameters on the complete law,
 there exist two nonempty open regions of initial conditions
 with $L>0$ from which the gradient flow and gradient descent
 with a sufficiently small constant step converge to an exact prediction
@@ -1763,8 +2307,10 @@ we assign $\beta=2\alpha$ in Corollary~\ref{c4:t33}. The same argument
 gives an open region with this sign. A multidimensional variant is given
 in Appendix~\ref{c4:negative}.
 
-\subsubsection{Change of risk after removal}
-The deterioration of the prediction and the directional effect compare different quantities.
+\subsubsection{Change of risk after removal}\label{c4:r-risk}
+The deterioration of the prediction and the directional effect compare different quantities. In this subsubsection we determine their relation on a cyclic task, where the true law is given by a single contrast.
+
+\begin{definition}[Cyclic task]\label{c4:r-cyclic}
 Consider independent uniform $u,v,c$ in $\mathbb Z/k\mathbb Z$,
 $k\ge2$, $s=u+v$, and the class space $H$ of all centered
 functions of $s$. Denote by $\bar e$ the mean of the basis vectors.
@@ -1774,33 +2320,40 @@ For $d>0$ put
  p_*=\operatorname{softmax} T_*=\bar e+\gamma T_*,\qquad
  \gamma=\frac{\exp d-1}{d(\exp d+k-1)}.
 \]
-Here $Q=Q_H$ preserves $T_*$. We use the centered logits
+Here $T_*$ are the centered target logits, $p_*$ is the true law, and $\gamma$ is the coefficient with which this law is linearly expressed through $T_*$.
+\end{definition}
+
+The projector $Q=Q_H$ preserves $T_*$. We use the centered logits
 $Y,Y^-$ on these $k$ alternatives and the corresponding probabilities
-$q,q^-$. In a larger vocabulary one takes the conditional distribution among the
+$q,q^-$. In a larger vocabulary one takes the conditional law among the
 alternatives, taking into account their true mass, in passing to the complete risk.
 
 \begin{theorem}[Cost of removal and sign]\label{c4:t141}
 Let $R=\mathbb E D(p_*\|q)$, $R^-=\mathbb E D(p_*\|q^-)$,
 $\Phi(y)=\log(k^{-1}\sum_i\exp y_i)$, $D_0=Q(Y-Y^-)$,
-$a=\|QY\|>0$ and $d_{\rm TV}^2=\mathbb E\operatorname{TV}(q,q^-)^2$.
-Then
+$a=\|QY\|>0$ and $d_{\rm TV}^2=\mathbb E\operatorname{TV}(q,q^-)^2$. Here $R$ and $R^-$ are the risks before and after the removal, $\Phi$ is the normalizing function of softmax, $D_0$ is the joint part of the change of logits, and $d_{\rm TV}$ is the root-mean-square total variation distance between the predictions before and after the removal. Then
+\begin{enumerate}
+\item the effect and the increase of the risk are connected by an identity and an inequality
 \begin{align*}
  \gamma a j_H
  &=R^--R-\mathbb E[\Phi(Y^-)-\Phi(Y)]
    +\gamma\langle QY-T_*,D_0\rangle,\\
- R^--R&\ge 2(d_{\rm TV}-\sqrt{R/2})_+^2-R .
+ R^--R&\ge 2(d_{\rm TV}-\sqrt{R/2})_+^2-R ;
 \end{align*}
-In particular, for $d_{\rm TV}>\sqrt{2R}$ the risk increases.
-If in addition $\mathbb E\Phi(Y^-)\le\mathbb E\Phi(Y)$
+\item in particular, for $d_{\rm TV}>\sqrt{2R}$ the risk increases;
+\item if in addition $\mathbb E\Phi(Y^-)\le\mathbb E\Phi(Y)$
 and the increase of the risk exceeds $\gamma\|QY-T_*\|\|D_0\|$, then $j_H>0$.
+\end{enumerate}
 \end{theorem}
 \begin{proof}
-We subtract the two expressions for the cross-entropy. The contribution of the uniform
+\textit{Item~1.} We subtract the two expressions for the cross-entropy. The contribution of the uniform
 part $p_*$ is zero by centeredness, and the remaining linear
 term equals $\gamma\langle T_*,D_0\rangle$. We add and subtract
 $\gamma QY$ in the inner product. For the second estimate we apply
 the triangle inequality through $p_*$ and Pinsker's inequality, obtaining
 $d_{\rm TV}\le\sqrt{R/2}+\sqrt{R^-/2}$.
+
+\textit{Items~2 and~3.} They follow from item~1.
 \end{proof}
 
 The condition on $\Phi$ holds, for example, if the changed logits
@@ -1811,7 +2364,12 @@ Therefore the term with $\Phi$ cannot be omitted.
 
 \subsection{Two steps on a finite language}\label{c4:resource}
 
-\subsubsection{From word meanings to two predictions}
+In this subsection we construct a finite language on which the second operation uses the result of the first, and we determine when a trained transformer is forced to use this result. Subsubsection~\ref{c4:r-language} describes the language and two predictive contrasts (Definition~\ref{c4:r-language-def} and Lemma~\ref{c4:t01}). Subsubsection~\ref{c4:r-variation} estimates how much variation of the complete state is available to the reader (Theorems~\ref{c4:t74} and~\ref{c4:t75}) and gives a sufficient condition for use (Theorem~\ref{c4:t169}). Subsubsection~\ref{c4:r-threshold} shows that these conditions are reached in finite training time (Theorem~\ref{c4:t170}), and Subsubsection~\ref{c4:r-competition} compares the use of the result with direct reading along the bypass branch (Theorems~\ref{c4:t119}--\ref{c4:t121} and Corollary~\ref{c4:t122}).
+
+\subsubsection{From word meanings to two predictions}\label{c4:r-language}
+The language is constructed so that the first step computes the sign $\chi=uv$ from two roles, and the second step computes the sign $\tau=\chi w$ from the result of the first and a new word. Both signs affect the probabilities of the next words, so an exact prediction requires computing them.
+
+\begin{definition}[Finite language of two steps]\label{c4:r-language-def}
 Let the relation $E$ map each object of a four-element cycle
 to the next one modulo four. We choose the object $0$ for $u=1$ and $2$
 for $u=-1$. The noun phrase points to its direct image for $v=1$
@@ -1830,6 +2388,9 @@ The next word ``and'' has probability $3/4$ for a true statement
 and $1/4$ for a false one. After it follows a fixed statement,
 and the other alternative is the end of the text. The input contains ordinary words
 and does not contain ready values of $\chi,\tau$.
+\end{definition}
+
+The accuracy of the prediction of the next word at two places of the text is measured by two logit contrasts. The lemma shows that a small excess loss forces both contrasts to be large.
 
 \begin{lemma}[Two predictive contrasts]\label{c4:t01}
 Let $k=\log3$, and let $Y_1,Y_2$ be the logarithms, divided by $k$,
@@ -1843,22 +2404,23 @@ Put
 \]
 Denote by $\Delta_1,\Delta_2$ the mean conditional excesses
 of the logarithmic loss on four and eight equiprobable probes,
-and by $\Delta$ the excess of the total loss on a random text.
-Then
-\[
- \Delta_1\ge\varphi(\alpha_1),\qquad
- \Delta_2\ge\varphi(\alpha),\qquad
- \Delta\ge\Delta_1+\Delta_2/4 .
-\]
-For $0<s<1$ the inequality $\Delta_i<\varphi(s)$ implies that $s$ is exceeded
+and by $\Delta$ the excess of the total loss on a random text. Here $\alpha_1$ and $\alpha$ are the contrasts of the prediction along the signs $\chi$ and $\tau$, $\ell$ is the loss on a pair of alternatives as a function of the contrast, and $\varphi$ is its excess over the minimum. Then
+\begin{enumerate}
+\item $\Delta_1\ge\varphi(\alpha_1)$ and $\Delta_2\ge\varphi(\alpha)$;
+\item $\Delta\ge\Delta_1+\Delta_2/4$;
+\item for $0<s<1$ the inequality $\Delta_i<\varphi(s)$ implies that $s$ is exceeded
 by the corresponding contrast.
+\end{enumerate}
 \end{lemma}
 \begin{proof}
-Let $m$ be the mass of the two alternatives and $t$ the required sign.
+\textit{Item~1.} Let $m$ be the mass of the two alternatives and $t$ the required sign.
 The loss equals $\ell(tY_i)-\log m$. By the convexity of $\ell$ we obtain
-the first two estimates. The function strictly decreases to its minimum at one.
-Each $x_1$ has weight $1/4$, and each $x_2$ at least
+both estimates.
+
+\textit{Item~2.} Each $x_1$ has weight $1/4$, and each $x_2$ at least
 $(1/4)(1/4)(1/2)=1/32$. We apply Lemma~\ref{p04:risk-prefix}.
+
+\textit{Item~3.} The function strictly decreases to its minimum at one.
 \end{proof}
 
 Even a single wrong or zero sign costs at least
@@ -1866,31 +2428,47 @@ $\varphi(0)/8>0.016$ on average in its phase. For sufficiently small
 losses all signs are correct. It remains to check whether the
 result of the first operation participates in the second.
 
-\subsubsection{How much variation is available to the continuation}
-Let $W$ be the complete boundary or an affine function of it through
+\subsubsection{How much variation is available to the reader}\label{c4:r-variation}
+The directional effect of the removal of the result of the first step depends on how much the complete state changes between the classes of $\chi$ and how sensitive the reader is to this. The following definition introduces the response of the reader as a function of the complete state and the coefficient of the result of the first step in this state.
+
+\begin{definition}[Half-difference of responses and coefficient of the result]\label{c4:r-variation-def}
+Let $W$ be the complete state at a complete live boundary or an affine function of it through
 which both readings, the natural and the changed one, provably pass.
 Put
 \[
  g(W)=\tfrac12(G_+(W)-G_-(W)),\quad q=\mathbb E[\chi W],\quad
  W^-=W-q\chi,\quad \beta=\mathbb E[\chi g(W^-)] .
 \]
-Here $G_w$ returns $Y_2$ in the context $w$.
-The quantity $g$ is half the difference of the two responses, $q$ is
-the coefficient of the first result in the message, and $W^-$ is the message
-after the removal of this result. Averaging first over $w$, we obtain
-$\alpha=\mathbb E[\chi g(W)]$. We estimate $\alpha$ and $\beta$ through
-the spread of the messages within the two classes of $\chi$.
+Here
+\begin{itemize}
+\item $G_w$~--- is the reading that returns $Y_2$ in the context $w$;
+\item $g$~--- is half the difference of the two responses;
+\item $q$~--- is the coefficient of the first result in the complete state;
+\item $W^-$~--- is the complete state after the removal of this result;
+\item $\beta$~--- is the contrast after the removal.
+\end{itemize}
+\end{definition}
+
+Averaging first over $w$, we obtain
+$\alpha=\mathbb E[\chi g(W)]$. Below $\alpha$ and $\beta$ are estimated through
+the spread of the complete state within the two classes of $\chi$.
 
 \begin{theorem}[Variation within classes]\label{c4:t74}
 Let $\mathbb E\|W-\mathbb E W\|^2\le R^2$,
 $V=\mathbb E\|W-\mathbb E[W\mid\chi]\|^2$, and let $L_n>0,L_a\ge0$
 bound the Lipschitz constants of $g$ at the natural and the changed
-points respectively. Then
-\begin{align*}
- \alpha^2&\le L_n^2(\|q\|^2+V/2)\le L_n^2(R^2-V/2),\\
- \beta^2&\le L_a^2 V/2\le L_a^2(R^2-\alpha^2/L_n^2).
-\end{align*}
-For $L_n=L_a=L$ the inequality $\alpha>2LR/\sqrt5$ implies $\beta<\alpha/2$.
+points respectively. Here $R^2$ is the bound of the total variation of the complete state, and $V$ is its variation within the classes of $\chi$. Then
+\begin{enumerate}
+\item the natural contrast is bounded as follows:
+\[
+ \alpha^2\le L_n^2(\|q\|^2+V/2)\le L_n^2(R^2-V/2);
+\]
+\item the contrast after the removal is bounded as follows:
+\[
+ \beta^2\le L_a^2 V/2\le L_a^2(R^2-\alpha^2/L_n^2);
+\]
+\item for $L_n=L_a=L$ the inequality $\alpha>2LR/\sqrt5$ implies $\beta<\alpha/2$.
+\end{enumerate}
 \end{theorem}
 \begin{proof}
 The conditional means equal $\mathbb E W\pm q$, hence the total variation
@@ -1898,15 +2476,19 @@ equals $\|q\|^2+V$. Take independent representatives of the opposite
 classes. The mean squared distance between them equals $4\|q\|^2+2V$,
 and after the removal it equals $2V$. Halves of the mean differences of $g$ give
 $\alpha,\beta$. We apply the Cauchy--Schwarz inequality and the corresponding
-Lipschitz constants. For $L_n=0$ we would immediately obtain $\alpha=0$.
+Lipschitz constants. This gives items~1 and~2, and item~3 is obtained by substitution. For $L_n=0$ we would immediately obtain $\alpha=0$.
 \end{proof}
 
+\begin{remark}
 For $\alpha=LR>0$ necessarily $V=\beta=0$. Equality is attained
 for $W=R\chi e$ and $g(W)=L\langle e,W\rangle$ with a unit $e$.
 If $0<LR\le1$ and a binary reading is allowed, the
 lower bound $\varphi(LR)$ for the loss is also attained. With a larger margin
 a different picture is possible. For $W=(ru,rv)$, $r>0$, $g(x,y)=xy/r^2$ we have
 $R=\sqrt2 r$, $L=1/r$ at four points, $q=0$, $\alpha=\beta=1$.
+\end{remark}
+
+If the complete state consists of several ports, the contributions of the ports to the sensitivity add up. The following theorem combines them into a single quantity.
 
 \begin{theorem}[Summation over ports]\label{c4:t75}
 Let $W=(W_i)$, let $R_i$ bound the root-mean-square deviation of
@@ -1919,6 +2501,7 @@ Then
  \alpha^2+\beta^2\le C_{\rm cut}^2,\qquad
  C_{\rm cut}=\sum_i c_i R_i .
 \]
+Here $C_{\rm cut}$ is the \emph{sensitivity of the boundary}.
 \end{theorem}
 \begin{proof}
 In the norm with the square $\sum_i a_i\|\delta W_i\|^2$, $a_i>0$,
@@ -1929,17 +2512,22 @@ For zero values we take a limit, replacing each of the numbers
 $c_i,R_i$ in the choice of weights by this number plus $\varepsilon\downarrow0$.
 \end{proof}
 
-The bypass paths are included in the sum as well. To estimate $c_i$ from the derivatives
+The bypass branches are included in the sum as well. To estimate $c_i$ from the derivatives
 one must control the segments between the compared states.
 A large upper bound by itself decides nothing.
 
+If both contrasts are large and the sensitivity of the boundary is bounded, there is no room left for a large $\beta$, and the removal of the result of the first step decreases the contrast of the second.
+
 \begin{theorem}[Use under bounded sensitivity]\label{c4:t169}
-If $0<s<1$, $\Delta_i<\varphi(s)$ in both phases, and
-$C_{\rm cut}<\sqrt2 s$, then $\alpha_1,\alpha>s$ and
+Let $0<s<1$, $\Delta_i<\varphi(s)$ in both phases, and
+$C_{\rm cut}<\sqrt2 s$.
+\begin{enumerate}
+\item Then $\alpha_1,\alpha>s$ and
 \[
  j=\alpha-\beta>s-\sqrt{C_{\rm cut}^2-s^2}>0 .
 \]
-For $C_{\rm cut}<\sqrt5\,s/2$ also $\beta<\alpha/2$ holds.
+\item For $C_{\rm cut}<\sqrt5\,s/2$ also $\beta<\alpha/2$ holds.
+\end{enumerate}
 \end{theorem}
 \begin{proof}
 By Lemma~\ref{c4:t01} and Theorem~\ref{c4:t75} we have
@@ -1949,6 +2537,7 @@ In particular, $q\ne0$. For $q=0$ the removal would leave all
 arguments of the reading unchanged and would give $j=0$.
 \end{proof}
 
+\begin{remark}[Numerical example and a check by the expansion]
 For $s=0.8$ it suffices that $\Delta_i<0.00468$ and
 $C_{\rm cut}\le1.10$. Then $j>0.045$.
 There is also another check. For each port we write the expansion in the four
@@ -1971,8 +2560,10 @@ This is an identity for the four vertices of a parallelogram
 $2p,2r$, and the factor $1/4$ arises upon averaging over the two signs.
 The block bound is obtained by summation over the ports.
 For the same losses and a right-hand side of at most $0.6$ we have $j>0.2$.
+\end{remark}
 
-\subsubsection{Reaching the threshold in the course of training}
+\subsubsection{Reaching the threshold in the course of training}\label{c4:r-threshold}
+Theorem~\ref{c4:t169} requires small losses and a bounded sensitivity of the boundary at the same time. In this subsubsection we show that training reaches these conditions in finite time if the risk decreases sufficiently fast and the parameters do not move far from the initial point.
 
 \begin{theorem}[Finite-time attainment of accuracy and sensitivity]\label{c4:t170}
 In a ball of radius $r$ around $\theta_0$ let $W_i$ and $g_\theta$
@@ -1997,22 +2588,24 @@ Put
  d_*=\sqrt{2m_+/\lambda}
    \big(\sqrt{\Delta_0-\delta}-\sqrt{D-\delta}\big).
 \]
-If $d_*<r$, $D<\omega\varphi(s)$ and $F(d_*)<\sqrt2 s$,
+Here $F(d)$ is the bound of the sensitivity of the boundary at the distance $d$ from the initial point, and $d_*$ is the bound of the length of the path to the threshold.
+\begin{enumerate}
+\item If $d_*<r$, $D<\omega\varphi(s)$ and $F(d_*)<\sqrt2 s$,
 $0<s<1$, then in finite time the conditions
 of Theorem~\ref{c4:t169} are reached.
-
-There also exists a finite smooth causal profile with an available
-direct bypass in which, in a finite number of joint gradient
+\item There also exists a finite smooth causal profile with an available
+direct bypass branch in which, in a finite number of joint gradient
 steps on the natural loss in a fixed positive
 definite metric, the following are reached:
 \[
  \Delta_1,\Delta_2<0.0010,\qquad C_{\rm cut}<1.20 .
 \]
-In particular, for $s=0.9$ we obtain $\alpha_1,\alpha>0.9$,
+\item In particular, for $s=0.9$ we obtain $\alpha_1,\alpha>0.9$,
 $j>0.10627$, and all twelve signs are correct.
+\end{enumerate}
 \end{theorem}
 \begin{proof}
-Integrating the derivatives with respect to the parameters and the contraction under centering
+\textit{Item~1.} Integrating the derivatives with respect to the parameters and the contraction under centering
 give $C_{\rm cut}\le F(\|\theta-\theta_0\|)$. Since
 $\|\dot\theta\|^2\le m_+(-\dot\Delta)$, the length of the path up to the threshold
 is bounded by the integral
@@ -2021,54 +2614,78 @@ is bounded by the integral
 \]
 The trajectory does not manage to leave the ball, and the time to the threshold is at most
 $\log((\Delta_0-\delta)/(D-\delta))/(2\lambda)$.
-The second part is proved separately in Appendix~\ref{c4:finite}.
+
+\textit{Items~2 and~3.} They are proved separately in Appendix~\ref{c4:finite}.
 For the numerical substitution $\varphi(0.9)>0.00115$.
 \end{proof}
 
+\begin{remark}
 Here we speak of the state after a finite number of steps.
 In the reference computation of Appendix~\ref{c4:finite} the upper
 loss is $p_2\ell(z)$, where $p_2>0$ is the weight of the second phase,
-$z=ab+\kappa c$ and $\kappa>0$. With respect to the bypass coefficient $c$ its
+$z=ab+\kappa c$ and $\kappa>0$. With respect to the coefficient $c$ of the bypass branch its
 derivative equals $\kappa p_2\ell'(z)$. For $a=b=1$ and
 $\kappa c=0.01$ the estimates on $a,z,\kappa c$ hold, although this
 derivative is positive. Thus
 the stated estimates by themselves do not establish the local
 minimality of Definition~\ref{p04:o5}.
+\end{remark}
 
-\subsubsection{Competition with direct reading}
-How does the conclusion change if, instead of a small scale of the bypass, we give
-both ways of computation the same coefficient? First we present
+\subsubsection{Competition with direct reading}\label{c4:r-competition}
+How does the conclusion change if, instead of a small scale of the bypass branch, we give
+both ways of computing the same coefficient? First we present
 the result for two classes. Denote by $\beta_e$ the contrast
-after the removal at the very writing of the first result.
+after the removal performed at the very place where the first result is written.
 
 \begin{theorem}[Equal scales of the paths]\label{c4:t119}
 On a prepared finite smooth profile there exist a fixed
 number of gradient steps on the natural loss and open sets
 of initial parameters and positive definite step matrices
 for which all independent groups of parameters are updated and
+the following properties hold.
+\begin{enumerate}
+\item The contrasts and the effect of the removal satisfy the inequalities
 \[
  \alpha_1,\alpha>9/10,\qquad |\beta|<1/4,\qquad
  |\beta_e-\beta|<1/16 .
 \]
-On all twelve probes the probability of the preferred token
-is above $1/2$. For some $d_h>0$ the absolute value of the coefficient
+\item On all twelve probes the probability of the preferred token
+is above $1/2$.
+\item For some $d_h>0$ the absolute value of the coefficient
 $\mathbb E[\chi h(x_1)]$ of the marked message increases
 from a value less than $d_h/4$ to a value greater than $3d_h/4$.
 In particular, one can start from a zero coefficient.
+\end{enumerate}
 \end{theorem}
 
-For the general case let $X=U\times V$ be a rectangular table
+For the general case we need a table of prefixes in which the roles of the first step and of the continuation of the second step vary independently, and two contrasts: the lower one by the class of the first step and the upper one by the joint class.
+
+\begin{definition}[Rectangular table of prefixes]\label{c4:r-rect}
+Let $X=U\times V$ be a rectangular table
 of equal-length prefixes with separate roles, and $\mathcal C$ the
 common continuations of one length. On the diagnostic we take the uniform
 product measure. The external classes $s=\pi(x)$ and $F(s,c)$ have
-strictly positive distributions $p_s,q_{F(s,c)}$ on a common finite
-vocabulary. The first classes are separated both by the lower distribution and by
-the family of upper responses, the second ones by the upper distribution.
+strictly positive laws $p_s,q_{F(s,c)}$ on a common finite
+vocabulary. The first classes are separated both by the lower law and by
+the family of upper responses, the second ones by the upper law.
 Denote the centered logarithms by $h_x^*$ and $t_{x,c}$.
 We choose unit functions $\xi(x)$ and $\zeta(c)$, where $\xi$ depends
 only on $s$ and has zero conditional mean over each role,
 and $\mathbb E\zeta=0$. For a fixed linear observation
-$\ell$ we require $\alpha_*=\mathbb E[\xi\zeta\,\ell(t_{x,c})]>0$.
+$\ell$ we require
+\[
+ \alpha_*=\mathbb E[\xi\zeta\,\ell(t_{x,c})]>0.
+\]
+Here
+\begin{itemize}
+\item $s=\pi(x)$~--- is the class of the result of the first step, and $F(s,c)$ is the class of the result of the second step;
+\item $h_x^*$ and $t_{x,c}$~--- are the centered logarithms of the lower and the upper target laws;
+\item $\xi$~--- is the joint contrast of the first step, and $\zeta$ is the contrast of the continuation;
+\item $\alpha_*$~--- is the target contrast of the upper response.
+\end{itemize}
+\end{definition}
+
+If the lower code serves at the same time as the lower logits, and the upper response is made up of an affine reading of the code and a direct reading along the bypass branch, then the gradient flow from zero selects the solution of minimal norm. The following theorem computes the share of direct reading in this solution.
 
 \begin{theorem}[Share of direct reading]\label{c4:t120}
 Let the lower code $h_x$ simultaneously serve as the lower logits,
@@ -2080,26 +2697,30 @@ Here $A_c$ is common to all $x$, and $d_{x,c}$ is computed from the original
 data independently of $h$. Both sets of coefficients are free
 in centered coordinates. Fix $h=h^*$ and form
 the matrix $H_*$ with rows $(1,h_x^*)$ and the table $T$ with rows
-$(t_{x,c})_c$. For positive visit weights the gradient flow
+$(t_{x,c})_c$.
+\begin{enumerate}
+\item For positive visit weights the gradient flow
 from zero in Euclidean coordinates of the upper parameters converges
-to the exact solution of minimal norm, in which the contribution of the bypass equals
+to the exact solution of minimal norm, in which the contribution of the bypass branch equals
 \[
  B_*=\kappa^2(H_*H_*^*+\kappa^2 I)^{-1}T .
 \]
-If the columns of $T$ lie in the image of $H_*$, then for the smallest
+\item If the columns of $T$ lie in the image of $H_*$, then for the smallest
 positive eigenvalue $\lambda_*$ of the matrix $H_*H_*^*$
 \[
  |\beta_*|\le\|\ell\|\,r_*\|T\|_{L^2},\qquad
  r_*=\kappa^2/(\lambda_*+\kappa^2).
 \]
+\end{enumerate}
 Here $\beta_*$ is measured after the removal of $\xi$ from the code while
 preserving the inputs of the direct path.
 \end{theorem}
 \begin{proof}
-The reading matrix with respect to the parameters equals $[H_*,\kappa I]$ and is surjective.
+\textit{Item~1.} The reading matrix with respect to the parameters equals $[H_*,\kappa I]$ and is surjective.
 By Lemma~\ref{c4:min-norm} the solution is given by its pseudoinverse.
 Multiplying the last rows of the result by $\kappa$, we obtain $B_*$.
-After the removal the first summand of $Y$ has no component $\xi$,
+
+\textit{Item~2.} After the removal the first summand of $Y$ has no component $\xi$,
 whence $\beta_*=\mathbb E[\xi\zeta\,\ell(B_*)]$.
 We apply the Cauchy--Schwarz inequality and the spectral theorem. The Gram matrix
 is computed without division by the number of rows. If there is a part
@@ -2111,21 +2732,28 @@ $\|B_*\|_{L^2}^2\le r_*^2\|T-T_\perp\|_{L^2}^2+\|T_\perp\|_{L^2}^2$.
 Let all upper prefixes be distinct, each passing through exactly
 one distinguished lower prefix. Let the lower rows have free
 parameters, and let the relative weight of the upper visits in the natural
-distribution be made sufficiently small with positive weights
-within each group. If
-$\alpha_*/2-|\beta_*|>0$, in particular if
-$\alpha_*/2>\|\ell\|r_*\|T\|_{L^2}$ under the condition on the image,
-then in a finite smooth profile with joint training there are possible
+law be made sufficiently small with positive weights
+within each group. Let
+$\alpha_*/2-|\beta_*|>0$; this holds, in particular, if
+$\alpha_*/2>\|\ell\|r_*\|T\|_{L^2}$ under the condition on the image. Then in a finite smooth profile with joint training
+\begin{enumerate}
+\item there are possible
 arbitrarily small errors on both tables and a strict strengthened
-sign preserved under early removal. Both properties, for fixed
+sign preserved under early removal;
+\item both properties, for fixed
 positive tolerances, hold on an open set of initial
 parameters and step metrics.
+\end{enumerate}
 \end{theorem}
 
 \begin{corollary}[Any finite number of classes]\label{c4:t122}
-For the cyclic task of Theorem~\ref{c4:t141} one can achieve
-$\beta_*/\alpha_*=\kappa^2/(kd^2+\kappa^2)$. Already for
+For the cyclic task of Theorem~\ref{c4:t141}
+\begin{enumerate}
+\item one can achieve
+$\beta_*/\alpha_*=\kappa^2/(kd^2+\kappa^2)$;
+\item already for
 $\kappa=d=1$ the condition of Theorem~\ref{c4:t121} holds for all $k\ge2$.
+\end{enumerate}
 \end{corollary}
 \begin{proof}
 Take the lower logits $h_s=h_0+d(e_s-\bar e)$, where the common background $h_0$
@@ -2136,12 +2764,12 @@ since each class is repeated $k$ times. Take an even centered
 function $f$ of unit norm, for example a normalized cosine.
 For $\xi=f(u+v)$, $\zeta=f(c)$ and reading the logit of the name zero
 $\alpha_*=d\mathbb E[f(s)f(c)\mathbf1_{\{s+c=0\}}]=d/k$.
-The common background vanishes, and the formula of Theorem~\ref{c4:t120} gives the answer.
+The common background vanishes, and the formula of Theorem~\ref{c4:t120} gives item~1. Item~2 is obtained by substitution.
 \end{proof}
 
 The proofs of Theorems~\ref{c4:t119} and~\ref{c4:t121} are given
 in Appendix~\ref{c4:competition}. In all these constructions the initial
-conditions and the way in which the training distribution allocates
+conditions and the way in which the training law allocates
 weight among the continuations are important. These constructions do not predict which path
-the network will choose under a different initialization or a different visit distribution. In Chapter~\ref{c5:chapter} we compare the costs of recomputing the
+the network will choose under a different initialization or a different visit law. In Chapter~\ref{c5:chapter} we compare the costs of recomputing the
 result and of reading its ready value.

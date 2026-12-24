@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 487. -/
+In the paper: Appendix G.5.
+Related paper statements: Theorem 840. -/
 import LTIntRelease.Chapter06.Core.LegacyMargin
 
 namespace LTIntRelease.LTInt.P05
@@ -199,7 +200,7 @@ theorem reachedRepresentative_spec (w : Ω) (hw : sepWorld u0 S w) :
 -- Complete variable-role bound, using the actual output contrast and the
 -- bound on its bad margin obtained from the original NLL in packet 66.
 
-/- Paper statement 487 (partial). -/
+/- Paper: Theorem 840 "Price of separate responses" (Appendix G.5). -/
 theorem actual_T95_variable_roles
     (mu : Ω→ℝ) (hmu : ∀ w,0≤ mu w) (h1 : ∑ w,mu w=1)
     (m : ℕ) (hm : 0< m) (B : ℕ→Ω→Bool) (address : ℕ→U×U)

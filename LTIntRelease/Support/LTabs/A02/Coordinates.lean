@@ -1,5 +1,6 @@
 /- Shared formal support for the paper results.
-Related numbered paper statements: 9, 10, 12. -/
+In the paper: Section 1.3.
+Related paper statements: Definition 22, Definition 24, Definition 34. -/
 import LTIntRelease.Support.LTabs.A01
 namespace LTIntRelease.LTabs.A02
 open Set Function
@@ -10,11 +11,11 @@ noncomputable section
 section Equiv
 variable {X X' Y Y' X'' Y'' : Type*}
 
-/- Paper statement 9 (full). -/
+/- Paper: Definition 22 "Consistent change of internal coordinates" (Section 1.3). -/
 def changeStep (c : X ≃ X') (d : Y ≃ Y') (f : X → Y) : X' → Y' :=
   fun x => d (f (c.symm x))
 
-/- Paper statement 9 (full). -/
+/- Paper: Definition 22 "Consistent change of internal coordinates" (Section 1.3). -/
 def changeDomain (c : X ≃ X') (U : Set X) : Set X' := c.symm ⁻¹' U
 
 @[simp] theorem changeStep_apply (c : X ≃ X') (d : Y ≃ Y') (f : X → Y) (x : X) :
@@ -30,7 +31,7 @@ theorem changeStep_unique (c : X ≃ X') (d : Y ≃ Y') (f : X → Y)
   have hh := h (c.symm y) hy
   simpa [changeStep] using hh
 
-/- Paper statement 9 (full). -/
+/- Paper: Definition 22 "Consistent change of internal coordinates" (Section 1.3). -/
 theorem changeDomain_image (c : X ≃ X') (U : Set X) :
     changeDomain c U = c '' U := by
   ext y
@@ -54,7 +55,8 @@ end Equiv
 section Causal
 variable {n : ℕ} {E F G H : Fin n → Type*}
 
-/- Paper statements 10 (full), 12 (partial). -/
+/- Paper: Definition 24 "Two-sided causal change of coordinates" (Section 1.3);
+   Definition 34 "Three kinds of agreement of computations" (Section 1.3). -/
 def BiCausal (c : State E ≃ State F) : Prop :=
   CausalBridgeOn Set.univ c ∧ CausalBridgeOn Set.univ c.symm
 
@@ -92,7 +94,7 @@ end Causal
 section Prefix
 variable {E F G H : ℕ → Type*}
 
-/- Paper statement 10 (full). -/
+/- Paper: Definition 24 "Two-sided causal change of coordinates" (Section 1.3). -/
 def PrefixCompatible (cap : ℕ) (c : ∀ n, FamilyState E n ≃ FamilyState F n) : Prop :=
   ∀ m n, 0 < m → ∀ h : m ≤ n, n ≤ cap → ∀ x,
     restrictPrefix h (c n x) = c m (restrictPrefix h x)

@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 364, 365. -/
+In the paper: Section 6.7.
+Related paper statements: Theorem 639, Proposition 641. -/
 import LTIntRelease.Chapter06.Core.StructuralReuse
 import LTIntRelease.Chapter06.Core.SharpTaylor
 import Mathlib.Analysis.Calculus.Deriv.Mul
@@ -20,7 +21,7 @@ theorem affine_segment_derivative (z r : E) (t : ℝ) :
 
 -- Derivatives of the SAME reader on the admissible segment, not three
 -- unrelated scalar tables or an assumed Taylor remainder.
-/- Paper statement 365 (full). -/
+/- Paper: Proposition 641 "Uniform estimate for all values" (Section 6.7). -/
 theorem actual_second_segment (D : Set E) (hD : Convex ℝ D)
     (G : E→H) (DG : E→E→L[ℝ] H) (DDG : E→E→L[ℝ] (E→L[ℝ] H))
     (z r : E) (hz : z∈D) (he : z+r∈D)
@@ -225,7 +226,7 @@ theorem projectedTable_contraction (sigma : X→S) (mu : X→ℝ) (nu : C→ℝ)
 
 -- Exact factorization of the squared L2 remainder bound, retaining
 -- the fourth moment of R, not a squared second moment.
-/- Paper statement 365 (full). -/
+/- Paper: Proposition 641 "Uniform estimate for all values" (Section 6.7). -/
 theorem fourth_moment_table_bound (mu : X→ℝ) (nu : C→ℝ)
     (hmu : ∀ x,0≤ mu x) (hnu : ∀ c,0≤nu c)
     (r : X→E) (m : C→ℝ) (hm : ∀ c,0≤ m c) (rem : X→C→H)
@@ -279,7 +280,7 @@ variable {X S C E H : Type*} [Fintype X] [Fintype S] [DecidableEq S] [Fintype C]
 
 -- The center is in the physical domain by convexity and exact zero
 -- conditional mean. This is not an extra center-validity postulate.
-/- Paper statement 365 (full). -/
+/- Paper: Proposition 641 "Uniform estimate for all values" (Section 6.7). -/
 theorem actual_taylor_center_mem {sigma : X→S}
     (M : MarkedMix (C:=C) (E:=E) (H:=H) sigma)
     (mu : X→ℝ) (hmu : ∀ x,0≤ mu x) (hmu1 : ∑ x,mu x=1)
@@ -297,10 +298,11 @@ theorem actual_taylor_center_mem {sigma : X→S}
   rw [hmean] at hconv
   exact hconv
 
--- SC5, all donor values including none, actual admissible reader, and
+-- All donor values including none, actual admissible reader, and
 -- same physical residual. Derivative fields are the derivatives of G
 -- on D. The C2-to-fields bridge uses differentiability on open D.
-/- Paper statements 364 (partial), 365 (full). -/
+/- Paper: Theorem 639 "Repeated recognition after deletion" (Section 6.7);
+   Proposition 641 "Uniform estimate for all values" (Section 6.7). -/
 theorem taylor_fixed_value_regeneration {sigma : X→S}
     (M : MarkedMix (C:=C) (E:=E) (H:=H) sigma)
     (mu : X→ℝ) (nu : C→ℝ) (hmu : ∀ x,0≤ mu x) (hmu1 : ∑ x,mu x=1)

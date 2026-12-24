@@ -1,19 +1,22 @@
 /- Language and semantic patterns.
-Related numbered paper statements: 66, 67, 68, 69, 70, 71, 72, 78, 79, 97. -/
+In the paper: Sections 2.1, 2.2, 2.3, 2.4, 2.8.
+Related paper statements: Definition 99, Definition 101, Definition 105, Lemma 107, Remark 108,
+  Definition 109, Lemma 112, Definition 120, Theorem 122, Definition 154. -/
 import Mathlib
 
 namespace LTIntRelease.LTInt.P01
 open Set
 universe u v w z
 
-/- Paper statements 66 (partial), 97 (partial). -/
+/- Paper: Definition 99 "Regular configuration" (Section 2.1);
+   Definition 154 "Semantic operation and correctness of inference" (Section 2.8). -/
 structure Signature (Q : Type u) (C : Q → Type v) where
   Op : Q → Type w
   arity : {q : Q} → Op q → Nat
   arg : {q : Q} → (f : Op q) → Fin (arity f) → Q
   run : {q : Q} → (f : Op q) → (∀ i, C (arg f i)) → Option (C q)
 
-/- Paper statement 71 (full). -/
+/- Paper: Definition 109 "Partial composition of patterns" (Section 2.3). -/
 def jointImage {I : Type u} {A : I → Type v} {B : Type w}
     (f : (∀ i, A i) → Option B) (R : Set (∀ i, A i))
     (S : ∀ i, Set (A i)) : Set B :=
@@ -41,7 +44,7 @@ theorem invariant_joint_image {G : Type u} [Group G]
     have h' := forward g⁻¹ (g • b) h
     simpa [smul_smul] using h'
 
-/- Paper statement 71 (full). -/
+/- Paper: Definition 109 "Partial composition of patterns" (Section 2.3). -/
 theorem joint_image_nonempty {I : Type u} {A : I → Type v} {B : Type w}
     {f : (∀ i, A i) → Option B} {R : Set (∀ i, A i)}
     {S : ∀ i, Set (A i)} :
@@ -53,37 +56,45 @@ theorem joint_image_nonempty {I : Type u} {A : I → Type v} {B : Type w}
   · rintro ⟨x, hR, hS, b, hf⟩
     exact ⟨b, x, hR, hS, hf⟩
 
-/- Paper statements 67 (partial), 68 (full), 70 (partial). -/
+/- Paper: Definition 101 "Pattern" (Section 2.2);
+   Definition 105 "Parameterized scheme" (Section 2.2);
+   Remark 108 "Schemes over composite objects" (Section 2.2). -/
 structure Scheme (X : Type u) (A : Type v) where
   expr : X → Option A
   admissible : Set X
 
-/- Paper statements 67 (partial), 68 (full), 69 (full). -/
+/- Paper: Definition 101 "Pattern" (Section 2.2);
+   Definition 105 "Parameterized scheme" (Section 2.2);
+   Lemma 107 "Joint substitution into a scheme" (Section 2.2). -/
 def Scheme.graph {X : Type u} {A : Type v} (P : Scheme X A) :
     Set (X × A) := {p | p.1 ∈ P.admissible ∧ P.expr p.1 = some p.2}
 
-/- Paper statements 67 (partial), 68 (full). -/
+/- Paper: Definition 101 "Pattern" (Section 2.2);
+   Definition 105 "Parameterized scheme" (Section 2.2). -/
 def Scheme.instances {X : Type u} {A : Type v} (P : Scheme X A) :
     Set A := {a | ∃ x, (x,a) ∈ P.graph}
 
-/- Paper statements 68 (full), 69 (full), 70 (partial). -/
+/- Paper: Definition 105 "Parameterized scheme" (Section 2.2);
+   Lemma 107 "Joint substitution into a scheme" (Section 2.2);
+   Remark 108 "Schemes over composite objects" (Section 2.2). -/
 noncomputable def Scheme.app {X : Type u} {A : Type v} (P : Scheme X A) (x : X) :
     Option A := by
   classical
   exact if x ∈ P.admissible then P.expr x else none
 
-/- Paper statements 68 (full), 69 (full). -/
+/- Paper: Definition 105 "Parameterized scheme" (Section 2.2);
+   Lemma 107 "Joint substitution into a scheme" (Section 2.2). -/
 theorem scheme_application {X : Type u} {A : Type v} (P : Scheme X A) (x : X) (a : A) :
     P.app x = some a ↔ (x,a) ∈ P.graph := by
   classical
   by_cases h : x ∈ P.admissible <;> simp [Scheme.app, Scheme.graph, h]
 
-/- Paper statement 71 (full). -/
+/- Paper: Definition 109 "Partial composition of patterns" (Section 2.3). -/
 def jointSubstitutions {X : Type u} {I : Type v} {A : I → Type w}
     (P : ∀ i, Scheme X (A i)) (H : Set X) : Set (∀ i, A i) :=
   {a | ∃ x ∈ H, ∀ i, (x,a i) ∈ (P i).graph}
 
-/- Paper statement 72 (full). -/
+/- Paper: Lemma 112 "Joint composition of schemes" (Section 2.3). -/
 theorem joint_substitution_image {X : Type u} {I : Type v} {A : I → Type w}
     {B : Type z} (P : ∀ i, Scheme X (A i)) (H : Set X)
     (f : (∀ i, A i) → Option B) :
@@ -97,7 +108,7 @@ theorem joint_substitution_image {X : Type u} {I : Type v} {A : I → Type w}
   · rintro ⟨a,⟨x,hx,ha⟩,hf⟩
     exact ⟨x,hx,a,ha,hf⟩
 
-/- Paper statement 72 (full). -/
+/- Paper: Lemma 112 "Joint composition of schemes" (Section 2.3). -/
 theorem independent_substitution_product {I : Type u} {X : I → Type v}
     {A : I → Type w} (P : ∀ i, Scheme (X i) (A i)) (a : ∀ i, A i) :
     (∃ x : ∀ i, X i, ∀ i, (x i,a i) ∈ (P i).graph) ↔
@@ -109,7 +120,8 @@ theorem independent_substitution_product {I : Type u} {X : I → Type v}
     classical
     exact ⟨fun i => Classical.choose (h i), fun i => Classical.choose_spec (h i)⟩
 
-/- Paper statements 69 (full), 70 (partial). -/
+/- Paper: Lemma 107 "Joint substitution into a scheme" (Section 2.2);
+   Remark 108 "Schemes over composite objects" (Section 2.2). -/
 noncomputable def composeScheme {I : Type u} {X : I → Type v} {Y : Type w}
     {B : Type z} (P : Scheme (∀ i, X i) B) (T : ∀ i, Scheme Y (X i)) :
     Scheme Y B := by
@@ -117,7 +129,7 @@ noncomputable def composeScheme {I : Type u} {X : I → Type v} {Y : Type w}
   exact ⟨fun y => if h : ∃ a : ∀ i, X i, ∀ i, (T i).app y = some (a i)
     then P.app (Classical.choose h) else none, Set.univ⟩
 
-/- Paper statement 69 (full). -/
+/- Paper: Lemma 107 "Joint substitution into a scheme" (Section 2.2). -/
 theorem parameter_scheme_comp {I : Type u} {X : I → Type v} {Y : Type w}
     {B : Type z} (P : Scheme (∀ i, X i) B) (T : ∀ i, Scheme Y (X i))
     (y : Y) (b : B) :
@@ -150,7 +162,7 @@ theorem parameter_scheme_comp {I : Type u} {X : I → Type v} {Y : Type w}
 
 variable {Q : Type u} {C : Q → Type v}
 
-/- Paper statement 78 (full). -/
+/- Paper: Definition 120 "Generated hierarchy" (Section 2.4). -/
 def Level (S : Signature.{u,v,w} Q C) (init : ∀ q, Set (C q)) : Nat → ∀ q, Set (C q)
   | 0 => init
   | n+1 => fun q => Level S init n q ∪
@@ -158,12 +170,12 @@ def Level (S : Signature.{u,v,w} Q C) (init : ∀ q, Set (C q)) : Nat → ∀ q,
         (∀ i, a i ∈ Level S init n (S.arg f i)) ∧ S.run f a = some x}
 
 
-/- Paper statement 79 (full). -/
+/- Paper: Theorem 122 "Closure and structural induction" (Section 2.4). -/
 theorem level_step (S : Signature.{u,v,w} Q C) (init : ∀ q, Set (C q))
     (n : Nat) (q : Q) : Level S init n q ⊆ Level S init (n+1) q :=
   fun _ h => Or.inl h
 
-/- Paper statement 79 (full). -/
+/- Paper: Theorem 122 "Closure and structural induction" (Section 2.4). -/
 theorem level_mono (S : Signature.{u,v,w} Q C) (init : ∀ q, Set (C q))
     {n m : Nat} (h : n ≤ m) (q : Q) : Level S init n q ⊆ Level S init m q := by
   induction m with
@@ -175,16 +187,16 @@ theorem level_mono (S : Signature.{u,v,w} Q C) (init : ∀ q, Set (C q))
       subst n
       exact fun _ hx => hx
 
-/- Paper statement 78 (full). -/
+/- Paper: Definition 120 "Generated hierarchy" (Section 2.4). -/
 def Generated (S : Signature.{u,v,w} Q C) (init : ∀ q, Set (C q)) (q : Q) :
     Set (C q) := {x | ∃ n, x ∈ Level S init n q}
 
-/- Paper statement 78 (full). -/
+/- Paper: Definition 120 "Generated hierarchy" (Section 2.4). -/
 def ClosedFamily (S : Signature.{u,v,w} Q C) (A : ∀ q, Set (C q)) : Prop :=
   ∀ q (f : S.Op q) (a : ∀ i, C (S.arg f i)) x,
     (∀ i, a i ∈ A (S.arg f i)) → S.run f a = some x → x ∈ A q
 
-/- Paper statement 79 (full). -/
+/- Paper: Theorem 122 "Closure and structural induction" (Section 2.4). -/
 theorem generated_closed (S : Signature.{u,v,w} Q C) (init : ∀ q, Set (C q)) :
     ClosedFamily S (Generated S init) := by
   classical
@@ -199,7 +211,7 @@ theorem generated_closed (S : Signature.{u,v,w} Q C) (init : ∀ q, Set (C q)) :
     exact Finset.le_sup (f := n) (Finset.mem_univ i)
   exact ⟨m+1, Or.inr ⟨f,a,hm,hx⟩⟩
 
-/- Paper statement 79 (full). -/
+/- Paper: Theorem 122 "Closure and structural induction" (Section 2.4). -/
 theorem generated_least (S : Signature.{u,v,w} Q C) (init A : ∀ q, Set (C q))
     (hinit : ∀ q, init q ⊆ A q) (hclosed : ClosedFamily S A) :
     ∀ q, Generated S init q ⊆ A q := by
@@ -216,7 +228,7 @@ theorem generated_least (S : Signature.{u,v,w} Q C) (init A : ∀ q, Set (C q))
   rcases hx with ⟨n,hn⟩
   exact hlev n q hn
 
-/- Paper statement 79 (full). -/
+/- Paper: Theorem 122 "Closure and structural induction" (Section 2.4). -/
 theorem generated_induction (S : Signature.{u,v,w} Q C) (init : ∀ q, Set (C q))
     (P : ∀ q, C q → Prop) (hinit : ∀ q x, x ∈ init q → P q x)
     (hstep : ∀ q (f : S.Op q) (a : ∀ i, C (S.arg f i)) x,
@@ -225,7 +237,7 @@ theorem generated_induction (S : Signature.{u,v,w} Q C) (init : ∀ q, Set (C q)
   exact fun q x hx => generated_least S init (fun q => {x | P q x})
     (fun q x h => hinit q x h) hstep q hx
 
-/- Paper statement 72 (full). -/
+/- Paper: Lemma 112 "Joint composition of schemes" (Section 2.3). -/
 theorem independent_restricted_product {I : Type u} {X : I → Type v}
     {A : I → Type w} (P : ∀ i, Scheme (X i) (A i)) (R : Set (∀ i, A i))
     (a : ∀ i, A i) :
@@ -233,7 +245,7 @@ theorem independent_restricted_product {I : Type u} {X : I → Type v}
     a ∈ R ∧ ∀ i, a i ∈ (P i).instances := by
   rw [independent_substitution_product P a]
 
-/- Paper statement 79 (full). -/
+/- Paper: Theorem 122 "Closure and structural induction" (Section 2.4). -/
 theorem generated_initial (S : Signature.{u,v,w} Q C)
     (init : ∀ q, Set (C q)) (q : Q) :
     init q ⊆ Generated S init q := fun _ h => ⟨0,h⟩

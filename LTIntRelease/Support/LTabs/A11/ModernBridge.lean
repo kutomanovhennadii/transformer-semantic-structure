@@ -1,5 +1,6 @@
 /- Shared formal support for the paper results.
-Related numbered paper statements: 65. -/
+In the paper: Section 1.6.
+Related paper statements: Theorem 97. -/
 import LTIntRelease.Support.LTabs.A11.Numeric
 import LTIntRelease.Support.LTabs.A11.Transport
 import LTIntRelease.Support.Literature.ModernProgramSimulation
@@ -12,7 +13,7 @@ namespace Modern
 open LTIntRelease.Literature.ModernCausal
 open AnchorSimulation ReferenceBlocks ProgramSimulation LocalMaps DenseHeads
 
-/- Paper statement 65 (partial). -/
+/- Paper: Theorem 97 "Realization bridge" (Section 1.6). -/
 def modernStack {d : ℕ} {A O : Type*} (P : A11.Program d)
     (emb : A → Work d) (r : O → Fin d)
     (ε : ℝ) (he : 0 < ε) (m : ℕ) : Stack P A O where
@@ -118,7 +119,7 @@ theorem choose_scale {d : ℕ} (P : A11.Program d) (ε R δ : ℝ)
 
 -- Fixed epsilon; m is chosen once from the finite program and cube,
 -- never from the input length or word.
-/- Paper statement 65 (partial). -/
+/- Paper: Theorem 97 "Realization bridge" (Section 1.6). -/
 theorem modern_contract_witness {d : ℕ} {A O : Type*} (P : A11.Program d)
     (emb : A → Work d) (r : O → Fin d) (ε R δ : ℝ)
     (he : 0 < ε) (hR : 0 ≤ R) (hδ : 0 < δ) :
@@ -228,7 +229,7 @@ theorem choose_joint_scale {d : ℕ} (P : A11.Program d) (ε R δ e : ℝ)
       _ ≤ BOSCode.q m * B := mul_le_mul_of_nonneg_right hsq hB
       _ ≤ e := hh
 
-/- Paper statement 65 (partial). -/
+/- Paper: Theorem 97 "Realization bridge" (Section 1.6). -/
 theorem modern_numeric_class_contract (A O : Type*) (ε : ℝ) (he : 0 < ε) :
     NumericClassContract A O (modernMember ε he) := by
   intro d P emb r R δ e hR hδ he'

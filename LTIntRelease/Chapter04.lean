@@ -1,32 +1,10 @@
-/- Operational factorization and semantic capacity. See the README for exact paper-number references. -/
-import LTIntRelease.Chapter02.Core.Generalization
-import LTIntRelease.Chapter02.Core.Observation
-import LTIntRelease.Chapter02.Core.Relations
-import LTIntRelease.Chapter03.Core.Attention
-import LTIntRelease.Chapter03.Core.Geometry
-import LTIntRelease.Chapter04.Core.Abstract
-import LTIntRelease.Chapter04.Core.CausalCoefficientCompletion
-import LTIntRelease.Chapter04.Core.Core
-import LTIntRelease.Chapter04.Core.EnsembleKernel
-import LTIntRelease.Chapter04.Core.EnsembleRefinement
-import LTIntRelease.Chapter04.Core.EnsembleRelation
-import LTIntRelease.Chapter04.Core.Flag
-import LTIntRelease.Chapter04.Core.FlagCompletion
-import LTIntRelease.Chapter04.Core.FunctionalCompletion
-import LTIntRelease.Chapter04.Core.JointExtension
-import LTIntRelease.Chapter04.Core.MarkedFlagCompletion
-import LTIntRelease.Chapter04.Core.OperationalClosure
-import LTIntRelease.Chapter04.Core.OperationalExtension
-import LTIntRelease.Chapter04.Core.OperationalFactor
-import LTIntRelease.Chapter04.Core.OperationalTransfer
-import LTIntRelease.Chapter04.Core.Operator
-import LTIntRelease.Chapter04.Core.RegularityCompletion
-import LTIntRelease.Chapter04.Core.RelativeCompletion
-import LTIntRelease.Chapter04.Core.Saturation
-import LTIntRelease.Chapter04.Core.Suffix
-import LTIntRelease.Chapter04.Core.Supplement
-import LTIntRelease.Chapter04.Core.Velocity
-import LTIntRelease.Chapter04.Core.Witness
-import LTIntRelease.Chapter04.Revised.Contrast
-import LTIntRelease.Chapter04.Revised.Shear
-import LTIntRelease.Chapter04.Revised.Stabilizer
+/- Chapter 4 of the paper. The numbered statements are in the files `Chapter04/SectionNN.lean`,
+one file for each section of the paper with formalized statements; the helper lemmas are in the folders `Chapter04/SectionNN`. -/
+import LTIntRelease.Chapter04.Section01
+import LTIntRelease.Chapter04.Section02
+import LTIntRelease.Chapter04.Section03
+import LTIntRelease.Chapter04.Section04
+import LTIntRelease.Chapter04.Section05
+import LTIntRelease.Chapter04.Section06
+import LTIntRelease.Chapter04.Section07
+import LTIntRelease.Chapter04.Section08

@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 487. -/
+In the paper: Appendix G.5.
+Related paper statements: Theorem 840. -/
 import LTIntRelease.Chapter06.Core.LegacyVariableRole
 
 namespace LTIntRelease.LTInt.P05
@@ -57,7 +58,7 @@ theorem fixed_role_log_card (cap : Fin J→ℕ) (hcap : ∀ j,0<cap j)
     have h := hcap j
     positivity
 
-/- Paper statement 487 (partial). -/
+/- Paper: Theorem 840 "Price of separate responses" (Appendix G.5). -/
 theorem actual_T95_fixed_roles
     (S : ∀ j,Ω→U×U→Y j) (cap : Fin J→ℕ)
     (quant : ∀ j,Y j→Fin (cap j)) (sample : ∀ j,I j→U×U)
@@ -120,7 +121,7 @@ end Fixed
 -- Inversion without assuming a new existence theorem about entropy.
 -- r is the inverse value determined on [0,1/2].
 
-/- Paper statement 487 (partial). -/
+/- Paper: Theorem 840 "Price of separate responses" (Appendix G.5). -/
 theorem T95_risk_threshold (m C d Delta r : ℝ) (hm : 0< m) (hd : 0<d)
     (hr : 0≤r ∧ r≤1/2) (hDelta : 0≤Delta)
     (hinv : binaryEntropyNats r=(1-C/m)*Real.log 2)

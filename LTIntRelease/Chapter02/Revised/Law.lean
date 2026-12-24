@@ -1,5 +1,7 @@
 /- Language and semantic patterns.
-Related numbered paper statements: 100, 101, 102, 103, 104, 107, 126, 127, 428, 437. -/
+In the paper: Sections 2.9, 2.10, 2.13, 8.1, 8.5.
+Related paper statements: Definition 159, Definition 161, Definition 163, Definition 165,
+  Proposition 167, Proposition 171, Definition 194, Lemma 195, Proposition 743, Theorem 760. -/
 import Mathlib
 
 /-!
@@ -19,15 +21,20 @@ open Finset
 section Law
 variable {Ω Sym : Type*} [Fintype Ω] [DecidableEq Sym] (μ : Ω → ℝ) (Y : Ω → List Sym)
 
-/- Paper statements 100 (partial), 101 (partial), 126 (full). -/
+/- Paper: Definition 159 "Finite probabilistic language" (Section 2.9);
+   Definition 161 "Cylinder, continuation law, and text context" (Section 2.9);
+   Definition 194 "Probability of a prefix" (Section 2.13). -/
 /-- Cylinder of a string `x`: the realizations whose text begins with `x`. -/
 def cyl (x : List Sym) : Finset Ω := univ.filter (fun ω => x <+: Y ω)
 
-/- Paper statements 100 (partial), 101 (partial), 126 (full). -/
+/- Paper: Definition 159 "Finite probabilistic language" (Section 2.9);
+   Definition 161 "Cylinder, continuation law, and text context" (Section 2.9);
+   Definition 194 "Probability of a prefix" (Section 2.13). -/
 /-- Probability of the cylinder `P(x)`. -/
 def cylP (x : List Sym) : ℝ := ∑ ω ∈ cyl Y x, μ ω
 
-/- Paper statements 100 (partial), 101 (partial). -/
+/- Paper: Definition 159 "Finite probabilistic language" (Section 2.9);
+   Definition 161 "Cylinder, continuation law, and text context" (Section 2.9). -/
 /-- Continuation law `P_x(w) = P(xw)/P(x)`. -/
 def contP (x w : List Sym) : ℝ := cylP μ Y (x ++ w) / cylP μ Y x
 
@@ -36,7 +43,7 @@ variable {μ}
 theorem cylP_nonneg (hμ : ∀ ω, 0 ≤ μ ω) (x : List Sym) : 0 ≤ cylP μ Y x :=
   Finset.sum_nonneg (fun ω _ => hμ ω)
 
-/- Paper statement 127 (partial). -/
+/- Paper: Lemma 195 "Additivity of probabilities" (Section 2.13). -/
 /-- The cylinder of an extended prefix is contained in the cylinder of the prefix. -/
 theorem cylP_mono (hμ : ∀ ω, 0 ≤ μ ω) (x a : List Sym) : cylP μ Y (x ++ a) ≤ cylP μ Y x := by
   unfold cylP
@@ -48,7 +55,8 @@ theorem cylP_mono (hμ : ∀ ω, 0 ≤ μ ω) (x a : List Sym) : cylP μ Y (x ++
 theorem contP_nonneg (hμ : ∀ ω, 0 ≤ μ ω) (x w : List Sym) : 0 ≤ contP μ Y x w :=
   div_nonneg (cylP_nonneg Y hμ _) (cylP_nonneg Y hμ _)
 
-/- Paper statements 104 (full), 437 (partial). -/
+/- Paper: Proposition 167 "Refinement law and generating process" (Section 2.9);
+   Theorem 760 "Autoregressive correspondence" (Section 8.5). -/
 /-- Item 1: refinement law. -/
 theorem refine_law (hμ : ∀ ω, 0 ≤ μ ω) {x a : List Sym} (h : 0 < cylP μ Y (x ++ a))
     (w : List Sym) : contP μ Y (x ++ a) w = contP μ Y x (a ++ w) / contP μ Y x a := by
@@ -65,7 +73,8 @@ theorem cylP_pos_of_contP_pos (hμ : ∀ ω, 0 ≤ μ ω) {x a : List Sym} (h : 
     rw [← heq, zero_div] at h
     exact absurd h (lt_irrefl 0)
 
-/- Paper statements 104 (full), 437 (partial). -/
+/- Paper: Proposition 167 "Refinement law and generating process" (Section 2.9);
+   Theorem 760 "Autoregressive correspondence" (Section 8.5). -/
 /-- Item 2: equality of continuation laws up to the horizon `h` is preserved
 by refinement, passing to the horizon `h − |a|`. -/
 theorem refine_horizon (hμ : ∀ ω, 0 ≤ μ ω) {x x' a : List Sym} {h : ℕ}
@@ -94,7 +103,8 @@ def genProb (L : St → List Sym → ℝ) (D : Sym → St → St) : St → List 
   | _, [] => 1
   | σ, a :: w => L σ [a] * genProb L D (D a σ) w
 
-/- Paper statements 104 (full), 437 (partial). -/
+/- Paper: Proposition 167 "Refinement law and generating process" (Section 2.9);
+   Theorem 760 "Autoregressive correspondence" (Section 8.5). -/
 /-- Item 3: the process generates strings with the probabilities of the state law.
 State laws are prefix laws on strings: `L σ [] = 1`, nonnegativity, and
 `L σ (a :: w) = 0` when `L σ [a] = 0`. -/
@@ -118,17 +128,18 @@ end Process
 section PrefixProcess
 variable {Ω Sym : Type*} [Fintype Ω] [DecidableEq Sym] {μ : Ω → ℝ} (Y : Ω → List Sym)
 
-/- Paper statements 100 (partial), 101 (partial). -/
+/- Paper: Definition 159 "Finite probabilistic language" (Section 2.9);
+   Definition 161 "Cylinder, continuation law, and text context" (Section 2.9). -/
 /-- Prefixes of positive probability as states. -/
 def PosPrefix (μ : Ω → ℝ) (Y : Ω → List Sym) : Type _ := {x : List Sym // 0 < cylP μ Y x}
 
-/- Paper statement 101 (partial). -/
+/- Paper: Definition 161 "Cylinder, continuation law, and text context" (Section 2.9). -/
 /-- Refinement of a prefix by a symbol `a`; for zero probability the state does not change
 (this does not affect the generation probability). -/
 def prefixStep (a : Sym) (x : PosPrefix μ Y) : PosPrefix μ Y :=
   if h : 0 < cylP μ Y (x.1 ++ [a]) then ⟨x.1 ++ [a], h⟩ else x
 
-/- Paper statement 104 (full). -/
+/- Paper: Proposition 167 "Refinement law and generating process" (Section 2.9). -/
 /-- Item 3 for the prefixes themselves: `σ = x`, `D_a x = xa`. -/
 theorem genProb_prefix (hμ : ∀ ω, 0 ≤ μ ω) (x : PosPrefix μ Y) (w : List Sym) :
     genProb (fun x : PosPrefix μ Y => contP μ Y x.1) (prefixStep Y) x w = contP μ Y x.1 w := by
@@ -162,11 +173,14 @@ end PrefixProcess
 section Hierarchy
 variable {W A B : Type*} [Fintype W] [DecidableEq A] [DecidableEq B]
 
-/- Paper statements 102 (partial), 103 (partial). -/
+/- Paper: Definition 163 "Hierarchy of continuation observations" (Section 2.9);
+   Definition 165 "Joint distribution" (Section 2.9). -/
 /-- Image of the law `p` on `W` under the map `C`. -/
 def push (C : W → A) (p : W → ℝ) (b : A) : ℝ := ∑ w ∈ univ.filter (fun w => C w = b), p w
 
-/- Paper statements 102 (partial), 107 (full), 428 (partial). -/
+/- Paper: Definition 163 "Hierarchy of continuation observations" (Section 2.9);
+   Proposition 171 "Composition of blocks" (Section 2.10);
+   Proposition 743 "Composition of joint semantic operations" (Section 8.1). -/
 /-- The image under a composition is the iterated image: `p^{(j−1)} = (g_j)_# p^{(j)}`. -/
 theorem push_comp [Fintype A] (C : W → A) (g : A → B) (p : W → ℝ) :
     push (g ∘ C) p = push g (push C p) := by
@@ -184,7 +198,8 @@ theorem push_comp [Fintype A] (C : W → A) (g : A → B) (p : W → ℝ) :
   · intro h
     exact ⟨by rw [h]; exact hx, h⟩
 
-/- Paper statements 102 (partial), 437 (partial). -/
+/- Paper: Definition 163 "Hierarchy of continuation observations" (Section 2.9);
+   Theorem 760 "Autoregressive correspondence" (Section 8.5). -/
 /-- Equality of laws at level `j` implies equality of laws at all coarser levels. -/
 theorem push_eq_of_finer [Fintype A] (C : W → A) (g : A → B) {p p' : W → ℝ}
     (h : push C p = push C p') : push (g ∘ C) p = push (g ∘ C) p' := by
@@ -200,7 +215,7 @@ def jointDiag (p : Fin 2 × Fin 2) : ℝ := if p.1 = p.2 then 1 / 2 else 0
 /-- Uniform measure on `{(0,1),(1,0)}`. -/
 def jointAnti (p : Fin 2 × Fin 2) : ℝ := if p.1 = p.2 then 0 else 1 / 2
 
-/- Paper statement 428 (partial). -/
+/- Paper: Proposition 743 "Composition of joint semantic operations" (Section 8.1). -/
 theorem marginals_not_determine :
     (∀ a : Fin 2, ∑ b, jointDiag (a, b) = ∑ b, jointAnti (a, b)) ∧
     (∀ b : Fin 2, ∑ a, jointDiag (a, b) = ∑ a, jointAnti (a, b)) ∧

@@ -1,5 +1,6 @@
 /- Semantic invariants and carriers.
-Related numbered paper statements: 417. -/
+In the paper: Section 7.5.
+Related paper statements: Theorem 725. -/
 import LTIntRelease.Chapter07.Core.ExactReduction
 
 namespace LTIntRelease.LTInt.P06
@@ -106,7 +107,7 @@ theorem mismatch_full_omission
   · simp [mismatches,mix,duplicate,hleft j,hr,omitted]
   · simp [mismatches,mix,duplicate,hleft j,hr,omitted]
 
-/- Paper statement 417 (partial). -/
+/- Paper: Theorem 725 "Sharpness of the bounds of the local cost" (Section 7.5). -/
 theorem duplicate_work_exact (K : Set (Finset J))
     (hdown : ∀ A ∈ K,∀ B ⊆ A,B ∈ K)
     (h1 : ∀ j : J,{j} ∈ K)
@@ -136,7 +137,7 @@ theorem duplicate_work_exact (K : Set (Finset J))
     have hd := hdown _ hk _ (mismatches_subset_omitted g hl a v)
     simp [duplicateReader,hleft',hd]
 
-/- Paper statement 417 (partial). -/
+/- Paper: Theorem 725 "Sharpness of the bounds of the local cost" (Section 7.5). -/
 theorem duplicate_information
     (g : Finset (J × Bool)) (hl : ∀ j,(j,false) ∈ g) :
     Covers {d | ∃ a v : J → Bool, signProduct a ≠ signProduct v ∧
@@ -151,7 +152,7 @@ def pairMask (j : J) : Finset (J × Bool) := {(j,false),(j,true)}
 def diagonalDomain (_ : Unit) : Set (J × Bool → Bool) :=
   Set.range duplicate
 
-/- Paper statement 417 (partial). -/
+/- Paper: Theorem 725 "Sharpness of the bounds of the local cost" (Section 7.5). -/
 theorem diagonal_closed_iff (g : Finset (J × Bool)) :
     ClosedMask diagonalDomain g ↔ ∀ j : J, ((j,false) ∈ g ↔ (j,true) ∈ g) := by
   classical
@@ -183,7 +184,7 @@ theorem diagonal_pair_closed (j : J) :
   intro i
   by_cases h : i=j <;> simp [pairMask,h]
 
-/- Paper statement 417 (partial). -/
+/- Paper: Theorem 725 "Sharpness of the bounds of the local cost" (Section 7.5). -/
 theorem diagonal_atom (x : J × Bool) :
     atom diagonalDomain x = pairMask x.1 := by
   classical
@@ -209,7 +210,7 @@ theorem diagonal_atom (x : J × Bool) :
     subst j
     cases b <;> cases c <;> simp_all
 
-/- Paper statement 417 (partial). -/
+/- Paper: Theorem 725 "Sharpness of the bounds of the local cost" (Section 7.5). -/
 theorem duplicate_card (g : Finset (J × Bool))
     (hl : ∀ j,(j,false) ∈ g) :
     g.card = 2 * Fintype.card J - (omitted g).card := by
@@ -240,7 +241,7 @@ theorem keepFor_omitted (D : Finset J) : omitted (keepFor D) = D := by
   ext j
   simp [keepFor,omitted]
 
-/- Paper statement 417 (partial). -/
+/- Paper: Theorem 725 "Sharpness of the bounds of the local cost" (Section 7.5). -/
 theorem duplicate_min_exact (K : Set (Finset J))
     (hdown : ∀ A ∈ K,∀ B ⊆ A,B ∈ K)
     (h0 : ∅ ∈ K) (h1 : ∀ j : J,{j} ∈ K) :
@@ -270,7 +271,7 @@ theorem duplicate_min_exact (K : Set (Finset J))
 -- At most one mismatching pair: every K containing singleton faces
 -- yields the same response. More generally the r-skeleton controls it.
 
-/- Paper statement 417 (partial). -/
+/- Paper: Theorem 725 "Sharpness of the bounds of the local cost" (Section 7.5). -/
 theorem duplicate_read_equal_on_skeleton (K K' : Set (Finset J))
     (r : ℕ) (h : ∀ D : Finset J,D.card ≤ r → (D ∈ K ↔ D ∈ K'))
     (z : J × Bool → Bool) (hz : (mismatches z).card ≤ r) :

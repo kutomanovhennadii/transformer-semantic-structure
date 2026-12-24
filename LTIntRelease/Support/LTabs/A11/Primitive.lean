@@ -1,8 +1,9 @@
 /- Shared formal support for the paper results.
-Related numbered paper statements: 63. -/
+In the paper: Section 1.6.
+Related paper statements: Definition 95. -/
 import Mathlib
 
-/- Version 4: neutral syntax of the four-operation construction.
+/- Neutral syntax of the four-operation construction.
    No concrete attention, normalization or activation is a premise here. -/
 namespace LTIntRelease.LTabs.A11
 open scoped BigOperators
@@ -36,12 +37,12 @@ structure HingeSpec (d : ℕ) where
   bias : Fin width → ℝ
   out : Fin d → Fin width → ℝ
 
-/- Paper statement 63 (partial). -/
+/- Paper: Definition 95 "Component conditions" (Section 1.6). -/
 inductive Primitive (d : ℕ)
   | mean (F : MeanSpec d)
   | hinges (F : HingeSpec d)
 
-/- Paper statement 63 (partial). -/
+/- Paper: Definition 95 "Component conditions" (Section 1.6). -/
 def step {d : ℕ} (op : Primitive d) (u : Stream d) : Stream d :=
   match op with
   | .mean F => fun i j => u i j +

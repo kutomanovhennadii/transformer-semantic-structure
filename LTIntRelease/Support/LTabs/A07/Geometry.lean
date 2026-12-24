@@ -1,5 +1,6 @@
 /- Shared formal support for the paper results.
-Related numbered paper statements: 56. -/
+In the paper: Section 1.6.
+Related paper statements: Lemma 83. -/
 import LTIntRelease.Support.LTabs.A07.Core
 
 open Set
@@ -105,12 +106,12 @@ theorem strict_rho_le_choice {H A : Type*} [MetricSpace H] (D : H → A)
     rho (strictRegion s a) h ≤ rho (choiceRegion D a) h :=
   rho_mono _ _ h (strict_choice D s hg a)
 
-/- Paper statement 56 (partial). -/
+/- Paper: Lemma 83 "Change of margins" (Section 1.6). -/
 theorem margin_delta {A : Type*} (z w : A → ℝ) (a b : A) :
     margin w a b = margin z a b + (w a - z a) - (w b - z b) := by
   unfold margin; ring
 
-/- Paper statement 56 (partial). -/
+/- Paper: Lemma 83 "Change of margins" (Section 1.6). -/
 theorem strict_after_pair_bound {A : Type*} (z w : A → ℝ) (a : A)
     (hb : ∀ b, b ≠ a → |margin w a b - margin z a b| < margin z a b) :
     ∀ b, b ≠ a → w b < w a := by
@@ -118,7 +119,7 @@ theorem strict_after_pair_bound {A : Type*} (z w : A → ℝ) (a : A)
   have h := abs_lt.mp (hb b hne)
   unfold margin at h; linarith
 
-/- Paper statement 56 (partial). -/
+/- Paper: Lemma 83 "Change of margins" (Section 1.6). -/
 theorem margin_after_uniform_bound {A : Type*} (z w : A → ℝ) (a : A) (e : ℝ)
     (hb : ∀ b, |w b - z b| ≤ e) :
     ∀ b, margin z a b - 2*e ≤ margin w a b := by
@@ -127,7 +128,7 @@ theorem margin_after_uniform_bound {A : Type*} (z w : A → ℝ) (a : A) (e : �
   have hc := abs_le.mp (hb b)
   unfold margin; linarith
 
-/- Paper statement 56 (partial). -/
+/- Paper: Lemma 83 "Change of margins" (Section 1.6). -/
 theorem minMargin_after_uniform_bound {A : Type*} [Fintype A] [DecidableEq A]
     (z w : A → ℝ) (a : A) (hn : (competitors a).Nonempty) (e : ℝ)
     (hb : ∀ b, |w b - z b| ≤ e) :

@@ -215,21 +215,6 @@ James Vuckovic, Aristide Baratin, and Remi Tachet~des Combes.
 \newblock A mathematical theory of attention, 2020.
 \newblock arXiv:2007.02876v2; \url{https://doi.org/10.48550/arXiv.2007.02876}.
 
-\bibitem[Kazemnejad et~al.(2023)Kazemnejad, Padhi, Natesan~Ramamurthy, Das, and Reddy]{p07-kazemnejad2023}
-Amirhossein Kazemnejad, Inkit Padhi, Karthikeyan Natesan~Ramamurthy, Payel Das, and Siva Reddy.
-\newblock The impact of positional encoding on length generalization in transformers.
-\newblock In \emph{Advances in Neural Information Processing Systems 36 (NeurIPS 2023)}, pages 24892--24928, 2023.
-\newblock \doi{10.52202/075280-1082}.
-\newblock Theorem~1 and Appendix~C.1 cited from \url{https://arxiv.org/abs/2305.19466v2}.
-
-\bibitem[Yang and Chiang(2024)]{p00-yang2024counting}
-Andy Yang and David Chiang.
-\newblock Counting like transformers: Compiling temporal counting logic into softmax transformers.
-\newblock In \emph{Conference on Language Modeling}, 2024.
-\newblock \doi{10.52202/087200-0093}.
-\newblock URL \url{https://arxiv.org/abs/2404.04393}.
-\newblock arXiv:2404.04393v2.
-
 \bibitem[Ainslie et~al.(2023)Ainslie, Lee-Thorp, de~Jong, Zemlyanskiy, Lebr{\'o}n, and Sanghai]{p00-ainslie2023gqa}
 Joshua Ainslie, James Lee-Thorp, Michiel de~Jong, Yury Zemlyanskiy, Federico Lebr{\'o}n, and Sumit Sanghai.
 \newblock {GQA}: Training generalized multi-query transformer models from multi-head checkpoints.
@@ -270,6 +255,21 @@ Ruibin Xiong, Yunchang Yang, Di~He, Kai Zheng, Shuxin Zheng, Chen Xing, Huishuai
 \newblock In \emph{International Conference on Machine Learning}, 2020.
 \newblock URL \url{https://arxiv.org/abs/2002.04745}.
 \newblock arXiv:2002.04745.
+
+\bibitem[Kazemnejad et~al.(2023)Kazemnejad, Padhi, Natesan~Ramamurthy, Das, and Reddy]{p07-kazemnejad2023}
+Amirhossein Kazemnejad, Inkit Padhi, Karthikeyan Natesan~Ramamurthy, Payel Das, and Siva Reddy.
+\newblock The impact of positional encoding on length generalization in transformers.
+\newblock In \emph{Advances in Neural Information Processing Systems 36 (NeurIPS 2023)}, pages 24892--24928, 2023.
+\newblock \doi{10.52202/075280-1082}.
+\newblock Theorem~1 and Appendix~C.1 cited from \url{https://arxiv.org/abs/2305.19466v2}.
+
+\bibitem[Yang and Chiang(2024)]{p00-yang2024counting}
+Andy Yang and David Chiang.
+\newblock Counting like transformers: Compiling temporal counting logic into softmax transformers.
+\newblock In \emph{Conference on Language Modeling}, 2024.
+\newblock \doi{10.52202/087200-0093}.
+\newblock URL \url{https://arxiv.org/abs/2404.04393}.
+\newblock arXiv:2404.04393v2.
 
 \bibitem[Armenta and Jodoin(2020)]{p03-armenta2020}
 Marco~Antonio Armenta and Pierre-Marc Jodoin.
@@ -797,6 +797,18 @@ Alessandro Achille and Stefano Soatto.
 \newblock \emph{Journal of Machine Learning Research}, 19\penalty0 (50):\penalty0 1--34, 2018.
 \newblock URL \url{https://jmlr.org/papers/volume19/17-646/17-646.pdf}.
 
+\bibitem[Di~Poce et~al.(2026)Di~Poce, D'Acunto, Calvanese~Strinati, Barbarossa, and Di~Lorenzo]{p03b-dipoce2026}
+Giuseppe Di~Poce, Gabriele D'Acunto, Emilio Calvanese~Strinati, Sergio Barbarossa, and Paolo Di~Lorenzo.
+\newblock Causal semantic communications via constructive abstractions.
+\newblock \url{https://arxiv.org/abs/2612.05427}, 2026.
+\newblock First submitted 3 December 2026; Theorem 1, Eqs. (11)--(14); \url{https://doi.org/10.48550/arxiv.2612.05427}.
+
+\bibitem[Chedid(2026)]{p03b-chedid2026}
+Fouad~B. Chedid.
+\newblock Toward a theoretical understanding of transformer attention: Bayesian estimation and predictive sufficiency.
+\newblock \url{https://arxiv.org/abs/2611.30349v1}, 2026.
+\newblock 23 November 2026; Sections 7.1, 7.3--7.4; \url{https://doi.org/10.48550/arxiv.2611.30349}.
+
 \bibitem[Miao et~al.(2009)Miao, Zhao, Yao, Li, and Xu]{p03b-miao2009}
 D.~Q. Miao, Y.~Zhao, Y.~Y. Yao, H.~X. Li, and F.~F. Xu.
 \newblock Relative reducts in consistent and inconsistent decision tables of the pawlak rough set model.
@@ -821,18 +833,6 @@ Giovanni Alberti, Helmut B{\"o}lcskei, Camillo De~Lellis, G{\"u}nther Koliander,
 \newblock Lossless analog compression.
 \newblock \emph{IEEE Transactions on Information Theory}, 65\penalty0 (11):\penalty0 7480--7513, 2019.
 \newblock \doi{10.1109/TIT.2019.2923091}.
-
-\bibitem[Di~Poce et~al.(2026)Di~Poce, D'Acunto, Calvanese~Strinati, Barbarossa, and Di~Lorenzo]{p03b-dipoce2026}
-Giuseppe Di~Poce, Gabriele D'Acunto, Emilio Calvanese~Strinati, Sergio Barbarossa, and Paolo Di~Lorenzo.
-\newblock Causal semantic communications via constructive abstractions.
-\newblock \url{https://arxiv.org/abs/2612.05427}, 2026.
-\newblock First submitted 3 December 2026; Theorem 1, Eqs. (11)--(14); \url{https://doi.org/10.48550/arxiv.2612.05427}.
-
-\bibitem[Chedid(2026)]{p03b-chedid2026}
-Fouad~B. Chedid.
-\newblock Toward a theoretical understanding of transformer attention: Bayesian estimation and predictive sufficiency.
-\newblock \url{https://arxiv.org/abs/2611.30349v1}, 2026.
-\newblock 23 November 2026; Sections 7.1, 7.3--7.4; \url{https://doi.org/10.48550/arxiv.2611.30349}.
 
 \bibitem[Faghihi and Saki(2026)]{p03b-faghihi2026}
 Usef Faghihi and Amir Saki.
@@ -1346,6 +1346,13 @@ Idan Simai, Shauli Ravfogel, and Uri Shaham.
 \newblock \url{https://arxiv.org/abs/2610.32516v1}, 2026.
 \newblock 23 October 2026; Theorem 1, Proposition 1, Appendices A.2--A.3; \url{https://doi.org/10.48550/arxiv.2610.32516}.
 
+\bibitem[Panaretos and Zemel(2019)]{p03b-panaretos2019}
+Victor~M. Panaretos and Yoav Zemel.
+\newblock Statistical aspects of wasserstein distances.
+\newblock \emph{Annual Review of Statistics and Its Application}, 6:\penalty0 405--431, 2019.
+\newblock \doi{10.1146/annurev-statistics-030718-104938}.
+\newblock Section 2.3; \url{https://arxiv.org/abs/1806.05500v3}.
+
 \bibitem[Bubenik and Elchesen(2022)]{p03b-bubenik2022}
 Peter Bubenik and Alex Elchesen.
 \newblock Universality of persistence diagrams and the bottleneck and wasserstein distances.
@@ -1358,13 +1365,6 @@ Peter Bubenik and Alex Elchesen.
 \newblock \emph{Studia Mathematica}, 290\penalty0 (2):\penalty0 121--170, 2026.
 \newblock \doi{10.4064/sm250522-6-5}.
 \newblock arXiv:2411.05678v3, 6 April 2026; journal published online 1 September 2026.
-
-\bibitem[Panaretos and Zemel(2019)]{p03b-panaretos2019}
-Victor~M. Panaretos and Yoav Zemel.
-\newblock Statistical aspects of wasserstein distances.
-\newblock \emph{Annual Review of Statistics and Its Application}, 6:\penalty0 405--431, 2019.
-\newblock \doi{10.1146/annurev-statistics-030718-104938}.
-\newblock Section 2.3; \url{https://arxiv.org/abs/1806.05500v3}.
 
 \bibitem[Erramilli(2026)]{p03b-erramilli2026}
 Vijay Erramilli.

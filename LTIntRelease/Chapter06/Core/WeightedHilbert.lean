@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 267, 268, 300, 444. -/
+In the paper: Sections 5.3, 5.7, 8.10.
+Related paper statements: Proposition 468, Theorem 470, Proposition 527, Theorem 783. -/
 import LTIntRelease.Chapter06.Core.FiniteSignal
 import Mathlib.Analysis.InnerProductSpace.PiL2
 
@@ -67,7 +68,7 @@ theorem weightedL2_sub (p : S → ℝ) (f g : S → H) :
   ext s
   simp [weightedL2_apply,smul_sub]
 
-/- Paper statement 444 (partial). -/
+/- Paper: Theorem 783 "General quantitative bound of the functional error" (Section 8.10). -/
 theorem weightedRMS_triangle (p : S → ℝ) (f g : S → H) :
     weightedRMS p (fun s => f s + g s) ≤ weightedRMS p f + weightedRMS p g := by
   unfold weightedRMS
@@ -138,7 +139,9 @@ theorem weighted_mean_jensen_sq (p : S → ℝ) (hp : ∀ s, 0 ≤ p s)
   simpa [weightedMean,hp1] using H
 
 -- Exact variance identity, valid for vector-valued observations.
-/- Paper statements 267 (partial), 268 (partial), 300 (partial). -/
+/- Paper: Proposition 468 "Functional variability of realizations" (Section 5.3);
+   Theorem 470 "Expected risk and consistency of functional responses" (Section 5.3);
+   Proposition 527 "Joint compensation under affine reading" (Section 5.7). -/
 theorem weighted_variance_split (p : S → ℝ) (hp : ∀ s, 0 ≤ p s)
     (hp1 : ∑ s, p s = 1) (f : S → H) (b : H) :
     weightedRMS p (fun s => f s-b)^2 =

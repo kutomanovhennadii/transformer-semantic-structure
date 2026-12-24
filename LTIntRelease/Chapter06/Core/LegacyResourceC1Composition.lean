@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 381, 466. -/
+In the paper: Section 6.8; Appendix G.2.
+Related paper statements: Theorem 661, Lemma 819. -/
 import LTIntRelease.Chapter06.Core.LegacyResourceRMSFrechet
 
 import Mathlib.Analysis.Calculus.MeanValue
@@ -68,7 +69,8 @@ theorem resource_compact_norm_bound {s : Set E} (hs : IsCompact s)
 -- compact neighbourhood. This is the declared mixed-domain
 -- contract, not a domain chosen after observing the labels.
 
-/- Paper statements 381 (partial), 466 (partial). -/
+/- Paper: Theorem 661 "Sufficient reserve for positive participation" (Section 6.8);
+   Lemma 819 "Finite chain of operators" (Appendix G.2). -/
 theorem resource_uniform_C1_comp
     (s : Set E) (t : Set F) (hs : IsCompact s) (ht : IsCompact t)
     (f : ℕ→E→F) (f0 : E→F) (g : ℕ→F→G) (g0 : F→G)
@@ -138,7 +140,7 @@ theorem resource_uniform_C1_comp
       field_simp [show 4*(Mf+Mg+2)≠0 by positivity]
     nlinarith [mul_nonneg heta.le hMf,mul_nonneg heta.le hMg]
 
-/- Paper statement 381 (partial). -/
+/- Paper: Theorem 661 "Sufficient reserve for positive participation" (Section 6.8). -/
 theorem resource_derivative_bound_independent_convex
     (s : Set E) (hs : Convex ℝ s) (f : E→F) (M : ℝ)
     (hd : ∀ x∈s,DifferentiableAt ℝ f x)

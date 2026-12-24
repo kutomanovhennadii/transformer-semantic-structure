@@ -1,5 +1,7 @@
 /- Language and semantic patterns.
-Related numbered paper statements: 127, 128, 129, 130, 131, 132, 133. -/
+In the paper: Section 2.13.
+Related paper statements: Lemma 195, Definition 196, Lemma 198, Definition 199, Lemma 200,
+  Lemma 201, Definition 202. -/
 import LTIntRelease.Chapter02.Revised.Recognition
 import LTIntRelease.Chapter02.Revised.Contrasts
 
@@ -13,15 +15,15 @@ section Ladder
 variable {Ω A T U : Type*} [Fintype Ω] [Fintype A] [Fintype T] [Fintype U]
   [DecidableEq A] [DecidableEq T] [DecidableEq U] [DecidableEq Ω]
 
-/- Paper statement 128 (partial). -/
+/- Paper: Definition 196 "Semantic hierarchy and embedding multiplicity" (Section 2.13). -/
 def ladderUnit (types : Ω → ℕ → T) (k : ℕ) (ω : Ω) : Fin k → T :=
   fun i => types ω i.val
 
-/- Paper statement 128 (partial). -/
+/- Paper: Definition 196 "Semantic hierarchy and embedding multiplicity" (Section 2.13). -/
 def ladderTruncate (k : ℕ) (s : Fin (k+1) → T) : Fin k → T :=
   fun i => s i.castSucc
 
-/- Paper statement 129 (partial). -/
+/- Paper: Lemma 198 "Addition over embedding" (Section 2.13). -/
 theorem ladder_truncate (types : Ω → ℕ → T) (k : ℕ) (ω : Ω) :
     ladderTruncate k (ladderUnit types (k+1) ω) = ladderUnit types k ω := rfl
 
@@ -45,7 +47,7 @@ theorem prefix_next_unique {x y : List A} (h : x <+: y)
     have h' := (List.prefix_append_right_inj x).mp hb
     exact (List.cons_prefix_cons.mp h').1
 
-/- Paper statement 127 (partial). -/
+/- Paper: Lemma 195 "Additivity of probabilities" (Section 2.13). -/
 /-- A text ends with EOS, so a prefix containing no EOS is unfinished.
 The existing cylinder law is partitioned by the next symbol. -/
 theorem cylP_sum_next (μ : Ω → ℝ) (Y : Ω → List A) (eos : A)
@@ -87,25 +89,26 @@ theorem cylP_sum_next (μ : Ω → ℝ) (Y : Ω → List A) (eos : A)
   rw [← Finset.sum_fiberwise (cyl Y x) next μ]
   simp_rw [hf]
 
-/- Paper statement 130 (partial). -/
+/- Paper: Definition 199 "Variants of a level of the hierarchy" (Section 2.13). -/
 /-- The upper unit is a pair of the previous unit and its refinement.
 Use the proved type-mass marginalization rather than duplicating it. -/
 def positiveRefinements (μ : Ω → ℝ) (Y : Ω → List A)
     (lower : Ω → T) (upper : Ω → U) (x : List A) (t : T) : Finset U :=
   univ.filter fun u => 0 < resMass μ Y lower upper x t u
 
-/- Paper statement 128 (partial). -/
+/- Paper: Definition 196 "Semantic hierarchy and embedding multiplicity" (Section 2.13). -/
 def nestingMultiplicity (μ : Ω → ℝ) (Y : Ω → List A)
     (lower : Ω → T) (upper : Ω → U) (t : T) : ℕ :=
   (positiveRefinements μ Y lower upper [] t).card
 
-/- Paper statements 129 (partial), 131 (partial). -/
+/- Paper: Lemma 198 "Addition over embedding" (Section 2.13);
+   Lemma 200 "Narrowing of variants" (Section 2.13). -/
 theorem ladder_mass_marginal (μ : Ω → ℝ) (Y : Ω → List A)
     (lower : Ω → T) (upper : Ω → U) (x : List A) (t : T) :
     typeMass μ Y lower x t = ∑ u ∈ univ.image upper, resMass μ Y lower upper x t u :=
   typeMass_eq_sum μ Y lower upper x t
 
-/- Paper statement 129 (partial). -/
+/- Paper: Lemma 198 "Addition over embedding" (Section 2.13). -/
 theorem ladder_mass_lower_ge (μ : Ω → ℝ) (Y : Ω → List A)
     (lower : Ω → T) (upper : Ω → U) (hn : ∀ ω, 0 ≤ μ ω)
     (x : List A) (t : T) (u : U) :
@@ -116,7 +119,7 @@ theorem ladder_mass_lower_ge (μ : Ω → ℝ) (Y : Ω → List A)
   simp only [mem_filter] at hω ⊢
   exact ⟨hω.1, hω.2.1⟩
 
-/- Paper statement 131 (partial). -/
+/- Paper: Lemma 200 "Narrowing of variants" (Section 2.13). -/
 /-- Refinements of a fixed lower unit never increase under textual continuation. -/
 theorem refinements_mono (μ : Ω → ℝ) (Y : Ω → List A)
     (lower : Ω → T) (upper : Ω → U) (hn : ∀ ω, 0 ≤ μ ω)
@@ -127,7 +130,7 @@ theorem refinements_mono (μ : Ω → ℝ) (Y : Ω → List A)
   simp only [positiveRefinements, mem_filter, mem_univ, true_and] at hu ⊢
   exact lt_of_lt_of_le hu (resMass_mono Y lower upper hn x w t u)
 
-/- Paper statement 131 (partial). -/
+/- Paper: Lemma 200 "Narrowing of variants" (Section 2.13). -/
 theorem refinements_count_le (μ : Ω → ℝ) (Y : Ω → List A)
     (lower : Ω → T) (upper : Ω → U) (hn : ∀ ω, 0 ≤ μ ω)
     (x : List A) (t : T) :
@@ -137,7 +140,8 @@ theorem refinements_count_le (μ : Ω → ℝ) (Y : Ω → List A)
   apply Finset.card_le_card
   simpa using refinements_mono μ Y lower upper hn [] x t
 
-/- Paper statements 131 (partial), 132 (full). -/
+/- Paper: Lemma 200 "Narrowing of variants" (Section 2.13);
+   Lemma 201 "The next symbol as a mixture over units" (Section 2.13). -/
 /-- Joint conditional type and next refinement, with zero mass convention. -/
 theorem ladder_conditional_factor (μ : Ω → ℝ) (Y : Ω → List A)
     (lower : Ω → T) (upper : Ω → U) (hn : ∀ ω, 0 ≤ μ ω)
@@ -152,7 +156,7 @@ theorem ladder_conditional_factor (μ : Ω → ℝ) (Y : Ω → List A)
   simp only [resMass, mem_filter, mem_inter, mem_univ, true_and]
   tauto
 
-/- Paper statement 132 (full). -/
+/- Paper: Lemma 201 "The next symbol as a mixture over units" (Section 2.13). -/
 /-- Next symbol law is a mixture over the independently defined unit. -/
 theorem next_mixture (μ : Ω → ℝ) (Y : Ω → List A)
     (unit : Ω → T) (hn : ∀ ω, 0 ≤ μ ω) (x : List A) (a : A) :
@@ -168,19 +172,19 @@ section Interpretation
 variable {W S Ω : Type*} [Fintype W] [Fintype S] [Fintype Ω]
   [DecidableEq W] [DecidableEq S]
 
-/- Paper statement 133 (partial). -/
+/- Paper: Definition 202 "Interpretation of a complete string" (Section 2.13). -/
 /-- A finite stochastic interpretation, with Option.none for a non-language string. -/
 def interpretation (μ : Ω → ℝ) (text : Ω → W) (unit : Ω → S)
     (w : W) (s : Option S) : ℝ :=
   if h : push text μ w = 0 then (if s = none then 1 else 0)
   else push (fun ω => (text ω, some (unit ω))) μ (w,s) / push text μ w
 
-/- Paper statement 133 (partial). -/
+/- Paper: Definition 202 "Interpretation of a complete string" (Section 2.13). -/
 /-- Apply the same independent language interpretation to either continuation law. -/
 def interpreted (κ : W → S → ℝ) (p : W → ℝ) (s : S) : ℝ :=
   ∑ w, p w * κ w s
 
-/- Paper statement 133 (partial). -/
+/- Paper: Definition 202 "Interpretation of a complete string" (Section 2.13). -/
 theorem interpreted_sum (κ : W → S → ℝ) (p : W → ℝ)
     (hκ : ∀ w, ∑ s, κ w s = 1) :
     ∑ s, interpreted κ p s = ∑ w, p w := by

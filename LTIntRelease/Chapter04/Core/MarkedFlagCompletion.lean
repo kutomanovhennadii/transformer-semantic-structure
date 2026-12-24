@@ -1,5 +1,7 @@
 /- Operational factorization and semantic capacity.
-Related numbered paper statements: 159, 162, 164, 194, 205, 459. -/
+In the paper: Sections 3.3, 3.4, 3.7, 4.2; Appendix C.8.
+Related paper statements: Theorem 256, Proposition 261, Theorem 266, Remark 305, Theorem 343,
+  Lemma 812. -/
 import LTIntRelease.Chapter04.Core.JointExtension
 import LTIntRelease.Chapter04.Core.Supplement
 
@@ -21,7 +23,8 @@ private theorem quotientTransport_mk (A B : Submodule ℝ U) (h : A = B)
   subst B
   rfl
 
-/- Paper statements 159 (full), 162 (partial). -/
+/- Paper: Theorem 256 "Complete marked flag invariant" (Section 3.3);
+   Proposition 261 "Complete invariants of general channel actions" (Section 3.4). -/
 /-- Equality of kernels induces the prescribed equivalence of image spaces. -/
 theorem linear_range_equiv_of_ker (v v' : U →ₗ[ℝ] W)
     (h : LinearMap.ker v = LinearMap.ker v') :
@@ -145,7 +148,11 @@ private theorem range_restricted_reader (r : W →ₗ[ℝ] Y) (F : Submodule ℝ
   · rintro ⟨x,rfl⟩; exact ⟨x,x.property,rfl⟩
   · rintro ⟨x,hx,rfl⟩; exact ⟨⟨x,hx⟩,rfl⟩
 
-/- Paper statements 159 (full), 164 (partial), 194 (partial), 205 (partial), 459 (partial). -/
+/- Paper: Theorem 256 "Complete marked flag invariant" (Section 3.3);
+   Theorem 266 "Joint channel-positional classification" (Section 3.4);
+   Remark 305 "Vertices of modern decoders" (Section 3.7);
+   Theorem 343 "Classification of accessible invariant structures" (Section 4.2);
+   Lemma 812 "Reduction of vertices" (Appendix C.8). -/
 /-- Complete invariant of a fixed flag, an input table and the joint reader.
     No full-rank assumption. Input and output coordinates are fixed. -/
 theorem joint_flag_complete (v v' : U →ₗ[ℝ] W) (r r' : W →ₗ[ℝ] Y)

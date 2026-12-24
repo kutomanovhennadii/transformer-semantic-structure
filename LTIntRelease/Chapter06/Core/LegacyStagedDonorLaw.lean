@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 484. -/
+In the paper: Appendix G.4.
+Related paper statements: Proposition 837. -/
 import LTIntRelease.Chapter06.Core.LegacyAnchoredRiskCertificates
 
 namespace LTIntRelease.LTInt.P05
@@ -179,7 +180,7 @@ theorem staged_reader_KL_nonnegative (g : C→D) (p q : C→ℝ)
 def stagedPosterior (g : C→D) (w : H→ℝ) (p : H→C→ℝ) (d : D) (h : H) : ℝ :=
   w h*riskMarginal g (p h) d/riskMarginal g (mixLaw w p) d
 
-/- Paper statement 484 (partial). -/
+/- Paper: Proposition 837 "Cost of substitution in logarithmic risk" (Appendix G.4). -/
 theorem staged_information_actual_posterior (g : C→D) (w : H→ℝ) (p : H→C→ℝ)
     (hw : ∀ h,0<w h) (hp : ∀ h c,0<p h c)
     (hP : ∀ h d,0<riskMarginal g (p h) d)
@@ -220,7 +221,7 @@ theorem staged_residual_actual_donor (g : C→D) (w : H→ℝ) (p : H→C→ℝ)
 
 -- Conditional KL formula, including the asymmetric conditioning.
 
-/- Paper statement 484 (partial). -/
+/- Paper: Proposition 837 "Cost of substitution in logarithmic risk" (Appendix G.4). -/
 theorem staged_donor_actual_conditional (g : C→D) (w : H→ℝ) (p : H→C→ℝ)
     (hw : ∀ h,0<w h) (hw1 : ∑ h,w h=1) (hp : ∀ h c,0<p h c)
     (hP : ∀ h d,0<riskMarginal g (p h) d)
@@ -240,7 +241,7 @@ theorem staged_donor_actual_conditional (g : C→D) (w : H→ℝ) (p : H→C→�
 -- pair with different conditional prediction under the SAME reader.
 -- The matched group contract is explicit, not deduced from fit.
 
-/- Paper statement 484 (partial). -/
+/- Paper: Proposition 837 "Cost of substitution in logarithmic risk" (Appendix G.4). -/
 theorem staged_natural_pair_change (g : C→D) (w : H→ℝ) (p : H→C→ℝ)
     (actual : H→H→C→ℝ) (hactual : ∀ h k,actual h k=p k)
     (hw : ∀ h,0<w h) (hw1 : ∑ h,w h=1) (hp : ∀ h c,0<p h c)

@@ -1,5 +1,7 @@
 /- Semantic invariants and carriers.
-Related numbered paper statements: 402, 403, 406, 407, 421. -/
+In the paper: Sections 7.3, 7.4, 7.6.
+Related paper statements: Definition 704, Theorem 706, Proposition 711, Definition 712,
+  Lemma 733. -/
 import Mathlib
 import LTIntRelease.Chapter04.Core.OperationalFactor
 
@@ -8,7 +10,7 @@ namespace LTIntRelease.LTInt.P06
 variable {I : Type*} [DecidableEq I] {V : I → Type*}
 
 -- Dependent physical block types; each block is changed exactly once.
-/- Paper statement 402 (partial). -/
+/- Paper: Definition 704 "Profile of a trial" (Section 7.3). -/
 def mix (g : Finset I) (a v : ∀ i, V i) : ∀ i, V i :=
   fun i => if i ∈ g then a i else v i
 
@@ -40,7 +42,7 @@ theorem mix_compl [Fintype I] (g : Finset I) (a v : ∀ i, V i) :
   funext i
   by_cases hi : i ∈ g <;> simp [mix, hi]
 
-/- Paper statement 402 (partial). -/
+/- Paper: Definition 704 "Profile of a trial" (Section 7.3). -/
 noncomputable def differences [Fintype I] (a v : ∀ i, V i) : Finset I := by
   classical
   exact Finset.univ.filter fun i => a i ≠ v i
@@ -50,7 +52,8 @@ theorem mem_differences [Fintype I] (a v : ∀ i, V i) (i : I) :
   classical
   simp [differences]
 
-/- Paper statements 403 (full), 406 (partial). -/
+/- Paper: Theorem 706 "Exact selection under arbitrary compatibilities" (Section 7.3);
+   Proposition 711 "Finite certificate of a mandatory profile" (Section 7.3). -/
 theorem mix_eq_iff_inter [Fintype I] (g h : Finset I) (a v : ∀ i, V i) :
     mix g a v = mix h a v ↔
       g ∩ differences a v = h ∩ differences a v := by
@@ -75,7 +78,7 @@ theorem mix_eq_iff_inter [Fintype I] (g h : Finset I) (a v : ∀ i, V i) :
       · have hh : i ∉ h := fun h' => hg (hm.mpr h')
         simp [mix, hg, hh]
 
-/- Paper statement 402 (partial). -/
+/- Paper: Definition 704 "Profile of a trial" (Section 7.3). -/
 structure Row (I : Type*) (V : I → Type*) (B T : Type*) where
   context : B
   donor : ∀ i, V i
@@ -84,20 +87,21 @@ structure Row (I : Type*) (V : I → Type*) (B T : Type*) where
 
 variable {B T : Type*}
 
-/- Paper statement 402 (partial). -/
+/- Paper: Definition 704 "Profile of a trial" (Section 7.3). -/
 def Covers (Δ : Set (Finset I)) (g : Finset I) : Prop :=
   ∀ d ∈ Δ, ∃ i ∈ d, i ∈ g
 
-/- Paper statements 402 (partial), 407 (partial). -/
+/- Paper: Definition 704 "Profile of a trial" (Section 7.3);
+   Definition 712 "Working group" (Section 7.4). -/
 def Works (F : B → (∀ i, V i) → Option T)
     (rows : Set (Row I V B T)) (Δ : Set (Finset I)) (g : Finset I) : Prop :=
   Covers Δ g ∧ ∀ r ∈ rows, F r.context (mix g r.donor r.recipient) = some r.target
 
-/- Paper statement 402 (partial). -/
+/- Paper: Definition 704 "Profile of a trial" (Section 7.3). -/
 def Proper [Fintype I] (g : Finset I) : Prop :=
   g.Nonempty ∧ g ≠ Finset.univ
 
-/- Paper statement 402 (partial). -/
+/- Paper: Definition 704 "Profile of a trial" (Section 7.3). -/
 def Witness [Fintype I] (F : B → (∀ i, V i) → Option T)
     (rows : Set (Row I V B T)) (Δ C : Set (Finset I)) (g : Finset I) : Prop :=
   Proper g ∧ g ∈ C ∧ Works F rows Δ g
@@ -108,7 +112,7 @@ theorem covers_mono {Δ : Set (Finset I)} {g h : Finset I}
   obtain ⟨i, hi, hig⟩ := hg d hd
   exact ⟨i, hi, hgh hig⟩
 
-/- Paper statement 403 (full). -/
+/- Paper: Theorem 706 "Exact selection under arbitrary compatibilities" (Section 7.3). -/
 theorem covers_difference_iff [Fintype I] {O S : Type*}
     (p : O → S) (z : O → ∀ i, V i) (g : Finset I) :
     Covers {d | ∃ x y, p x ≠ p y ∧ d = differences (z x) (z y)} g ↔
@@ -129,7 +133,7 @@ theorem covers_difference_iff [Fintype I] {O S : Type*}
     by_contra hne
     exact hn i ((mem_differences _ _ _).mpr hne) hi
 
--- N4: the actual input, not an oracle assigning values to group masks.
+-- The actual input, not an oracle assigning values to group masks.
 def AvoidsForbidden [Fintype I]
     (F : B → (∀ i, V i) → Option T) (rows : Set (Row I V B T))
     (g : Finset I) : Prop :=
@@ -137,7 +141,7 @@ def AvoidsForbidden [Fintype I]
     F r.context (mix H r.donor r.recipient) ≠ some r.target →
     g ∩ differences r.donor r.recipient ≠ H
 
-/- Paper statement 403 (full). -/
+/- Paper: Theorem 706 "Exact selection under arbitrary compatibilities" (Section 7.3). -/
 theorem n4_exact [Fintype I]
     (F : B → (∀ i, V i) → Option T) (rows : Set (Row I V B T))
     (Δ : Set (Finset I)) (g : Finset I) :
@@ -164,7 +168,8 @@ theorem n4_exact [Fintype I]
     have hm := (mix_eq_iff_inter g H r.donor r.recipient).2 hHD.symm
     exact ha r hr H hH (by rwa [← hm]) rfl
 
-/- Paper statements 403 (full), 406 (partial). -/
+/- Paper: Theorem 706 "Exact selection under arbitrary compatibilities" (Section 7.3);
+   Proposition 711 "Finite certificate of a mandatory profile" (Section 7.3). -/
 theorem n4_witness_exact [Fintype I]
     (F : B → (∀ i, V i) → Option T) (rows : Set (Row I V B T))
     (Δ C : Set (Finset I)) (g : Finset I) :
@@ -173,7 +178,7 @@ theorem n4_witness_exact [Fintype I]
   unfold Witness
   rw [n4_exact]
 
-/- Paper statement 403 (full). -/
+/- Paper: Theorem 706 "Exact selection under arbitrary compatibilities" (Section 7.3). -/
 theorem forbidden_clause_iff {D H g : Finset I} (hH : H ⊆ D) :
     g ∩ D ≠ H ↔ (∃ i ∈ H, i ∉ g) ∨ (∃ i ∈ D, i ∉ H ∧ i ∈ g) := by
   classical
@@ -196,7 +201,7 @@ theorem forbidden_clause_iff {D H g : Finset I} (hH : H ⊆ D) :
       exact hg (Finset.mem_inter.mp hm).1
     · exact hi (he ▸ Finset.mem_inter.mpr ⟨hg,hd⟩)
 
-/- Paper statement 421 (partial). -/
+/- Paper: Lemma 733 "Monotonicity under refinement of profiles" (Section 7.6). -/
 theorem works_restrict
     {F : B → (∀ i, V i) → Option T}
     {rows rows' : Set (Row I V B T)} {Δ Δ' : Set (Finset I)}

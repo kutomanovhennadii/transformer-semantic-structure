@@ -1,54 +1,109 @@
 \subsection{Recovery of invariants from the output}\label{p03b:b7}
 
-In which cases can the value of a feature at an intermediate boundary be learned from the output of a transformer? The answer depends on which inputs may occur. We first find all distinctions that are preserved on the entire given domain. We then allow a source to choose the inputs and determine how many messages it can transmit without error. In Proposition~\ref{p03b:b7-example} one and the same transformer transmits two messages, although on the entire domain no nonconstant feature of the family under consideration can be recovered.
+In which cases can the value of a feature at an intermediate boundary be learned from the output of a transformer? The answer depends on which inputs may occur. The subsection considers two cases. In the first, one must find all distinctions that are preserved on the entire given domain of inputs. In the second, the source is allowed to choose the inputs, and one must determine how many messages it can transmit without error.
 
-\begin{definition}[Output observation at a given boundary]\label{p03b:b7-domain}
-Let $D$ be a nonempty finite set of admissible cases, and let $Z(x)$ be the state of the complete live boundary in the case $x\in D$. It includes all varying inputs of the subsequent computation, in particular the data arriving through bypass connections, the contents of memory, positions and masks. We fix the parameters and a family of continuations common to all cases. The standard observation has the form
+First, the observation of the output at a given boundary and the recoverable function of a label are introduced (Definitions~\ref{p03b:b7-domain} and~\ref{p03b:b7-recover}). Theorem~\ref{p03b:b7-factor} describes all recoverable functions through the components of the overlap graph of responses, and Corollary~\ref{p03b:b7-rank} counts the independent features. Then an error-free code is defined (Definition~\ref{p03b:b7-source}), and Proposition~\ref{p03b:b7-code} finds the largest number of messages. Proposition~\ref{p03b:b7-precision} relates both quantities to the precision of the observation. In Proposition~\ref{p03b:b7-example} one and the same transformer transmits two messages, although on the entire domain no nonconstant feature of the family under consideration can be recovered.
+
+A feature is computed at an intermediate boundary, while only the output is observed. Between them lies the entire remaining part of the computation. Therefore one must specify which cases are possible, what is transmitted through the boundary, and which responses are considered admissible if the output is known inexactly.
+
+\begin{definition}[Observation of the output at a given boundary]\label{p03b:b7-domain}
+We fix the parameters of the instance, the complete live boundary of the computation (Definition~\ref{ltint:p00:boundary}), and a family of text continuations common to all cases. Consider the following objects:
+\begin{itemize}
+\item $D$~--- a nonempty finite set of admissible \emph{cases};
+\item $Z(x)$~--- the state of the complete live boundary in the case $x\in D$, which includes all varying inputs of the subsequent computation, in particular the data of the bypass branches, the contents of memory, positions and masks;
+\item $\mathcal C$~--- the family of continuations, and $F_c$~--- the entire remaining part of the computation from the boundary to the observable output for the continuation $c\in\mathcal C$;
+\item $R(x)$~--- the \emph{standard observation}, that is, the outputs of the model for all continuations:
 \[
- R(x)=\bigl(F_c(Z(x))\bigr)_{c\in\mathcal C},
+ R(x)=\bigl(F_c(Z(x))\bigr)_{c\in\mathcal C};
 \]
-where $\mathcal C$ is the family of continuations and $F_c$ is the entire remaining part of the computation up to the observable output for the continuation $c$. For a single run we take one continuation. In all runs with a given $x$ the state of the boundary is the same.
-
-Let $I(x)$ be the value of a previously given classifier of invariants of the boundary, $A=I(D)$. We call the elements of $A$ \emph{labels}. Let $O(x)\subseteq Y$ denote the nonempty set of admissible observations in the case $x$. For an exact observation $O(x)=\{R(x)\}$. For a label $a$ we put
+\item $I(x)$~--- the value of a previously given classifier of invariants of the boundary, and $A=I(D)$~--- the set of its values, which are called \emph{labels};
+\item $O(x)\subseteq Y$~--- a nonempty set of \emph{admissible observations} in the case $x$, where $Y$ is the observation space.
+\end{itemize}
+For an exact observation $O(x)=\{R(x)\}$. For a label $a$ we put
 \[
  U(a)=\bigcup_{\substack{x\in D\\ I(x)=a}} O(x).
 \]
-We call a function $f$ on $A$ \emph{recoverable} if there exists a single rule $d$ on the union of all $U(a)$ such that
+The set $U(a)$ consists of all responses that the label $a$ can give. For a single run we take one continuation. In all runs with a given $x$ the state of the boundary is the same.
+\end{definition}
+
+The completeness of the boundary is needed already to define $F_c$. For a fixed continuation, the arguments of each subsequent node of the computation are either given on the boundary, or obtained in preceding nodes, or fixed. By induction this determines the entire output. When two transformers are connected, the actual transformation of data at their junction is also part of the computation. The domain of naturally attainable states and the domain of permitted interventions are specified separately, as in Subsection~\ref{p03b:b6}.
+
+The tolerance on the observation applies to the entire vector $R(x)$, and not to each of its coordinates separately. The following example shows why this is important.
+
+\begin{example}
+Let the observation consist of two binary outputs, let the label $a$ admit the responses $00$ and $11$, and let the label $b$ admit the responses $01$ and $10$. The sets $U(a)=\{00,11\}$ and $U(b)=\{01,10\}$ do not intersect, so the label is recovered from the pair of outputs. At the same time, each coordinate separately takes both values for both labels. If the joint observations are replaced by all combinations of admissible coordinates, this distinction disappears.
+\end{example}
+
+A feature of the boundary is a function of the label. It is recovered from the output if one and the same rule gives its value for every admissible response.
+
+\begin{definition}[Recoverable function]\label{p03b:b7-recover}
+In the setting of Definition~\ref{p03b:b7-domain}, a function $f$ on the set of labels $A$ is called \emph{recoverable} if there exists a single rule $d$ on the union of all $U(a)$ such that
 \[
  d(y)=f(a)\qquad (a\in A,\ y\in U(a)).
 \]
 \end{definition}
 
-The completeness of the boundary is needed already to define $F_c$. For a fixed continuation, the arguments of each subsequent node are either given on the boundary, or obtained in preceding nodes, or fixed. By induction this determines the entire output. When two transformers are connected, the actual transformation of data at their junction is also part of the computation.
+If two labels admit a common response, then they cannot be distinguished by this response, and a recoverable function must take one value on them. It is convenient to represent such pairs of labels by the edges of a graph. For an inexact observation we apply the overlap partition of Nair~\cite[Definitions~3.1 and~3.2, Lemma~3.1, Theorem~3.1]{b7-nair}. The conditional sets of labels in this partition consist of all labels compatible with a single response.
 
-The domain of naturally attainable states and the domain of permitted interventions are specified separately, as in Subsection~\ref{p03b:b6}. The tolerance on the observation applies to the entire vector $R(x)$. For example, the sets of pairs $\{00,11\}$ and $\{01,10\}$ are distinguishable, although both of their coordinate projections coincide. Replacing joint observations by all combinations of admissible coordinates would destroy this distinction.
-
-For an inexact observation we apply the overlap partition of Nair~\cite[Definitions~3.1 and~3.2, Lemma~3.1, Theorem~3.1]{b7-nair}. The conditional sets of labels in this partition consist of all labels compatible with a single answer. The relation to the common factor of Theorem~\ref{p03b:b1-1} is seen from the following construction.
-
-\begin{theorem}[Extraction on the entire domain]\label{p03b:b7-factor}
-Construct a graph $G$ on $A$. Two distinct labels $a,b$ are joined by an edge if and only if
+\begin{definition}[Overlap graph of responses]\label{p03b:b7-graph}
+The \emph{overlap graph of responses} is the graph $G$ on the set of labels $A$ in which two distinct labels $a,b$ are joined by an edge if and only if
 \[
  U(a)\cap U(b)\ne\varnothing.
 \]
-Let $K(a)$ be the connected component of the label $a$, and let $q$ be the number of components. A function is recoverable if and only if it has the form $g\circ K$. The function $g$ is uniquely determined. To extract $K$ from an answer $y$, it suffices to choose any label from the set
+Denote
+\begin{itemize}
+\item $K(a)$~--- the connected component of the label $a$ in the graph $G$;
+\item $q$~--- the number of connected components;
+\item $S(y)$~--- the set of labels compatible with the response $y$:
 \[
- S(y)=\{a\in A:y\in U(a)\}
+ S(y)=\{a\in A:y\in U(a)\}.
 \]
-and to take its component.
+\end{itemize}
+\end{definition}
+
+The connected component is the most detailed information about a label that can be learned from the output on the entire domain.
+
+\begin{theorem}[Extraction on the entire domain]\label{p03b:b7-factor}
+\begin{enumerate}
+\item A function on $A$ is recoverable if and only if it has the form $g\circ K$. The function $g$ is uniquely determined.
+\item To extract $K$ from an admissible response $y$, it suffices to choose any label from the set $S(y)$ and to take its component.
+\end{enumerate}
 \end{theorem}
 \begin{proof}
-A common answer at the endpoints of an edge forces equality of the values of $f$. Along a chain, equality is transferred to the entire component. Every component is represented in $A$, so its value $g$ is unique. Conversely, for any admissible answer the set $S(y)$ is nonempty and all its elements lie in one component, since they share the answer $y$. The extraction rule yields this component and thereby the value of $g$ on it.
+\textit{Item~1, necessity.} A common response at the endpoints of an edge forces equality of the values of $f$. Along a chain, equality is transferred to the entire component. Every component is represented in $A$, so its value $g$ is unique.
 
-For an exact observation, the equality relation of $K\circ I$ on $D$ contains $E_I$ and $E_R$. Conversely, each edge of a path is represented by two cases with equal $R$. Adjacent pairs are joined by cases with equal $I$. Therefore
+\textit{Item~2 and sufficiency in Item~1.} For any admissible response the set $S(y)$ is nonempty, and all its elements lie in one component, since they share the response $y$. The extraction rule yields this component and thereby the value of $g$ on it.
+\end{proof}
+
+For an exact observation this theorem agrees with Theorem~\ref{p03b:b1-1}: the components of the overlap graph are the classes of the maximal common factor of the classifier and the observation. Here $E_f$ is the relation of equality of the values of the observation $f$, and $\vee$ is the closure of the union of relations (Definitions~\ref{p03b:d-observation} and~\ref{p03b:d-lattice}).
+
+\begin{lemma}[Relation to the common factor]\label{p03b:b7-common}
+\begin{enumerate}
+\item For an exact observation, the relation of equality of the values of $K\circ I$ on $D$ equals
 \[
  E_{K\circ I}=E_I\vee E_R.
 \]
-For an arbitrary tolerance, the same argument applies to the pairs $(x,y)$ with $y\in O(x)$ and the two maps $(x,y)\mapsto I(x)$ and $(x,y)\mapsto y$.
+\item For an arbitrary tolerance, the same equality holds on the set of pairs $(x,y)$ with $y\in O(x)$ for the two maps $(x,y)\mapsto I(x)$ and $(x,y)\mapsto y$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\textit{Item~1.} The relation $E_{K\circ I}$ contains $E_I$ and $E_R$. Conversely, each edge of a path in the graph $G$ is represented by two cases with equal $R$, and adjacent pairs are joined by cases with equal $I$. Therefore each pair from $E_{K\circ I}$ is joined by a chain of relations $E_I$ and $E_R$. \textit{Item~2.} The same argument applies to the indicated pairs and maps.
 \end{proof}
 
-Even for infinite $Y$ there exist at most $2^{|A|}-1$ distinct nonempty sets $S(y)$. Replacing $y$ by $S(y)$ preserves the graph, since two labels have a common answer exactly when they belong to one such set. To compute the components, a table of intersections suffices, and to extract from a given $y$ it suffices to find one compatible label. Whether these checks can be carried out for specific sets $U(a)$ requires justification.
+There may be infinitely many responses, but for extraction it is essential only which labels are compatible with them.
 
-The number of classes and the dimension of the space of recoverable functions are related in the same way as in Theorem~\ref{p03b:b1-2}.
+\begin{lemma}[Finite record of responses]\label{p03b:b7-finite}
+\begin{enumerate}
+\item There exist at most $2^{|A|}-1$ distinct nonempty sets $S(y)$, even if the set $Y$ is infinite.
+\item Replacing a response $y$ by the set $S(y)$ preserves the overlap graph.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\textit{Item~1.} Each $S(y)$ is a nonempty subset of the set $A$. \textit{Item~2.} Two labels have a common response exactly when they belong to one set $S(y)$.
+\end{proof}
+To compute the components, a table of intersections suffices, and to extract from a given $y$ it suffices to find one compatible label. Whether these checks can be carried out for specific sets $U(a)$ requires justification.
+
+The number of classes and the dimension of the space of recoverable functions are related in the same way as in Theorem~\ref{p03b:b1-2}. Constant functions are always recoverable and say nothing about the label, so the dimension is counted without them.
 
 \begin{corollary}[Number of independent features]\label{p03b:b7-rank}
 For a previously chosen subspace $V\subseteq\mathbb R^A$, the dimension of the recoverable part modulo constants equals
@@ -57,9 +112,9 @@ For a previously chosen subspace $V\subseteq\mathbb R^A$, the dimension of the r
 \]
 where
 \begin{itemize}
-\item $B$ sends the coordinates in the chosen basis of $V$ to the values of the function on $A$,
-\item $C$ takes the differences of values at the endpoints of the edges of $G$ for any fixed orientation of the edges,
-\item $\mathbf 1$ is the constant function with value one.
+\item $B$ sends the coordinates in the chosen basis of $V$ to the values of the function on $A$;
+\item $C$ takes the differences of values at the endpoints of the edges of $G$ for any fixed orientation of the edges;
+\item $\mathbf 1$~--- the constant function with value one.
 \end{itemize}
 For $V=\mathbb R^A$ this dimension equals $q-1$.
 \end{corollary}
@@ -67,32 +122,47 @@ For $V=\mathbb R^A$ this dimension equals $q-1$.
 By Theorem~\ref{p03b:b7-factor}, the recoverable part equals $B(\ker(CB))$. We apply the rank theorem and take into account the injectivity of $B$. All constant functions in $V$ are recoverable, so the dimension of their subspace is subtracted in full. One may keep only the edges of a spanning forest, since equality of values is transferred along a path. For the full space, the indicators of the components form a basis of the recoverable part before passing to the quotient modulo constants.
 \end{proof}
 
-Suppose that the task requires recovering a signature $P$ precisely as a function of the invariants. We first check that $P=p\circ I$, that is, that $P$ is constant for a fixed label. We then check the equality of $p$ at the endpoints of each edge. If all joint variants of $k$ binary features must be readable and every variant occurs, it is necessary that
+\paragraph*{Checking a given signature.}
+Suppose that the task requires recovering a signature $P$ (Definition~\ref{p03b:d-signature}) precisely as a function of the invariants. The check consists of two steps.
+\begin{enumerate}
+\item We check that $P=p\circ I$, that is, that $P$ is constant for a fixed label.
+\item We check the equality of the values of $p$ at the endpoints of each edge of the graph $G$.
+\end{enumerate}
+If all joint variants of $k$ binary features must be readable and every variant occurs, it is necessary that
 \[
- 2^k\le q.
+ 2^k\le q,
 \]
-Indeed, the components are mapped onto all the variants. The single inequality is not sufficient. For the components $\{a,b\}$ and $\{c\}$, a binary signature with $p(a)\ne p(b)$ is not recoverable.
+since the components are mapped onto all the variants. This inequality alone is not sufficient.
 
-We now consider the problem of a source that is allowed to choose the messages to be transmitted.
+\begin{example}
+Let the components of the graph be $\{a,b\}$ and $\{c\}$, so that $q=2$. A binary signature $p$ with $p(a)\ne p(b)$ is not recoverable, although $2^1\le q$: the labels $a$ and $b$ have a common response. A signature with $p(a)=p(b)\ne p(c)$ is recoverable.
+\end{example}
+
+\paragraph*{Transmission of chosen messages.}
+Until now the recovery rule had to work on all labels of the domain. Now we consider a source that is allowed to choose the messages to be transmitted. It may give up labels that are easy to confuse and transmit only well distinguishable ones.
 
 \begin{definition}[Admissible code]\label{p03b:b7-source}
-Let $\mathcal F$ be a family of sets of labels that the source may offer within a single experiment. For each chosen $a$, all answers from $U(a)$ are retained. We include the empty set in $\mathcal F$. A set $S\in\mathcal F$ forms an \emph{error-free code} if the transmitted label from $S$ can be recovered from any admissible answer.
+Let $\mathcal F$ be a family of sets of labels that the source may offer within a single experiment. The empty set is included in $\mathcal F$. For each chosen label $a$, all responses from $U(a)$ are retained. A set $S\in\mathcal F$ forms an \emph{error-free code} if the transmitted label from $S$ can be recovered from any admissible response.
 \end{definition}
 
-The criterion for a single use of a channel is due to Shannon~\cite[section \emph{The Zero Error Capacity}]{b7-shannon}. Here one must also establish that the source admits the chosen set.
+The criterion for a single use of a channel is due to Shannon~\cite[section \emph{The Zero Error Capacity}]{b7-shannon}. Here one must also establish that the source admits the chosen set. A set of vertices of a graph is called \emph{independent} if no two of its vertices are joined by an edge. The largest cardinality of an independent set of the graph $G$ is called the \emph{independence number} and is denoted $\alpha(G)$.
 
 \begin{proposition}[Maximum number of messages]\label{p03b:b7-code}
-The largest number of labels that can be transmitted without error equals
+\begin{enumerate}
+\item The largest number of labels that can be transmitted without error equals
 \[
  m=\max\{|S|: S\in\mathcal F,\ S\text{ independent in }G\}.
 \]
-The equality $m=\alpha(G)$ holds exactly when the source admits at least one independent set of largest cardinality. Here $\alpha(G)$ is the independence number of the graph.
+\item The equality $m=\alpha(G)$ holds exactly when the source admits at least one independent set of largest cardinality.
+\end{enumerate}
 \end{proposition}
 \begin{proof}
-Adjacent labels may give the same answer. If, however, $S$ contains no adjacent labels, then for a transmission from $S$ the set $S\cap S(y)$ consists of a single label. This gives the recovery rule and proves both parts of the statement.
+Adjacent labels may give the same response, so an error-free code is independent. If, however, $S$ contains no adjacent labels, then for a transmission from $S$ the set $S\cap S(y)$ consists of a single label. This gives the recovery rule and proves Item~1. Item~2 follows from Item~1 and the definition of the independence number.
 \end{proof}
 
-Choosing one label from each component, we obtain $q\le\alpha(G)$. A restriction on the source may give $m<q$, for example if only singleton sets and the empty set are allowed and $q>1$.
+Choosing one label from each component, we obtain an independent set. Therefore $q\le\alpha(G)$. A restriction on the source may give $m<q$, for example if only singleton sets and the empty set are allowed and $q>1$.
+
+Several cases may correspond to one label. If the source chooses not only labels but also the cases themselves, it can exclude those realizations of a label that give an ambiguous response. A set of cases that is allowed to be used in a single experiment will be called a \emph{table of cases}.
 
 \begin{corollary}[Choice of realizations of a single label]\label{p03b:b7-table}
 Let a nonempty family of admissible tables of cases $T\subseteq D$ be given, including the empty table. Each table contains all the realizations of labels that are mandatory for it. Then the largest number of messages equals the maximum of $|I(T)|$ over the permitted tables satisfying the condition
@@ -105,39 +175,47 @@ Let a nonempty family of admissible tables of cases $T\subseteq D$ be given, inc
 For each table we construct the unions $U(a)$ only over the cases in $T$. An intersection of two such unions for distinct labels is equivalent to a violation of the stated condition. It remains to apply Proposition~\ref{p03b:b7-code} to the full set of active labels of the table.
 \end{proof}
 
-For example, consider the three rows $(a,0),(a,1),(b,1)$, in which the first coordinate gives the label and the second the exact answer. Initially $\alpha(G)=1$. If it is permitted to keep the first and the last rows, then two labels can be transmitted. If, however, $U(a)$ is preserved for each remaining label, it suffices to restrict the original graph to these labels.
+\begin{example}
+Consider the three cases $(a,0),(a,1),(b,1)$, in which the first coordinate gives the label and the second the exact response. The labels $a$ and $b$ have the common response $1$, so $\alpha(G)=1$. If it is permitted to keep the first and the last cases, then two labels can be transmitted. If, however, the whole set $U(a)$ is preserved for each remaining label, it suffices to restrict the original graph to these labels.
+\end{example}
 
-We now turn to the comparison of observations and the computation of edges from the precision of the output.
+\paragraph*{Precision of the observation.}
+The edges of the graph depend on how precisely the output is known. A more precise observation removes edges and cannot decrease either $q$ or $m$. If the admissible responses form a ball around the exact output, then an edge is determined by the distance between the outputs.
 
 \begin{proposition}[Refinement of the observation and the error threshold]\label{p03b:b7-precision}
-Let $A$ and $\mathcal F$ be fixed. If an admissible former observation for the same label is obtained from the new observation by a single rule, then $q$ and $m$ do not decrease, and all recoverable functions are preserved.
-
-Now let $O(x)$ be the closed ball of radius $\eta\ge0$ centered at $R(x)$ in a common convex subset of a normed space. For distinct labels $a,b$ put
+\begin{enumerate}
+\item Let $A$ and $\mathcal F$ be fixed, and let an admissible former observation for the same label be obtained from the new observation by a single rule. Then $q$ and $m$ do not decrease, and all recoverable functions are preserved.
+\item Let $O(x)$ be the closed ball of radius $\eta\ge0$ centered at $R(x)$ in a common convex subset of a normed space. For distinct labels $a,b$ denote by $\delta(a,b)$ the smallest distance between their exact outputs:
 \[
  \delta(a,b)=\min_{\substack{I(x)=a\\ I(x')=b}}\|R(x)-R(x')\|.
 \]
-The labels are adjacent precisely when $\delta(a,b)\le 2\eta$. Consequently, for $p$ to be recoverable it is necessary and sufficient that
+The labels are adjacent precisely when $\delta(a,b)\le 2\eta$.
+\item Under the conditions of Item~2, for $p$ to be recoverable it is necessary and sufficient that
 \[
  \delta(a,b)>2\eta\qquad\text{for }p(a)\ne p(b).
 \]
+\end{enumerate}
 \end{proposition}
 \begin{proof}
-A common new answer gives a common former answer. Hence every edge of the new graph was also an edge of the former one. It follows that every new component lies in one of the former ones, and the former independent sets remain independent. The statement about functions follows from Theorem~\ref{p03b:b7-factor}.
+\textit{Item~1.} A common new response gives a common former response. Hence every edge of the new graph was also an edge of the former one. It follows that every new component lies in one of the former ones, and the former independent sets remain independent. The statement about functions follows from Theorem~\ref{p03b:b7-factor}.
 
-If two balls intersect, the distance between the centers does not exceed $2\eta$ by the triangle inequality. Conversely, the minimum is attained on a finite domain. The midpoint of the segment between the chosen centers lies in the admissible domain and, for $\delta(a,b)\le 2\eta$, belongs to both balls. We apply the criterion of equality of $p$ on the edges.
+\textit{Item~2.} If two balls intersect, the distance between the centers does not exceed $2\eta$ by the triangle inequality. Conversely, the minimum is attained on a finite domain. The midpoint of the segment between the chosen centers lies in the admissible domain and, for $\delta(a,b)\le 2\eta$, belongs to both balls.
+
+\textit{Item~3} is the criterion of equality of $p$ on the edges of the graph.
 \end{proof}
 
 If the sets $U(a)$ are known only approximately, their outer estimates add possible edges and give lower bounds on $q$ and $m$. Inner estimates give upper bounds while keeping the same set of labels.
 
 In Theorem~\ref{p03b:b5-1} the gap gives a sufficient guarantee. Here all points of the ball are admissible, so tangency already rules out distinguishability. For binary systematic codes, a similar restriction on pairs with different values of the function is introduced by Lenz et al.~\cite[Definition~1]{b7-lenz}. For a linear target function in a network code, Wei et al.~\cite[Theorem~III.1]{b7-wei} recover the value from the unique compatible class. For an arbitrary target function in a linear network code, Zhou and Fu~\cite[Definition~3, Theorem~IV.1]{b7-zhou} measure the distance by the minimal number of link errors. In our case the distance is measured directly at the output.
 
-\begin{remark}[Comparison of complete boundaries]\label{p03b:b7-cuts}
-Boundaries can be compared on the same cases under consistent observations. If labels, answers and permitted sets correspond to each other bijectively, preserving the membership $y\in U(a)$, then the graphs are isomorphic and both numbers coincide. In particular, if each time one takes for $I$ the entire state $Z$ and observes the same exact output $R$, then $E_Z\subseteq E_R$. By Theorem~\ref{p03b:b7-factor}, on every such boundary $q=|R(D)|$. To trace the fate of a particular family of invariants, its classifier must be specified separately.
+\begin{remark}[Comparison of complete live boundaries]\label{p03b:b7-cuts}
+Boundaries can be compared on the same cases under consistent observations. If labels, responses and permitted sets correspond to each other bijectively, preserving the membership $y\in U(a)$, then the graphs are isomorphic and both numbers coincide.
+
+In particular, let each time the entire state $Z$ be taken for $I$ and the same exact output $R$ be observed. Then $E_Z\subseteq E_R$, and by Theorem~\ref{p03b:b7-factor}, on every such boundary $q=|R(D)|$. To trace the fate of a particular family of invariants, its classifier must be specified separately.
 \end{remark}
 
-We show that the difference between $q$ and $m$ arises already for a transformer with a single attention head. We use causal attention~\cite[sections~3.2.1 and~3.2.3]{b7-attention} and root-mean-square normalization~\cite[formula~(4)]{b7-rms} with a positive additive constant under the root.
-
-Uniform reading under equal scores is a special case of Definition~\ref{ltint:p00:f04}, and the normalization is taken from the profile described in Proposition~\ref{ltint:p00:src:a08:prop:rms}.
+\paragraph*{Example of a transformer.}
+The difference between $q$ and $m$ arises already for a transformer with a single attention head. The following example uses causal attention~\cite[sections~3.2.1 and~3.2.3]{b7-attention} and root-mean-square normalization~\cite[formula~(4)]{b7-rms} with a positive additive constant under the root. Uniform reading under equal scores is a special case of Definition~\ref{ltint:p00:f04}, and the normalization is taken from the profile described in Proposition~\ref{ltint:p00:src:a08:prop:rms}.
 
 \begin{proposition}[Two messages with one component]\label{p03b:b7-example}
 There exists a two-block causal transformer of width two with the following property. On the four prefixes $00,01,10,11$, the label at the boundary between the blocks distinguishes the number of ones. The source admits all sets of labels with all their realizations preserved. We observe the distribution of the next token in the binary simplex with closed tolerance $\eta$ in the maximum norm. Then
@@ -150,10 +228,6 @@ There exists a two-block causal transformer of width two with the following prop
  \end{cases}
 \]
 \end{proposition}
-In the construction of Appendix~\ref{p03b:b7-example-proof}
-the three values of the label give token-1 probabilities equal to
-$1/4$, $1/2$ and $3/4$. At tolerance $\eta=1/8$ the sets of observations
-for adjacent labels touch and the graph becomes connected.
-The extreme labels remain distinguishable for $\eta<1/4$.
+In the construction of Appendix~\ref{p03b:b7-example-proof} the three values of the label give token-1 probabilities equal to $1/4$, $1/2$ and $3/4$. At tolerance $\eta=1/8$ the sets of observations for adjacent labels touch, and the graph becomes connected. The extreme labels remain distinguishable for $\eta<1/4$. Therefore for $1/8\le\eta<1/4$ no nonconstant feature of the number of ones is recoverable on the entire domain, but the source can transmit two messages by choosing the extreme labels.
 
-The extraction rule acts on the standard answers of the scheme. The possibility of realizing it by a given class of readers and the causal role of a particular carrier require separate checks.
+The extraction rule acts on the standard responses of the scheme. The possibility of realizing it by a given class of readers and the causal role of a particular carrier require separate checks.

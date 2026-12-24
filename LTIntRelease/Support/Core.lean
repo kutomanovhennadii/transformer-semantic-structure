@@ -65,13 +65,13 @@ theorem additionOutput_length {b : Nat} (o : List (Fin b))
     (additionOutput o).length = c+2 := by
   simp [additionOutput, ho] <;> omega
 
--- M-048: locality at a concrete input, not a property of LLM weights.
+-- Locality at a concrete input, not a property of LLM weights.
 def LocallyDetermined {T U : Type} {n : Nat}
     (k : Nat) (f : Seq T n → U) : Prop :=
   ∀ x, ∃ s : Finset (Fin n), s.card ≤ k ∧
     ∀ y, (∀ i ∈ s, y i = x i) → f y = f x
 
--- M-049/067/101/141: contracts for external results.
+-- Contracts for external results.
 -- No existence claim without an explicit proof.
 def Realizes {T P : Type} (task : Task T)
     (run : P → List T → Option (List T)) (p : P) : Prop :=
@@ -104,7 +104,7 @@ structure HiddenTrace (T : Type) where
 def MoreExpressive {F : Type} (without withCoT : F → Prop) : Prop :=
   (∀ f, without f → withCoT f) ∧ ∃ f, withCoT f ∧ ¬ without f
 
--- M-047: counterexample to a literal saturation of the entropy of the whole string.
+-- Counterexample to a literal saturation of the entropy of the whole string.
 -- Entropy of the uniform law on k^n equiprobable words.
 noncomputable def uniformWordEntropy (k n : Nat) : ℝ :=
   Real.log ((k : ℝ)^n)
@@ -136,7 +136,7 @@ theorem realizes_unique_output {T P : Type} (task : Task T)
     (x : List T) (hx : task.valid x) : run p x = run q x := by
   rw [hp x hx, hq x hx]
 
--- M-090: sufficiency of positional information has explicit semantics.
+-- Sufficiency of positional information has explicit semantics.
 -- No claim that an arbitrary embedding satisfies the contract.
 def PositionRecoverable {T : Type} {d : Nat} (emb : Embedding T d) : Prop :=
   ∃ recover : Vec d → Nat, ∀ n (s : Seq T n) (i : Fin n),
@@ -197,7 +197,7 @@ theorem word_cardinality (T : Type) [Fintype T] (n : Nat) :
     Fintype.card (Seq T n) = (Fintype.card T)^n := by
   simp [Seq, Fintype.card_fun]
 
--- M-047: entropy bound for the whole sequence, not for a single token.
+-- Entropy bound for the whole sequence, not for a single token.
 theorem entropy_bound_contract : EntropyBound := by
   intro I _ _ p hp hs
   exact entropy_le_log_card p hp hs
@@ -247,7 +247,7 @@ theorem uniform_word_entropy_exact (T : Type) [Fintype T] [Nonempty T]
   rw [uniform_entropy, word_cardinality]
   simp [uniformWordEntropy]
 
--- M-050, M-141: minima exist over nonempty classes with natural costs.
+-- Minima exist over nonempty classes with natural costs.
 -- Neither theorem proves that a transformer realization exists.
 theorem complexity_exists {P : Type} (valid : P → Prop)
     (cost : P → Nat) (h : ∃ p, valid p) :

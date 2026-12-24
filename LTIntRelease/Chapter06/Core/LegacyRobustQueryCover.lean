@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 489. -/
+In the paper: Appendix G.5.
+Related paper statements: Proposition 842. -/
 import LTIntRelease.Chapter06.Core.LegacyAdaptiveQueries
 
 import Mathlib
@@ -69,7 +70,7 @@ theorem history_query_pack (fiber : Ω → Prop) (read : Ω → Q → Y)
 -- Pointwise perturbation of the queries, tested on every world in the
 -- SAME history. Actual q may be chosen at any fixed natural world.
 
-/- Paper statement 489 (partial). -/
+/- Paper: Proposition 842 "How many queries must be distinguished" (Appendix G.5). -/
 theorem actual_history_pack_separation (fiber : Ω → Prop)
     (read : Ω → Q → Y) (q qhat : X → Q) (P : Finset X) (eps : ℝ)
     (hsep : ∀ x ∈ P, ∀ y ∈ P, x ≠ y →
@@ -91,7 +92,7 @@ theorem actual_history_pack_separation (fiber : Ω → Prop)
 -- No separated table larger than a one-role alphabet can factor
 -- through that role, even when the perturbation is evaluated elsewhere.
 
-/- Paper statement 489 (partial). -/
+/- Paper: Proposition 842 "How many queries must be distinguished" (Appendix G.5). -/
 theorem robust_reconstruction_step (fiber : Ω → Prop)
     (read : Ω → Q → Y) (q qhat : X → Q) (P : Finset X)
     (assign : X → {x // x ∈ P}) (recon : Ω → Y → Y)

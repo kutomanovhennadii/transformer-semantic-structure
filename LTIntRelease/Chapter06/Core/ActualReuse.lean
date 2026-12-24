@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 351, 354, 393. -/
+In the paper: Sections 6.5, 7.2.
+Related paper statements: Definition 617, Theorem 621, Proposition 690. -/
 import LTIntRelease.Chapter06.Core.ReuseBounds
 
 namespace LTIntRelease.LTInt.P05
@@ -69,7 +70,7 @@ def actualClassTable {sigma : X → S}
     (mu : X → ℝ) (nu : C → ℝ) (t s : S) :
     PiLp 2 (fun _ : C => H) := classResponse M mu nu (some t) s
 
-/- Paper statement 354 (partial). -/
+/- Paper: Theorem 621 "Decomposition and test by substitution" (Section 6.5). -/
 theorem actual_sc1_value_error {sigma : X → S}
     (M : MarkedMix (C:=C) (E:=E) (H:=H) sigma)
     (mu : X → ℝ) (nu : C → ℝ)
@@ -92,7 +93,8 @@ theorem actual_sc1_value_error {sigma : X → S}
   rw [hn,hv]
   exact value_content_error (classMass sigma mu) hm hp1 (actualClassTable M mu nu)
 
-/- Paper statements 354 (partial), 393 (partial). -/
+/- Paper: Theorem 621 "Decomposition and test by substitution" (Section 6.5);
+   Proposition 690 "Transfer of a donor record" (Section 7.2). -/
 theorem actual_sc1_swap_bounds {sigma : X → S}
     (M : MarkedMix (C:=C) (E:=E) (H:=H) sigma)
     (mu : X → ℝ) (nu : C → ℝ) (f : S → C → H)
@@ -116,7 +118,7 @@ theorem actual_sc1_swap_bounds {sigma : X → S}
 
 -- Same Comp, same θ, same remaining arguments: distinct mean responses
 -- really require distinct value vectors, not just distinct external labels.
-/- Paper statement 354 (partial). -/
+/- Paper: Theorem 621 "Decomposition and test by substitution" (Section 6.5). -/
 theorem value_code_separation {sigma : X → S}
     (M : MarkedMix (C:=C) (E:=E) (H:=H) sigma)
     (mu : X → ℝ) (nu : C → ℝ) (s t : S)
@@ -129,7 +131,7 @@ theorem value_code_separation {sigma : X → S}
   rw [H]
 
 -- Neutral (none) is retained in the family, not dropped from the maximum.
-/- Paper statement 351 (partial). -/
+/- Paper: Definition 617 "Repeated recognition" (Section 6.5). -/
 def actualRegeneration {sigma : X → S}
     (M : MarkedMix (C:=C) (E:=E) (H:=H) sigma)
     (mu : X → ℝ) (nu : C → ℝ) (t : Option S) : ℝ :=

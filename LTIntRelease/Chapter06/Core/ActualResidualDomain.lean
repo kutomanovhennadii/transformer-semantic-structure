@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 363, 364, 369, 375. -/
+In the paper: Sections 6.7, 6.8.
+Related paper statements: Definition 636, Theorem 639, Corollary 645, Proposition 654. -/
 import LTIntRelease.Chapter06.Core.BinaryTransport
 
 namespace LTIntRelease.LTInt.P05
@@ -102,7 +103,7 @@ def correctionBudgetSet (V : Set E) (F : C→V→H) (nu : C→ℝ) : Set ℝ :=
   {b | ∃ A : ReaderCorrection (C:=C) (H:=H) V,
     admissibleCorrection V F A ∧ b=correctionBudget V F nu A}
 
-/- Paper statement 363 (partial). -/
+/- Paper: Definition 636 "Difference of the laws of the residual" (Section 6.7). -/
 def readerOmega (V : Set E) (F : C→V→H) (nu : C→ℝ) : ℝ :=
   sInf (correctionBudgetSet V F nu)
 
@@ -124,16 +125,17 @@ variable {X S C E H : Type*} [Fintype X] [Fintype S] [DecidableEq S] [Fintype C]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [DecidableEq E]
   [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
-/- Paper statement 363 (partial). -/
+/- Paper: Definition 636 "Difference of the laws of the residual" (Section 6.7). -/
 def actualResidualWbar {sigma : X→S}
     (M : MarkedMix (C:=C) (E:=E) (H:=H) sigma) (mu : X→ℝ) : ℝ :=
   Real.sqrt (∑ s,classMass sigma mu s*
     (conditionalW1 mu sigma (residualIndex M.residual)
       (fun d : residualSupport M.residual=>d.val) s)^2)
 
--- SC4(a): the factorization is obtained from M.comp on its actual
+-- The factorization is obtained from M.comp on its actual
 -- domain, not supplied as a separate hG assumption.
-/- Paper statements 364 (partial), 375 (partial). -/
+/- Paper: Theorem 639 "Repeated recognition after deletion" (Section 6.7);
+   Proposition 654 "Simultaneous payment for two ways of reading" (Section 6.8). -/
 theorem actual_residual_independence {sigma : X→S}
     (M : MarkedMix (C:=C) (E:=E) (H:=H) sigma) (mu : X→ℝ) (nu : C→ℝ)
     (hm : ∀ s,classMass sigma mu s≠0)
@@ -150,9 +152,10 @@ theorem actual_residual_independence {sigma : X→S}
     (residualIndex M.residual) (fun d=>d.val) (fun x=>rfl) G
     (fun t x c=>shifted_reader_on_support M t (V t) (hV t) (hv t) x c) hi
 
--- R and SC4(g): take the actual infimum over all finite admissible
+-- Take the actual infimum over all finite admissible
 -- affine/common corrections on the declared shifted domain V.
-/- Paper statements 364 (partial), 369 (full). -/
+/- Paper: Theorem 639 "Repeated recognition after deletion" (Section 6.7);
+   Corollary 645 "Shift of the reference point" (Section 6.7). -/
 theorem actual_shifted_R_omega {sigma : X→S}
     (M : MarkedMix (C:=C) (E:=E) (H:=H) sigma) (mu : X→ℝ) (nu : C→ℝ)
     (hmu : ∀ x,0≤ mu x) (hmu1 : ∑ x,mu x=1)

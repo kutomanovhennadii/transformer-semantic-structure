@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 368, 369. -/
+In the paper: Section 6.7.
+Related paper statements: Proposition 644, Corollary 645. -/
 import LTIntRelease.Chapter06.Core.ActualResidualDomain
 
 namespace LTIntRelease.LTInt.P05
@@ -19,9 +20,10 @@ def actualDirectedBudget {sigma : X→S}
   Real.sqrt (∑ i,(signedKR (residualDirection mu (h i)
     (residualIndex M.residual)) (fun d=>d.val))^2)
 
--- R and R-N in the same U, for the same physical readout and omega.
+-- Both estimates in the same U, for the same physical readout and omega.
 -- The domain and the residual law are fixed before any correction.
-/- Paper statements 368 (partial), 369 (full). -/
+/- Paper: Proposition 644 "Estimate by directions" (Section 6.7);
+   Corollary 645 "Shift of the reference point" (Section 6.7). -/
 theorem actual_partial_R_RN_omega {sigma : X→S}
     (M : MarkedMix (C:=C) (E:=E) (H:=H) sigma)
     (mu : X→ℝ) (nu : C→ℝ) (k : I→S→ℝ)
@@ -164,7 +166,8 @@ theorem basisBudgetSet_nonempty {sigma : X→S}
 
 -- Exact infimum over bases and correction budgets for fixed actual
 -- response and U. The reference basis only specifies the span.
-/- Paper statements 368 (partial), 369 (full). -/
+/- Paper: Proposition 644 "Estimate by directions" (Section 6.7);
+   Corollary 645 "Shift of the reference point" (Section 6.7). -/
 theorem actual_RN_basis_omega {sigma : X→S}
     (M : MarkedMix (C:=C) (E:=E) (H:=H) sigma)
     (mu : X→ℝ) (nu : C→ℝ) (h : I→X→ℝ)

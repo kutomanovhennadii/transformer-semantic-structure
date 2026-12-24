@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 367. -/
+In the paper: Section 6.7.
+Related paper statements: Theorem 643. -/
 import LTIntRelease.Chapter06.Core.ActualDirectedOmega
 
 namespace LTIntRelease.LTInt.P05
@@ -104,7 +105,7 @@ theorem directional_scalar_test_energy (mu : X→ℝ) (h : I→X→ℝ) (nu t : 
 
 -- X for an arbitrary fixed subspace, using an actual nontrivial
 -- context contrast. Necessity is not asserted for one fixed reader.
-/- Paper statement 367 (full). -/
+/- Paper: Theorem 643 "When no continuation distinguishes the classes" (Section 6.7). -/
 theorem X_directional_characterization
     (mu : X→ℝ) (h : I→X→ℝ) (nu t : C→ℝ)
     (hmu : ∀ x,0≤ mu x)
@@ -190,7 +191,7 @@ theorem centered_class_indicator_signed_law (mu : X→ℝ) (sigma : X→S) (R : 
 
 -- Full-class X: vanishing on every centered scalar class contrast
 -- is exactly equality of conditional laws, not just of means.
-/- Paper statement 367 (full). -/
+/- Paper: Theorem 643 "When no continuation distinguishes the classes" (Section 6.7). -/
 theorem X_full_class_signed_characterization (mu : X→ℝ) (sigma : X→S) (R : X→D)
     (hmu1 : ∑ x,mu x=1) (hm : ∀ s,classMass sigma mu s≠0) :
     (∀ f : S→ℝ,(∑ s,classMass sigma mu s*f s=0)→

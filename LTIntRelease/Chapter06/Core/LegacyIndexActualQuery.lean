@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 487, 488. -/
+In the paper: Appendix G.5.
+Related paper statements: Theorem 840, Corollary 841. -/
 import LTIntRelease.Chapter06.Core.LegacyIndexStrictWitness
 
 import Mathlib.Topology.Order.IntermediateValue
@@ -14,7 +15,7 @@ open scoped BigOperators
 
 noncomputable section
 
-/- Paper statement 487 (partial). -/
+/- Paper: Theorem 840 "Price of separate responses" (Appendix G.5). -/
 theorem index_inverse_entropy_exists_unique (m C : ℝ) (hm : 0< m)
     (hC : 0≤C ∧ C≤ m) :
     ∃! r:ℝ,r∈Set.Icc 0 (1/2) ∧ binaryEntropyNats r=(1-C/m)*Real.log 2 := by
@@ -115,7 +116,7 @@ def denseIndexOldReader (embed : IndexFullToken n→V d) (pos : ℕ→V d)
     (normalized L (denseNaturalStack layers (denseIndexInput embed pos B x0) j.1.val))
     q (indexOldLength n) (indexOldLength n+j.2.1.val)
 
-/- Paper statement 488 (partial). -/
+/- Paper: Corollary 841 "Joint distinction" (Appendix G.5). -/
 theorem dense_index_actual_Q_factor
     (embed : IndexFullToken n→V d) (pos : ℕ→V d)
     (K : ℕ) (a : Fin (Fintype.card (DenseIndexPortIndex layers K)))
@@ -139,7 +140,7 @@ theorem dense_index_actual_Q_factor
   rw [dense_old_Q_response_actual]
   exact dense_old_Q_response_prefix _ _ _ _ _ _ h
 
-/- Paper statement 488 (partial). -/
+/- Paper: Corollary 841 "Joint distinction" (Appendix G.5). -/
 theorem dense_index_joint_response_requires_actual_Q
     (embed : IndexFullToken n→V d) (pos : ℕ→V d) (K : ℕ)
     (u0 : Fin n) (B : IndexBits n)

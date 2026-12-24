@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 373, 381, 466. -/
+In the paper: Section 6.8; Appendix G.2.
+Related paper statements: Theorem 652, Theorem 661, Lemma 819. -/
 import LTIntRelease.Chapter06.Core.LegacyResourceC1Composition
 
 import Mathlib.Analysis.Calculus.ContDiff.Basic
@@ -21,7 +22,7 @@ structure ResourceTail (s : Set E) (f : ℕ → E → F) (u : E → F) : Prop wh
   diff : ∀ᶠ n in atTop, ∀ x ∈ s, DifferentiableAt ℝ (f n) x
   smooth : ∀ x ∈ s, ContDiffAt ℝ 1 u x
 
-/- Paper statement 373 (partial). -/
+/- Paper: Theorem 652 "Price of the residual path" (Section 6.8). -/
 theorem resource_mixed_image {s : Set E} {t : Set F}
     {f : ℕ → E → F} {u : E → F} (h : resourceUniformC1On s f u)
     {r : ℝ} (hr : 0 < r) (buffer : ∀ x ∈ s, Metric.ball (u x) r ⊆ t) :
@@ -32,7 +33,7 @@ theorem resource_mixed_image {s : Set E} {t : Set F}
   intro x hx
   exact buffer x hx (by rw [Metric.mem_ball, dist_eq_norm]; exact (hN n hn x hx).1)
 
-/- Paper statement 373 (partial). -/
+/- Paper: Theorem 652 "Price of the residual path" (Section 6.8). -/
 theorem resource_uniform_tail {s : Set E} (f : ℕ → E → F) (u : E → F) (k : ℕ) :
     resourceUniformC1On s (fun n => f (k+n)) u ↔ resourceUniformC1On s f u := by
   constructor
@@ -45,7 +46,7 @@ theorem resource_uniform_tail {s : Set E} (f : ℕ → E → F) (u : E → F) (k
     obtain ⟨N, hN⟩ := h e he
     exact ⟨N, fun n hn => hN (k+n) (by omega)⟩
 
-/- Paper statement 373 (partial). -/
+/- Paper: Theorem 652 "Price of the residual path" (Section 6.8). -/
 theorem resource_chain_step {s : Set E} {t : Set F}
     {f : ℕ → E → F} {u : E → F} {g : ℕ → F → G} {v : F → G}
     (hs : IsCompact s) (ht : IsCompact t)
@@ -73,7 +74,7 @@ theorem resource_chain_step {s : Set E} {t : Set F}
     exact (hg _ (hn hx)).comp x (hf x hx)
   · exact fun x hx => (b.smooth _ (image.1 hx)).comp x (a.smooth x hx)
 
-/- Paper statement 373 (partial). -/
+/- Paper: Theorem 652 "Price of the residual path" (Section 6.8). -/
 theorem resource_fixed_stage (s : Set E) (u : E → F)
     (hu : ∀ x ∈ s, ContDiffAt ℝ 1 u x) :
     ResourceTail s (fun _ => u) u := by
@@ -81,7 +82,7 @@ theorem resource_fixed_stage (s : Set E) (u : E → F)
   intro e he
   exact ⟨0, fun _ _ _ _ => by simp [he]⟩
 
-/- Paper statement 373 (partial). -/
+/- Paper: Theorem 652 "Price of the residual path" (Section 6.8). -/
 theorem resource_rms_stage {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     (s : Set V) (hs : IsCompact s) (a : ℕ → ℝ)
     (ha : ∀ n, 0 ≤ a n) (hz : Tendsto a atTop (𝓝 0)) :
@@ -112,7 +113,9 @@ inductive ResourceChain (s : Set E) :
       (buffer : ∀ x ∈ s, Metric.ball (u x) r ⊆ t) :
       ResourceChain s (fun n => g n ∘ f n) (v ∘ u)
 
-/- Paper statements 373 (partial), 381 (partial), 466 (partial). -/
+/- Paper: Theorem 652 "Price of the residual path" (Section 6.8);
+   Theorem 661 "Sufficient reserve for positive participation" (Section 6.8);
+   Lemma 819 "Finite chain of operators" (Appendix G.2). -/
 theorem resource_finite_chain {s : Set E} {f : ℕ → E → F} {u : E → F}
     (hs : IsCompact s) (chain : ResourceChain s f u) : ResourceTail s f u := by
   induction chain with

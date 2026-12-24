@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 492. -/
+In the paper: Appendix G.5.
+Related paper statements: Proposition 845. -/
 import LTIntRelease.Chapter06.Core.LegacyTreeLikelihood
 
 namespace LTIntRelease.LTInt.P05
@@ -76,7 +77,7 @@ theorem learned_child_weight_mean (rho u : ℝ) (L : Bool → ℝ)
   rw [h, mul_div_assoc]
   rfl
 
-/- Paper statement 492 (partial). -/
+/- Paper: Proposition 845 "Training in a finite class of trees" (Appendix G.5). -/
 theorem learned_actual_downward_message (rho u : ℝ) (L : Bool → ℝ)
     (hr : 0 ≤ rho ∧ rho < 1) (hu : |u| ≤ rho)
     (hL : ∀ s, 0 ≤ L s) (ht : 0 < learnedLikelihoodTotal L) :

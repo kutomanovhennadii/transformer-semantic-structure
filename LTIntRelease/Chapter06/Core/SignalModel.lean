@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 320, 321, 322, 323, 333. -/
+In the paper: Sections 6.1, 6.2.
+Related paper statements: Definition 557, Definition 559, Lemma 561, Lemma 562, Lemma 579. -/
 import LTIntRelease.Chapter06.Core.FiniteSignal
 
 import LTIntRelease.Chapter05.Core.LadderBridge
@@ -24,7 +25,7 @@ variable [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 variable [NormedAddCommGroup H] [NormedSpace ℝ H]
 
-/- Paper statement 320 (partial). -/
+/- Paper: Definition 557 "Risk and the final state" (Section 6.1). -/
 def prefixRisk (p : X → ℝ) (loss : X → H → ℝ)
     (suffix : X → E → H) (z : E) : ℝ :=
   ∑ x, p x * loss x (suffix x z)
@@ -69,13 +70,13 @@ variable [NormedAddCommGroup H] [NormedSpace ℝ H]
 def tableSingle (x : X) (v : V) : X → V :=
   fun k => if k = x then v else 0
 
-/- Paper statement 321 (partial). -/
+/- Paper: Definition 559 "Sensitivity of the complete live boundary" (Section 6.1). -/
 def CausalOn (R : X → X → Prop) (U : Set (X → V))
     (suffix : X → (X → V) → H) : Prop :=
   ∀ x y z, y ∈ U → z ∈ U →
     (∀ k, R k x → y k = z k) → suffix x y = suffix x z
 
-/- Paper statement 321 (partial). -/
+/- Paper: Definition 559 "Sensitivity of the complete live boundary" (Section 6.1). -/
 theorem forbidden_prefix_direction (R : X → X → Prop)
     (U : Set (X → V)) (ho : IsOpen U)
     (suffix : X → (X → V) → H)
@@ -110,7 +111,8 @@ theorem forbidden_prefix_direction (R : X → X → Prop)
 -- direction v. Identifying linear functionals by finite Hilbert duality gives
 -- the transposed Jacobian vector form in the scientific theorem.
 
-/- Paper statements 321 (partial), 322 (full). -/
+/- Paper: Definition 559 "Sensitivity of the complete live boundary" (Section 6.1);
+   Lemma 561 "Summation over continuations" (Section 6.1). -/
 theorem causalBoundary_chain (R : X → X → Prop) [DecidableRel R]
     (U : Set (X → V)) (ho : IsOpen U)
     (p : X → ℝ) (loss : X → H → ℝ)
@@ -134,7 +136,7 @@ theorem causalBoundary_chain (R : X → X → Prop) [DecidableRel R]
 -- If all g's are zero then all actual sensitivities are zero. For the converse,
 -- the separate maximal-prefix argument below uses the genuine length order.
 
-/- Paper statement 333 (full). -/
+/- Paper: Lemma 579 "Visibility criterion" (Section 6.2). -/
 theorem maximal_prefix_nonzero {R : X → X → Prop} [DecidableRel R]
     (len : X → ℕ) (hrefl : ∀ x, R x x)
     (hstrict : ∀ x y, R x y → x ≠ y → len x < len y)
@@ -179,7 +181,7 @@ section Realizations
 variable {Ω A S I : Type*} [Fintype Ω] [Fintype A] [Fintype S]
   [DecidableEq A] [DecidableEq S]
 
-/- Paper statement 323 (partial). -/
+/- Paper: Lemma 562 "Contribution of repetitions" (Section 6.1). -/
 theorem gradient_by_realizations (μ : Ω → ℝ) (next : Ω → A)
     (grad : A → I → ℝ) :
     (fun i => ∑ ω, μ ω * grad (next ω) i) =

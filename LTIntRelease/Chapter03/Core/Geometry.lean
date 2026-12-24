@@ -1,5 +1,6 @@
 /- Invariants and the geometry of representations.
-Related numbered paper statements: 200, 203, 204. -/
+In the paper: Section 4.2.
+Related paper statements: Theorem 323, Theorem 337, Proposition 342. -/
 import LTIntRelease.Chapter03.Core.Attention
 import LTIntRelease.Support.LTabs.A08.Fiber
 import Mathlib.LinearAlgebra.Isomorphisms
@@ -17,24 +18,25 @@ def diffDiff (z : X → V) (pi : X → S) : Set V :=
 def sameSpan (z : X → V) (pi : X → S) : Submodule ℝ V :=
   Submodule.span ℝ (sameDiff z pi)
 
-/- Paper statement 204 (partial). -/
+/- Paper: Proposition 342 "Operator criteria of equality" (Section 4.2). -/
 theorem linear_fiber_iff (L : V →ₗ[ℝ] F) (u v : V) :
     L u = L v ↔ u-v ∈ LinearMap.ker L := by
   simp [LinearMap.mem_ker, map_sub, sub_eq_zero]
 
-/- Paper statement 204 (partial). -/
+/- Paper: Proposition 342 "Operator criteria of equality" (Section 4.2). -/
 theorem affine_fiber_iff (L : V →ₗ[ℝ] F) (b : F) (u v : V) :
     L u+b = L v+b ↔ u-v ∈ LinearMap.ker L := by
   rw [add_left_inj, linear_fiber_iff]
 
-/- Paper statements 200 (partial), 204 (partial). -/
+/- Paper: Theorem 323 "Joint reading" (Section 4.2);
+   Proposition 342 "Operator criteria of equality" (Section 4.2). -/
 theorem joint_fiber_iff {I : Type*} {Y : I → Type*}
     [∀ i, AddCommGroup (Y i)] [∀ i, Module ℝ (Y i)]
     (D : ∀ i, V →ₗ[ℝ] Y i) (u v : V) :
     (∀ i, D i u = D i v) ↔ u-v ∈ LTIntRelease.LTabs.A08.jointKernel D := by
   simp only [LTIntRelease.LTabs.A08.jointKernel_mem, map_sub, sub_eq_zero]
 
-/- Paper statement 203 (partial). -/
+/- Paper: Theorem 337 "Orbit factor of an actual reading" (Section 4.2). -/
 def factorEquiv (L : V →ₗ[ℝ] F) :
     (V ⧸ LinearMap.ker L) ≃ₗ[ℝ] LinearMap.range L := L.quotKerEquivRange
 

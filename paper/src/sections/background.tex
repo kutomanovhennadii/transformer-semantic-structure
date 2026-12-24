@@ -53,7 +53,7 @@ and networks with one hidden layer and ReLU activation, they showed how
 the character of this reuse depends on whether the network learns the
 tasks simultaneously or sequentially~\cite{p07-lippl2024}.
 
-For a single-layer attention mechanism with a linear output head,
+For a one-layer attention model with a linear output head,
 Li et al., under stated assumptions, derived how gradient
 descent on the logarithmic loss separates tokens into groups with
 different priorities and distributes probabilities within
@@ -133,7 +133,7 @@ it is also important to know which interpretations of individual fragments are c
 with one another. In our example, the answer is determined entirely by the dependence
 between the values of the two roles.
 
-In the \emph{algebra of semantic ensembles}, each operation acts
+In the \emph{algebra of ensembles of semantic patterns}, each operation acts
 on joint interpretations. In each of them it forms a result
 and preserves the values of the roles that will still be needed. If one
 role enters into several operations, all of them receive the same
@@ -145,10 +145,10 @@ depends on the original ambiguity of the text.
 What corresponds to this algebra inside a transformer? Already in simple
 models of neural networks, the representations of different features may
 overlap~\cite{p06-elhage2022}. In a transformer, several
-mechanisms may jointly perform one operation, and one and the same
-mechanism may take part in different operations. To single out
+network elements may jointly perform one operation, and one and the same
+element may take part in different operations. To single out
 a \emph{functional ensemble}, we establish how and under what
-conditions these mechanisms take part in performing a common function,
+conditions these elements take part in performing a common function,
 where they obtain their data, and how the result of their work is used.
 
 The possibility of recovering a value from the state of the network leaves
@@ -164,8 +164,8 @@ whether the answer of the network to our question changes together with this rep
 In the \emph{algebra of actions of functional ensembles}, two actions
 are joined when the result of the first serves as an argument of the second.
 All the other data needed for
-continuing the computation must then be preserved. Different ways of representing one semantic
-unit may turn out to be equivalent for all such continuations.
+the subsequent computation must then be preserved. Different ways of representing one semantic
+unit may turn out to be equivalent for all subsequent computations.
 Comparing such realizations,
 we determine what is preserved in them under recoding, what is accessible to
 the operators of the network, and what preserves precisely those distinctions that are
@@ -205,7 +205,7 @@ way. We separately verify the reading, the transfer, and the joint
 actions of the internal operators; these requirements are included in
 the conditions of our result on composition.
 
-For our tests, the initial semantic operations are set by the language.
+For our trials, the initial semantic operations are set by the language.
 Substitutions from the theory of causal abstraction make it possible to verify
 how the transformer's own computational segment reads the
 transferred write and forms the result~\cite[Sec.~2.5]{p03b-geiger2025}. The error of these
@@ -214,12 +214,12 @@ on next-token prediction.
 
 The first homomorphism is set by the language. The second, relating semantic
 units to internal invariants, takes shape in the course of training.
-At each finite stage the correspondence may be partial and approximate.
+At each finite training step the correspondence may be partial and approximate.
 We establish under what conditions a decrease of the prediction error
-also contributes to a decrease of the composition error. Under these conditions, for
+also contributes to a decrease of the homomorphism defect. Under these conditions, for
 each sequence of operations of positive weight on which
 the cost advantage of reuse is stably maintained,
-the composition error tends to zero.
+the homomorphism defect tends to zero.
 The representations themselves and the ways of transforming them may meanwhile
 continue to change.
 
@@ -236,5 +236,5 @@ more complex constructions. In training, each such use
 may influence how the network recognizes this meaning and passes it
 on. When, in the course of this restructuring, the joint actions
 of functional ensembles reproduce ever more accurately the operations on
-the semantic ensembles of the language, and the stated limiting
+the ensembles of semantic patterns, and the stated limiting
 conditions hold, we speak of an \emph{accommodative homomorphism}.

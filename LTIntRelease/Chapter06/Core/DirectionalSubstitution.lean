@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 371. -/
+In the paper: Section 6.7.
+Related paper statements: Theorem 649. -/
 import LTIntRelease.Chapter06.Core.SubstitutionGap
 
 namespace LTIntRelease.LTInt.P05
@@ -227,12 +228,12 @@ theorem substitution_P7_projection
       (constant_context_budget mu nu hmu hmu1 hn D K hK _
         (Finset.sum_nonneg (fun s _=>mul_nonneg (hp s) (sq_nonneg _))) hD)
 
-/- Paper statement 371 (partial). -/
+/- Paper: Theorem 649 "Substitution for an individual recipient" (Section 6.7). -/
 theorem P7_positive_causal_margin (a e eps k j rho : ℝ)
     (hcausal : a-e-rho≤j) (hP7 : rho≤eps+k) :
     a-e-eps-k≤j := by linarith
 
-/- Paper statement 371 (partial). -/
+/- Paper: Theorem 649 "Substitution for an individual recipient" (Section 6.7). -/
 theorem P7_independent_causal_margin (a e eps k j rho : ℝ)
     (hcausal : a-e-rho≤j) (hP7 : rho≤eps+k) (hind : eps=e) :
     a-2*e-k≤j := by linarith
@@ -249,7 +250,7 @@ variable {X S C I E H : Type*} [Fintype X] [Fintype S] [DecidableEq S]
 -- The continuation on every segment is the declared physical G,
 -- and at its endpoints it agrees with the SAME M.comp.
 
-/- Paper statement 371 (partial). -/
+/- Paper: Theorem 649 "Substitution for an individual recipient" (Section 6.7). -/
 theorem actual_P7_directional_remainder {sigma : X→S}
     (M : MarkedMix (C:=C) (E:=E) (H:=H) sigma)
     (G : C→E→H) (DG : C→E→E→L[ℝ] H)

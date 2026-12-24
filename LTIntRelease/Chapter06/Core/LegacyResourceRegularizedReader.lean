@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 379, 381. -/
+In the paper: Section 6.8.
+Related paper statements: Proposition 658, Theorem 661. -/
 import LTIntRelease.Chapter06.Core.LegacyResourceGram
 
 namespace LTIntRelease.LTInt.P05
@@ -32,7 +33,7 @@ theorem resource_gram_reader_exact (A : Matrix O I ℝ) (eps : ℝ) (he : 0<eps)
     (resourceGramEquiv A eps he h))=A.mulVec h
   rw [LinearEquiv.symm_apply_apply]
 
-/- Paper statement 379 (partial). -/
+/- Paper: Proposition 658 "Linear accessibility of the record" (Section 6.8). -/
 theorem resource_gram_reader_contraction (A : Matrix O I ℝ) (eps : ℝ)
     (he : 0<eps) (z : I→ℝ) :
     resourceVectorNorm (resourceGramReader A eps he z)≤resourceVectorNorm z := by
@@ -48,7 +49,7 @@ theorem resource_gram_reader_contraction (A : Matrix O I ℝ) (eps : ℝ)
   rw [hread,H]
   exact le_add_of_nonneg_right (mul_nonneg (sq_nonneg _) (resource_vector_sq_nonnegative _))
 
-/- Paper statement 379 (partial). -/
+/- Paper: Proposition 658 "Linear accessibility of the record" (Section 6.8). -/
 theorem resource_gram_reader_lipschitz (A : Matrix O I ℝ) (eps : ℝ)
     (he : 0<eps) (z z' : I→ℝ) :
     resourceVectorNorm (resourceGramReader A eps he z-resourceGramReader A eps he z')≤
@@ -96,7 +97,7 @@ theorem resource_matrix_natural_energy {J : Type*} [Fintype J]
   simp_rw [hrow]
   rw [Finset.sum_comm]
 
-/- Paper statement 381 (partial). -/
+/- Paper: Theorem 661 "Sufficient reserve for positive participation" (Section 6.8). -/
 theorem resource_regularized_record_rms (A : Matrix O I ℝ) (eps : ℝ)
     (mu : X→ℝ) (h : X→I→ℝ)
     (hortho : ∀ i j,∑ x,mu x*h x i*h x j=if i=j then 1 else 0) :
@@ -107,7 +108,7 @@ theorem resource_regularized_record_rms (A : Matrix O I ℝ) (eps : ℝ)
 -- One independent record is enough in the exact abstract slot
 -- contract. This strict gap does not require eps to be zero.
 
-/- Paper statement 381 (partial). -/
+/- Paper: Theorem 661 "Sufficient reserve for positive participation" (Section 6.8). -/
 theorem resource_regularization_arbitrary_gap (a r eta : ℝ)
     (ha : 0≤a) (hr : 0≤r) (he : 0<eta) :
     ∃ eps:ℝ,0<eps ∧ Real.sqrt (a^2+eps^2*r)<a+eta := by
@@ -134,7 +135,7 @@ theorem resource_regularization_arbitrary_gap (a r eta : ℝ)
   have hs := Real.sq_sqrt (show 0≤a^2+e^2*r by positivity)
   nlinarith [mul_nonneg ha he.le,sq_pos_of_pos he]
 
-/- Paper statement 381 (partial). -/
+/- Paper: Theorem 661 "Sufficient reserve for positive participation" (Section 6.8). -/
 theorem resource_regularized_below_nonpositive_threshold (a r rho : ℝ)
     (ha : 0<a) (hr : 0≤r) (h0 : 0<rho) (h1 : rho<1) :
     ∃ eps:ℝ,0<eps ∧ Real.sqrt (a^2+eps^2*r)<a/rho := by
@@ -147,7 +148,7 @@ theorem resource_regularized_below_nonpositive_threshold (a r rho : ℝ)
 -- Conditional on exact permitted write/read and preservation
 -- of the entire other resource vector in the SAME class.
 
-/- Paper statement 381 (partial). -/
+/- Paper: Theorem 661 "Sufficient reserve for positive participation" (Section 6.8). -/
 theorem resource_ideal_forces_positive_reaction {Theta F R : Type*} [Preorder R]
     (allowed : Theta→Prop) (mastered : Theta→F) (other : Theta→R)
     (cost : Theta→ℝ) (theta : Theta) (a rho j : ℝ)

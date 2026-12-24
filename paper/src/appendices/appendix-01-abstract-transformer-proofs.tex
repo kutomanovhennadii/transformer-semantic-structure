@@ -123,7 +123,7 @@ has the value $v_1$ at $x_1$ and the slope $d_j$ on each interval $[x_j,x_{j+1}]
 The function $V(\ell(b))$ is realized by the fourth operation C2 with $r$ scalar elements, including the constant. The previous three operations construct the code. All coefficients are finite, the reference trajectories are bounded on the required domain; in particular, the range of $\ell$ is bounded on the cube of codes, and the spline is continuous. The Lipschitz constants are finite. Lemma~\ref{ltint:p00:src:a11:lem:composition} and the strong readout give an arbitrary common numerical accuracy. For a strict selection it suffices to take $v(w)=e_{f(w)}$, where $e_y$ is the unit vector of the output coordinate $y$. The reference margin equals one and is preserved by the estimate after Lemma~\ref{ltint:p00:src:a11:lem:composition}.
 \end{proof}
 
-For a finite domain a maximal context length $C\ge k+1$ suffices. The exact result refers to the reference program; for a real profile, numerical approximation or an exact discrete solution is proved. Exact realization of arbitrary real logits by a real profile, or a prescribed behavior outside $P$, is not claimed.
+For a finite domain a maximal context length $C\ge k+1$ suffices. The exact result refers to the reference program; for an actual profile, numerical approximation or an exact discrete solution is proved. Exact realization of arbitrary real logits by an actual profile, or a prescribed behavior outside $P$, is not claimed.
 
 
 \subsection{Modern Profile}
@@ -155,7 +155,7 @@ In the attention head we set $Q=K=0$, and the positional corrections and biases 
 \[
  C_Rs^2\sup_{\|u\|_\infty\le R}\|V(u)\|_\infty.
 \]
-The constant does not depend on the number of summands. The unused fully connected branch has a zero output projection.
+The constant does not depend on the number of summands. The unused fully connected part of the block has a zero output projection.
 
 \paragraph{Local operations.}
 For $t\ge1$ we define

@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 383, 384. -/
+In the paper: Section 6.8.
+Related paper statements: Theorem 664, Proposition 666. -/
 import LTIntRelease.Chapter06.Core.FiniteTransport
 
 namespace LTIntRelease.LTInt.P05
@@ -15,8 +16,8 @@ def pairEnergy (w : X → ℝ) (f : X → H) : ℝ :=
   ∑ x,∑ y,w x*w y*‖f x-f y‖^2
 
 -- Signed weights are allowed. Expanding the squared distance and summing
--- yields the identity needed for T164a; no positive-kernel assumption.
-/- Paper statement 384 (partial). -/
+-- yields the identity needed for the kernel resource bound; no positive-kernel assumption.
+/- Paper: Proposition 666 "Spectral budget of dependent donors" (Section 6.8). -/
 theorem pair_energy_identity (w : X → ℝ) (f : X → H) :
     pairEnergy w f =
       2*(∑ x,w x)*(∑ x,w x*‖f x‖^2)-2*‖weightedMean w f‖^2 := by
@@ -78,7 +79,7 @@ def coeffEnergy (mu : X → ℝ) (h : I → X → ℝ) (f : X → H) : ℝ :=
   ∑ i,‖weightedMean (fun x => mu x*h i x) f‖^2
 
 -- Exact kernel/variance identity from each centered basis vector.
-/- Paper statement 384 (partial). -/
+/- Paper: Proposition 666 "Spectral budget of dependent donors" (Section 6.8). -/
 theorem kernel_pair_identity (mu : X → ℝ) (h : I → X → ℝ)
     (f : X → H) (hc : ∀ i,∑ x,mu x*h i x=0) :
     (∑ x,∑ y,mu x*mu y*basisKernel h x y*‖f x-f y‖^2) =
@@ -107,10 +108,10 @@ theorem kernel_pair_identity (mu : X → ℝ) (h : I → X → ℝ)
       unfold coeffEnergy
       rw [Finset.mul_sum]
 
--- T164a final algebra after the actual weighted pair energy inequality.
+-- Final algebra after the actual weighted pair energy inequality.
 -- The two energy inputs below are derived from kernel_pair_identity,
 -- Bessel and the physical port-wise Lipschitz construction, not axioms.
-/- Paper statement 383 (partial). -/
+/- Paper: Theorem 664 "Joint economic gap" (Section 6.8). -/
 theorem kernel_residual_budget (A V B M : ℝ)
     (hA : 0≤A) (hB : 0≤B) (hM : 0≤M)
     (hV : A^2≤V) (hkernel : A^2≤M*(B^2-V)) :

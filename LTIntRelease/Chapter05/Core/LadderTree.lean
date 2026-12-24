@@ -1,5 +1,6 @@
 /- Training risk and causal use.
-Related numbered paper statements: 254, 255, 260, 261, 262. -/
+In the paper: Sections 5.1, 5.2.
+Related paper statements: Definition 447, Lemma 449, Definition 454, Lemma 455, Theorem 456. -/
 import LTIntRelease.Chapter05.Core.LadderInformation
 
 /-! Chapter 5 of the paper: finite stopping tree and exact chain rule.
@@ -33,12 +34,12 @@ def leafP : (t : ContinuationTree A) → Leaf t → ℝ
   | .stop, _ => 1
   | .step p _ child, w => p w.1 * leafP (child w.1) w.2
 
-/- Paper statement 260 (partial). -/
+/- Paper: Definition 454 "Model distribution and its variants" (Section 5.2). -/
 def leafQ : (t : ContinuationTree A) → Leaf t → ℝ
   | .stop, _ => 1
   | .step _ q child, w => q w.1 * leafQ (child w.1) w.2
 
-/- Paper statement 260 (partial). -/
+/- Paper: Definition 454 "Model distribution and its variants" (Section 5.2). -/
 def leafWord : (t : ContinuationTree A) → Leaf t → List A
   | .stop, _ => []
   | .step _ _ child, w => w.1 :: leafWord (child w.1) w.2
@@ -49,7 +50,7 @@ def Valid : ContinuationTree A → Prop
     (∀ a, 0 ≤ p a) ∧ (∀ a, 0 < q a) ∧ (∑ a, p a = 1) ∧
       (∑ a, q a = 1) ∧ ∀ a, Valid (child a)
 
-/- Paper statement 260 (partial). -/
+/- Paper: Definition 454 "Model distribution and its variants" (Section 5.2). -/
 theorem leafWord_injective (t : ContinuationTree A) : Function.Injective (leafWord t) := by
   induction t with
   | stop =>
@@ -90,7 +91,7 @@ theorem leafP_sum (t : ContinuationTree A) (h : Valid t) :
     simp_rw [← Finset.mul_sum, fun a => ih a (h.2.2.2.2 a), mul_one]
     exact h.2.2.1
 
-/- Paper statement 261 (partial). -/
+/- Paper: Lemma 455 "Refinement of the model distribution" (Section 5.2). -/
 theorem leafQ_sum (t : ContinuationTree A) (h : Valid t) :
     ∑ w : Leaf t, leafQ t w = 1 := by
   induction t with
@@ -126,7 +127,8 @@ def weightedExcess (m : ℝ) : ContinuationTree A → ℝ
   | .step p q child =>
     m * finiteKL p q + ∑ a, weightedExcess (m*p a) (child a)
 
-/- Paper statements 254 (partial), 262 (partial). -/
+/- Paper: Definition 447 "Expected risk and excess risk" (Section 5.1);
+   Theorem 456 "Recognition hierarchy" (Section 5.2). -/
 theorem weightedExcess_eq (t : ContinuationTree A) (m : ℝ) :
     weightedExcess m t = m * conditionalExcess t := by
   induction t generalizing m with
@@ -134,7 +136,7 @@ theorem weightedExcess_eq (t : ContinuationTree A) (m : ℝ) :
   | step p q child ih =>
     simp only [weightedExcess, conditionalExcess, ih, mul_add, Finset.mul_sum, mul_assoc]
 
-/- Paper statement 262 (partial). -/
+/- Paper: Theorem 456 "Recognition hierarchy" (Section 5.2). -/
 /-- Exact chain rule, including branches with zero true probability. -/
 theorem terminal_KL_chain (t : ContinuationTree A) (h : Valid t) :
     finiteKL (leafP t) (leafQ t) = conditionalExcess t := by
@@ -212,7 +214,7 @@ def naturalNext (μ : Ω → ℝ) (Y : Ω → List A)
     (q : List A → A → ℝ) (x : List A) (a : A) : ℝ :=
   if cylP μ Y x = 0 then q x a else contP μ Y x [a]
 
-/- Paper statement 255 (partial). -/
+/- Paper: Lemma 449 "Decomposition of the risk over prefixes" (Section 5.1). -/
 theorem naturalNext_mass (μ : Ω → ℝ) (Y : Ω → List A)
     (q : List A → A → ℝ) (hn : ∀ ω, 0 ≤ μ ω) (x : List A) (a : A) :
     cylP μ Y x * naturalNext μ Y q x a = cylP μ Y (x ++ [a]) := by
@@ -236,7 +238,8 @@ theorem naturalNext_nonneg (μ : Ω → ℝ) (Y : Ω → List A)
   · exact hq x a
   · exact contP_nonneg Y hn x [a]
 
-/- Paper statements 255 (partial), 261 (partial). -/
+/- Paper: Lemma 449 "Decomposition of the risk over prefixes" (Section 5.1);
+   Lemma 455 "Refinement of the model distribution" (Section 5.2). -/
 theorem naturalNext_sum (μ : Ω → ℝ) (Y : Ω → List A)
     (q : List A → A → ℝ) (eos : A)
     (hend : ∀ ω, ∃ w, Y ω = w ++ [eos])
@@ -255,7 +258,8 @@ def continuationTree (eos : A) (p q : List A → A → ℝ) :
   | n+1, x => if eos ∈ x then .stop
       else .step (p x) (q x) (fun a => continuationTree eos p q n (x ++ [a]))
 
-/- Paper statements 260 (partial), 261 (partial). -/
+/- Paper: Definition 454 "Model distribution and its variants" (Section 5.2);
+   Lemma 455 "Refinement of the model distribution" (Section 5.2). -/
 theorem continuationTree_valid (μ : Ω → ℝ) (Y : Ω → List A)
     (q : List A → A → ℝ) (eos : A) (hn : ∀ ω, 0 ≤ μ ω)
     (hend : ∀ ω, ∃ w, Y ω = w ++ [eos])
@@ -271,7 +275,7 @@ theorem continuationTree_valid (μ : Ω → ℝ) (Y : Ω → List A)
       exact ⟨naturalNext_nonneg μ Y q hn (fun x a => (hq x a).le) x, hq x,
         naturalNext_sum μ Y q eos hend hq1 x he, hq1 x, fun a => ih (x ++ [a])⟩
 
-/- Paper statement 260 (partial). -/
+/- Paper: Definition 454 "Model distribution and its variants" (Section 5.2). -/
 /-- True leaf probabilities are precisely cylinder masses divided by the initial
 mass when it is positive. Proved without division through zero-mass prefixes. -/
 theorem continuationTree_leaf_mass (μ : Ω → ℝ) (Y : Ω → List A)

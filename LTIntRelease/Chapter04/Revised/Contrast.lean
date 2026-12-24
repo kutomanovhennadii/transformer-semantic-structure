@@ -1,5 +1,6 @@
 /- Operational factorization and semantic capacity.
-Related numbered paper statements: 185, 188. -/
+In the paper: Section 3.6.
+Related paper statements: Proposition 294, Corollary 297. -/
 import Mathlib
 
 /- The contrast operator and the linear-versus-exponential separation. Its kernel consists of functions constant on external observation classes and contains the constants. The image of linear reads under the contrast operator has dimension at most that of the state space. -/
@@ -10,7 +11,7 @@ variable {Ω Y S : Type*}
 
 /- The contrast operator subtracts the function value at the class anchor from its value at the current point. -/
 
-/- Paper statement 185 (partial). -/
+/- Paper: Proposition 294 "Contrast operator" (Section 3.6). -/
 def contrastL (o : Ω → Ω) : (Ω → ℝ) →ₗ[ℝ] (Ω → ℝ) where
   toFun f := fun ω => f ω - f (o ω)
   map_add' f g := by ext ω; simp only [Pi.add_apply]; ring
@@ -21,7 +22,7 @@ def contrastL (o : Ω → Ω) : (Ω → ℝ) →ₗ[ℝ] (Ω → ℝ) where
 
 /- For the kernel characterization, anchor o ω belongs to the class of ω and is shared by the entire class. -/
 
-/- Paper statement 185 (partial). -/
+/- Paper: Proposition 294 "Contrast operator" (Section 3.6). -/
 theorem contrastL_eq_zero_iff (Yf : Ω → Y) (o : Ω → Ω) (ho : ∀ ω, Yf (o ω) = Yf ω)
     (hcl : ∀ ω ω', Yf ω = Yf ω' → o ω = o ω') (f : Ω → ℝ) :
     contrastL o f = 0 ↔ ∀ ω ω', Yf ω = Yf ω' → f ω = f ω' := by
@@ -38,7 +39,7 @@ theorem contrastL_eq_zero_iff (Yf : Ω → Y) (o : Ω → Ω) (ho : ∀ ω, Yf (
 
 /- Constant functions belong to the kernel of the contrast operator. -/
 
-/- Paper statement 185 (partial). -/
+/- Paper: Proposition 294 "Contrast operator" (Section 3.6). -/
 theorem contrastL_const (o : Ω → Ω) (c : ℝ) : contrastL o (fun _ => c) = 0 := by
   ext ω; simp
 
@@ -53,7 +54,7 @@ def readings (X : Ω → S) : Module.Dual ℝ S →ₗ[ℝ] (Ω → ℝ) where
 
 /- The affinely accessible residual space has dimension at most that of the state space. -/
 
-/- Paper statement 188 (partial). -/
+/- Paper: Corollary 297 "Linear-exponential gap" (Section 3.6). -/
 theorem contrast_readings_finrank_le [FiniteDimensional ℝ S] (o : Ω → Ω) (X : Ω → S) :
     Module.finrank ℝ (LinearMap.range ((contrastL o).comp (readings X))) ≤
       Module.finrank ℝ S := by

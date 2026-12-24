@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 476. -/
+In the paper: Appendix G.3.
+Related paper statements: Corollary 829. -/
 import LTIntRelease.Chapter06.Core.LegacyPrefixPorts
 
 import LTIntRelease.Chapter06.Core.LegacyResourceOrder
@@ -199,7 +200,7 @@ theorem actual_stack_old_prefix (p : ℕ) (x y : Stream n d)
   | zero=>exact hs
   | succ k ih=>exact physical_layer_prefix_consistent (layers k) p _ _ ih
 
-/- Paper statement 476 (partial). -/
+/- Paper: Corollary 829 "First access to old memory" (Appendix G.3). -/
 theorem actual_stack_old_kv (p : ℕ) (x y : Stream n d)
     (hs : ∀ i : Fin n,i.val<p→x i=y i) (k : ℕ)
     (j : Fin n) (hj : j.val<p) (a : Fin (layers k).g) :

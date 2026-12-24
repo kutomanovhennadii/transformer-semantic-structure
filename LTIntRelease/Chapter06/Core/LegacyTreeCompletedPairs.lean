@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 492. -/
+In the paper: Appendix G.5.
+Related paper statements: Proposition 845. -/
 import LTIntRelease.Chapter06.Core.LegacyTreeNaturalWitness
 
 namespace LTIntRelease.LTInt.P05
@@ -90,7 +91,7 @@ theorem learned_natural_outside_equal (t : LearnedTree) {m : ℕ} (hm : 0< m)
     learnedNaturalText t hm v x false i=learnedNaturalText t hm v x true i := by
   simp [learnedNaturalText,hi]
 
-/- Paper statement 492 (partial). -/
+/- Paper: Proposition 845 "Training in a finite class of trees" (Appendix G.5). -/
 theorem learned_actual_completed_text_pair (t : LearnedTree) (m : ℕ) (hm : 0< m)
     (rho : ℝ) (hr : 0<rho ∧ rho<1)
     (v : List Bool) (hv : v∈learnedNodePaths t)

@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 373, 380, 381. -/
+In the paper: Section 6.8.
+Related paper statements: Theorem 652, Proposition 660, Theorem 661. -/
 import LTIntRelease.Chapter06.Core.LegacyFunctionalPatternBounds
 
 import LTIntRelease.Chapter06.Core.LegacyPhysicalValueGroup
@@ -25,7 +26,7 @@ variable {V J H O : Type*} [Fintype V] [Fintype J] [Fintype H] [Fintype O]
 -- C selects r orthonormal columns; its existence is exactly the
 -- dimension condition, not a new assumption about the reader.
 
-/- Paper statement 380 (partial). -/
+/- Paper: Proposition 660 "Free coordinates of an actual channel" (Section 6.8). -/
 theorem resource_common_kernel_matrices
     (U : Matrix V J ℝ) (C : Matrix J H ℝ) (Oold : Matrix O V ℝ)
     (hU : U.transpose*U=1) (hC : C.transpose*C=1) (hO : Oold*U=0) :
@@ -51,7 +52,7 @@ theorem resource_common_kernel_matrices
   · rw [← Matrix.mul_assoc,hO,Matrix.zero_mul]
   · rw [← Matrix.mul_assoc,hO,Matrix.zero_mul]
 
-/- Paper statement 380 (partial). -/
+/- Paper: Proposition 660 "Free coordinates of an actual channel" (Section 6.8). -/
 theorem resource_common_kernel_reader_exact
     (P : Matrix V V ℝ) (E : Matrix V H ℝ)
     (v : V→ℝ) (t : H→ℝ) (hEP : E.transpose*P=E.transpose)
@@ -60,7 +61,7 @@ theorem resource_common_kernel_reader_exact
   rw [Matrix.mulVec_add,Matrix.mulVec_sub,Matrix.mulVec_mulVec,
     Matrix.mulVec_mulVec,hEP,hEE,Matrix.one_mulVec,sub_self,zero_add]
 
-/- Paper statement 380 (partial). -/
+/- Paper: Proposition 660 "Free coordinates of an actual channel" (Section 6.8). -/
 theorem resource_common_kernel_old_exact
     (P : Matrix V V ℝ) (E : Matrix V H ℝ) (Oold : Matrix O V ℝ)
     (v : V→ℝ) (t : H→ℝ) (hOP : Oold*P=0) (hOE : Oold*E=0) :
@@ -106,7 +107,7 @@ def resourceNormalizedDerivative (alpha : ℝ) (z u : E) : E :=
   let f := resourceRMSFactor alpha (‖z‖^2)
   f • u-(alpha*f^3*⟪z,u⟫_ℝ) • z
 
-/- Paper statement 381 (partial). -/
+/- Paper: Theorem 661 "Sufficient reserve for positive participation" (Section 6.8). -/
 theorem resource_rms_forward_difference (alpha : ℝ) (ha : 0≤alpha)
     (z : E) :
     ‖resourceNormalizedRead alpha z-z‖≤alpha*‖z‖^3/2 := by
@@ -120,7 +121,8 @@ theorem resource_rms_forward_difference (alpha : ℝ) (ha : 0≤alpha)
   change (1-f)*‖z‖≤_
   nlinarith
 
-/- Paper statements 373 (partial), 381 (partial). -/
+/- Paper: Theorem 652 "Price of the residual path" (Section 6.8);
+   Theorem 661 "Sufficient reserve for positive participation" (Section 6.8). -/
 theorem resource_rms_derivative_difference (alpha : ℝ) (ha : 0≤alpha)
     (z u : E) :
     ‖resourceNormalizedDerivative alpha z u-u‖≤
@@ -163,7 +165,7 @@ theorem resource_silu_odd_difference (x : ℝ) :
     show 1+(Real.exp x)⁻¹≠0 by positivity]
   <;> ring
 
-/- Paper statement 381 (partial). -/
+/- Paper: Theorem 661 "Sufficient reserve for positive participation" (Section 6.8). -/
 theorem resource_silu_product_exact (x y : ℝ) :
     siluValue x*y-siluValue (-x)*y=x*y := by
   rw [← sub_mul,resource_silu_odd_difference]

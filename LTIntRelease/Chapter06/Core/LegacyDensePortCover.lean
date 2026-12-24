@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 486. -/
+In the paper: Appendix G.5.
+Related paper statements: Lemma 839. -/
 import LTIntRelease.Chapter06.Core.LegacyDenseStackStability
 
 import LTIntRelease.Chapter06.Core.LegacyVolumetricCover
@@ -60,7 +61,7 @@ theorem dense_actual_port_radius (H : Head d) (x : State d) (p i : ℕ)
 -- generic code lemma: the rounded transcript also satisfies the
 -- full-stack radius hypothesis.
 
-/- Paper statement 486 (partial). -/
+/- Paper: Lemma 839 "What must be transmitted across the memory boundary" (Appendix G.5). -/
 theorem dense_port_finite_code (H : Head d)
     [MeasurableSpace (DensePort H)] [BorelSpace (DensePort H)]
     (mu : Measure (DensePort H)) [Measure.IsAddHaarMeasure mu]

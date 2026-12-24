@@ -1,5 +1,6 @@
 /- Shared formal support for the paper results.
-Related numbered paper statements: 20. -/
+In the paper: Section 1.3.
+Related paper statements: Definition 31. -/
 import LTIntRelease.Support.LTabs.A08.Core
 
 namespace LTIntRelease.LTabs.A08
@@ -8,14 +9,14 @@ variable {P Z ι : Type*} {Y : ι → Type*}
   [AddCommGroup P] [Module ℝ P] [AddCommGroup Z] [Module ℝ Z]
   [∀ i, AddCommGroup (Y i)] [∀ i, Module ℝ (Y i)]
 
-/- Paper statement 20 (partial). -/
+/- Paper: Definition 31 "Neutral and orbital directions" (Section 1.3). -/
 def jointKernel (D : ∀ i, P →ₗ[ℝ] Y i) : Submodule ℝ P where
   carrier := {v | ∀ i, D i v = 0}
   zero_mem' := by intro i; exact map_zero (D i)
   add_mem' := by intro a b ha hb i; rw [map_add, ha i, hb i, add_zero]
   smul_mem' := by intro r a ha i; rw [map_smul, ha i, smul_zero]
 
-/- Paper statement 20 (partial). -/
+/- Paper: Definition 31 "Neutral and orbital directions" (Section 1.3). -/
 theorem jointKernel_mem (D : ∀ i, P →ₗ[ℝ] Y i) (v : P) :
     v ∈ jointKernel D ↔ ∀ i, D i v = 0 := Iff.rfl
 

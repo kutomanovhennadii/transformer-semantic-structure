@@ -1,5 +1,7 @@
 /- Training risk and causal use.
-Related numbered paper statements: 264, 266, 272, 273, 275, 308, 311, 314. -/
+In the paper: Sections 5.3, 5.4, 5.8, 5.9.
+Related paper statements: Theorem 462, Corollary 465, Definition 474, Theorem 476, Theorem 480,
+  Theorem 538, Lemma 543, Theorem 548. -/
 import Mathlib
 
 open scoped BigOperators
@@ -9,12 +11,14 @@ namespace LTIntRelease.LTInt.P04
 -- Algebraic log sum, also for unnormalized weights. For probability
 -- laws use the support bridge to LadderInformation.finiteKL in Transfer.
 
-/- Paper statements 264 (partial), 272 (partial). -/
+/- Paper: Theorem 462 "Two components of the error" (Section 5.3);
+   Definition 474 "Merging cost" (Section 5.4). -/
 noncomputable def cutLogSum {ι : Type*} [Fintype ι]
     (p q : ι → ℝ) : ℝ :=
   ∑ i, p i * Real.log (p i / q i)
 
-/- Paper statements 264 (partial), 266 (partial). -/
+/- Paper: Theorem 462 "Two components of the error" (Section 5.3);
+   Corollary 465 "Transfer of the loss" (Section 5.3). -/
 theorem finiteKL_split {ι : Type*} [Fintype ι]
     (p m q : ι → ℝ)
     (hm : ∀ i, p i ≠ 0 → m i ≠ 0)
@@ -31,7 +35,9 @@ theorem finiteKL_split {ι : Type*} [Fintype ι]
       Real.log_div (hm i hp) (hq i hp)]
     ring
 
-/- Paper statements 264 (partial), 273 (partial), 308 (partial). -/
+/- Paper: Theorem 462 "Two components of the error" (Section 5.3);
+   Theorem 476 "Obstruction to merging" (Section 5.4);
+   Theorem 538 "Local set of optima" (Section 5.8). -/
 theorem finiteKL_nonnegative {ι : Type*} [Fintype ι]
     (p q : ι → ℝ) (hp : ∀ i, 0 ≤ p i) (hq : ∀ i, 0 ≤ q i)
     (hs : ∀ i, 0 < p i → 0 < q i)
@@ -60,7 +66,9 @@ theorem finiteKL_nonnegative {ι : Type*} [Fintype ι]
 -- The same log identity is reused at every actual cut. The
 -- conditional-distribution and grouping step is identified in the plan.
 
-/- Paper statements 264 (partial), 272 (partial), 273 (partial). -/
+/- Paper: Theorem 462 "Two components of the error" (Section 5.3);
+   Definition 474 "Merging cost" (Section 5.4);
+   Theorem 476 "Obstruction to merging" (Section 5.4). -/
 theorem finiteKL_weighted_compensation {ι : Type*} [Fintype ι]
     (p p' m q : ι → ℝ) (a b : ℝ)
     (hm : ∀ i, p i ≠ 0 → m i ≠ 0)
@@ -90,7 +98,7 @@ theorem finiteKL_weighted_compensation {ι : Type*} [Fintype ι]
          b * (∑ i, p' i * Real.log (m i / q i))) := by ring
     _ = _ := by rw [hsum]
 
-/- Paper statement 273 (partial). -/
+/- Paper: Theorem 476 "Obstruction to merging" (Section 5.4). -/
 theorem collision_metric_numerator (a b L d J delta : ℝ)
     (ha : 0 ≤ a) (hb : 0 ≤ b) (hL : 0 ≤ L) (hd : 0 ≤ d)
     (h1 : J - b*L*d ≤ delta) (h2 : J - a*L*d ≤ delta) :
@@ -101,7 +109,8 @@ theorem collision_metric_numerator (a b L d J delta : ℝ)
   · rw [min_eq_right hba]
     exact max_le (mul_nonneg (mul_nonneg hb hL) hd) (by linarith only [h1])
 
-/- Paper statements 273 (partial), 275 (partial). -/
+/- Paper: Theorem 476 "Obstruction to merging" (Section 5.4);
+   Theorem 480 "Distinguishing sets of ports" (Section 5.4). -/
 theorem collision_metric_distance (a b L d J delta : ℝ)
     (ha : 0 < a) (hb : 0 < b) (hL : 0 < L) (hd : 0 ≤ d)
     (h1 : J - b*L*d ≤ delta) (h2 : J - a*L*d ≤ delta) :
@@ -111,7 +120,7 @@ theorem collision_metric_distance (a b L d J delta : ℝ)
   simpa only [mul_comm d (min a b * L)] using
     collision_metric_numerator a b L d J delta ha.le hb.le hL.le hd h1 h2
 
-/- Paper statement 275 (partial). -/
+/- Paper: Theorem 480 "Distinguishing sets of ports" (Section 5.4). -/
 theorem actual_pair_separation {Y : Type*} [PseudoMetricSpace Y]
     (p q p' q' : Y) (e e' : ℝ)
     (he : dist p q ≤ e) (he' : dist p' q' ≤ e') :
@@ -121,7 +130,8 @@ theorem actual_pair_separation {Y : Type*} [PseudoMetricSpace Y]
   rw [dist_comm q' p'] at h2
   linarith only [h1, h2, he, he']
 
-/- Paper statements 311 (partial), 314 (partial). -/
+/- Paper: Lemma 543 "Two predictive contrasts" (Section 5.9);
+   Theorem 548 "Use under bounded sensitivity" (Section 5.9). -/
 theorem two_phase_population_bounds (D D1 D2 : ℝ)
     (h1 : 0 ≤ D1) (h2 : 0 ≤ D2) (h : D1 + D2/4 ≤ D) :
     D1 ≤ D ∧ D2 ≤ 4*D := by

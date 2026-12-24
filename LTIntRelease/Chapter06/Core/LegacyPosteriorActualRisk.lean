@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 482. -/
+In the paper: Appendix G.4.
+Related paper statements: Proposition 835. -/
 import LTIntRelease.Chapter06.Core.LegacyStagedDonorContinuity
 
 namespace LTIntRelease.LTInt.P05
@@ -147,7 +148,7 @@ def posteriorRecovered (nu : C→ℝ) (K : C→Y→S→ℝ)
     pinvV (posteriorKernelLinear nu K) (posteriorDifferenceSpan R0 R) hs hK
       (posteriorObservation nu (q x)-posteriorKernelLinear nu K (posteriorVector R0))
 
-/- Paper statement 482 (partial). -/
+/- Paper: Proposition 835 "Recovery of the joint distribution" (Appendix G.4). -/
 theorem posterior_recovered_actual_risk (mu : X→ℝ) (nu : C→ℝ) (K : C→Y→S→ℝ)
     (R0 : S→ℝ) (R : X→S→ℝ) (q : X→C→Y→ℝ) (sigma : ℝ)
     (hs : 0<sigma)

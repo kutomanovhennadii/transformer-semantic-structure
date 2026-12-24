@@ -1,5 +1,6 @@
 /- Shared formal support for the paper results.
-Related numbered paper statements: 64, 454, 455. -/
+In the paper: Section 1.6; Appendix A.1.
+Related paper statements: Theorem 96, Lemma 807, Lemma 808. -/
 import LTIntRelease.Support.LTabs.A11.Code
 import LTIntRelease.Support.LTabs.A11.FiniteSpline
 import LTIntRelease.Support.LTabs.A11.Numeric
@@ -20,7 +21,7 @@ variable {A O : Type} [Fintype A] [Fintype O] [DecidableEq A]
 def tagCount (A : Type) [Fintype A] (k : ℕ) : ℕ :=
   Fintype.card (Tag A k)
 
-/- Paper statement 455 (full). -/
+/- Paper: Lemma 808 "Scalar separation of a finite set" (Appendix A.1). -/
 theorem tagCount_eq (A : Type) [Fintype A] (k : ℕ) :
     tagCount A k = k*Fintype.card A := by
   simp [tagCount,Tag]
@@ -29,11 +30,13 @@ def tagAt (A : Type) [Fintype A] (k : ℕ) :
     Fin (tagCount A k) ≃ Tag A k :=
   (Fintype.equivFin (Tag A k)).symm
 
-/- Paper statements 454 (full), 455 (full). -/
+/- Paper: Lemma 807 "Separation of a finite domain" (Appendix A.1);
+   Lemma 808 "Scalar separation of a finite set" (Appendix A.1). -/
 def codeVector (k : ℕ) (p : List A) : Work (tagCount A k) :=
   fun j => wordCode k p (tagAt A k j).1 (tagAt A k j).2
 
-/- Paper statements 454 (full), 455 (full). -/
+/- Paper: Lemma 807 "Separation of a finite domain" (Appendix A.1);
+   Lemma 808 "Scalar separation of a finite set" (Appendix A.1). -/
 theorem codeVector_inj (k : ℕ) (p q : List A)
     (hp : p.length ≤ k) (hq : q.length ≤ k)
     (h : codeVector k p=codeVector k q) : p=q := by
@@ -142,7 +145,7 @@ theorem indexed_exact (k n : ℕ) (w : Fin (n+1) → List A)
   simp [y]
 
 -- The empty table is vacuous; use a disabled final FF branch of width one.
-/- Paper statement 64 (full). -/
+/- Paper: Theorem 96 "Finite interpolation" (Section 1.6). -/
 theorem finite_exact (D : Finset (List A)) (k : ℕ)
     (hlen : ∀ p ∈ D,p.length≤k) (v : List A → O → ℝ) :
     ∃ F : FFSpec (dim A O k), F.width=max 1 D.card ∧ ∀ p ∈ D,∀ b,
@@ -189,7 +192,7 @@ theorem recover_word (p : List A) : recoveredWord (tableInput p) p.length=p := b
     funext j; rfl
   rw [h,FiniteIdeal.content_streamOf]
 
-/- Paper statement 64 (full). -/
+/- Paper: Theorem 96 "Finite interpolation" (Section 1.6). -/
 theorem finite_numeric (D : Finset (List A)) (k : ℕ)
     (hlen : ∀ p ∈ D,p.length≤k) (v : List A → O → ℝ)
     (belongs : ∀ {d : ℕ} {P : A11.Program d}, Stack P (Option A) O → Prop)
@@ -217,7 +220,7 @@ theorem finite_numeric (D : Finset (List A)) (k : ℕ)
 
 -- Weak positive-affine C4 is sufficient for strict labels. Numerical
 -- closeness is NOT required for this conclusion.
-/- Paper statement 64 (full). -/
+/- Paper: Theorem 96 "Finite interpolation" (Section 1.6). -/
 theorem finite_labels (D : Finset (List A)) (k : ℕ)
     (hlen : ∀ p ∈ D,p.length≤k) (f : List A → O)
     (belongs : ∀ {d : ℕ} {P : A11.Program d}, Stack P (Option A) O → Prop)

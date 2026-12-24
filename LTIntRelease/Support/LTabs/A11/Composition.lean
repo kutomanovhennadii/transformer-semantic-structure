@@ -1,5 +1,6 @@
 /- Shared formal support for the paper results.
-Related numbered paper statements: 452. -/
+In the paper: Appendix A.1.
+Related paper statements: Lemma 805. -/
 import LTIntRelease.Support.LTabs.A11.Contracts
 import LTIntRelease.Support.LTabs.A11.PrimitiveBounds
 
@@ -8,7 +9,7 @@ import LTIntRelease.Support.LTabs.A11.PrimitiveBounds
 namespace LTIntRelease.LTabs.A11
 noncomputable section
 
-/- Paper statement 452 (partial). -/
+/- Paper: Lemma 805 "Uniform composition" (Appendix A.1). -/
 def errorFactor {d : ℕ} (P : Program d) : ℕ → ℝ
   | 0 => 0
   | l+1 => if h : l < P.depth then 1 + stepLip (P.op ⟨l,h⟩) * errorFactor P l
@@ -88,7 +89,7 @@ theorem map_decode_encode {d : ℕ} {P : Program d} {A O : Type*}
   exact M.leftInverse (u i)
 
 -- Homogeneous amplification of a possible initial discrepancy.
-/- Paper statement 452 (partial). -/
+/- Paper: Lemma 805 "Uniform composition" (Appendix A.1). -/
 def initialFactor {d : ℕ} (P : Program d) : ℕ → ℝ
   | 0 => 1
   | l+1 => if h : l < P.depth then stepLip (P.op ⟨l,h⟩) * initialFactor P l
@@ -105,7 +106,7 @@ theorem initialFactor_nonneg {d : ℕ} (P : Program d) (l : ℕ) :
     · simpa only [initialFactor,dif_neg h] using ih
 
 -- Initial and local approximation tolerances are independent.
-/- Paper statement 452 (partial). -/
+/- Paper: Lemma 805 "Uniform composition" (Appendix A.1). -/
 theorem physicalRun_close_initial {d : ℕ} {P : Program d} {A O : Type*}
     (M : Stack P A O) (emb : A → Work d) (R₀ R δ e₀ : ℝ)
     (hδ : 0 ≤ δ) (he₀ : 0 ≤ e₀)
@@ -159,7 +160,7 @@ theorem physicalRun_close_initial {d : ℕ} {P : Program d} {A O : Type*}
       exact close_mono hh (le_of_eq (by ring))
 
 -- Exact initialization: retain the original statement and callers.
-/- Paper statement 452 (partial). -/
+/- Paper: Lemma 805 "Uniform composition" (Appendix A.1). -/
 theorem physicalRun_close {d : ℕ} {P : Program d} {A O : Type*}
     (M : Stack P A O) (emb : A → Work d) (R₀ R δ : ℝ)
     (hδ : 0 ≤ δ) (hM : LocalContract M emb R δ)

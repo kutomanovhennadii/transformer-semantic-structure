@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 491. -/
+In the paper: Appendix G.5.
+Related paper statements: Proposition 844. -/
 import LTIntRelease.Chapter06.Core.LegacyIndexMatrices
 
 namespace LTIntRelease.LTInt.P05
@@ -111,7 +112,7 @@ theorem first_decoded_work (which : Bool) (A eps s : ℝ)
       (codeReg 5 k)+readReg (decodedIndexWrite (firstIndexHead n kOut true A) eps s u i)
       (codeReg 5 k)=_ by rw [h1,zero_add]; exact h2)
 
-/- Paper statement 491 (partial). -/
+/- Paper: Proposition 844 "Two attention blocks" (Appendix G.5). -/
 theorem second_att_register (lam eps s : ℝ) (u : IndexState n kOut)
     (i : ℕ) (r : IndexRegisters n kOut) :
     readReg (secondAttState lam eps s u i) r=

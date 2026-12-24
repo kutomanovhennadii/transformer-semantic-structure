@@ -46,7 +46,7 @@ noncomputable def logitMixed {n d : Nat} (dQ dK : Mat d)
     (v : Seq (Vec d) n) (i j : Fin n) : ℝ :=
   dot (matVec dQ (v i)) (matVec dK (v j))
 
--- (20), exact finite expansion of the exponent, including the mixed term.
+-- Exact finite expansion of the exponent, including the mixed term.
 theorem logit_exact {n d : Nat} (Q K dQ dK : Mat d)
     (v : Seq (Vec d) n) (i j : Fin n) (t : ℝ) :
     logit (affineMat Q dQ t) (affineMat K dK t) v i j =
@@ -103,7 +103,7 @@ theorem exp_quadratic_little_o (a b c : ℝ) :
       (Real.exp a*b) 0 := by simpa using h
   simpa [smul_eq_mul] using first_order_remainder h'
 
--- (19), scalar coordinate of the vector-valued weighted mean.
+-- Scalar coordinate of the vector-valued weighted mean.
 noncomputable def mean {I : Type} (s : Finset I) (a x : I → ℝ) : ℝ :=
   (∑ j ∈ s, a j * x j) / (∑ j ∈ s, a j)
 
@@ -197,7 +197,7 @@ noncomputable def perturbedLayer {d : Nat} (L : Layer d) (dQ dK : Mat d)
     (t : ℝ) : Layer d :=
   { Q := affineMat L.Q dQ t, K := affineMat L.K dK t, phi := L.phi }
 
--- (19)+(20) as one actual derivative of the S2 attention, coordinate k.
+-- Both formulas as one actual derivative of the attention, coordinate k.
 theorem attention_deriv_fixed {n d : Nat} (mode : MaskKind) (L : Layer d)
     (dQ dK : Mat d) (v : Seq (Vec d) n) (i : Fin n) (k : Fin d) :
     HasDerivAt (fun t => attention mode (perturbedLayer L dQ dK t) v i k)
@@ -297,7 +297,7 @@ theorem softmax_mean_deriv_moving {I : Type} (s : Finset I)
   unfold weight normalizer
   ring
 
--- (22): joint Fréchet derivative; all directions evaluated at the same base point.
+-- Joint Fréchet derivative; all directions evaluated at the same base point.
 theorem joint_path_rule {E F : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -358,12 +358,12 @@ theorem stack_deriv {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   | cons L ls V dV out D hL htail ih =>
     exact ih (joint_path_rule L D V dV hL hV)
 
--- P-017: even a differentiable layer can annihilate a nonzero input rate.
+-- Even a differentiable layer can annihilate a nonzero input rate.
 theorem constant_layer_erases (V : ℝ → ℝ) :
     HasDerivAt (fun t : ℝ => (fun _ : ℝ × ℝ => (0 : ℝ)) (t,V t)) 0 0 :=
   hasDerivAt_const 0 0
 
--- M-089 / P-019: normalize relative to a selected maximal logit.
+-- Normalize relative to a selected maximal logit.
 noncomputable def relativeSum {I : Type} (s : Finset I) (z : I → ℝ)
     (m : I) (t : ℝ) : ℝ := ∑ j ∈ s, Real.exp (t*(z j-z m))
 
@@ -510,7 +510,7 @@ theorem large_matrix_tie (B : ℝ) (i j : Fin 2) :
   exact equal_logits_half _ _
 
 
--- Explicit quotient rule in the form printed in (19).
+-- Explicit quotient rule for the weighted mean.
 theorem mean_deriv_quotient {I : Type} (s : Finset I)
     (a : I → ℝ → ℝ) (x da : I → ℝ)
     (ha : ∀ j ∈ s, HasDerivAt (a j) (da j) 0)
@@ -587,7 +587,7 @@ theorem attention_vector_deriv {n d : Nat} (mode : MaskKind)
   intro k
   exact attention_deriv_moving mode Q K φ v dQ dK dv i k hQ hK hv
 
--- (22) now directly instantiates the verified S2 applyLayer.
+-- The joint derivative now directly instantiates applyLayer.
 theorem applyLayer_deriv_moving {n d : Nat} (mode : MaskKind)
     (Q K : ℝ → Mat d) (φ : ℝ × (Vec d × Vec d) → Vec d)
     (v : ℝ → Seq (Vec d) n) (dQ dK : Mat d) (dv : Seq (Vec d) n)
@@ -609,7 +609,7 @@ theorem applyLayer_deriv_moving {n d : Nat} (mode : MaskKind)
     (movingAttentionRate mode (layerCurve Q K φ 0) dQ dK (v 0) dv i)
     (dv i) hφ hV (hv i)
 
--- Connect the abstract induction to actual S2 layer lists.
+-- Connect the abstract induction to actual layer lists.
 theorem curveStack_applyStack {n d : Nat} (mode : MaskKind)
     (layers : List (ℝ → Layer d)) (v : ℝ → Seq (Vec d) n) (t : ℝ) :
     curveStack (layers.map (fun L p => applyLayer mode (L p.1) p.2)) v t =

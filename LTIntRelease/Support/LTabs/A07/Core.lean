@@ -1,5 +1,6 @@
 /- Shared formal support for the paper results.
-Related numbered paper statements: 53, 54, 55, 56. -/
+In the paper: Section 1.6.
+Related paper statements: Definition 80, Definition 81, Definition 82, Lemma 83. -/
 import Mathlib
 
 open Set
@@ -7,28 +8,28 @@ open scoped BigOperators
 noncomputable section
 namespace LTIntRelease.LTabs.A07
 
-/- Paper statement 53 (full). -/
+/- Paper: Definition 80 "Maximum selection and its uniqueness" (Section 1.6). -/
 def Greedy {H A : Type*} (D : H → A) (s : H → A → ℝ) : Prop :=
   ∀ h b, s h b ≤ s h (D h)
 
 def choiceRegion {H A : Type*} (D : H → A) (a : A) : Set H := {h | D h = a}
 
-/- Paper statement 53 (full). -/
+/- Paper: Definition 80 "Maximum selection and its uniqueness" (Section 1.6). -/
 def strictRegion {H A : Type*} (s : H → A → ℝ) (a : A) : Set H :=
   {h | ∀ b, b ≠ a → s h b < s h a}
 
 def stableRegion {H A : Type*} [TopologicalSpace H] (D : H → A) (a : A) :=
   interior (choiceRegion D a)
 
-/- Paper statement 54 (partial). -/
+/- Paper: Definition 81 "Stochastic kernel" (Section 1.6). -/
 def Kernel {H A : Type*} [Fintype A] (K : H → A → ℝ) : Prop :=
   ∀ h, (∀ a, 0 ≤ K h a) ∧ ∑ a, K h a = 1
 
-/- Paper statement 53 (full). -/
+/- Paper: Definition 80 "Maximum selection and its uniqueness" (Section 1.6). -/
 def pointKernel {H A : Type*} [DecidableEq A] (D : H → A) (h : H) (a : A) : ℝ :=
   if D h = a then 1 else 0
 
-/- Paper statement 53 (full). -/
+/- Paper: Definition 80 "Maximum selection and its uniqueness" (Section 1.6). -/
 theorem pointKernel_valid {H A : Type*} [Fintype A] [DecidableEq A] (D : H → A) :
     Kernel (pointKernel D) := by
   intro h
@@ -36,13 +37,13 @@ theorem pointKernel_valid {H A : Type*} [Fintype A] [DecidableEq A] (D : H → A
   · intro a; unfold pointKernel; split <;> norm_num
   · simp [pointKernel, eq_comm]
 
-/- Paper statement 53 (full). -/
+/- Paper: Definition 80 "Maximum selection and its uniqueness" (Section 1.6). -/
 theorem strict_unique {H A : Type*} (s : H → A → ℝ) {h : H} {a b : A}
     (ha : h ∈ strictRegion s a) (hb : h ∈ strictRegion s b) : a = b := by
   by_contra hn
   exact (not_lt_of_ge (le_of_lt (ha b (Ne.symm hn)))) (hb a hn)
 
-/- Paper statement 53 (full). -/
+/- Paper: Definition 80 "Maximum selection and its uniqueness" (Section 1.6). -/
 theorem strict_choice {H A : Type*} (D : H → A) (s : H → A → ℝ)
     (hg : Greedy D s) (a : A) : strictRegion s a ⊆ choiceRegion D a := by
   intro h hs
@@ -162,7 +163,7 @@ theorem observation_region {H A B : Type*} (D : H → A) (o : A → B) (b : B) :
   · intro hh; exact ⟨D h, hh, rfl⟩
   · rintro ⟨a, ha, hd⟩; simpa [hd] using ha
 
-/- Paper statement 55 (full). -/
+/- Paper: Definition 82 "Pairwise and minimum margins" (Section 1.6). -/
 def margin {A : Type*} (z : A → ℝ) (a b : A) : ℝ := z a - z b
 
 theorem margin_self {A : Type*} (z : A → ℝ) (a : A) : margin z a a = 0 := by
@@ -175,11 +176,11 @@ theorem margin_cocycle {A : Type*} (z : A → ℝ) (a b c : A) :
     margin z a b + margin z b c = margin z a c := by
   unfold margin; ring
 
-/- Paper statement 55 (full). -/
+/- Paper: Definition 82 "Pairwise and minimum margins" (Section 1.6). -/
 def competitors {A : Type*} [Fintype A] [DecidableEq A] (a : A) : Finset A :=
   Finset.univ.erase a
 
-/- Paper statement 55 (full). -/
+/- Paper: Definition 82 "Pairwise and minimum margins" (Section 1.6). -/
 def minMargin {A : Type*} [Fintype A] [DecidableEq A]
     (z : A → ℝ) (a : A) (hn : (competitors a).Nonempty) : ℝ :=
   (competitors a).inf' hn (margin z a)
@@ -202,7 +203,7 @@ theorem minMargin_attained {A : Type*} [Fintype A] [DecidableEq A]
   obtain ⟨b, hb, he⟩ := Finset.exists_mem_eq_inf' hn (margin z a)
   exact ⟨b, by simpa [competitors] using hb, he⟩
 
-/- Paper statement 56 (partial). -/
+/- Paper: Lemma 83 "Change of margins" (Section 1.6). -/
 theorem minMargin_pos_iff {A : Type*} [Fintype A] [DecidableEq A]
     (z : A → ℝ) (a : A) (hn : (competitors a).Nonempty) :
     0 < minMargin z a hn ↔ ∀ b, b ≠ a → z b < z a := by

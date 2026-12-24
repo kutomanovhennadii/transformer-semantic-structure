@@ -1,5 +1,6 @@
 /- Shared formal support for the paper results.
-Related numbered paper statements: 13. -/
+In the paper: Section 1.3.
+Related paper statements: Definition 26. -/
 import LTIntRelease.Support.LTabs.A02.Regression
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
@@ -80,7 +81,7 @@ section LocalMetric
 variable {P Q : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
   [NormedAddCommGroup Q] [NormedSpace ℝ Q]
 
-/- Paper statement 13 (partial). -/
+/- Paper: Definition 26 "Transported norm and distance" (Section 1.3). -/
 def reparamDist (r : Reparam P Q) (q v : Q) : ℝ :=
   dist (r.backward q) (r.backward v)
 

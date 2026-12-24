@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 482. -/
+In the paper: Appendix G.4.
+Related paper statements: Proposition 835. -/
 import LTIntRelease.Chapter06.Core.LegacyResidualMutualInformation
 
 namespace LTIntRelease.LTInt.P05
@@ -54,7 +55,7 @@ theorem posterior_simplex_projection (u : EuclideanSpace ℝ S)
   rw [hn]
   nlinarith [norm_nonneg (r-v),norm_nonneg (u-r),sq_nonneg ‖u-v‖]
 
-/- Paper statement 482 (partial). -/
+/- Paper: Proposition 835 "Recovery of the joint distribution" (Appendix G.4). -/
 theorem posterior_simplex_projected_risk {X : Type*} [Fintype X]
     (mu : X→ℝ) (u : X→EuclideanSpace ℝ S) (R : X→S→ℝ)
     (hN : (posteriorSimplex : Set (EuclideanSpace ℝ S)).Nonempty)
@@ -82,7 +83,7 @@ variable {X C S Y Z : Type*} [Fintype X] [Fintype C] [Fintype S] [Fintype Y]
 -- Exact recovery via the declared full Z, when all other arguments
 -- are fixed by c. Z may be joint, distributed and nonlinearly encoded.
 
-/- Paper statement 482 (partial). -/
+/- Paper: Proposition 835 "Recovery of the joint distribution" (Appendix G.4). -/
 theorem posterior_exact_reading_factor (mu : X→ℝ) (nu : C→ℝ) (K : C→Y→S→ℝ)
     (R0 : S→ℝ) (R : X→S→ℝ) (q : X→C→Y→ℝ) (sigma : ℝ)
     (hs : 0<sigma)
@@ -126,7 +127,7 @@ theorem residual_MI_directional_gap (F v : E) (a B : ℝ)
 -- present at the early boundary; this does not change the intervention's sign
 -- criterion or assert a positive contribution from MI alone.
 
-/- Paper statement 482 (partial). -/
+/- Paper: Proposition 835 "Recovery of the joint distribution" (Appendix G.4). -/
 theorem residual_MI_directional_transfer_gap (F v : E) (a B eps j : ℝ)
     (hF : ‖F‖=1) (hB : ‖v‖≤B)
     (htransfer : a-⟪F,v⟫_ℝ-eps≤j) :

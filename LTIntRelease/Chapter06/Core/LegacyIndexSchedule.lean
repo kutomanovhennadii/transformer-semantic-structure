@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 485. -/
+In the paper: Appendix G.5.
+Related paper statements: Definition 838. -/
 import LTIntRelease.Chapter06.Core.LegacyTwoStageIndex
 
 import Mathlib.Logic.Equiv.Fin.Basic
@@ -86,7 +87,7 @@ theorem index_table_flatten {n : ℕ} (B : IndexBits n) :
   rw [he]
   exact index_table_row_ofFn _ _ _
 
--- Repetition is permitted by the accepted B2 rule; semantic
+-- Repetition is permitted by the grammar rule; semantic
 -- conjunction is a finite set but serialization is a list.
 
 theorem canon_conj_append_single {U V : Type*} {J K : ℕ}
@@ -99,7 +100,7 @@ theorem canon_conj_append_single {U V : Type*} {J K : ℕ}
     have hn : (ps++[p]).isEmpty=false := by simp
     simp [canonConjList,hn,ih,List.append_assoc]
 
-/- Paper statement 485 (partial). -/
+/- Paper: Definition 838 "Language of the Table" (Appendix G.5). -/
 theorem index_complete_lexical_schedule {n : ℕ} (B : IndexBits n)
     (u v : Fin n) (b : Bool) :
     canonConjList (indexAtoms B u v b)=

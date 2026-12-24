@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 301, 401. -/
+In the paper: Sections 5.7, 7.2.
+Related paper statements: Proposition 528, Proposition 701. -/
 import LTIntRelease.Chapter06.Core.ReuseGraph
 
 namespace LTIntRelease.LTInt.P05
@@ -12,7 +13,8 @@ variable {I J : Type*} [Fintype I] [Fintype J]
 
 -- Exactly the finite transportation polytope, not an arbitrary positive
 -- scalar called W1. Both marginals are part of the data and are verified.
-/- Paper statements 301 (partial), 401 (partial). -/
+/- Paper: Proposition 528 "Functional equivalence of donor remainders" (Section 5.7);
+   Proposition 701 "Comparison of the mixed and the natural law" (Section 7.2). -/
 structure FiniteCoupling (p : I → ℝ) (q : J → ℝ) where
   mass : I → J → ℝ
   nonneg : ∀ i j,0≤ mass i j
@@ -152,7 +154,7 @@ theorem residualClassLaw_mean (mu : X → ℝ) (sigma : X → S)
   · simp [he]
   · simp [he]
 
--- SC4(a), and the sufficient direction of Kh(1). No linearity of G.
+-- Transport bound and the sufficient direction of the kernel criterion. No linearity of G.
 theorem independent_residual_zero (mu : X → ℝ) (sigma : X → S)
     (R : X → D) (G : D → H)
     (h : ∀ s,residualClassLaw mu sigma R s=residualLaw mu R) :

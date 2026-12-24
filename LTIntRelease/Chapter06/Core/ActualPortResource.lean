@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 267, 286, 375. -/
+In the paper: Sections 5.3, 5.5, 6.8.
+Related paper statements: Proposition 468, Theorem 499, Proposition 654. -/
 import LTIntRelease.Chapter06.Core.ClassKernel
 
 namespace LTIntRelease.LTInt.P05
@@ -120,7 +121,8 @@ theorem weightedRMS_port_bound (p : X→ℝ) (hp : ∀ x,0≤p x)
   rw [weightedRMS_const_smul,abs_of_nonneg (hL i),weightedRMS_norm_table p hp]
 
 -- Convert pair RMS to centered RMS with the exact sqrt(2) factor.
-/- Paper statements 267 (partial), 286 (partial). -/
+/- Paper: Proposition 468 "Functional variability of realizations" (Section 5.3);
+   Theorem 499 "Natural joint contrast" (Section 5.5). -/
 theorem pairRMS_center (p : X→ℝ) (hp : ∀ x,0≤p x) (hp1 : ∑ x,p x=1)
     (f : X→H) :
     weightedRMS (fun z : X×X=>p z.1*p z.2) (fun z=>f z.1-f z.2)=
@@ -186,7 +188,7 @@ def portResidualPrice {sigma : X→S}
     (mu : X→ℝ) (P : I→E→ₗ[ℝ] K) (LR : I→ℝ) : ℝ :=
   totalResidualPrice mu LR (fun i x=>P i (M.residual x))
 
-/- Paper statement 375 (partial). -/
+/- Paper: Proposition 654 "Simultaneous payment for two ways of reading" (Section 6.8). -/
 theorem actual_resource_regeneration {sigma : X→S}
     (M : MarkedMix (C:=C) (E:=E) (H:=H) sigma)
     (mu : X→ℝ) (nu : C→ℝ) (hmu : ∀ x,0< mu x) (hmu1 : ∑ x,mu x=1)
@@ -206,8 +208,8 @@ theorem actual_resource_regeneration {sigma : X→S}
   exact full_class_resource_bound sigma mu hmu hmu1 hm LR hLR
     (fun i x=>P i (M.residual x)) hc (observedMixed M nu t) (hLip t) k hk hK
 
--- SC4(c), average over the SAME recipient law, then over donor classes.
-/- Paper statement 375 (partial). -/
+-- Average over the SAME recipient law, then over donor classes.
+/- Paper: Proposition 654 "Simultaneous payment for two ways of reading" (Section 6.8). -/
 theorem actual_resource_value {sigma : X→S}
     (M : MarkedMix (C:=C) (E:=E) (H:=H) sigma)
     (mu : X→ℝ) (nu : C→ℝ) (hmu : ∀ x,0≤ mu x) (hmu1 : ∑ x,mu x=1)
@@ -242,9 +244,9 @@ theorem actual_resource_value {sigma : X→S}
   exact centered_response_port_bound pi (fun s=>(hm s).le) hp LJ hLJ j
     (fun s=>meanResponse M mu nu (some s)) hj hb
 
--- SC4(d): actual natural/deletion difference, before comparing its
+-- Actual natural/deletion difference, before comparing its
 -- projected norm with the value-only contribution.
-/- Paper statement 375 (partial). -/
+/- Paper: Proposition 654 "Simultaneous payment for two ways of reading" (Section 6.8). -/
 theorem actual_resource_deletion {sigma : X→S}
     (M : MarkedMix (C:=C) (E:=E) (H:=H) sigma)
     (mu : X→ℝ) (nu : C→ℝ) (hmu : ∀ x,0≤ mu x) (hmu1 : ∑ x,mu x=1)

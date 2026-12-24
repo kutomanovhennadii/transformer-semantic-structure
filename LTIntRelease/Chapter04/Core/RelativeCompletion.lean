@@ -1,5 +1,8 @@
 /- Operational factorization and semantic capacity.
-Related numbered paper statements: 160, 161, 183, 184, 187, 205, 217, 220, 223, 233, 240, 271. -/
+In the paper: Sections 3.4, 3.6, 4.2, 4.3, 4.4, 4.5, 4.6, 5.3.
+Related paper statements: Definition 257, Proposition 258, Definition 292, Theorem 293,
+  Theorem 296, Theorem 343, Proposition 364, Theorem 368, Theorem 376, Theorem 399, Theorem 418,
+  Corollary 473. -/
 import LTIntRelease.Chapter04.Core.FunctionalCompletion
 import LTIntRelease.Chapter04.Core.Operator
 import Mathlib.LinearAlgebra.Isomorphisms
@@ -11,7 +14,9 @@ open Module
 
 variable {H : Type*} [AddCommGroup H] [Module ℝ H]
 
-/- Paper statements 160 (full), 161 (partial), 217 (partial). -/
+/- Paper: Definition 257 "Relative affine structure of adjacent boundaries" (Section 3.4);
+   Proposition 258 "Relative system of prefix quotients" (Section 3.4);
+   Proposition 364 "Relative module and sufficiency of evaluation" (Section 4.3). -/
 /-- The canonical transition between relative factors, represented by their
     images in the ambient quotients. U ≤ U', W ≤ W'; not assumed injective. -/
 def relativeFlag_transition (U W U' W' : Submodule ℝ H)
@@ -25,14 +30,16 @@ def relativeFlag_transition (U W U' W' : Submodule ℝ H)
   change U'.mkQ w = f (z : H ⧸ U)
   rw [← he] <;> rfl
 
-/- Paper statement 161 (partial). -/
+/- Paper: Proposition 258 "Relative system of prefix quotients" (Section 3.4). -/
 @[simp] theorem relativeFlag_transition_apply (U W U' W' : Submodule ℝ H)
     (hU : U ≤ U') (hW : W ≤ W') (w : H) (hw : w ∈ W) :
     (relativeFlag_transition U W U' W' hU hW
       ⟨U.mkQ w,⟨w,hw,rfl⟩⟩ : H ⧸ U') = U'.mkQ w := rfl
 
 -- Natural transitions compose on representatives, not merely by dimension.
-/- Paper statements 161 (partial), 217 (partial), 271 (partial). -/
+/- Paper: Proposition 258 "Relative system of prefix quotients" (Section 3.4);
+   Proposition 364 "Relative module and sufficiency of evaluation" (Section 4.3);
+   Corollary 473 "Transfer along an actual transition" (Section 5.3). -/
 theorem relativeFlag_transition_comp
     (U W U' W' U'' W'' : Submodule ℝ H)
     (hU : U ≤ U') (hW : W ≤ W') (hU' : U' ≤ U'') (hW' : W' ≤ W'') :
@@ -73,7 +80,12 @@ private theorem transition_kernel_image (U W U' W' : Submodule ℝ H)
       rw [Submodule.ker_mkQ]; exact hw.2
     exact hu
 
-/- Paper statements 161 (partial), 205 (partial), 217 (partial), 220 (partial), 223 (partial), 271 (partial). -/
+/- Paper: Proposition 258 "Relative system of prefix quotients" (Section 3.4);
+   Theorem 343 "Classification of accessible invariant structures" (Section 4.2);
+   Proposition 364 "Relative module and sufficiency of evaluation" (Section 4.3);
+   Theorem 368 "Formation criterion and transport of the denominator" (Section 4.4);
+   Theorem 376 "Overlap and independent accessibility of coordinate supports" (Section 4.4);
+   Corollary 473 "Transfer along an actual transition" (Section 5.3). -/
 /-- Kernel and cokernel of the transition; both are represented by the
     corresponding images of the actual subspaces. -/
 theorem relativeFlag_kernel_cokernel (U W U' W' : Submodule ℝ H)
@@ -161,7 +173,9 @@ private theorem observed_fiber_le {O X Y : Type*} (x : O → X) (y : O → Y)
     fiberSpace y ≤ fiberSpace x :=
   (fiber_le_iff y x).2 fun a b h => by rw [hy a,hy b,h]
 
-/- Paper statements 183 (full), 184 (partial), 240 (partial). -/
+/- Paper: Definition 292 "Quotient spaces" (Section 3.6);
+   Theorem 293 "Completeness and nontriviality of the quotient spaces" (Section 3.6);
+   Theorem 418 "Natural remainder and definability of the response" (Section 4.6). -/
 /-- Full relative invariant for the BIJECTIVE reached-state comparison with
     a fixed observation. The affine residue is not asserted to be complete. -/
 theorem relativeResidual_complete {O X X' Y : Type*}
@@ -174,7 +188,8 @@ theorem relativeResidual_complete {O X X' Y : Type*}
     (observed_fiber_le x y r hy) (observed_fiber_le x' y r' hy'),
     fiber_eq_iff]
 
-/- Paper statements 183 (full), 184 (partial). -/
+/- Paper: Definition 292 "Quotient spaces" (Section 3.6);
+   Theorem 293 "Completeness and nontriviality of the quotient spaces" (Section 3.6). -/
 /-- Exact dimension of the full relative residue on a finite label domain. -/
 theorem relativeResidual_finrank {O X Y : Type*} [Finite O]
     (x : O → X) (y : O → Y) (r : X → Y) (hy : ∀ a, y a = r (x a)) :
@@ -187,7 +202,8 @@ theorem relativeResidual_finrank {O X Y : Type*} [Finite O]
     fiberSpace_finrank x,fiberSpace_finrank y] at h
   omega
 
-/- Paper statements 183 (full), 184 (partial). -/
+/- Paper: Definition 292 "Quotient spaces" (Section 3.6);
+   Theorem 293 "Completeness and nontriviality of the quotient spaces" (Section 3.6). -/
 /-- Exact dimension of the affine relative residue; no completeness claim. -/
 theorem affineResidual_finrank {O J Y : Type*} [Finite O]
     (x : O → J → ℝ) (y : O → Y) :
@@ -201,7 +217,7 @@ theorem affineResidual_finrank {O J Y : Type*} [Finite O]
 def collisionLabels {E : Type*} (a b c : E) (i : Fin 3) : E :=
   if i=0 then a else if i=1 then b else c
 
-/- Paper statement 187 (partial). -/
+/- Paper: Theorem 296 "Irreversible local collision and equality of the external function" (Section 3.6). -/
 /-- Two orders of the same identity and colliding operator yield equal
     terminal functions and inequivalent intermediate fibers.
     Both residues refer to the same three labels and fixed actual reader.
@@ -235,7 +251,10 @@ theorem residual_collision_witness {E Y : Type*} (F : E → E) (r : E → Y)
       simp_all [O,Z,X,collisionLabels,ha,hb,hc,hr,Ne.symm hr]
 
 
-/- Paper statements 161 (partial), 217 (partial), 220 (partial), 233 (partial). -/
+/- Paper: Proposition 258 "Relative system of prefix quotients" (Section 3.4);
+   Proposition 364 "Relative module and sufficiency of evaluation" (Section 4.3);
+   Theorem 368 "Formation criterion and transport of the denominator" (Section 4.4);
+   Theorem 399 "Stability of the relative space" (Section 4.5). -/
 /-- Rank-nullity written as the dimension balance of a relative transition.
     Integer subtraction is essential when dimensions decrease. -/
 theorem relativeFlag_rank_balance {A B : Type*}

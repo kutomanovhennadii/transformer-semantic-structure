@@ -1,5 +1,6 @@
 /- Operational factorization and semantic capacity.
-Related numbered paper statements: 207, 239, 253, 276. -/
+In the paper: Sections 4.3, 4.6, 4.8, 5.4.
+Related paper statements: Theorem 346, Theorem 416, Theorem 444, Proposition 481. -/
 import LTIntRelease.Chapter04.Core.OperationalFactor
 import LTIntRelease.Chapter02.Core.Observation
 
@@ -12,7 +13,7 @@ variable {Q : Type u} {X : Q → Type v}
 variable (S : Signature.{u,v,w} Q X)
 
 -- Only actual compatible tuples are compared. None is undefinedness.
-/- Paper statement 239 (partial). -/
+/- Paper: Theorem 416 "Extension of factor systems" (Section 4.6). -/
 def restrictedPositiveCongruence
     (C : ∀ (q : Q) (f : S.Op q), Set (∀ i : Fin (S.arity f), X (S.arg f i)))
     (E : ∀ q, Setoid (X q)) : Prop :=
@@ -21,7 +22,7 @@ def restrictedPositiveCongruence
     (∀ i, (E (S.arg f i)).r (x i) (y i)) →
     ∀ a b, S.run f x = some a → S.run f y = some b → (E q).r a b
 
-/- Paper statement 239 (partial). -/
+/- Paper: Theorem 416 "Extension of factor systems" (Section 4.6). -/
 def restrictedDefinedness
     (C : ∀ (q : Q) (f : S.Op q), Set (∀ i : Fin (S.arity f), X (S.arg f i)))
     (E : ∀ q, Setoid (X q)) : Prop :=
@@ -32,7 +33,7 @@ def restrictedDefinedness
 
 -- Intersection of all positive congruences containing the compulsory pairs.
 -- Not an existence assumption about admissible completions.
-/- Paper statement 239 (partial). -/
+/- Paper: Theorem 416 "Extension of factor systems" (Section 4.6). -/
 def restrictedPositiveClosure
     (C : ∀ (q : Q) (f : S.Op q), Set (∀ i : Fin (S.arity f), X (S.arg f i)))
     (L : ∀ q, Setoid (X q)) (q : Q) : Setoid (X q) where
@@ -47,19 +48,19 @@ variable
   (C : ∀ (q : Q) (f : S.Op q), Set (∀ i : Fin (S.arity f), X (S.arg f i)))
   (L : ∀ q, Setoid (X q))
 
-/- Paper statement 239 (partial). -/
+/- Paper: Theorem 416 "Extension of factor systems" (Section 4.6). -/
 theorem restrictedClosure_contains :
     ∀ q, L q ≤ restrictedPositiveClosure S C L q := by
   intro q a b hab E hL hE
   exact hL q hab
 
-/- Paper statement 239 (partial). -/
+/- Paper: Theorem 416 "Extension of factor systems" (Section 4.6). -/
 theorem restrictedClosure_positive :
     restrictedPositiveCongruence S C (restrictedPositiveClosure S C L) := by
   intro q f x y hx hy hxy a b ha hb E hL hE
   exact hE q f x y hx hy (fun i => hxy i E hL hE) a b ha hb
 
-/- Paper statement 239 (partial). -/
+/- Paper: Theorem 416 "Extension of factor systems" (Section 4.6). -/
 theorem restrictedClosure_least (E : ∀ q, Setoid (X q))
     (hL : ∀ q, L q ≤ E q) (hE : restrictedPositiveCongruence S C E) :
     ∀ q, restrictedPositiveClosure S C L q ≤ E q := by
@@ -69,7 +70,8 @@ theorem restrictedClosure_least (E : ∀ q, Setoid (X q))
 -- F is a list/predicate of forbidden pairs, including distinctions on the
 -- old domain and other independently required distinctions.
 -- Upper bounds U can encode the target observation kernels.
-/- Paper statements 239 (partial), 253 (partial). -/
+/- Paper: Theorem 416 "Extension of factor systems" (Section 4.6);
+   Theorem 444 "Completeness of the operational system of invariant structures of an abstract causal transformer" (Section 4.8). -/
 theorem restrictedClosure_feasible_iff (U : ∀ q, Setoid (X q))
     (F : ∀ q, X q → X q → Prop) :
     (∃ E : ∀ q, Setoid (X q),
@@ -95,7 +97,9 @@ theorem restrictedClosure_feasible_iff (U : ∀ q, Setoid (X q))
 
 -- Strong congruence on the declared comparison tuples is exactly the
 -- conjunction of domain agreement and positive output congruence.
-/- Paper statements 207 (full), 239 (partial), 276 (partial). -/
+/- Paper: Theorem 346 "Descent of a partial operation" (Section 4.3);
+   Theorem 416 "Extension of factor systems" (Section 4.6);
+   Proposition 481 "When computational contexts preserve operations" (Section 5.4). -/
 theorem restrictedCongruence_iff (E : ∀ q, Setoid (X q)) :
     (restrictedDefinedness S C E ∧ restrictedPositiveCongruence S C E) ↔
     ∀ q (f : S.Op q) x y, x ∈ C q f → y ∈ C q f →

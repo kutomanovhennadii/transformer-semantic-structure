@@ -1,5 +1,6 @@
 /- Invariants and the geometry of representations.
-Related numbered paper statements: 204, 469. -/
+In the paper: Section 4.2; Appendix G.3.
+Related paper statements: Proposition 342, Proposition 822. -/
 import LTIntRelease.Chapter03.Core.Interface
 import LTIntRelease.Support.LTabs.A04.Core
 import LTIntRelease.Support.LTabs.A05.Observation
@@ -11,7 +12,7 @@ noncomputable section
 section Attention
 variable {F : Type*} [AddCommGroup F] [Module ℝ F]
 
-/- Paper statement 469 (full). -/
+/- Paper: Proposition 822 "Composition of normalized messages" (Appendix G.3). -/
 def react (B M : F) (Z l : ℝ) : F := (Z+l)⁻¹ • (B+M)
 
 theorem scalar_reflect (a b : ℝ) (v : F) (hv : v ≠ 0)
@@ -61,7 +62,8 @@ theorem react_contrast (B0 B1 M : F) (Z l : ℝ) :
   have h : B1 + M - (B0 + M) = B1 - B0 := by abel
   rw [h]
 
-/- Paper statements 204 (partial), 469 (full). -/
+/- Paper: Proposition 342 "Operator criteria of equality" (Section 4.2);
+   Proposition 822 "Composition of normalized messages" (Appendix G.3). -/
 theorem react_pair_iff (B0 B1 M N : F) (Z l m : ℝ)
     (hB : B0 ≠ B1) (hl : 0 < Z+l) (hm : 0 < Z+m) :
     (react B0 M Z l = react B0 N Z m ∧
@@ -104,14 +106,14 @@ theorem context_family_iff {C : Type*} (B : C → F) (Z : C → ℝ)
   · rintro ⟨rfl,rfl⟩ c
     rfl
 
-/- Paper statement 204 (partial). -/
+/- Paper: Proposition 342 "Operator criteria of equality" (Section 4.2). -/
 theorem fixed_other_visible (u v other : F) :
     u + other = v + other ↔ u = v := by
   constructor
   · exact add_right_cancel
   · intro h; rw [h]
 
-/- Paper statement 204 (partial). -/
+/- Paper: Proposition 342 "Operator criteria of equality" (Section 4.2). -/
 theorem sum_visible {I : Type*} [Fintype I] (D : I → Set F)
     (a b : I → F) (hd : ∀ i, a i-b i ∈ D i)
     (hzero : ∀ d : I → F, (∀ i, d i ∈ D i) →

@@ -1,5 +1,6 @@
 /- Semantic invariants and carriers.
-Related numbered paper statements: 419, 420, 421, 424. -/
+In the paper: Section 7.6.
+Related paper statements: Definition 729, Proposition 732, Lemma 733, Proposition 736. -/
 import LTIntRelease.Chapter07.Core.ExactReduction
 
 namespace LTIntRelease.LTInt.P06
@@ -10,7 +11,8 @@ variable [∀ p, Fintype (I p)] [∀ p, DecidableEq (I p)]
 
 -- The actual profile contract; physical types can vary by profile.
 
-/- Paper statements 419 (partial), 420 (partial). -/
+/- Paper: Definition 729 "Natural list" (Section 7.6);
+   Proposition 732 "Accounting formula and completeness criterion" (Section 7.6). -/
 structure Catalogue (P X L : Type*) (I : P → Type*)
     [∀ p, Fintype (I p)] [∀ p, DecidableEq (I p)] where
   V : ∀ p, I p → Type*
@@ -24,37 +26,38 @@ structure Catalogue (P X L : Type*) (I : P → Type*)
   donors : P → Set X
   label : P → X → L
   natural : X → Set L
-  -- Evidence to be established from §3.1, not inferred from count.
+  -- Evidence to be established separately, not inferred from count.
   label_sound : ∀ p ∈ enabled, ∀ y ∈ donors p, label p y ∈ natural y
 
 variable (A : Catalogue P X L I)
 
-/- Paper statements 419 (partial), 420 (partial). -/
+/- Paper: Definition 729 "Natural list" (Section 7.6);
+   Proposition 732 "Accounting formula and completeness criterion" (Section 7.6). -/
 def costAt (E : Set X) (l : L) (n : ℕ) : Prop :=
   ∃ p ∈ A.enabled, ∃ y ∈ E, y ∈ A.donors p ∧ A.label p y = l ∧
     ∃ g : Finset (I p), Witness (A.F p) (A.rows p) (A.delta p) (A.allowed p) g ∧
       g.card = n
 
-/- Paper statement 419 (partial). -/
+/- Paper: Definition 729 "Natural list" (Section 7.6). -/
 def budgetOK (k : Option ℕ) (n : ℕ) : Prop :=
   match k with
   | none => True
   | some b => n ≤ b
 
-/- Paper statement 419 (partial). -/
+/- Paper: Definition 729 "Natural list" (Section 7.6). -/
 def Confirmed (k : Option ℕ) (E : Set X) (l : L) : Prop :=
   ∃ n, costAt A E l n ∧ budgetOK k n
 
-/- Paper statement 419 (partial). -/
+/- Paper: Definition 729 "Natural list" (Section 7.6). -/
 def NaturalPairs (E : Set X) : Set L :=
   {l | ∃ y ∈ E, l ∈ A.natural y}
 
-/- Paper statement 419 (partial). -/
+/- Paper: Definition 729 "Natural list" (Section 7.6). -/
 noncomputable def price (E : Set X) (l : L) : Option ℕ := by
   classical
   exact if h : ∃ n, costAt A E l n then some (Nat.find h) else none
 
-/- Paper statement 420 (partial). -/
+/- Paper: Proposition 732 "Accounting formula and completeness criterion" (Section 7.6). -/
 theorem price_some_spec (E : Set X) (l : L) (n : ℕ)
     (h : price A E l = some n) :
     costAt A E l n ∧ ∀ m, costAt A E l m → n ≤ m := by
@@ -67,14 +70,14 @@ theorem price_some_spec (E : Set X) (l : L) (n : ℕ)
     exact ⟨Nat.find_spec he,fun m hm => Nat.find_min' he hm⟩
   next => contradiction
 
-/- Paper statement 420 (partial). -/
+/- Paper: Proposition 732 "Accounting formula and completeness criterion" (Section 7.6). -/
 theorem price_none_iff (E : Set X) (l : L) :
     price A E l = none ↔ ¬ ∃ n, costAt A E l n := by
   classical
   unfold price
   split <;> simp_all
 
-/- Paper statement 420 (partial). -/
+/- Paper: Proposition 732 "Accounting formula and completeness criterion" (Section 7.6). -/
 theorem confirmed_price (E : Set X) (l : L) (k : Option ℕ) :
     Confirmed A k E l ↔ ∃ n, price A E l = some n ∧ budgetOK k n := by
   classical
@@ -89,13 +92,13 @@ theorem confirmed_price (E : Set X) (l : L) (k : Option ℕ) :
   · rintro ⟨n,hn,hk⟩
     exact ⟨n,(price_some_spec A E l n hn).1,hk⟩
 
-/- Paper statement 420 (partial). -/
+/- Paper: Proposition 732 "Accounting formula and completeness criterion" (Section 7.6). -/
 theorem confirmed_natural (E : Set X) (l : L) (k : Option ℕ)
     (h : Confirmed A k E l) : l ∈ NaturalPairs A E := by
   obtain ⟨n,⟨p,hp,y,hy,hdy,hl,g,hg,hn⟩,hb⟩ := h
   exact ⟨y,hy,hl ▸ A.label_sound p hp y hdy⟩
 
-/- Paper statement 420 (partial). -/
+/- Paper: Proposition 732 "Accounting formula and completeness criterion" (Section 7.6). -/
 theorem confirmed_selection_mono (k : Option ℕ) {E E' : Set X}
     (he : E ⊆ E') (l : L) (h : Confirmed A k E l) :
     Confirmed A k E' l := by
@@ -104,17 +107,17 @@ theorem confirmed_selection_mono (k : Option ℕ) {E E' : Set X}
 
 variable [Fintype L] [DecidableEq L]
 
-/- Paper statement 419 (partial). -/
+/- Paper: Definition 729 "Natural list" (Section 7.6). -/
 noncomputable def confirmedSet (k : Option ℕ) (E : Set X) : Finset L := by
   classical
   exact Finset.univ.filter (Confirmed A k E)
 
-/- Paper statement 419 (partial). -/
+/- Paper: Definition 729 "Natural list" (Section 7.6). -/
 noncomputable def naturalSet (E : Set X) : Finset L := by
   classical
   exact Finset.univ.filter (fun l => l ∈ NaturalPairs A E)
 
-/- Paper statement 419 (partial). -/
+/- Paper: Definition 729 "Natural list" (Section 7.6). -/
 noncomputable def count (k : Option ℕ) (E : Set X) : ℕ :=
   (confirmedSet A k E).card
 
@@ -136,7 +139,7 @@ theorem confirmed_subset_natural (k : Option ℕ) (E : Set X) :
 
 open Classical in
 
-/- Paper statement 420 (partial). -/
+/- Paper: Proposition 732 "Accounting formula and completeness criterion" (Section 7.6). -/
 theorem count_indicator (k : Option ℕ) (E : Set X) :
     count A k E =
       ∑ l ∈ naturalSet A E,
@@ -152,7 +155,7 @@ theorem count_indicator (k : Option ℕ) (E : Set X) :
   rw [← he]
   rw [Finset.card_eq_sum_ones, Finset.sum_filter]
 
-/- Paper statement 420 (partial). -/
+/- Paper: Proposition 732 "Accounting formula and completeness criterion" (Section 7.6). -/
 theorem count_full_iff (k : Option ℕ) (E : Set X) :
     count A k E = (naturalSet A E).card ↔
       ∀ l ∈ NaturalPairs A E, Confirmed A k E l := by
@@ -172,7 +175,7 @@ theorem count_full_iff (k : Option ℕ) (E : Set X) :
     unfold count
     rw [he]
 
-/- Paper statement 420 (partial). -/
+/- Paper: Proposition 732 "Accounting formula and completeness criterion" (Section 7.6). -/
 theorem all_selections_full_iff (k : Option ℕ) :
     (∀ E : Set X, count A k E = (naturalSet A E).card) ↔
       ∀ y l,l ∈ A.natural y → Confirmed A k {y} l := by
@@ -189,7 +192,7 @@ theorem all_selections_full_iff (k : Option ℕ) :
 -- This transfer premise is established by the actual restriction lemma
 -- below for every original donor and group, not by count monotonicity.
 
-/- Paper statement 421 (partial). -/
+/- Paper: Lemma 733 "Monotonicity under refinement of profiles" (Section 7.6). -/
 theorem profile_cost_transfer_count {P' : Type*} {I' : P' → Type*}
     [∀ p, Fintype (I' p)] [∀ p, DecidableEq (I' p)]
     (A' : Catalogue P' X L I')
@@ -204,7 +207,7 @@ theorem profile_cost_transfer_count {P' : Type*} {I' : P' → Type*}
 -- Concrete sufficient transfer for split profiles. The same I, V, B,T
 -- and F occur for both row sets; no change of expected values allowed.
 
-/- Paper statement 421 (partial). -/
+/- Paper: Lemma 733 "Monotonicity under refinement of profiles" (Section 7.6). -/
 theorem restriction_preserves_witness {J : Type*} [Fintype J] [DecidableEq J]
     {V' : J → Type*} {B T : Type*}
     {F : B → (∀ i,V' i) → Option T}
@@ -216,7 +219,7 @@ theorem restriction_preserves_witness {J : Type*} [Fintype J] [DecidableEq J]
 -- Explicit partial-catalogue bounds: passed ≤ true ≤ not ruled out.
 -- Unknown rows must be represented as unknown, not as an input refusal.
 
-/- Paper statement 424 (full). -/
+/- Paper: Proposition 736 "Incomplete information" (Section 7.6). -/
 theorem incomplete_count_bounds (Passed Actual Possible External : Finset L)
     (h1 : Passed ⊆ Actual) (h2 : Actual ⊆ Possible)
     (h3 : Possible ⊆ External) :

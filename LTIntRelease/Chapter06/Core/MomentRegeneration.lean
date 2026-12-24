@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 366. -/
+In the paper: Section 6.7.
+Related paper statements: Proposition 642. -/
 import LTIntRelease.Chapter06.Core.PolynomialRegeneration
 import LTIntRelease.Chapter06.Core.ActualPortResource
 import Mathlib.Analysis.NormedSpace.HahnBanach.Extension
@@ -203,7 +204,7 @@ theorem quadratic_coefficient (mu : X→ℝ) (h : I→X→ℝ) (r : X→E)
 
 -- P_U commutes with the fixed context-dependent bilinear contraction
 -- of the projected second moment. No norm on a plain Pi is used.
-/- Paper statement 366 (full). -/
+/- Paper: Proposition 642 "Which moments are preserved" (Section 6.7). -/
 theorem quadratic_projected_moment_identity (mu : X→ℝ) (h : I→X→ℝ)
     (nu : C→ℝ) (r : X→E) (coord : E→J→ℝ) (b : J→E)
     (he : ∀ u:E,u=∑ j,coord u j • b j)
@@ -238,7 +239,7 @@ variable {X I C J E H : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
 
-/- Paper statement 366 (full). -/
+/- Paper: Proposition 642 "Which moments are preserved" (Section 6.7). -/
 theorem proposition_M_projected_taylor
     (mu : X→ℝ) (h : I→X→ℝ) (nu : C→ℝ)
     (hmu : ∀ x,0≤ mu x) (hn : ∀ c,0≤nu c) (hn1 : ∑ c,nu c=1)

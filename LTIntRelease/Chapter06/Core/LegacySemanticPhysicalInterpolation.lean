@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 385, 462, 463, 464. -/
+In the paper: Section 6.9; Appendix G.1.
+Related paper statements: Theorem 668, Lemma 815, Lemma 816, Proposition 817. -/
 import LTIntRelease.Chapter06.Core.LegacySemanticSmoothInterpolation
 
 import LTIntRelease.Support.LTabs.A11.FiniteSpline
@@ -71,7 +72,7 @@ def semanticFreshRaw {I J : Type*} [Fintype I] [Fintype J]
   let a := semanticVectorSquare u/d+eps
   Sum.elim u (semanticVectorWrite d a v)
 
-/- Paper statement 463 (partial). -/
+/- Paper: Lemma 816 "Rank on natural prefixes" (Appendix G.1). -/
 theorem semantic_fresh_rms_new_exact {I J : Type*} [Fintype I] [Fintype J]
     (eps : ℝ) (he : 0<eps) (u : I→ℝ) (v : J→ℝ)
     (hd : 0<(Fintype.card (I⊕J):ℝ))
@@ -159,7 +160,7 @@ theorem semantic_up_after_rms {d N : ℕ} (anchor : Fin d)
   rw [semanticPhysicalUp,semantic_affine_after_rms]
   simp [ite_mul,Finset.sum_ite_eq',hx]
 
-/- Paper statement 385 (partial). -/
+/- Paper: Theorem 668 "Two signs for one law" (Section 6.9). -/
 theorem semantic_physical_ff_matrix {d N : ℕ} (anchor : Fin d)
     (x : Fin N→Fin d→ℝ) (w : Fin d→ℝ) (a : Fin N→ℝ) (k eps : ℝ)
     (he : 0<eps) (hk : 0<k) (hx : ∀ i,x i anchor=1)
@@ -226,7 +227,8 @@ theorem semantic_threshold_triangle {N : ℕ} (t : Fin N→ℝ)
 -- The same gate/up/down weights serve every state. A protected
 -- residual coordinate has zero update on EVERY possible input.
 
-/- Paper statements 462 (partial), 464 (partial). -/
+/- Paper: Lemma 815 "Writing on a finite set" (Appendix G.1);
+   Proposition 817 "What a nontrivial minor gives" (Appendix G.1). -/
 theorem semantic_physical_finite_interpolation {d N : ℕ}
     (anchor : Fin d) (x : Fin N→Fin d→ℝ) (hx : Function.Injective x)
     (ha : ∀ i,x i anchor=1) (eps : ℝ) (he : 0<eps)

@@ -1,5 +1,7 @@
 /- Training risk and causal use.
-Related numbered paper statements: 262, 264, 265, 268, 275, 286, 429, 430, 436, 437, 444, 479. -/
+In the paper: Sections 5.2, 5.3, 5.4, 5.5, 8.2, 8.4, 8.5, 8.10; Appendix G.4.
+Related paper statements: Theorem 456, Theorem 462, Proposition 464, Theorem 470, Theorem 480,
+  Theorem 499, Theorem 747, Corollary 748, Theorem 758, Theorem 760, Theorem 783, Remark 832. -/
 import LTIntRelease.Chapter02.Revised.Ladder
 import Mathlib.InformationTheory.KullbackLeibler.KLFun
 
@@ -100,7 +102,8 @@ theorem klFun_rational_lower {x : ℝ} (hx : 0 ≤ x) :
 section Finite
 variable {W S : Type*} [Fintype W] [Fintype S]
 
-/- Paper statements 262 (partial), 264 (partial). -/
+/- Paper: Theorem 456 "Recognition hierarchy" (Section 5.2);
+   Theorem 462 "Two components of the error" (Section 5.3). -/
 /-- With positive q, this equals ordinary KL for normalized laws, including p=0. -/
 def finiteKL (p q : W → ℝ) : ℝ := ∑ w, q w * klFun (p w / q w)
 
@@ -110,7 +113,8 @@ theorem totalVariation_nonneg (p q : W → ℝ) : 0 ≤ totalVariation p q := by
   unfold totalVariation
   positivity
 
-/- Paper statements 429 (partial), 436 (partial). -/
+/- Paper: Theorem 747 "Correspondence of observable responses" (Section 8.2);
+   Theorem 758 "Existence and learning of the operations of the full signature" (Section 8.4). -/
 theorem finiteKL_eq_log (p q : W → ℝ) (hq : ∀ w, 0 < q w)
     (hm : ∑ w, p w = ∑ w, q w) :
     finiteKL p q = ∑ w, p w * (Real.log (p w) - Real.log (q w)) := by
@@ -134,7 +138,16 @@ private theorem perspective_lower {p q : ℝ} (hp : 0 ≤ p) (hq : 0 < q) :
     field_simp [hq.ne', h2, h3] <;> ring
   rwa [he] at h
 
-/- Paper statements 262 (partial), 265 (partial), 268 (partial), 275 (partial), 286 (partial), 429 (partial), 430 (partial), 437 (partial), 444 (partial), 479 (partial). -/
+/- Paper: Theorem 456 "Recognition hierarchy" (Section 5.2);
+   Proposition 464 "Sufficient boundary" (Section 5.3);
+   Theorem 470 "Expected risk and consistency of functional responses" (Section 5.3);
+   Theorem 480 "Distinguishing sets of ports" (Section 5.4);
+   Theorem 499 "Natural joint contrast" (Section 5.5);
+   Theorem 747 "Correspondence of observable responses" (Section 8.2);
+   Corollary 748 "Distinguishability at nonzero risk" (Section 8.2);
+   Theorem 760 "Autoregressive correspondence" (Section 8.5);
+   Theorem 783 "General quantitative bound of the functional error" (Section 8.10);
+   Remark 832 "Passing from the error of the law to the logits" (Appendix G.4). -/
 /-- Pinsker, exact convention TV=L1/2, for finite probability laws and q>0. -/
 theorem finite_pinsker (p q : W → ℝ)
     (hp : ∀ w, 0 ≤ p w) (hq : ∀ w, 0 < q w)
@@ -162,7 +175,8 @@ theorem finite_pinsker (p q : W → ℝ)
   unfold totalVariation
   nlinarith
 
-/- Paper statements 436 (partial), 437 (partial). -/
+/- Paper: Theorem 758 "Existence and learning of the operations of the full signature" (Section 8.4);
+   Theorem 760 "Autoregressive correspondence" (Section 8.5). -/
 /-- Stochastic interpretation contracts TV; it need not be deterministic. -/
 theorem interpreted_tv_contract (κ : W → S → ℝ) (p q : W → ℝ)
     (hn : ∀ w s, 0 ≤ κ w s) (h1 : ∀ w, ∑ s, κ w s = 1) :

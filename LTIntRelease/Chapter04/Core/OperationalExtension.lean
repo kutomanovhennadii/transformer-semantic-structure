@@ -1,5 +1,6 @@
 /- Operational factorization and semantic capacity.
-Related numbered paper statements: 203, 205, 239. -/
+In the paper: Sections 4.2, 4.6.
+Related paper statements: Theorem 337, Theorem 343, Theorem 416. -/
 import LTIntRelease.Chapter04.Core.OperationalFactor
 
 namespace LTIntRelease.LTInt.P03
@@ -7,7 +8,7 @@ noncomputable section
 
 -- Relation on the extended domain: direct reader fiber, or a bridge
 -- via an old equivalence class. Old points carry their actual subtype.
-/- Paper statement 239 (partial). -/
+/- Paper: Theorem 416 "Extension of factor systems" (Section 4.6). -/
 def operationalExtensionSetoid {O : Type*} (D : Set O) (R : Setoid O)
     (J : Setoid D)
     (hOld : ∀ a b : D, R.r a.val b.val → J.r a b) : Setoid O where
@@ -31,7 +32,7 @@ def operationalExtensionSetoid {O : Type*} (D : Set O) (R : Setoid O)
         · have hbc : J.r b c := hOld b c (R.iseqv.trans hby hyc)
           exact Or.inr ⟨a,d,hxa,J.iseqv.trans (J.iseqv.trans hab hbc) hcd,hdz⟩
 
-/- Paper statement 239 (partial). -/
+/- Paper: Theorem 416 "Extension of factor systems" (Section 4.6). -/
 theorem operationalExtension_old {O : Type*} (D : Set O) (R : Setoid O)
     (J : Setoid D) (hOld : ∀ a b : D, R.r a.val b.val → J.r a b)
     (a b : D) :
@@ -44,7 +45,7 @@ theorem operationalExtension_old {O : Type*} (D : Set O) (R : Setoid O)
   · intro h
     exact Or.inr ⟨a,b,R.iseqv.refl a.val,h,R.iseqv.refl b.val⟩
 
-/- Paper statement 239 (partial). -/
+/- Paper: Theorem 416 "Extension of factor systems" (Section 4.6). -/
 theorem operationalExtension_least {O : Type*} (D : Set O) (R : Setoid O)
     (J : Setoid D) (hOld : ∀ a b : D, R.r a.val b.val → J.r a b)
     (E : Setoid O) (hR : R ≤ E)
@@ -56,7 +57,7 @@ theorem operationalExtension_least {O : Type*} (D : Set O) (R : Setoid O)
   · exact E.iseqv.trans (E.iseqv.trans (hR hxa) (hJ a b hab)) (hR hby)
 
 -- Exact iff with independent prescribed target P and old J restriction.
-/- Paper statement 239 (partial). -/
+/- Paper: Theorem 416 "Extension of factor systems" (Section 4.6). -/
 theorem operationalExtension_iff {O : Type*} (D : Set O) (R P : Setoid O)
     (J : Setoid D) :
     (∃ E : Setoid O, R ≤ E ∧ E ≤ P ∧
@@ -76,7 +77,7 @@ theorem operationalExtension_iff {O : Type*} (D : Set O) (R P : Setoid O)
       exact Or.inl h
     · exact operationalExtension_least D R J hOld P hRP hJP
 
--- B2.3: vector directions along which ALL multiples are unobservable.
+-- Vector directions along which ALL multiples are unobservable.
 -- This is a submodule for any function, without continuity.
 def operationalTranslationSpace {V Y : Type*} [AddCommGroup V] [Module ℝ V]
     (f : V → Y) : Submodule ℝ V where
@@ -92,7 +93,8 @@ def operationalTranslationSpace {V Y : Type*} [AddCommGroup V] [Module ℝ V]
 
 -- Full vector-space theorem; using identity plus all transformed invisible
 -- directions avoids assuming that the index type itself is a group.
-/- Paper statements 203 (partial), 205 (partial). -/
+/- Paper: Theorem 337 "Orbit factor of an actual reading" (Section 4.2);
+   Theorem 343 "Classification of accessible invariant structures" (Section 4.2). -/
 theorem operationalSaturation_iff {V W Y G : Type*}
     [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W]
     (A : V →ₗ[ℝ] W) (C : G → V ≃ₗ[ℝ] V) (b : G → V) (f : V → Y)

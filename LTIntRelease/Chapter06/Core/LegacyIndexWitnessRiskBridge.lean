@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 491. -/
+In the paper: Appendix G.5.
+Related paper statements: Proposition 844. -/
 import LTIntRelease.Chapter06.Core.LegacyIndexCollectiveRisk
 
 namespace LTIntRelease.LTInt.P05
@@ -175,7 +176,7 @@ theorem index_witness_final_le_sequence (n : ℕ) (hn : 0<n) (eta : ℝ) :
     (index_ordinary_excess_nonnegative _ _ (index_actual_law_nonnegative hn j.val w)
       (index_actual_law_mass hn j.val w))
 
-/- Paper statement 491 (partial). -/
+/- Paper: Proposition 844 "Two attention blocks" (Appendix G.5). -/
 theorem index_witness_final_risk_small (n : ℕ) (hn : 0<n) (eta : ℝ) (he : 0<eta) :
     indexFinalRisk n hn (indexWitnessFinalLogits n hn eta)<eta := by
   let a := indexConcretePlan n eta

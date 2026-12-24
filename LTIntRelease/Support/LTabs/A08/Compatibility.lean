@@ -1,12 +1,13 @@
 /- Shared formal support for the paper results.
-Related numbered paper statements: 14. -/
+In the paper: Section 1.3.
+Related paper statements: Theorem 35. -/
 import LTIntRelease.Support.LTabs.A08.Core
 
 namespace LTIntRelease.LTabs.A08
 section Interfaces
 variable {A B C P : Type*}
 
-/- Paper statement 14 (partial). -/
+/- Paper: Theorem 35 "Compatible action on a computation" (Section 1.3). -/
 def Compatible (M : P → A → B) (g : P ≃ P)
     (L : A ≃ A) (R : B ≃ B) : Prop :=
   ∀ p x, M (g p) (L x) = R (M p x)
@@ -29,7 +30,7 @@ theorem compatible_inverse (M : P → A → B) (g : P ≃ P)
   apply R.injective
   simpa using (hg (g.symm p) (L.symm x)).symm
 
-/- Paper statement 14 (partial). -/
+/- Paper: Theorem 35 "Compatible action on a computation" (Section 1.3). -/
 theorem compatible_chain (M : P → A → B) (N : P → B → C)
     (g : P ≃ P) (L : A ≃ A) (R : B ≃ B) (T : C ≃ C)
     (hm : Compatible M g L R) (hn : Compatible N g R T) :
@@ -38,7 +39,7 @@ theorem compatible_chain (M : P → A → B) (N : P → B → C)
   change N (g p) (M (g p) (L x)) = T (N p (M p x))
   rw [hm, hn]
 
-/- Paper statement 14 (partial). -/
+/- Paper: Theorem 35 "Compatible action on a computation" (Section 1.3). -/
 theorem compatible_pair {D : Type*} (M : P → A → B) (N : P → A → D)
     (g : P ≃ P) (L : A ≃ A) (R : B ≃ B) (T : D ≃ D)
     (hm : Compatible M g L R) (hn : Compatible N g L T) :
@@ -50,13 +51,13 @@ theorem boundary_fixed (M : P → A → B) (g : P ≃ P)
     (h : Compatible M g (Equiv.refl A) (Equiv.refl B)) (x : A) :
     Preserves (fun p => M p x) g := fun p => h p x
 
-/- Paper statement 14 (partial). -/
+/- Paper: Theorem 35 "Compatible action on a computation" (Section 1.3). -/
 def runTyped {X : ℕ → Type*} (M : ∀ n, P → X n → X (n+1))
     (p : P) (x : X 0) : ∀ n, X n
   | 0 => x
   | n+1 => M n p (runTyped M p x n)
 
-/- Paper statement 14 (partial). -/
+/- Paper: Theorem 35 "Compatible action on a computation" (Section 1.3). -/
 theorem runTyped_compatible {X : ℕ → Type*}
     (M : ∀ n, P → X n → X (n+1)) (g : P ≃ P)
     (L : ∀ n, X n ≃ X n)

@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 485. -/
+In the paper: Appendix G.5.
+Related paper statements: Definition 838. -/
 import LTIntRelease.Chapter06.Core.LegacyIndexSchedule
 
 import LTIntRelease.Chapter02.Revised.Demand
@@ -120,7 +121,7 @@ theorem index_atoms_length (B : IndexBits n) (u v : Fin n) (b : Bool) :
     (indexAtoms B u v b).length=n*n+1 := by
   simp [indexAtoms]
 
-/- Paper statement 485 (partial). -/
+/- Paper: Definition 838 "Language of the Table" (Appendix G.5). -/
 theorem index_full_B2_segment (B : IndexBits n) (u v : Fin n) (b : Bool)
     (hD' : n*n+1≤D) (cap : ℕ) (hcap : 15*(n*n)+14≤cap) :
     ∃ z : Conj (IndexObj n) (IndexBase n) 3 3 D,
@@ -183,7 +184,7 @@ theorem index_prefix_fiber_iff (w w' : IndexLawWorld n) :
     exact natural_index_no_future_answer B u v b b' i.val
       (by simpa [naturalIndexLayout] using i.isLt)
 
-/- Paper statement 485 (partial). -/
+/- Paper: Definition 838 "Language of the Table" (Appendix G.5). -/
 theorem index_world_total (n : ℕ) (hn : 0<n) :
     ∑ w:IndexLawWorld n,indexWorldMass n w=1 := by
   simp only [IndexLawWorld,Fintype.sum_prod_type,indexWorldMass]
@@ -199,7 +200,7 @@ theorem index_world_nonnegative (w : IndexLawWorld n) :
 
 open scoped Classical
 
-/- Paper statement 485 (partial). -/
+/- Paper: Definition 838 "Language of the Table" (Appendix G.5). -/
 theorem index_actual_prefix_joint (w : IndexLawWorld n) (b : Bool) :
     prb (indexWorldMass n)
       (fun z:IndexLawWorld n=>(indexReachedPrefix z,z.2.2.2))
@@ -219,7 +220,7 @@ theorem index_actual_prefix_joint (w : IndexLawWorld n) (b : Bool) :
   rw [hf,Finset.sum_singleton]
   rfl
 
-/- Paper statement 485 (partial). -/
+/- Paper: Definition 838 "Language of the Table" (Appendix G.5). -/
 theorem index_actual_prefix_mass (w : IndexLawWorld n) :
     prb (indexWorldMass n) indexReachedPrefix (indexReachedPrefix w)=
       ∑ b:Bool,indexJointLaw n w.1 w.2.1 w.2.2.1 b := by
@@ -240,7 +241,7 @@ theorem index_actual_prefix_mass (w : IndexLawWorld n) :
   · intro a ha b hb h
     exact congrArg (fun z:IndexLawWorld n=>z.2.2.2) h
 
-/- Paper statement 485 (partial). -/
+/- Paper: Definition 838 "Language of the Table" (Appendix G.5). -/
 theorem index_actual_next_token_law (hn : 0<n) (w : IndexLawWorld n) (b : Bool) :
     prb (indexWorldMass n)
       (fun z:IndexLawWorld n=>(indexReachedPrefix z,z.2.2.2))

@@ -1,5 +1,6 @@
 /- Shared formal support for the paper results.
-Related numbered paper statements: 35, 36. -/
+In the paper: Section 1.4.
+Related paper statements: Proposition 58, Theorem 59. -/
 import LTIntRelease.Support.LTabs.A04.Complements
 
 namespace LTIntRelease.LTabs.A04
@@ -170,7 +171,7 @@ variable {H : Type*} [Fintype H]
 variable {F : H → Type*} [∀ h, AddCommGroup (F h)] [∀ h, Module ℝ (F h)]
 variable {Y : Type*} [AddCommGroup Y] [Module ℝ Y]
 
-/- Paper statement 35 (partial). -/
+/- Paper: Proposition 58 "Difference and differential of the projection" (Section 1.4). -/
 theorem output_delta (O O' : ((h : H) → F h) →ₗ[ℝ] Y)
     (z z' : (h : H) → F h) (b b' : Y) :
     (O' z'+b')-(O z+b)=
@@ -184,7 +185,7 @@ variable {H G : Type*} [Fintype H] [Fintype G] [DecidableEq H] [DecidableEq G]
 variable {P Y : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
   [NormedAddCommGroup Y] [NormedSpace ℝ Y]
 
-/- Paper statement 36 (partial). -/
+/- Paper: Theorem 59 "Differential with respect to a shared parameter" (Section 1.4). -/
 theorem shared_single_sum (g : H → G) (k : G) (v : P) :
     copySlots g (ContinuousLinearMap.single ℝ (fun _ : G => P) k v) =
       ∑ h ∈ Finset.univ.filter (fun h => g h=k),
@@ -193,7 +194,7 @@ theorem shared_single_sum (g : H → G) (k : G) (v : P) :
   simp [copySlots_apply,Finset.sum_apply,Finset.sum_filter,ContinuousLinearMap.single_apply,
     Finset.sum_ite_eq',eq_comm,Pi.single_apply]
 
-/- Paper statement 36 (partial). -/
+/- Paper: Theorem 59 "Differential with respect to a shared parameter" (Section 1.4). -/
 theorem shared_deriv_block (g : H → G) (L : (H → P) →L[ℝ] Y) (k : G) (v : P) :
     (L.comp (copySlots g)) (ContinuousLinearMap.single ℝ (fun _ : G => P) k v) =
       ∑ h ∈ Finset.univ.filter (fun h => g h=k),

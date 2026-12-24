@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 328, 329, 331, 333, 339. -/
+In the paper: Sections 6.2, 6.3.
+Related paper statements: Definition 570, Lemma 573, Corollary 576, Lemma 579, Theorem 589. -/
 import LTIntRelease.Chapter06.Core.SignalModel
 
 import Mathlib.Analysis.Analytic.Uniqueness
@@ -18,18 +19,18 @@ section SlotTable
 
 variable {X I J : Type*} [Fintype X] [Fintype I] [Fintype J]
 
-/- Paper statement 328 (partial). -/
+/- Paper: Definition 570 "Element on the boundary" (Section 6.2). -/
 def slotTable (b : X → I → ℝ) (A : I → J → ℝ)
     (a : X → J → ℝ) : X → I → ℝ :=
   fun x i => b x i + ∑ j, A i j * a x j
 
-/- Paper statement 328 (partial). -/
+/- Paper: Definition 570 "Element on the boundary" (Section 6.2). -/
 theorem slot_zero_table (b : X → I → ℝ) (a : X → J → ℝ) :
     slotTable b (fun _ _ => 0) a = b := by
   funext x i
   simp [slotTable]
 
-/- Paper statement 328 (partial). -/
+/- Paper: Definition 570 "Element on the boundary" (Section 6.2). -/
 theorem slotTable_curve_derivative (b : X → I → ℝ)
     (A : ℝ → I → J → ℝ) (a : ℝ → X → J → ℝ)
     (dA : I → J → ℝ) (da : X → J → ℝ) (t : ℝ)
@@ -48,7 +49,7 @@ theorem slotTable_curve_derivative (b : X → I → ℝ)
 -- These identities use the actual coordinate differential obtained from the
 -- previous lemma. They do not assume a gradient equality.
 
-/- Paper statement 329 (full). -/
+/- Paper: Lemma 573 "Gradient with respect to an element" (Section 6.2). -/
 theorem matrix_direction_pairing (delta : X → I → ℝ)
     (dA : I → J → ℝ) (a : X → J → ℝ) :
     (∑ x, ∑ i, delta x i * ∑ j, dA i j * a x j) =
@@ -72,7 +73,7 @@ theorem matrix_direction_pairing (delta : X → I → ℝ)
       intro x hx
       ring
 
-/- Paper statement 329 (full). -/
+/- Paper: Lemma 573 "Gradient with respect to an element" (Section 6.2). -/
 theorem setting_direction_pairing {K : Type*} [Fintype K]
     (delta : X → I → ℝ) (A : I → J → ℝ)
     (da : X → J → K → ℝ) (v : K → ℝ) :
@@ -107,7 +108,8 @@ theorem setting_direction_pairing {K : Type*} [Fintype K]
       intro j hj
       ring
 
-/- Paper statements 331 (partial), 339 (partial). -/
+/- Paper: Corollary 576 "Switching on in one step" (Section 6.2);
+   Theorem 589 "Gradient contributions and their balance" (Section 6.3). -/
 theorem inactive_setting_zero {K : Type*} [Fintype K]
     (delta : X → I → ℝ) (da : X → J → K → ℝ) :
     (fun k => ∑ x, ∑ i, ∑ j, delta x i * (0:ℝ) * da x j k) = 0 := by
@@ -133,7 +135,7 @@ def visibilityFunctional (g : U → ℝ) : (U → ℝ) →ₗ[ℝ] ℝ where
 -- Lemma B(a), one output coordinate; A is the entire feature family
 -- (setting, feature coordinate), not one chosen basis or one fitted probe.
 
-/- Paper statement 333 (full). -/
+/- Paper: Lemma 579 "Visibility criterion" (Section 6.2). -/
 theorem invisible_iff_fiber_zero (g : U → ℝ) (feature : A → U → ℝ)
     (hspan : Submodule.span ℝ (Set.range feature) = ⊤) :
     (∀ a, (∑ u, g u * feature a u) = 0) ↔ ∀ u, g u = 0 := by
@@ -166,7 +168,7 @@ variable [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
 
 variable [NormedAddCommGroup W] [NormedSpace ℝ W]
 
--- N4 analytic principle, for the actual independent weight slot E.
+-- Analytic principle for the actual independent weight slot E.
 -- M is the weight gradient at A=0, not a substitute for the whole gradient.
 
 end AnalyticInactive

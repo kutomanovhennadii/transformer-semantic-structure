@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 436, 492. -/
+In the paper: Section 8.4; Appendix G.5.
+Related paper statements: Theorem 758, Proposition 845. -/
 import LTIntRelease.Chapter06.Core.LegacyTreeVandermonde
 
 namespace LTIntRelease.LTInt.P05
@@ -78,14 +79,14 @@ def treePrefixHead (N extra : ℕ) (h : Fin N) : Head (TreePrefixDim N extra) :=
     (fun j _=>if j=treeBankSlot N extra 1 h then 1 else 0)
     (posIdentity 1) (posIdentity 1) zeroBias
 
-/- Paper statement 436 (partial). -/
+/- Paper: Theorem 758 "Existence and learning of the operations of the full signature" (Section 8.4). -/
 theorem tree_prefix_head_score (N extra : ℕ) (h : Fin N)
     (x y : V (TreePrefixDim N extra)) (i j : ℕ) :
     score (treePrefixHead N extra h) i j x y=(h.val:ℝ)*y (treeKeySlot N extra) := by
   unfold score scoreScale qvec kvec treePrefixHead affineHead
   simp [index_pos_identity_eval,zeroBias,affine_eval,Fin.sum_univ_one,treeSelector,ite_mul]
 
-/- Paper statement 492 (partial). -/
+/- Paper: Proposition 845 "Training in a finite class of trees" (Appendix G.5). -/
 theorem tree_prefix_head_raw (N extra : ℕ) (h : Fin N)
     (x : State (TreePrefixDim N extra)) (i : ℕ)
     (hk : ∀ j≤ i,x j (treeKeySlot N extra)=Real.log (learnedXi j)) :
@@ -104,7 +105,7 @@ theorem tree_prefix_head_raw (N extra : ℕ) (h : Fin N)
   unfold LTIntRelease.Propagation.mean
   congr 1 <;> apply Finset.sum_congr rfl <;> intro j hj <;> dsimp only <;> rw [hscore j hj]
 
-/- Paper statement 492 (partial). -/
+/- Paper: Proposition 845 "Training in a finite class of trees" (Appendix G.5). -/
 theorem tree_prefix_head_write (N extra : ℕ) (h : Fin N)
     (x : State (TreePrefixDim N extra)) (i : ℕ) (c : Fin (TreePrefixDim N extra)) :
     headEval (treePrefixHead N extra h) x i c=
@@ -187,7 +188,7 @@ def treePrefixBlock (N extra : ℕ) : Block (TreePrefixDim N extra) where
   ff := treePrefixFF N extra
   afterFF := identity
 
-/- Paper statement 492 (partial). -/
+/- Paper: Proposition 845 "Training in a finite class of trees" (Appendix G.5). -/
 theorem tree_prefix_block_residual (N extra : ℕ) (x : State (TreePrefixDim N extra))
     (i : ℕ) (c : Fin (TreePrefixDim N extra)) :
     attResidual (treePrefixBlock N extra) x i c=x i c+
@@ -204,7 +205,7 @@ theorem tree_prefix_block_eval (N extra : ℕ) (x : State (TreePrefixDim N extra
       let y:=attResidual (treePrefixBlock N extra) x i
       y c+evalMap (treePrefixFF N extra) y c := rfl
 
-/- Paper statement 436 (partial). -/
+/- Paper: Theorem 758 "Existence and learning of the operations of the full signature" (Section 8.4). -/
 theorem tree_prefix_actual_recovery (N extra i : ℕ) (hi : i<N)
     (x : State (TreePrefixDim N extra))
     (hk : ∀ j≤ i,x j (treeKeySlot N extra)=Real.log (learnedXi j))

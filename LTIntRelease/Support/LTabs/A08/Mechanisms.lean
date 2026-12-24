@@ -1,5 +1,6 @@
 /- Shared formal support for the paper results.
-Related numbered paper statements: 22. -/
+In the paper: Section 1.3.
+Related paper statements: Proposition 36. -/
 import LTIntRelease.Support.LTabs.A08.Compatibility
 
 namespace LTIntRelease.LTabs.A08
@@ -108,7 +109,7 @@ variable {E F : Type*} [AddCommGroup E] [Module ℝ E]
 theorem residual_add (C : E →ₗ[ℝ] F) (x y : E) :
     C (x+y) = C x + C y := map_add C x y
 
-/- Paper statement 22 (full). -/
+/- Paper: Proposition 36 "Residual addition" (Section 1.3). -/
 theorem residual_add_iff (L R T : E →ₗ[ℝ] F) :
     (∀ x y, L x + R y = T (x+y)) ↔ L = T ∧ R = T := by
   constructor

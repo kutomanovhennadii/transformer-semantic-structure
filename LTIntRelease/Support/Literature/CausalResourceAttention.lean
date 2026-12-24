@@ -36,7 +36,7 @@ theorem exp_diff_le (a b S : ℝ) (ha : a ≤ S) (hb : b ≤ S) :
       abs_of_nonpos (sub_nonpos.mpr h)]
     simpa only [neg_sub] using oneSide b a h hb
 
--- E01/S3: reuse exactly the verified scalar normalized mean (universe 0;
+-- Reuse exactly the verified scalar normalized mean (universe 0;
 -- all actual indices here are Nat). No architecture identification needed.
 def scalarMean {I : Type} (s : Finset I) (k x : I → ℝ) : ℝ :=
   LTIntRelease.Propagation.mean s k x
@@ -60,7 +60,7 @@ theorem scalarMean_abs {I : Type} (s : Finset I) (k x : I → ℝ) (R : ℝ)
   rw [he]
   exact LTIntRelease.ScalingBounds.weighted_abs_bound s (fun j => k j/Z) x R hw hs hx
 
--- Direct use of the exact finite-change identity verified in E01/S3 M-019.
+-- Direct use of the exact finite-change identity for Propagation.mean.
 theorem scalarMean_exact_moving {I : Type} (s : Finset I)
     (k l x y : I → ℝ) (hk : (∑ j ∈ s,k j) ≠ 0)
     (hl : (∑ j ∈ s,l j) ≠ 0) :
@@ -69,7 +69,7 @@ theorem scalarMean_exact_moving {I : Type} (s : Finset I)
         ∑ j ∈ s,k j*(x j-y j))/(∑ j ∈ s,k j) := by
   exact LTIntRelease.Propagation.mean_exact_moving s l k y x hl hk
 
--- Normalized, variable-weight means. The centered term from E01 is
+-- Normalized, variable-weight means. The centered term is
 -- bounded by 2*V; the moving-value term is separate and exact.
 theorem scalarMean_delta {I : Type} (s : Finset I)
     (k l x y d : I → ℝ) (E c V D K q : ℝ)

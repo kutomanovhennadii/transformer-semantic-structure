@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 491. -/
+In the paper: Appendix G.5.
+Related paper statements: Proposition 844. -/
 import LTIntRelease.Chapter06.Core.LegacyIndexNLLIdentity
 
 namespace LTIntRelease.LTInt.P05
@@ -163,7 +164,7 @@ theorem index_concrete_logit_tolerance (n : ℕ) (a : IndexNumericPlan) :
 
 -- Explicit finite parameters, not a limit at infinite weights.
 
-/- Paper statement 491 (partial). -/
+/- Paper: Proposition 844 "Two attention blocks" (Appendix G.5). -/
 theorem index_actual_two_block_nll_witness (n : ℕ) (hn : 0<n) (eta : ℝ) (hEta : 0<eta) :
     let a := indexConcretePlan n eta
     0<a.scale ∧

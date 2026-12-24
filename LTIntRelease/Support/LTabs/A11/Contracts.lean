@@ -1,5 +1,6 @@
 /- Shared formal support for the paper results.
-Related numbered paper statements: 63, 64. -/
+In the paper: Section 1.6.
+Related paper statements: Definition 95, Theorem 96. -/
 import LTIntRelease.Support.LTabs.A11.Primitive
 import LTIntRelease.Support.LTabs.A01.Spaces
 import LTIntRelease.Support.LTabs.A07.Geometry
@@ -10,7 +11,7 @@ import LTIntRelease.Support.LTabs.A07.Geometry
 namespace LTIntRelease.LTabs.A11
 noncomputable section
 
-/- Paper statement 63 (partial). -/
+/- Paper: Definition 95 "Component conditions" (Section 1.6). -/
 structure Stack {d : ℕ} (P : Program d) (A O : Type*) where
   physicalWidth : ℕ
   encode : Work d → Work physicalWidth
@@ -38,7 +39,7 @@ def logits {d : ℕ} {P : Program d} {A O : Type*}
     (M : Stack P A O) (s : ℕ → A) (i : ℕ) : O → ℝ :=
   M.readout (physicalRun M s P.depth i)
 
-/- Paper statement 63 (partial). -/
+/- Paper: Definition 95 "Component conditions" (Section 1.6). -/
 def LocalContract {d : ℕ} {P : Program d} {A O : Type*}
     (M : Stack P A O) (emb : A → Work d) (R δ : ℝ) : Prop :=
   (∀ a, M.embed a = M.encode (emb a)) ∧
@@ -47,7 +48,7 @@ def LocalContract {d : ℕ} {P : Program d} {A O : Type*}
       M.block l (mapStream M.encode u) = mapStream M.encode v ∧
       Close v (step (P.op l) u) δ
 
-/- Paper statement 63 (partial). -/
+/- Paper: Definition 95 "Component conditions" (Section 1.6). -/
 def ScoreContract {d : ℕ} {P : Program d} {A O : Type*}
     (M : Stack P A O) (r : O → Fin d) (R lam e : ℝ) : Prop :=
   ∀ u : Work d, (∀ j, |u j| ≤ R) →
@@ -56,7 +57,8 @@ def ScoreContract {d : ℕ} {P : Program d} {A O : Type*}
 
 -- A class predicate is independent of the target function. The contract
 -- quantifies only over finite sequences of elementary means and hinges.
-/- Paper statements 63 (partial), 64 (full). -/
+/- Paper: Definition 95 "Component conditions" (Section 1.6);
+   Theorem 96 "Finite interpolation" (Section 1.6). -/
 def ClassContract (A O : Type*) 
     (belongs : ∀ {d : ℕ} {P : Program d}, Stack P A O → Prop) : Prop :=
   ∀ (d : ℕ) (P : Program d) (emb : A → Work d) (r : O → Fin d)

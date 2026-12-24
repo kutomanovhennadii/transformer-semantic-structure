@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 486. -/
+In the paper: Appendix G.5.
+Related paper statements: Lemma 839. -/
 import LTIntRelease.Chapter06.Core.LegacyPhysicalPorts
 
 import Mathlib.LinearAlgebra.Dimension.Constructions
@@ -86,7 +87,7 @@ def finiteActiveReconstruction (p : ℕ) (y : Stream n d) :
       (finiteActiveReconstruction p y K (fun j=>m j.castSucc))
       (extendActiveTable (layers K) p (m (Fin.last K)))
 
-/- Paper statement 486 (partial). -/
+/- Paper: Lemma 839 "What must be transmitted across the memory boundary" (Appendix G.5). -/
 theorem active_stack_reconstruction (p : ℕ) (x y : Stream n d)
     (hs : ∀ i : Fin n,p≤ i.val→y i=x i) (K : ℕ) :
     ∀ i : Fin n,p≤ i.val→finiteActiveReconstruction layers p y K

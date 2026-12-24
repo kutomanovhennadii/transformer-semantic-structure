@@ -1,5 +1,6 @@
 /- Shared formal support for the paper results.
-Related numbered paper statements: 65. -/
+In the paper: Section 1.6.
+Related paper statements: Theorem 97. -/
 import LTIntRelease.Support.LTabs.A11.Resources
 import LTIntRelease.Support.LTabs.A11.ProfileRestriction
 
@@ -225,7 +226,7 @@ theorem witness_logits {A O : Type*} [Fintype A] [Fintype O]
 
 -- Close the existential class witness used by the abstract
 -- theorems, not only a separately chosen concrete model.
-/- Paper statement 65 (partial). -/
+/- Paper: Theorem 97 "Realization bridge" (Section 1.6). -/
 theorem member_parameter_witness {A O : Type*} [Fintype A] [Fintype O]
     {d : ℕ} {P : A11.Program d} (ε : ℝ) (he : 0<ε)
     (M : Stack P A O) (hM : Modern.modernMember ε he M) :

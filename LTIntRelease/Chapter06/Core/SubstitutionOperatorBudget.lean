@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 370, 371. -/
+In the paper: Section 6.7.
+Related paper statements: Lemma 647, Theorem 649. -/
 import LTIntRelease.Chapter06.Core.DirectionalSubstitution
 
 namespace LTIntRelease.LTInt.P05
@@ -59,10 +60,10 @@ theorem actual_donor_class_RMS {sigma : X→S}
     ring
   rw [← hs,Real.sqrt_sq (weightedRMS_nonneg mu _)]
 
--- Physical P7: the remainder bound has already been derived on the
+-- Physical form: the remainder bound has already been derived on the
 -- actual admissible segments in actual_P7_directional_remainder.
 
-/- Paper statement 371 (partial). -/
+/- Paper: Theorem 649 "Substitution for an individual recipient" (Section 6.7). -/
 theorem actual_P7_regeneration {sigma : X→S}
     (M : MarkedMix (C:=C) (E:=E) (H:=H) sigma)
     (mu : X→ℝ) (nu : C→ℝ) (h : I→X→ℝ) (target : S→C→H)
@@ -93,7 +94,8 @@ theorem actual_P7_regeneration {sigma : X→S}
 -- The two estimates use the identical affine remainder, and the budgets
 -- here are norms of the natural and mixed physical response tables.
 
-/- Paper statements 370 (full), 371 (partial). -/
+/- Paper: Lemma 647 "Common affine approximation" (Section 6.7);
+   Theorem 649 "Substitution for an individual recipient" (Section 6.7). -/
 theorem actual_P051 {sigma : X→S}
     (M : MarkedMix (C:=C) (E:=E) (H:=H) sigma)
     (mu : X→ℝ) (nu : C→ℝ) (target : S→C→H)

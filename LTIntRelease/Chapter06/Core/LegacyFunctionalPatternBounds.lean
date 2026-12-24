@@ -1,5 +1,7 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 348, 477, 478, 479, 480. -/
+In the paper: Section 6.4; Appendix G.4.
+Related paper statements: Proposition 605, Proposition 830, Proposition 831, Remark 832,
+  Proposition 833. -/
 import LTIntRelease.Chapter06.Core.LegacySemanticPhysicalWitness
 
 import LTIntRelease.Chapter06.Core.LegacyPatternRank
@@ -30,7 +32,7 @@ variable {I E F G : Type*} [Fintype I]
 
 def semanticColumnNorm (f : I→F) : ℝ := Real.sqrt (∑ i,‖f i‖^2)
 
-/- Paper statement 478 (partial). -/
+/- Paper: Proposition 831 "What reading accuracy forces" (Appendix G.4). -/
 theorem semantic_column_contraction (A : G→L[ℝ] F) (w : I→G) :
     semanticColumnNorm (fun i=>A (w i))≤
       ‖A‖*Real.sqrt (∑ i,‖w i‖^2) := by
@@ -45,7 +47,7 @@ theorem semantic_column_contraction (A : G→L[ℝ] F) (w : I→G) :
     _≤Real.sqrt (‖A‖^2*(∑ i,‖w i‖^2)):=Real.sqrt_le_sqrt H
     _=_:=by rw [Real.sqrt_mul (sq_nonneg _),Real.sqrt_sq_eq_abs,abs_norm]
 
-/- Paper statement 477 (partial). -/
+/- Paper: Proposition 830 "Group intervention" (Appendix G.4). -/
 theorem semantic_group_reaction_bound (a b : F) (ha : 0<‖a‖) :
     ‖a‖-‖b‖≤⟪(‖a‖⁻¹:ℝ) • a,a-b⟫_ℝ := by
   rw [real_inner_smul_left,inner_sub_right,real_inner_self_eq_norm_sq]
@@ -55,10 +57,10 @@ theorem semantic_group_reaction_bound (a b : F) (ha : 0<‖a‖) :
   rw [mul_sub,show ‖a‖⁻¹*‖a‖^2=‖a‖ by field_simp [ha.ne']; ring]
   linarith
 
--- R3/R5: the columns are the fixed actual output contrast map.
+-- The columns are the fixed actual output contrast map.
 -- Instantiate F as the weighted Hilbert direct sum for the columns.
 
-/- Paper statement 478 (partial). -/
+/- Paper: Proposition 831 "What reading accuracy forces" (Appendix G.4). -/
 theorem semantic_rank_reaction_price (a b : F) (ha : 0<‖a‖)
     (B W : ℝ) (hb : ‖b‖≤B*W) :
     ‖a‖-B*W≤⟪(‖a‖⁻¹:ℝ) • a,a-b⟫_ℝ :=
@@ -73,10 +75,11 @@ variable {Ω S Y Z X N : Type*} [Fintype Ω]
   [Fintype Z] [DecidableEq Z] [Fintype X] [DecidableEq X]
   [Fintype N] [DecidableEq N]
 
--- Actual chain-rule core of P1/P2; N contains the declared
+-- Actual chain-rule core; N contains the declared
 -- independent context and other structural observations.
 
-/- Paper statements 478 (partial), 480 (partial). -/
+/- Paper: Proposition 831 "What reading accuracy forces" (Appendix G.4);
+   Proposition 833 "Information about the role" (Appendix G.4). -/
 theorem semantic_information_chain (mu : Ω→ℝ) (hmu : ∀ w,0≤ mu w)
     (s : Ω→S) (y : Ω→Y) (z : Ω→Z) (n : Ω→N) :
     cmi mu s y n≤cmi mu s z n+cmi mu s y (fun w=>(z w,n w)) := by
@@ -127,7 +130,8 @@ theorem semantic_conditional_factor_bound (mu : Ω→ℝ) (hmu : ∀ w,0≤ mu w
   rw [h3]
   linarith
 
-/- Paper statements 478 (partial), 480 (partial). -/
+/- Paper: Proposition 831 "What reading accuracy forces" (Appendix G.4);
+   Proposition 833 "Information about the role" (Appendix G.4). -/
 theorem semantic_demand_risk_lower (mu : Ω→ℝ) (hmu : ∀ w,0≤ mu w)
     (s : Ω→S) (y : Ω→Y) (z : Ω→Z) (x : Ω→X) (n : Ω→N)
     (hs : ∀ w v,x w=x v→n w=n v→s w=s v)
@@ -167,7 +171,8 @@ theorem semantic_log_interval_bound (p q m : ℝ) (hm : 0< m)
     rw [H'] at H
     exact H.trans (div_le_div_of_nonneg_left (sub_nonneg.mpr h) hm hq)
 
-/- Paper statements 478 (partial), 479 (partial). -/
+/- Paper: Proposition 831 "What reading accuracy forces" (Appendix G.4);
+   Remark 832 "Passing from the error of the law to the logits" (Appendix G.4). -/
 theorem semantic_two_logit_contrast (p q : T→ℝ) (a b : T) (hab : a≠b)
     (m : ℝ) (hm : 0< m) (hpa : m≤p a) (hpb : m≤p b)
     (hqa : m≤q a) (hqb : m≤q b) :
@@ -191,7 +196,8 @@ end Contrast
 section Threshold
 -- A finite sequence of actual boundaries need not be monotone.
 
-/- Paper statements 348 (partial), 478 (partial). -/
+/- Paper: Proposition 605 "First formation" (Section 6.4);
+   Proposition 831 "What reading accuracy forces" (Appendix G.4). -/
 theorem semantic_last_threshold (d : ℕ→ℝ) (m : ℕ) (t : ℝ)
     (h0 : t<d 0) (hm : d m≤t) :
     ∃ l:ℕ,0<l ∧ l≤ m ∧ t<d (l-1) ∧ ∀ k,l≤k→k≤ m→d k≤t := by
@@ -221,7 +227,7 @@ section Inner
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/- Paper statement 478 (partial). -/
+/- Paper: Proposition 831 "What reading accuracy forces" (Appendix G.4). -/
 theorem semantic_contrast_projection_lower (f f0 y : E) (eps : ℝ)
     (hf : ⟪f0,f⟫_ℝ=‖f0‖^2) (he : ‖y-f‖≤eps) :
     ‖f0‖*(‖f0‖-eps)≤|⟪f0,y⟫_ℝ| := by

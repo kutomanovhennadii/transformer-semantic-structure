@@ -1,5 +1,10 @@
 /- Operational factorization and semantic capacity.
-Related numbered paper statements: 195, 196, 197, 199, 200, 201, 202, 204, 205, 207, 208, 211, 253, 266, 273, 275, 276, 388, 394, 395, 396, 429, 467, 493. -/
+In the paper: Sections 4.1, 4.2, 4.3, 4.8, 5.3, 5.4, 7.1, 7.2, 8.2; Appendices G.3, H.1.
+Related paper statements: Definition 307, Theorem 312, Theorem 315, Definition 320, Theorem 323,
+  Definition 325, Theorem 326, Proposition 342, Theorem 343, Theorem 346, Theorem 347,
+  Proposition 352, Theorem 444, Corollary 465, Theorem 476, Theorem 480, Proposition 481,
+  Proposition 679, Proposition 692, Definition 693, Proposition 695, Theorem 747,
+  Proposition 820, Lemma 846. -/
 import LTIntRelease.Chapter04.Core.Abstract
 import LTIntRelease.Chapter03.Core.Geometry
 import Mathlib
@@ -8,18 +13,19 @@ namespace LTIntRelease.LTInt.P03
 noncomputable section
 
 -- Join of the two observational equivalences.
-/- Paper statements 195 (full), 196 (full). -/
+/- Paper: Definition 307 "Observation factor" (Section 4.1);
+   Theorem 312 "Common factor" (Section 4.1). -/
 def operationalCommonSetoid {O I R : Type*} (i : O → I) (r : O → R) :
     Setoid O :=
   Setoid.ker i ⊔ Setoid.ker r
 
 -- The quotient projection, not an actual network decoder.
-/- Paper statement 196 (full). -/
+/- Paper: Theorem 312 "Common factor" (Section 4.1). -/
 def operationalCommon {O I R : Type*} (i : O → I) (r : O → R) :
     O → Quotient (operationalCommonSetoid i r) :=
   Quotient.mk _
 
-/- Paper statement 196 (full). -/
+/- Paper: Theorem 312 "Common factor" (Section 4.1). -/
 theorem operationalCommon_surjective {O I R : Type*} (i : O → I) (r : O → R) :
     Function.Surjective (operationalCommon i r) := by
   intro q
@@ -27,7 +33,8 @@ theorem operationalCommon_surjective {O I R : Type*} (i : O → I) (r : O → R)
   intro x
   exact ⟨x, rfl⟩
 
-/- Paper statements 196 (full), 467 (full). -/
+/- Paper: Theorem 312 "Common factor" (Section 4.1);
+   Proposition 820 "Residual observation" (Appendix G.3). -/
 theorem operationalCommon_fibers {O I R : Type*} (i : O → I) (r : O → R)
     (x y : O) :
     operationalCommon i r x = operationalCommon i r y ↔
@@ -37,7 +44,10 @@ theorem operationalCommon_fibers {O I R : Type*} (i : O → I) (r : O → R)
   · exact Quotient.sound
 
 -- The quotient order is the reverse of information order.
-/- Paper statements 196 (full), 200 (partial), 201 (full), 395 (partial). -/
+/- Paper: Theorem 312 "Common factor" (Section 4.1);
+   Theorem 323 "Joint reading" (Section 4.2);
+   Definition 325 "Accessibility, sufficiency, and invariance of a carrier" (Section 4.2);
+   Definition 693 "Invariance and sufficiency" (Section 7.2). -/
 theorem operationalCommon_kernel_iff {O I R H : Type*}
     (i : O → I) (r : O → R) (h : O → H) :
     (∀ a b, operationalCommon i r a = operationalCommon i r b → h a = h b) ↔
@@ -56,7 +66,8 @@ theorem operationalCommon_kernel_iff {O I R H : Type*}
     (Setoid.ker i ≤ Setoid.ker h ∧ Setoid.ker r ≤ Setoid.ker h)
   exact sup_le_iff
 
-/- Paper statements 196 (full), 253 (partial). -/
+/- Paper: Theorem 312 "Common factor" (Section 4.1);
+   Theorem 444 "Completeness of the operational system of invariant structures of an abstract causal transformer" (Section 4.8). -/
 theorem operationalCommon_universal {O I R H : Type*}
     (i : O → I) (r : O → R) (h : O → H) :
     ((∀ a b, i a = i b → h a = h b) ∧
@@ -67,7 +78,11 @@ theorem operationalCommon_universal {O I R H : Type*}
     (velocity_factors_iff (operationalCommon i r) h
       (operationalCommon_surjective i r))
 
-/- Paper statements 196 (full), 202 (partial), 205 (partial), 395 (partial), 493 (partial). -/
+/- Paper: Theorem 312 "Common factor" (Section 4.1);
+   Theorem 326 "Complete interval of sufficient carriers" (Section 4.2);
+   Theorem 343 "Classification of accessible invariant structures" (Section 4.2);
+   Definition 693 "Invariance and sufficiency" (Section 7.2);
+   Lemma 846 "Algebraic selection formulas" (Appendix H.1). -/
 theorem operationalCommon_space {O I R : Type*} (i : O → I) (r : O → R) :
     fiberSpace (operationalCommon i r) = fiberSpace i ⊓ fiberSpace r := by
   ext f
@@ -75,7 +90,7 @@ theorem operationalCommon_space {O I R : Type*} (i : O → I) (r : O → R) :
     (∀ a b, i a = i b → f a = f b) ∧ (∀ a b, r a = r b → f a = f b)
   exact operationalCommon_kernel_iff i r f
 
-/- Paper statement 196 (full). -/
+/- Paper: Theorem 312 "Common factor" (Section 4.1). -/
 theorem operationalCommon_algebra {O I R : Type*} (i : O → I) (r : O → R) :
     fiberAlgebra (operationalCommon i r) = fiberAlgebra i ⊓ fiberAlgebra r := by
   ext f
@@ -83,7 +98,7 @@ theorem operationalCommon_algebra {O I R : Type*} (i : O → I) (r : O → R) :
     (∀ a b, i a = i b → f a = f b) ∧ (∀ a b, r a = r b → f a = f b)
   exact operationalCommon_kernel_iff i r f
 
-/- Paper statement 197 (partial). -/
+/- Paper: Theorem 315 "Finite form of the common factor and selection of a given class" (Section 4.1). -/
 theorem operationalCommon_finrank {O I R : Type*} [Finite O]
     (i : O → I) (r : O → R) :
     Module.finrank ℝ (fiberSpace i ⊓ fiberSpace r : Submodule ℝ (O → ℝ)) =
@@ -97,20 +112,27 @@ theorem operationalCommon_finrank {O I R : Type*} [Finite O]
   exact Nat.card_congr f
 
 -- The exact candidate subspace, with the existing contrast map.
-/- Paper statements 197 (partial), 205 (partial), 395 (partial). -/
+/- Paper: Theorem 315 "Finite form of the common factor and selection of a given class" (Section 4.1);
+   Theorem 343 "Classification of accessible invariant structures" (Section 4.2);
+   Definition 693 "Invariance and sufficiency" (Section 7.2). -/
 theorem operationalCandidate_kernel {O R : Type*} (r : O → R)
     (V : Submodule ℝ (O → ℝ)) :
     V ⊓ fiberSpace r = V ⊓ LinearMap.ker (contrast r) := by
   rw [contrast_kernel]
 
--- B2.1: a single joint observation, not independent purification.
-/- Paper statements 199 (partial), 200 (partial), 204 (partial), 205 (partial), 275 (partial). -/
+-- A single joint observation, not independent purification.
+/- Paper: Definition 320 "Joint type of states" (Section 4.2);
+   Theorem 323 "Joint reading" (Section 4.2);
+   Proposition 342 "Operator criteria of equality" (Section 4.2);
+   Theorem 343 "Classification of accessible invariant structures" (Section 4.2);
+   Theorem 480 "Distinguishing sets of ports" (Section 5.4). -/
 theorem operationalJoint_kernel {O J : Type*} {Y : J → Type*}
     (r : ∀ j, O → Y j) (a b : O) :
     (fun j => r j a) = (fun j => r j b) ↔ ∀ j, r j a = r j b := by
   exact ⟨fun h j => congrFun h j, fun h => funext h⟩
 
-/- Paper statements 199 (partial), 200 (partial). -/
+/- Paper: Definition 320 "Joint type of states" (Section 4.2);
+   Theorem 323 "Joint reading" (Section 4.2). -/
 theorem operationalJoint_space {O J : Type*} {Y : J → Type*}
     (r : ∀ j, O → Y j) (j : J) :
     fiberSpace (r j) ≤ fiberSpace (fun a j => r j a) := by
@@ -118,7 +140,14 @@ theorem operationalJoint_space {O J : Type*} {Y : J → Type*}
   intro a b hab
   exact congrFun hab j
 
-/- Paper statements 201 (full), 202 (partial), 253 (partial), 273 (partial), 388 (partial), 394 (partial), 396 (partial), 429 (partial). -/
+/- Paper: Definition 325 "Accessibility, sufficiency, and invariance of a carrier" (Section 4.2);
+   Theorem 326 "Complete interval of sufficient carriers" (Section 4.2);
+   Theorem 444 "Completeness of the operational system of invariant structures of an abstract causal transformer" (Section 4.8);
+   Theorem 476 "Obstruction to merging" (Section 5.4);
+   Proposition 679 "Information criterion on the complete boundary" (Section 7.1);
+   Proposition 692 "Correspondence of classes and actual responses" (Section 7.2);
+   Proposition 695 "Sufficiency and informational roles" (Section 7.2);
+   Theorem 747 "Correspondence of observable responses" (Section 8.2). -/
 theorem operationalCarrier_interval {O R J P : Type*}
     (r : O → R) (j : O → J) (p : O → P) :
     ((∀ a b, r a = r b → j a = j b) ∧
@@ -127,7 +156,9 @@ theorem operationalCarrier_interval {O R J P : Type*}
   rw [fiber_le_iff, fiber_le_iff]
   exact and_comm
 
-/- Paper statements 202 (partial), 388 (partial), 396 (partial). -/
+/- Paper: Theorem 326 "Complete interval of sufficient carriers" (Section 4.2);
+   Proposition 679 "Information criterion on the complete boundary" (Section 7.1);
+   Proposition 695 "Sufficiency and informational roles" (Section 7.2). -/
 theorem operationalCarrier_realization {O R P : Type*} (r : O → R) (p : O → P)
     (E : Setoid O) (hR : Setoid.ker r ≤ E) (hP : E ≤ Setoid.ker p) :
     (∀ a b, r a = r b → (Quotient.mk E a : Quotient E) = Quotient.mk E b) ∧
@@ -137,7 +168,11 @@ theorem operationalCarrier_realization {O R P : Type*} (r : O → R) (p : O → 
     fun a b h => hP (Quotient.exact h),
     fun a b => ⟨Quotient.exact, Quotient.sound⟩⟩
 
-/- Paper statements 202 (partial), 273 (partial), 275 (partial), 396 (partial), 493 (partial). -/
+/- Paper: Theorem 326 "Complete interval of sufficient carriers" (Section 4.2);
+   Theorem 476 "Obstruction to merging" (Section 5.4);
+   Theorem 480 "Distinguishing sets of ports" (Section 5.4);
+   Proposition 695 "Sufficiency and informational roles" (Section 7.2);
+   Lemma 846 "Algebraic selection formulas" (Appendix H.1). -/
 theorem operationalCoalition_coverage {O J P : Type*} {Y : J → Type*}
     (p : O → P) (r : ∀ j, O → Y j) (S : Set J) :
     (∀ a b, (∀ j ∈ S, r j a = r j b) → p a = p b) ↔
@@ -156,8 +191,11 @@ theorem operationalCoalition_coverage {O J P : Type*} {Y : J → Type*}
     obtain ⟨j, hj, hne⟩ := h a b hp
     exact hne (hr j hj)
 
--- B3.2, with the complete real input factored through the previous one.
-/- Paper statements 204 (partial), 208 (partial), 253 (partial), 266 (partial). -/
+-- The factorization with the complete real input factored through the previous one.
+/- Paper: Proposition 342 "Operator criteria of equality" (Section 4.2);
+   Theorem 347 "Composition and loss of distinctions" (Section 4.3);
+   Theorem 444 "Completeness of the operational system of invariant structures of an abstract causal transformer" (Section 4.8);
+   Corollary 465 "Transfer of the loss" (Section 5.3). -/
 theorem operationalCommon_loss {O I X Y : Type*} (i : O → I) (x : O → X)
     (F : X → Y) :
     fiberSpace (operationalCommon i (F ∘ x)) ≤ fiberSpace (operationalCommon i x) := by
@@ -167,7 +205,13 @@ theorem operationalCommon_loss {O I X Y : Type*} (i : O → I) (x : O → X)
 
 -- Exact partial-operation descent on the attained quotient, including none.
 -- C is the comparison type itself (a subtype of admissible tuples if needed).
-/- Paper statements 207 (full), 208 (partial), 211 (partial), 253 (partial), 276 (partial), 394 (partial), 429 (partial). -/
+/- Paper: Theorem 346 "Descent of a partial operation" (Section 4.3);
+   Theorem 347 "Composition and loss of distinctions" (Section 4.3);
+   Proposition 352 "Strong contextual descent" (Section 4.3);
+   Theorem 444 "Completeness of the operational system of invariant structures of an abstract causal transformer" (Section 4.8);
+   Proposition 481 "When computational contexts preserve operations" (Section 5.4);
+   Proposition 692 "Correspondence of classes and actual responses" (Section 7.2);
+   Theorem 747 "Correspondence of observable responses" (Section 8.2). -/
 theorem operationalPartial_descend {C Q Y T : Type*}
     (q : C → Q) (F : C → Option Y) (p : Y → T) (hq : Function.Surjective q) :
     ((∀ a b, q a = q b → (F a).isSome = (F b).isSome) ∧
@@ -194,7 +238,7 @@ theorem operationalPartial_descend {C Q Y T : Type*}
 
 
 
--- B2.2a: a null forbidden union cannot cover the coefficient space.
+-- A null forbidden union cannot cover the coefficient space.
 theorem operationalScalarCompression_null {E Q : Type*} [AddCommGroup E]
     [Module ℝ E] [MeasurableSpace E] (μ : MeasureTheory.Measure E)
     (ℓ : Q → E →ₗ[ℝ] ℝ) (hμ : μ Set.univ ≠ 0)

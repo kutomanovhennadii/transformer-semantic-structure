@@ -1,5 +1,6 @@
 /- Shared formal support for the paper results.
-Related numbered paper statements: 27, 29, 30, 31, 32. -/
+In the paper: Section 1.4.
+Related paper statements: Theorem 47, Definition 49, Theorem 50, Theorem 51, Theorem 55. -/
 import LTIntRelease.Support.LTabs.A01.Differential
 
 namespace LTIntRelease.LTabs.A01
@@ -12,10 +13,11 @@ variable {X Y : Type*}
 variable [NormedAddCommGroup X] [NormedSpace ℝ X]
 variable [NormedAddCommGroup Y] [NormedSpace ℝ Y] [CompleteSpace Y]
 
-/- Paper statement 29 (full). -/
+/- Paper: Definition 49 "Mean Jacobian" (Section 1.4). -/
 def segment (x h : X) (t : ℝ) : X := x + t • h
 
-/- Paper statements 29 (full), 30 (partial). -/
+/- Paper: Definition 49 "Mean Jacobian" (Section 1.4);
+   Theorem 50 "Exact transport and preservation of causality" (Section 1.4). -/
 def averageDerivative (f : X → Y) (x h : X) : X →L[ℝ] Y :=
   ∫ t in (0:ℝ)..1, fderiv ℝ f (segment x h t)
 
@@ -43,7 +45,7 @@ theorem averageDerivative_apply (D : ℝ → X →L[ℝ] Y)
       intervalIntegral.integral_of_le (by norm_num : (0:ℝ) ≤ 1)]
   exact ContinuousLinearMap.integral_apply hi.1 v
 
-/- Paper statement 30 (partial). -/
+/- Paper: Theorem 50 "Exact transport and preservation of causality" (Section 1.4). -/
 theorem exact_increment (f : X → Y) (U : Set X)
     (ho : IsOpen U) (hf : ContDiffOn ℝ 1 f U)
     (x h : X) (hs : MapsTo (segment x h) (Icc (0:ℝ) 1) U) :
@@ -64,7 +66,7 @@ theorem exact_increment (f : X → Y) (U : Set X)
       simpa [segment] using (intervalIntegral.integral_eq_sub_of_hasDerivAt hd hi).symm
     _ = averageDerivative f x h h := (averageDerivative_apply _ hD h).symm
 
-/- Paper statement 30 (partial). -/
+/- Paper: Theorem 50 "Exact transport and preservation of causality" (Section 1.4). -/
 theorem averageDerivative_self (f : X → Y) (x : X) :
     averageDerivative f x 0 = fderiv ℝ f x := by
   simp [averageDerivative,segment,intervalIntegral.integral_const]
@@ -83,7 +85,7 @@ theorem integral_norm_bound (D : ℝ → X →L[ℝ] Y) (M : ℝ)
       intervalIntegral.integral_mono_on (by norm_num) hi hc hM
     _ = M := by simp
 
-/- Paper statement 30 (partial). -/
+/- Paper: Theorem 50 "Exact transport and preservation of causality" (Section 1.4). -/
 theorem averageDerivative_norm_le (f : X → Y) (U : Set X)
     (ho : IsOpen U) (hf : ContDiffOn ℝ 1 f U) (x h : X)
     (hs : MapsTo (segment x h) (Icc (0:ℝ) 1) U) (M : ℝ)
@@ -91,7 +93,7 @@ theorem averageDerivative_norm_le (f : X → Y) (U : Set X)
     ‖averageDerivative f x h‖ ≤ M :=
   integral_norm_bound _ M (derivative_on_segment f U ho hf x h hs) hM
 
-/- Paper statement 30 (partial). -/
+/- Paper: Theorem 50 "Exact transport and preservation of causality" (Section 1.4). -/
 theorem exact_increment_norm_le (f : X → Y) (U : Set X)
     (ho : IsOpen U) (hf : ContDiffOn ℝ 1 f U) (x h : X)
     (hs : MapsTo (segment x h) (Icc (0:ℝ) 1) U) (M : ℝ)
@@ -183,19 +185,19 @@ variable [NormedAddCommGroup X] [NormedSpace ℝ X]
 variable [NormedAddCommGroup Θ] [NormedSpace ℝ Θ]
 variable [NormedAddCommGroup Y] [NormedSpace ℝ Y] [CompleteSpace Y]
 
-/- Paper statement 31 (partial). -/
+/- Paper: Theorem 51 "Joint deviation of the state and the parameters" (Section 1.4). -/
 def jointAverage (f : X × Θ → Y) (z : X × Θ) (h : X × Θ) :=
   averageDerivative f z h
 
-/- Paper statement 31 (partial). -/
+/- Paper: Theorem 51 "Joint deviation of the state and the parameters" (Section 1.4). -/
 def stateAverage (f : X × Θ → Y) (z : X × Θ) (h : X × Θ) : X →L[ℝ] Y :=
   (jointAverage f z h).comp (ContinuousLinearMap.inl ℝ X Θ)
 
-/- Paper statement 31 (partial). -/
+/- Paper: Theorem 51 "Joint deviation of the state and the parameters" (Section 1.4). -/
 def paramAverage (f : X × Θ → Y) (z : X × Θ) (h : X × Θ) : Θ →L[ℝ] Y :=
   (jointAverage f z h).comp (ContinuousLinearMap.inr ℝ X Θ)
 
-/- Paper statement 31 (partial). -/
+/- Paper: Theorem 51 "Joint deviation of the state and the parameters" (Section 1.4). -/
 theorem joint_increment (f : X × Θ → Y) (U : Set (X × Θ))
     (ho : IsOpen U) (hf : ContDiffOn ℝ 1 f U) (z h : X × Θ)
     (hs : MapsTo (segment z h) (Icc (0:ℝ) 1) U) :
@@ -280,17 +282,17 @@ variable {X : ℕ → Type*} {Θ : Type*}
 variable [∀ l, NormedAddCommGroup (X l)] [∀ l, NormedSpace ℝ (X l)]
 variable [NormedAddCommGroup Θ] [NormedSpace ℝ Θ]
 
-/- Paper statement 27 (partial). -/
+/- Paper: Theorem 47 "Derivative of a multilayer computation" (Section 1.4). -/
 def stackJ (f : ParamStep X Θ) (z : X 0 × Θ) (l : ℕ) :
     X l →L[ℝ] X (l+1) :=
   (fderiv ℝ (f l) (runOn f l z)).comp (ContinuousLinearMap.inl ℝ (X l) Θ)
 
-/- Paper statement 27 (partial). -/
+/- Paper: Theorem 47 "Derivative of a multilayer computation" (Section 1.4). -/
 def stackK (f : ParamStep X Θ) (z : X 0 × Θ) (l : ℕ) :
     Θ →L[ℝ] X (l+1) :=
   (fderiv ℝ (f l) (runOn f l z)).comp (ContinuousLinearMap.inr ℝ (X l) Θ)
 
-/- Paper statement 27 (partial). -/
+/- Paper: Theorem 47 "Derivative of a multilayer computation" (Section 1.4). -/
 theorem common_param_forcing (f : ParamStep X Θ) (z : X 0 × Θ)
     (v : X 0) (η : Θ) (L : ℕ) :
     diffRun f z L (v,η) =
@@ -301,7 +303,7 @@ theorem common_param_forcing (f : ParamStep X Θ) (z : X 0 × Θ)
     simp only [diffRun,ContinuousLinearMap.comp_apply,ih,differentialStep_apply,forcedRun]
     rfl
 
-/- Paper statement 27 (partial). -/
+/- Paper: Theorem 47 "Derivative of a multilayer computation" (Section 1.4). -/
 theorem derivative_param_run (f : ParamStep X Θ) (z : X 0 × Θ)
     (v : X 0) (η : Θ) (L : ℕ)
     (h : ∀ l < L, DifferentiableAt ℝ (f l) (runOn f l z)) :
@@ -335,7 +337,8 @@ theorem interval_apply_linear {A B : Type*}
       intervalIntegral.integral_of_le (by norm_num : (0:ℝ) ≤ 1)]
   exact (L.integral_comp_comm hi.1).symm
 
-/- Paper statements 29 (full), 30 (partial). -/
+/- Paper: Definition 49 "Mean Jacobian" (Section 1.4);
+   Theorem 50 "Exact transport and preservation of causality" (Section 1.4). -/
 theorem averageDerivative_block
     (D : ℝ → State E →L[ℝ] State F)
     (hD : ContinuousOn D (Icc (0:ℝ) 1))
@@ -347,7 +350,7 @@ theorem averageDerivative_block
   exact interval_apply_linear (coord i) _
     ((ContinuousLinearMap.apply ℝ (State F) (injectCoord j v)).continuous.comp_continuousOn hD)
 
-/- Paper statement 30 (partial). -/
+/- Paper: Theorem 50 "Exact transport and preservation of causality" (Section 1.4). -/
 theorem averageDerivative_causal
     (D : ℝ → State E →L[ℝ] State F)
     (hD : ContinuousOn D (Icc (0:ℝ) 1))
@@ -370,7 +373,8 @@ theorem averageDerivative_causal
       rfl
     _ = 0 := by simp
 
-/- Paper statements 30 (partial), 31 (partial). -/
+/- Paper: Theorem 50 "Exact transport and preservation of causality" (Section 1.4);
+   Theorem 51 "Joint deviation of the state and the parameters" (Section 1.4). -/
 theorem joint_state_causal (f : State E × Θ → State F)
     (U : Set (State E × Θ)) (R : Fin n → Fin n → Prop)
     (ho : IsOpen U) (hf : ContDiffOn ℝ 1 f U) (hc : DependsOnOn R U f)
@@ -401,7 +405,7 @@ section SourcePaths
 variable {X : ℕ → Type*}
 variable [∀ l, NormedAddCommGroup (X l)] [∀ l, NormedSpace ℝ (X l)]
 
-/- Paper statement 27 (partial). -/
+/- Paper: Theorem 47 "Derivative of a multilayer computation" (Section 1.4). -/
 def propagate (B : (l : ℕ) → X l →L[ℝ] X (l+1)) (a : ℕ) :
     (k : ℕ) → X a →L[ℝ] X (a+k)
   | 0 => ContinuousLinearMap.id ℝ _
@@ -420,7 +424,7 @@ def sourceAt (B : (l : ℕ) → X l →L[ℝ] X (l+1))
     (r : (l : ℕ) → X (l+1)) (l : ℕ) (j : Fin l) :
     sourceAt B r (l+1) j.castSucc = B l (sourceAt B r l j) := by simp [sourceAt]
 
-/- Paper statement 27 (partial). -/
+/- Paper: Theorem 47 "Derivative of a multilayer computation" (Section 1.4). -/
 theorem sourceAt_transport (B : (l : ℕ) → X l →L[ℝ] X (l+1))
     (r : (l : ℕ) → X (l+1)) (j k : ℕ) :
     sourceAt B r (j+1+k) ⟨j,by omega⟩ = propagate B (j+1) k (r j) := by
@@ -443,7 +447,7 @@ theorem forcedRun_formula_fin (B : (l : ℕ) → X l →L[ℝ] X (l+1))
     rw [ih,map_add,map_sum]
     abel
 
-/- Paper statement 27 (partial). -/
+/- Paper: Theorem 47 "Derivative of a multilayer computation" (Section 1.4). -/
 theorem sourceContribution_eq_sourceAt (B : (l : ℕ) → X l →L[ℝ] X (l+1))
     (r : (l : ℕ) → X (l+1)) (L : ℕ) (j : Fin L) :
     sourceContribution B r L j = sourceAt B r L j := by
@@ -521,7 +525,7 @@ def partialStateCLM : ((X × Θ) →L[ℝ] Y) →L[ℝ] (X →L[ℝ] Y) :=
 def partialParamCLM : ((X × Θ) →L[ℝ] Y) →L[ℝ] (Θ →L[ℝ] Y) :=
   (ContinuousLinearMap.compL ℝ Θ (X × Θ) Y).flip (ContinuousLinearMap.inr ℝ X Θ)
 
-/- Paper statement 31 (partial). -/
+/- Paper: Theorem 51 "Joint deviation of the state and the parameters" (Section 1.4). -/
 theorem stateAverage_integral (f : X × Θ → Y) (U : Set (X × Θ))
     (ho : IsOpen U) (hf : ContDiffOn ℝ 1 f U) (z h : X × Θ)
     (hs : MapsTo (segment z h) (Icc (0:ℝ) 1) U) :
@@ -529,7 +533,7 @@ theorem stateAverage_integral (f : X × Θ → Y) (U : Set (X × Θ))
   interval_apply_linear (partialStateCLM (X:=X) (Θ:=Θ) (Y:=Y)) _
     (derivative_on_segment f U ho hf z h hs)
 
-/- Paper statement 31 (partial). -/
+/- Paper: Theorem 51 "Joint deviation of the state and the parameters" (Section 1.4). -/
 theorem paramAverage_integral (f : X × Θ → Y) (U : Set (X × Θ))
     (ho : IsOpen U) (hf : ContDiffOn ℝ 1 f U) (z h : X × Θ)
     (hs : MapsTo (segment z h) (Icc (0:ℝ) 1) U) :
@@ -537,7 +541,7 @@ theorem paramAverage_integral (f : X × Θ → Y) (U : Set (X × Θ))
   interval_apply_linear (partialParamCLM (X:=X) (Θ:=Θ) (Y:=Y)) _
     (derivative_on_segment f U ho hf z h hs)
 
-/- Paper statement 31 (partial). -/
+/- Paper: Theorem 51 "Joint deviation of the state and the parameters" (Section 1.4). -/
 theorem joint_partial_bound (f : X × Θ → Y) (U : Set (X × Θ))
     (ho : IsOpen U) (hf : ContDiffOn ℝ 1 f U) (z h : X × Θ)
     (hs : MapsTo (segment z h) (Icc (0:ℝ) 1) U) (Mx Mθ : ℝ)
@@ -828,16 +832,16 @@ variable [NormedAddCommGroup X] [NormedSpace ℝ X]
 variable [NormedAddCommGroup Θ] [NormedSpace ℝ Θ]
 variable [NormedAddCommGroup Y] [NormedSpace ℝ Y] [CompleteSpace Y]
 
-/- Paper statement 32 (partial). -/
+/- Paper: Theorem 55 "Integral formula for the interaction" (Section 1.4). -/
 def rectanglePoint (x h : X) (θ η : Θ) (p : ℝ × ℝ) : X × Θ :=
   (segment x h p.1,segment θ η p.2)
 
-/- Paper statement 32 (partial). -/
+/- Paper: Theorem 55 "Integral formula for the interaction" (Section 1.4). -/
 /-- D_theta(D_x F) in the indicated order, not an assumed mixed identity. -/
 def mixedDerivative (f : X × Θ → Y) (z : X × Θ) : Θ →L[ℝ] (X →L[ℝ] Y) :=
   fderiv ℝ (fun q => partialState f (z.1,q)) z.2
 
-/- Paper statement 32 (partial). -/
+/- Paper: Theorem 55 "Integral formula for the interaction" (Section 1.4). -/
 def mixed_increment (f : X × Θ → Y) (x h : X) (θ η : Θ) : Y :=
   f (x+h,θ+η)-f (x,θ+η)-f (x+h,θ)+f (x,θ)
 
@@ -881,7 +885,7 @@ theorem mixed_rectangle_data (f : X × Θ → Y) (U : Set (X × Θ))
     have hh := (hder (s,t) ⟨hs,ht⟩).hasFDerivAt.comp_hasDerivAt t (hasDerivAt_segment θ η t)
     exact (ContinuousLinearMap.apply ℝ Y h).hasFDerivAt.comp_hasDerivAt t hh
 
-/- Paper statement 32 (partial). -/
+/- Paper: Theorem 55 "Integral formula for the interaction" (Section 1.4). -/
 theorem mixed_increment_integral (f : X × Θ → Y) (U : Set (X × Θ))
     (ho : IsOpen U) (hf : ContDiffOn ℝ 1 f U) (x h : X) (θ η : Θ)
     (hU : MapsTo (rectanglePoint x h θ η) unitRectangle U)
@@ -895,7 +899,7 @@ theorem mixed_increment_integral (f : X × Θ → Y) (U : Set (X × Θ))
     rectangle_increment_integral (f ∘ rectanglePoint x h θ η)
       (rectangleA f x h θ η) (rectangleB f x h θ η) hA hB hx hxy
 
-/- Paper statement 32 (partial). -/
+/- Paper: Theorem 55 "Integral formula for the interaction" (Section 1.4). -/
 theorem mixed_increment_bound (f : X × Θ → Y) (U : Set (X × Θ))
     (ho : IsOpen U) (hf : ContDiffOn ℝ 1 f U) (x h : X) (θ η : Θ)
     (hU : MapsTo (rectanglePoint x h θ η) unitRectangle U)
@@ -924,7 +928,7 @@ variable {X Y : Type*}
 variable [NormedAddCommGroup X] [NormedSpace ℝ X]
 variable [NormedAddCommGroup Y] [NormedSpace ℝ Y] [CompleteSpace Y]
 
-/- Paper statement 32 (partial). -/
+/- Paper: Theorem 55 "Integral formula for the interaction" (Section 1.4). -/
 def parallelogram (x h k : X) (p : ℝ × ℝ) : X :=
   x + p.1 • h + p.2 • k
 
@@ -960,7 +964,7 @@ theorem two_direction_data (f : X → Y) (U : Set X)
       (by norm_num)).hasFDerivAt.comp_hasDerivAt t hc
     exact (ContinuousLinearMap.apply ℝ Y h).hasFDerivAt.comp_hasDerivAt t hh
 
-/- Paper statement 32 (partial). -/
+/- Paper: Theorem 55 "Integral formula for the interaction" (Section 1.4). -/
 theorem two_direction_mixed_integral (f : X → Y) (U : Set X)
     (ho : IsOpen U) (hf : ContDiffOn ℝ 2 f U) (x h k : X)
     (hU : MapsTo (parallelogram x h k) unitRectangle U) :
@@ -972,7 +976,7 @@ theorem two_direction_mixed_integral (f : X → Y) (U : Set X)
     (f ∘ parallelogram x h k) (fun p => fderiv ℝ f (parallelogram x h k p) h)
     (fun p => fderiv ℝ (fderiv ℝ f) (parallelogram x h k p) k h) hA hB hx hxy
 
-/- Paper statement 32 (partial). -/
+/- Paper: Theorem 55 "Integral formula for the interaction" (Section 1.4). -/
 theorem two_direction_mixed_bound (f : X → Y) (U : Set X)
     (ho : IsOpen U) (hf : ContDiffOn ℝ 2 f U) (x h k : X)
     (hU : MapsTo (parallelogram x h k) unitRectangle U)
@@ -1036,7 +1040,7 @@ theorem remainder_of_lipschitz_derivative (f : X → Y) (U : Set X)
   simpa [segment,norm_smul,Real.norm_eq_abs,abs_of_nonneg ht.1,mul_assoc] using hh
 
 /-- A direction-specific second derivative is sufficient; no joint C²
-    assumption is added to the accepted rectangle theorem. -/
+    assumption is added to the rectangle theorem. -/
 theorem two_direction_mixed_minimal (f : X → Y) (U : Set X)
     (ho : IsOpen U) (hf : ContDiffOn ℝ 1 f U) (x h k : X)
     (hU : MapsTo (parallelogram x h k) unitRectangle U)

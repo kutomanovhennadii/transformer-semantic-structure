@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 364, 375, 482. -/
+In the paper: Sections 6.7, 6.8; Appendix G.4.
+Related paper statements: Theorem 639, Proposition 654, Proposition 835. -/
 import LTIntRelease.Chapter06.Core.ActualTaylor
 import LTIntRelease.Chapter06.Core.FiniteTransport
 
@@ -103,7 +104,7 @@ section ProjectionTransport
 variable {X S C H : Type*} [Fintype X] [Fintype S] [DecidableEq S]
   [Fintype C] [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
--- This is the same class/context projection as in SC1, expressed
+-- This is the same class/context projection as in ReuseBounds, expressed
 -- through conditional minus unconditional expectation.
 theorem rawQ_conditional_difference (sigma : X→S) (mu : X→ℝ) (nu : C→ℝ)
     (hm : ∀ s,classMass sigma mu s≠0)
@@ -193,7 +194,8 @@ variable {X S C D E H : Type*} [Fintype X] [Fintype S] [DecidableEq S]
 
 -- Exact support: D may be instantiated with the finite range of R.
 -- The embedding e need not enumerate any point outside that range.
-/- Paper statements 364 (partial), 482 (partial). -/
+/- Paper: Theorem 639 "Repeated recognition after deletion" (Section 6.7);
+   Proposition 835 "Recovery of the joint distribution" (Appendix G.4). -/
 theorem actual_projected_transport (sigma : X→S) (mu : X→ℝ) (nu : C→ℝ)
     (hmu : ∀ x,0≤ mu x) (hmu1 : ∑ x,mu x=1)
     (hn : ∀ c,0≤nu c) (hn1 : ∑ c,nu c=1)
@@ -223,9 +225,9 @@ theorem actual_projected_transport (sigma : X→S) (mu : X→ℝ) (nu : C→ℝ)
       exact conditional_response_transport mu sigma R e hmu hmu1 s (hm s) (G c) (L c)
         (hL c) (hlip c))
 
--- SC4(a): if the conditional residual laws are identical, every
+-- If the conditional residual laws are identical, every
 -- actual reader and every fixed value (including none) has zero Q.
-/- Paper statement 375 (partial). -/
+/- Paper: Proposition 654 "Simultaneous payment for two ways of reading" (Section 6.8). -/
 theorem actual_independent_residual_all_values {sigma : X→S}
     (M : MarkedMix (C:=C) (E:=E) (H:=H) sigma)
     (mu : X→ℝ) (nu : C→ℝ) (hm : ∀ s,classMass sigma mu s≠0)
@@ -307,7 +309,7 @@ end MarkedTransport
 section InfBudget
 -- Taking the infimum over all admissible affine/common corrections
 -- preserves the multiplicative estimate. Handle W=0 separately.
-/- Paper statement 364 (partial). -/
+/- Paper: Theorem 639 "Repeated recognition after deletion" (Section 6.7). -/
 theorem transport_infimum (rho W : ℝ) (hW : 0≤W)
     (B : Set ℝ) (hne : B.Nonempty) (h : ∀ b∈B,rho≤W*b) :
     rho≤W*sInf B := by

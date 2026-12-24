@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 324, 340. -/
+In the paper: Sections 6.1, 6.3.
+Related paper statements: Corollary 563, Corollary 590. -/
 import LTIntRelease.Chapter06.Core.Element
 
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
@@ -26,7 +27,7 @@ theorem expTotal_pos (z : A → ℝ) : 0 < expTotal z := by
 
 def softmaxLaw (z : A → ℝ) (a : A) : ℝ := Real.exp (z a) / expTotal z
 
-/- Paper statement 324 (full). -/
+/- Paper: Corollary 563 "Linear logits" (Section 6.1). -/
 theorem softmaxLaw_normalized (z : A → ℝ) :
     (∀ a, 0 < softmaxLaw z a) ∧ ∑ a, softmaxLaw z a = 1 := by
   constructor
@@ -53,7 +54,7 @@ theorem softmax_log_loss (p z : A → ℝ) (hp : ∑ a, p a = 1) :
 -- Derive the score on an arbitrary differentiable logit curve, not from an
 -- assumed softmax Jacobian. Works also for a one-symbol vocabulary.
 
-/- Paper statement 324 (full). -/
+/- Paper: Corollary 563 "Linear logits" (Section 6.1). -/
 theorem logSoftmax_loss_derivative (p : A → ℝ) (hp : ∑ a, p a = 1)
     (z : ℝ → A → ℝ) (dz : A → ℝ) (t : ℝ)
     (hz : ∀ a, HasDerivAt (fun u => z u a) (dz a) t) :
@@ -125,7 +126,7 @@ theorem state_score_pairing (p q : A → ℝ) (W : A → I → ℝ) (v : I → �
 -- Exact affine head state score in every direction. The vector on the right
 -- is W^T(q-p), not just a scalar surrogate for it.
 
-/- Paper statement 324 (full). -/
+/- Paper: Corollary 563 "Linear logits" (Section 6.1). -/
 theorem affine_head_state_score (p : A → ℝ) (hp : ∑ a, p a = 1)
     (W : A → I → ℝ) (b : A → ℝ) (h : ℝ → I → ℝ) (v : I → ℝ)
     (t : ℝ) (hd : ∀ i, HasDerivAt (fun u => h u i) (v i) t) :
@@ -161,7 +162,7 @@ variable {X S A I : Type*} [Fintype X] [Fintype S] [DecidableEq S]
 -- The coordinate score equations for W and b are used jointly. Mere
 -- W^T times the residual being zero is not sufficient for full equality.
 
-/- Paper statement 340 (partial). -/
+/- Paper: Corollary 590 "Mean prediction by value" (Section 6.3). -/
 theorem affine_indicator_moment_match (w : X → ℝ) (p q : X → A → ℝ)
     (h : X → I → ℝ) (indicator : X → ℝ) (c : I → ℝ) (c0 : ℝ)
     (hrep : ∀ x, indicator x = c0 + ∑ i, c i * h x i)

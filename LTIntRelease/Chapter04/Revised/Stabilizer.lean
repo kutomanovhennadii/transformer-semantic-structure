@@ -1,5 +1,6 @@
 /- Operational factorization and semantic capacity.
-Related numbered paper statements: 192. -/
+In the paper: Section 3.7.
+Related paper statements: Proposition 303. -/
 import Mathlib
 
 /- The stabilizer of RMS normalization. If N_ε ∘ A = B ∘ N_ε for linear A and B, with A injective, then B = A and A preserves norms. The proof compares the equality at x and 2 • x. -/
@@ -10,7 +11,7 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 /- RMS normalization of width δ with regularization constant ε. -/
 
-/- Paper statement 192 (full). -/
+/- Paper: Proposition 303 "Stabilizer of RMS normalization" (Section 3.7). -/
 noncomputable def rmsNorm (δ ε : ℝ) (x : V) : V :=
   (Real.sqrt (‖x‖ ^ 2 / δ + ε))⁻¹ • x
 
@@ -25,7 +26,7 @@ theorem quad_compare {a b ε : ℝ} (hε : 0 < ε)
 
 /- The RMS-normalization stabilizer for ε > 0. -/
 
-/- Paper statement 192 (full). -/
+/- Paper: Proposition 303 "Stabilizer of RMS normalization" (Section 3.7). -/
 theorem rmsNorm_stabilizer {δ ε : ℝ} (hδ : 0 < δ) (hε : 0 < ε)
     (A B : V →ₗ[ℝ] V) (hA : Function.Injective A)
     (h : ∀ x, rmsNorm δ ε (A x) = B (rmsNorm δ ε x)) :
@@ -95,14 +96,14 @@ theorem rmsNorm_stabilizer {δ ε : ℝ} (hδ : 0 < δ) (hε : 0 < ε)
 
 /- Conversely, an isometry commutes with RMS normalization. -/
 
-/- Paper statement 192 (full). -/
+/- Paper: Proposition 303 "Stabilizer of RMS normalization" (Section 3.7). -/
 theorem rmsNorm_isometry {δ ε : ℝ} (A : V →ₗ[ℝ] V) (hA : ∀ x, ‖A x‖ = ‖x‖) (x : V) :
     rmsNorm δ ε (A x) = A (rmsNorm δ ε x) := by
   simp [rmsNorm, map_smul, hA]
 
 /- RMS normalization vanishes only at zero. -/
 
-/- Paper statement 192 (full). -/
+/- Paper: Proposition 303 "Stabilizer of RMS normalization" (Section 3.7). -/
 theorem rmsNorm_eq_zero_iff {δ ε : ℝ} (hδ : 0 < δ) (hε : 0 < ε) (x : V) :
     rmsNorm δ ε x = 0 ↔ x = 0 := by
   have : 0 < Real.sqrt (‖x‖ ^ 2 / δ + ε) := Real.sqrt_pos.mpr (by positivity)

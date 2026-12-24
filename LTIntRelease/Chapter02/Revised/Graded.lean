@@ -1,5 +1,8 @@
 /- Language and semantic patterns.
-Related numbered paper statements: 88, 89, 90, 91, 92, 93, 94, 95, 96, 114, 427. -/
+In the paper: Sections 2.7, 2.10, 8.1.
+Related paper statements: Definition 140, Remark 142, Proposition 143, Proposition 144,
+  Theorem 145, Definition 146, Theorem 147, Proposition 148, Definition 149, Corollary 180,
+  Proposition 741. -/
 import LTIntRelease.Chapter02.Core.Observation
 
 /-!
@@ -18,7 +21,7 @@ variable {Q : Type u} {C : Q → Type v} {Y : Q → Type t}
 
 /-! ## Contexts with depth -/
 
-/- Paper statement 88 (full). -/
+/- Paper: Definition 140 "Elementary context, depth, and k-equivalence" (Section 2.7). -/
 /-- A context of depth `n`: a composition of `n` elementary contexts. -/
 inductive IsContextN (S : Signature.{u,v,w} Q C) :
     (q r : Q) → (Option (C q) → Option (C r)) → ℕ → Prop
@@ -36,7 +39,7 @@ theorem isContextN_isContext {q r} {D : Option (C q) → Option (C r)} {n : ℕ}
   | ident q => exact .ident q
   | cons f a j D n hD ih => exact .cons f a j D ih
 
-/- Paper statement 89 (partial). -/
+/- Paper: Remark 142 "Contexts as compositions of elementary ones" (Section 2.7). -/
 theorem isContext_depth {q r} {D : Option (C q) → Option (C r)}
     (h : IsContext S q r D) : ∃ n, IsContextN S q r D n := by
   induction h with
@@ -68,19 +71,19 @@ theorem isContext_comp {q t s} {E : Option (C q) → Option (C t)} (hE : IsConte
   obtain ⟨m, hm⟩ := isContext_depth S hD
   exact isContextN_isContext S (isContextN_comp S hk hm)
 
-/- Paper statement 89 (partial). -/
+/- Paper: Remark 142 "Contexts as compositions of elementary ones" (Section 2.7). -/
 theorem isContextN_strict {q r} {D : Option (C q) → Option (C r)} {n : ℕ}
     (h : IsContextN S q r D n) : D none = none :=
   context_strict S (isContextN_isContext S h)
 
 /-! ## Graded equivalence -/
 
-/- Paper statement 88 (full). -/
+/- Paper: Definition 140 "Elementary context, depth, and k-equivalence" (Section 2.7). -/
 /-- Coincidence of observations in all contexts of depth at most `n` (the right-hand side of the characterization by depth). -/
 def Graded (n : ℕ) (q : Q) (x y : Option (C q)) : Prop :=
   ∀ r D m, m ≤ n → IsContextN S q r D m → (D x).map (O r) = (D y).map (O r)
 
-/- Paper statement 88 (full). -/
+/- Paper: Definition 140 "Elementary context, depth, and k-equivalence" (Section 2.7). -/
 /-- Recursive definition. Elementary contexts with input `q` are contexts of depth 1. -/
 def GradedRec : ℕ → ∀ q, Option (C q) → Option (C q) → Prop
   | 0, q, x, y => x.map (O q) = y.map (O q)
@@ -120,7 +123,7 @@ theorem graded_succ_elem {n q t} {E : Option (C q) → Option (C t)}
   have hc := isContextN_comp S hE hD
   exact h r (D ∘ E) (m + 1) (by omega) hc
 
-/- Paper statement 89 (partial). -/
+/- Paper: Remark 142 "Contexts as compositions of elementary ones" (Section 2.7). -/
 /-- Decomposition of a context of depth `m+1`: an elementary context at the hole and a context of depth `m`. -/
 theorem isContextN_succ_inv {q s} {D : Option (C q) → Option (C s)} {m : ℕ}
     (h : IsContextN S q s D (m + 1)) :
@@ -130,7 +133,7 @@ theorem isContextN_succ_inv {q s} {D : Option (C q) → Option (C s)} {m : ℕ}
   | cons f a j D' n hD' =>
     exact ⟨_, frame S f a j, D', frame_isContextN S f a j, hD', rfl⟩
 
-/- Paper statement 90 (full). -/
+/- Paper: Proposition 143 "Characterization by depth" (Section 2.7). -/
 /-- Graded equation: `≈^{n+1}` is `≈^n` together with transfer through elementary contexts. -/
 theorem graded_succ_iff (n : ℕ) {q} (x y : Option (C q)) :
     Graded S O (n + 1) q x y ↔ Graded S O n q x y ∧
@@ -147,7 +150,7 @@ theorem graded_succ_iff (n : ℕ) {q} (x y : Option (C q)) :
       obtain ⟨t, E, D', hE, hD', rfl⟩ := isContextN_succ_inv S hD
       exact h1 t E hE r D' n le_rfl hD'
 
-/- Paper statement 90 (full). -/
+/- Paper: Proposition 143 "Characterization by depth" (Section 2.7). -/
 /-- The recursive definition coincides with the characterization by depth. -/
 theorem gradedRec_iff_graded (n : ℕ) : ∀ q (x y : Option (C q)),
     GradedRec S O n q x y ↔ Graded S O n q x y := by
@@ -158,7 +161,7 @@ theorem gradedRec_iff_graded (n : ℕ) : ∀ q (x y : Option (C q)),
     rw [graded_succ_iff]
     simp only [GradedRec, ih]
 
-/- Paper statement 90 (full). -/
+/- Paper: Proposition 143 "Characterization by depth" (Section 2.7). -/
 /-- Second statement: contextual equivalence is the intersection of the graded ones. -/
 theorem contextEquiv_iff_forall_graded {q} (x y : Option (C q)) :
     ContextEquiv S O q x y ↔ ∀ n, Graded S O n q x y := by
@@ -174,7 +177,7 @@ theorem contextEquiv_iff_forall_graded {q} (x y : Option (C q)) :
 theorem frame_some {r} (f : S.Op r) (a : ∀ i, C (S.arg f i)) (j : Fin (S.arity f))
     (x : C (S.arg f j)) : frame S f a j (some x) = S.run f (replaceArg a j x) := rfl
 
-/- Paper statement 91 (full). -/
+/- Paper: Proposition 144 "Transfer of k-equivalence" (Section 2.7). -/
 /-- Equivalence of grade `n+1` of the arguments gives equivalence of grade `n` of the results
 (values in the extended carrier; definedness coincides by `graded_defined`). -/
 theorem graded_congr {n : ℕ} {q} (f : S.Op q) (a b : ∀ i, C (S.arg f i))
@@ -210,21 +213,22 @@ theorem graded_congr {n : ℕ} {q} (f : S.Op q) (a b : ∀ i, C (S.arg f i))
     funext i; simp [mixedArgs]
   simpa only [hu] using step Finset.univ
 
-/- Paper statement 91 (full). -/
+/- Paper: Proposition 144 "Transfer of k-equivalence" (Section 2.7). -/
 /-- Definedness coincides for equivalent elements of any grade. -/
 theorem graded_defined {n q} {x y : Option (C q)} (h : Graded S O n q x y) :
     x.isSome = y.isSome := by
   have h0 := (graded_zero_iff S O x y).mp (graded_mono S O (Nat.zero_le n) h)
   cases x <;> cases y <;> simp_all
 
-/- Paper statement 89 (partial). -/
+/- Paper: Remark 142 "Contexts as compositions of elementary ones" (Section 2.7). -/
 /-- The element `⊥` is equivalent only to itself. -/
 theorem graded_none_some {n q} (b : C q) : ¬ Graded S O n q none (some b) := by
   intro h
   have := graded_defined S O h
   simp at this
 
-/- Paper statements 91 (full), 427 (partial). -/
+/- Paper: Proposition 144 "Transfer of k-equivalence" (Section 2.7);
+   Proposition 741 "The first map" (Section 8.1). -/
 /-- First statement: the values of a constructor are simultaneously defined. -/
 theorem graded_congr_defined {n : ℕ} {q} (f : S.Op q) (a b : ∀ i, C (S.arg f i))
     (h : ∀ i, Graded S O (n + 1) (S.arg f i) (some (a i)) (some (b i))) :
@@ -233,7 +237,7 @@ theorem graded_congr_defined {n : ℕ} {q} (f : S.Op q) (a b : ∀ i, C (S.arg f
 
 /-! ## Stabilization (items 1–2) -/
 
-/- Paper statement 92 (full). -/
+/- Paper: Theorem 145 "Stabilization and exact bound on depth" (Section 2.7). -/
 /-- Item 1. -/
 theorem graded_succ_le (n : ℕ) {q} {x y : Option (C q)} (h : Graded S O (n + 1) q x y) :
     Graded S O n q x y := graded_mono S O (Nat.le_succ n) h
@@ -241,7 +245,7 @@ theorem graded_succ_le (n : ℕ) {q} {x y : Option (C q)} (h : Graded S O (n + 1
 /-- Stability of grade `n` on extended carriers. -/
 def StableAt (n : ℕ) : Prop := ∀ q (x y : Option (C q)), Graded S O (n + 1) q x y ↔ Graded S O n q x y
 
-/- Paper statement 92 (full). -/
+/- Paper: Theorem 145 "Stabilization and exact bound on depth" (Section 2.7). -/
 /-- Item 2: after stabilization all subsequent grades coincide and equal `≈`. -/
 theorem stable_forever {n : ℕ} (hs : StableAt S O n) :
     ∀ k q (x y : Option (C q)), Graded S O (n + k) q x y ↔ Graded S O n q x y := by
@@ -260,7 +264,7 @@ theorem stable_forever {n : ℕ} (hs : StableAt S O n) :
       rw [graded_succ_iff] at h1
       refine ⟨(ih q x y).mpr h, fun t E hE => (ih t (E x) (E y)).mpr (h1.2 t E hE)⟩
 
-/- Paper statement 92 (full). -/
+/- Paper: Theorem 145 "Stabilization and exact bound on depth" (Section 2.7). -/
 theorem stable_contextEquiv {n : ℕ} (hs : StableAt S O n) {q} (x y : Option (C q)) :
     ContextEquiv S O q x y ↔ Graded S O n q x y := by
   rw [contextEquiv_iff_forall_graded]
@@ -272,7 +276,7 @@ theorem stable_contextEquiv {n : ℕ} (hs : StableAt S O n) {q} (x y : Option (C
     · obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hk
       exact (stable_forever S O hs d q x y).mpr h
 
-/- Paper statement 92 (full). -/
+/- Paper: Theorem 145 "Stabilization and exact bound on depth" (Section 2.7). -/
 /-- Stability suffices to check on the original carriers: the class of `⊥` is a singleton. -/
 theorem stableAt_of_some {n : ℕ}
     (h : ∀ q (a b : C q), Graded S O n q (some a) (some b) → Graded S O (n + 1) q (some a) (some b)) :
@@ -366,7 +370,7 @@ theorem kappa_mono (n : ℕ) : kappa S O n ≤ kappa S O (n + 1) := by
   unfold kappa
   exact Finset.sum_le_sum (fun q _ => card_quot_le_of_le (fun a b h => graded_succ_le S O n h))
 
-/- Paper statement 92 (full). -/
+/- Paper: Theorem 145 "Stabilization and exact bound on depth" (Section 2.7). -/
 theorem kappa_strict {n : ℕ} (hn : ¬ StableAt S O n) : kappa S O n + 1 ≤ kappa S O (n + 1) := by
   classical
   have hex : ∃ q, ∃ a b : C q, Graded S O n q (some a) (some b) ∧
@@ -392,7 +396,7 @@ theorem kappa_lower (n : ℕ) (hn : ∀ k < n, ¬ StableAt S O k) : totalObs O +
     have h2 := kappa_strict S O (hn n (by omega))
     omega
 
-/- Paper statement 92 (full). -/
+/- Paper: Theorem 145 "Stabilization and exact bound on depth" (Section 2.7). -/
 /-- Item 3: on finite carriers `≈ = ≈^{n − n₀}`. -/
 theorem contextEquiv_iff_graded_bound {q} (x y : Option (C q)) :
     ContextEquiv S O q x y ↔ Graded S O (totalCard (C := C) - totalObs O) q x y := by
@@ -416,14 +420,15 @@ end Finite
 
 /-! ## Finite sufficiency criterion -/
 
-/- Paper statement 93 (full). -/
+/- Paper: Definition 146 "System of contexts and its equivalence" (Section 2.7). -/
 /-- A system of contexts: it contains the identity contexts and consists of contexts. -/
 structure ContextSystem (S : Signature.{u,v,w} Q C) where
   K : ∀ q r, (Option (C q) → Option (C r)) → Prop
   is_ctx : ∀ q r D, K q r D → IsContext S q r D
   has_id : ∀ q, K q q id
 
-/- Paper statements 93 (full), 114 (full). -/
+/- Paper: Definition 146 "System of contexts and its equivalence" (Section 2.7);
+   Corollary 180 "Invariance of the composition of masses on the quotient" (Section 2.10). -/
 /-- Equivalence of a system of contexts on the extended carrier. -/
 def KEquiv (K : ContextSystem S) (q : Q) (x y : Option (C q)) : Prop :=
   ∀ r D, K.K q r D → (D x).map (O r) = (D y).map (O r)
@@ -437,7 +442,8 @@ theorem kEquiv_none_some (K : ContextSystem S) {q} (b : C q) : ¬ KEquiv S O K q
   have := h q id (K.has_id q)
   simp at this
 
-/- Paper statements 94 (full), 114 (full). -/
+/- Paper: Theorem 147 "Finite criterion of sufficiency of a system of contexts" (Section 2.7);
+   Corollary 180 "Invariance of the composition of masses on the quotient" (Section 2.10). -/
 /-- A system is sufficient if and only if its equivalence
 is preserved by every elementary context. -/
 theorem sufficient_iff_elementary (K : ContextSystem S) :
@@ -487,7 +493,7 @@ def boundedSystem (N : ℕ) : ContextSystem S where
     exact isContextN_isContext S hm
   has_id q := ⟨0, Nat.zero_le _, .ident q⟩
 
-/- Paper statement 94 (full). -/
+/- Paper: Theorem 147 "Finite criterion of sufficiency of a system of contexts" (Section 2.7). -/
 theorem kEquiv_bounded_iff (N : ℕ) {q} (x y : Option (C q)) :
     KEquiv S O (boundedSystem S N) q x y ↔ Graded S O N q x y := by
   constructor
@@ -499,7 +505,7 @@ theorem kEquiv_bounded_iff (N : ℕ) {q} (x y : Option (C q)) :
 section Finite2
 variable [Fintype Q] [∀ q, Finite (C q)]
 
-/- Paper statement 94 (full). -/
+/- Paper: Theorem 147 "Finite criterion of sufficiency of a system of contexts" (Section 2.7). -/
 /-- Last statement: compositions of at most `n − n₀` elementary
 contexts form a sufficient system. -/
 theorem boundedSystem_sufficient (q : Q) (a b : C q) :
@@ -508,7 +514,7 @@ theorem boundedSystem_sufficient (q : Q) (a b : C q) :
   rw [kEquiv_bounded_iff, contextEquiv_iff_graded_bound]
 
 omit [Fintype Q] in
-/- Paper statement 94 (full). -/
+/- Paper: Theorem 147 "Finite criterion of sufficiency of a system of contexts" (Section 2.7). -/
 /-- Finiteness of this system: contexts as maps of finite extended carriers. -/
 theorem boundedSystem_finite (N : ℕ) (q r : Q) :
     Set.Finite {D : Option (C q) → Option (C r) | (boundedSystem S N).K q r D} := by
@@ -542,7 +548,7 @@ def sepSystem {q} (X : Finset (C q))
   insert (Ctx.ident S q) (((X.image (Quotient.mk _)).powersetCard 2).image sep)
 
 open Classical in
-/- Paper statement 95 (partial). -/
+/- Paper: Proposition 148 "Finite separating subsystem" (Section 2.7). -/
 /-- Bound on the number of contexts. -/
 theorem sepSystem_card {q} (X : Finset (C q))
     (sep : Finset (Quotient (contextEquiv_setoid S O q)) → Ctx S q) :
@@ -557,7 +563,7 @@ theorem sepSystem_card {q} (X : Finset (C q))
   omega
 
 open Classical in
-/- Paper statement 95 (partial). -/
+/- Paper: Proposition 148 "Finite separating subsystem" (Section 2.7). -/
 /-- Separation: on `X` the subsystem distinguishes exactly the classes of contextual equivalence. -/
 theorem sepSystem_separates {q} (X : Finset (C q))
     (sep : Finset (Quotient (contextEquiv_setoid S O q)) → Ctx S q)
@@ -601,13 +607,13 @@ theorem sepSystem_separates {q} (X : Finset (C q))
 
 /-! ## Signature of an element -/
 
-/- Paper statement 96 (partial). -/
+/- Paper: Definition 149 "Quotient structure of language and its covered part" (Section 2.7). -/
 /-- Signature of an element: observations in all contexts of the system. -/
 def signature (K : ContextSystem S) {q} (a : C q) :
     ∀ c : {c : Σ r, (Option (C q) → Option (C r)) // K.K q c.1 c.2}, Option (Y c.1.1) :=
   fun c => (c.1.2 (some a)).map (O c.1.1)
 
-/- Paper statement 95 (partial). -/
+/- Paper: Proposition 148 "Finite separating subsystem" (Section 2.7). -/
 theorem signature_eq_iff_kEquiv (K : ContextSystem S) {q} (a b : C q) :
     signature S O K a = signature S O K b ↔ KEquiv S O K q (some a) (some b) := by
   constructor
@@ -617,7 +623,8 @@ theorem signature_eq_iff_kEquiv (K : ContextSystem S) {q} (a b : C q) :
     funext c
     exact h c.1.1 c.1.2 c.2
 
-/- Paper statements 95 (partial), 96 (partial). -/
+/- Paper: Proposition 148 "Finite separating subsystem" (Section 2.7);
+   Definition 149 "Quotient structure of language and its covered part" (Section 2.7). -/
 /-- For a sufficient system, equality of signatures is contextual equivalence. -/
 theorem signature_eq_iff (K : ContextSystem S)
     (hK : ∀ q (a b : C q), KEquiv S O K q (some a) (some b) ↔ ContextEquiv S O q (some a) (some b))

@@ -1,5 +1,6 @@
 /- Shared formal support for the paper results.
-Related numbered paper statements: 23, 24. -/
+In the paper: Section 1.3.
+Related paper statements: Proposition 37, Proposition 38. -/
 import LTIntRelease.Support.LTabs.A08.Mechanisms
 
 namespace LTIntRelease.LTabs.A08
@@ -8,7 +9,8 @@ section Radial
 variable {E P : Type*} [AddCommGroup E] [Module ℝ E]
   [AddCommGroup P] [Module ℝ P]
 
-/- Paper statements 23 (partial), 24 (full). -/
+/- Paper: Proposition 37 "Exact pairs for RMS normalization" (Section 1.3);
+   Proposition 38 "Exact pairs for normalization with centering" (Section 1.3). -/
 def radial (q : E → ℝ) (eps : ℝ) (x : E) : E :=
   (Real.sqrt (q x+eps))⁻¹ • x
 
@@ -35,7 +37,7 @@ theorem radial_squares_identify (r s eps : ℝ) (hr : 0≤r) (hs : 0≤s) (he : 
   have hp : eps*(r-s)=0 := by nlinarith only [h']
   exact sub_eq_zero.mp ((mul_eq_zero.mp hp).resolve_left he.ne')
 
-/- Paper statement 23 (partial). -/
+/- Paper: Proposition 37 "Exact pairs for RMS normalization" (Section 1.3). -/
 /-- Exact positive-epsilon criterion for linear preprocessing, including centering.
 The quadratic size is an explicit argument, not a fixed normalization formula. -/
 theorem radial_pair_pos_iff (q : E → ℝ) (eps : ℝ) (he : 0<eps)

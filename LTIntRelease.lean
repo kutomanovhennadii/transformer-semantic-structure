@@ -6,3 +6,8 @@ import LTIntRelease.Chapter05
 import LTIntRelease.Chapter06
 import LTIntRelease.Chapter07
 import LTIntRelease.Chapter08
+import LTIntRelease.AppendixA
+import LTIntRelease.AppendixC
+import LTIntRelease.AppendixF
+import LTIntRelease.AppendixG
+import LTIntRelease.AppendixH

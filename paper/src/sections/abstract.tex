@@ -1,7 +1,7 @@
 \begin{abstract}
 We establish conditions under which a causal transformer, trained
 to predict the next token, reproduces in its computations
-the hierarchy of semantic operations of a language. One and the same semantic unit
+the hierarchy of semantic operations of a language. One and the same semantic pattern
 may enter into various patterns of higher order.
 In the network, this relation corresponds to the reuse
 of an intermediate result already obtained.
@@ -9,13 +9,13 @@ of an intermediate result already obtained.
 This correspondence is described by two homomorphisms. The first relates
 the construction of linguistic expressions to the formation of semantic units,
 the second --- semantic units to invariants of the internal representations of the
-transformer. Matching the algebra of semantic ensembles of the language
+transformer. Matching the algebra of ensembles of semantic patterns
 with the algebra of actions of functional ensembles of the network makes it possible to establish
 which internal structures serve as carriers of meaning and how the network
 uses them in subsequent operations.
 
 We establish conditions under which training to predict the next
-token contributes to a decrease of the composition error. They relate
+token contributes to a decrease of the homomorphism defect. They relate
 the cost advantage of reusing semantic units
 to the sensitivity of internal operations to changes of the weights and to
 the direction of the training signal. We also show that the cost
@@ -23,11 +23,11 @@ advantage alone is not sufficient
 for such a relation to arise.
 
 For full gradient descent on the expected risk, we obtain an upper
-bound on the total composition error over the whole course of training on a prescribed
-finite test catalog with positive weights. In this sum, the error
+bound on the total homomorphism defect over the whole course of training on a prescribed
+finite trial catalog with positive weights. In this sum, the defect
 at each step is weighted by the saving at the same step.
 The bound implies that, for every sequence of operations
-of positive weight, the composition error tends to zero if
+of positive weight, the homomorphism defect tends to zero if
 the saving on this sequence stably exceeds some
 positive quantity.
 
@@ -36,5 +36,5 @@ admissibility of operations, shared roles, and actual
 transfer of values, the approximate correspondence becomes asymptotically
 exact. We call such a homomorphism \emph{accommodative},
 since it arises in the course of the accommodation of the transformer ---
-the restructuring of its internal mechanisms under the action of training.
+the restructuring of its ways of computing under the action of training.
 \end{abstract}

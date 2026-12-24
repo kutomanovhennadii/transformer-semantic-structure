@@ -3,23 +3,42 @@
 
 \input{sections/chapter-08-opening.tex}
 
+This chapter proves both homomorphisms discussed above. The paper considers three objects. The first object is the language, that is, the expressions, their parses, and the semantic algebra of Chapter~\ref{sec:p01}. The second object consists of the semantic units that are formed and reused inside the transformer (Chapter~\ref{c5:chapter}). The third object is the invariant structures of the internal representations of the transformer (Chapters~\ref{p03a:chapter}, \ref{p03b:chapter}, and~\ref{sec:ltint-semantic-invariants}). The first homomorphism maps the language to semantic units and is realized by the transformer. The second homomorphism maps semantic units to invariant structures.
+
+The chapter is organized as follows. Section~\ref{p07:language} defines the first map as the language determines it, and proves that it preserves the syntactic operations, including those on joint masses of ambiguous objects. Section~\ref{p07:behavior} establishes that a trained network with zero excess risk on a diagnostic domain reproduces the semantic classes and the operations on them in its observable responses, and that for a sufficiently small risk it preserves the distinguishability of the classes. Section~\ref{p07:internal} constructs the second map from the representations of semantic units at sites and proves the internal homomorphism (Theorem~\ref{ltint:p07:g2-06}) and the correspondence of the algebras of joint functional actions (Theorem~\ref{p07:alg-A10}). Section~\ref{p07:existence} shows that the conditions of the internal homomorphism can be satisfied simultaneously for the whole finite signature in one finite profile. Section~\ref{p07:generation} transfers the established correspondences to text generation.
+
+The remaining sections consider approximate correspondence. Section~\ref{p07:structural-score} introduces the homomorphism defect and the functional defect. Section~\ref{p07:acquisition-price} distinguishes the cost of execution from the cost of acquisition. Sections~\ref{p07:trajectory}--\ref{p07:directed-growth} estimate the defect and its change under gradient training. Section~\ref{p07:execution-boundary} shows that a saving at execution does not by itself determine the training trajectory. Section~\ref{p07:asymptotic} defines the accommodation homomorphism, and Section~\ref{p07:main-accommodation} contains the main theorem about it.
+
 Compositionality as preservation of operations under the interpretation of a language is a well-known principle: in the algebraic formulation, the assignment of meanings is required to be a homomorphism of the syntactic algebra~\cite[Sec.~1]{kracht2006}. In particular, in~\cite{p07-an2026} it is studied through the error of an auxiliary trainable operator over representations, and in~\cite[Definitions~2.4, 3.1, 4.1]{p03b-gauderis2026} --- through consistent maps between syntactic and semantic structures of a computational model. Maeda et al.~\cite[Secs.~1.2--1.3, 7.1--7.3]{g10-maeda2026} formulate compositionality through a homomorphism and treat representation learning as an inverse problem of factorizing this map. Below, the second map is established from verified physical representations, and not merely from the existence of a factorization. The general apparatus of causal abstraction and of consistency of interventions is considered in~\cite{p03b-geiger2025}, \cite[Definitions~28, 46, Propositions~29, 47]{p03b-lorenz2026}. Here the task is to establish a correspondence with an independently specified semantic algebra on the basis of the actual operations of the model, including the formation, reading, and transfer of representations. The mere possibility of decoding the value is insufficient for such an inference. As shown by Sutter et al.~\cite[Definition~7, Theorem~1]{p03-sutter2025}, when their assumptions~1--5 hold and the nonlinear alignment map may be chosen freely, any algorithm for a task turns out to be a distributed abstraction of a network that solves it. The admissible interventions in this theorem are restricted to substitutions of values attainable on the inputs of the task, including sequential substitutions.
 
 \subsection{From a Linguistic Expression to the Semantic Algebra}
 \label{p07:language}
 
-First we define the first of the two maps as the language determines it. We use the types and the contextual congruence of Chapter~\ref{sec:p01}. The work of the transformer is compared with this map: Section~\ref{p07:behavior} establishes that the trained network reproduces the semantic classes and the operations on them in its reactions, and Chapter~\ref{c5:chapter} describes the formation of semantic units inside the network.
+First we define the first of the two maps as the language determines it. We use the types and the contextual congruence of Chapter~\ref{sec:p01}. The work of the transformer is compared with this map: Section~\ref{p07:behavior} establishes that the trained network reproduces the semantic classes and the operations on them in its responses, and Chapter~\ref{c5:chapter} describes the formation of semantic units inside the network. This subsection introduces the semantic classes and the quotient operations (Definition~\ref{ltint:p07:classes}), proves that the first map preserves the syntactic operations (Proposition~\ref{ltint:p07:g2-01}), and then transfers this preservation to the joint masses of ambiguous objects (Definition~\ref{ltint:p07:joint-state} and Proposition~\ref{ltint:p07:g2-02}).
 
-\paragraph*{Notation.}
+The language assigns a content to each admissible parse of an expression. Two contents that no context distinguishes carry the same meaning, and the class of such contents is called a semantic class. A syntactic operation builds the expression of a whole from the expressions of its parts, and the corresponding quotient operation builds the semantic class of the whole from the semantic classes of its parts.
+
+\begin{definition}[Semantic classes and quotient operations]
+\label{ltint:p07:classes}
+For each type~$q$ the following are considered:
 \begin{itemize}
-\item $X_q$ --- the set of admissible parses of expressions of type $q$;
+\item $X_q$ --- the set of admissible \emph{parses} of expressions of type $q$, that is, the syntactic configurations of Definition~\ref{p01:d07};
 \item $C_q$ --- the set of contents of this type;
-\item $d_q:X_q\to C_q$ --- the denotation given by the compositional contract of Definition~\ref{p01:d07};
-\item $\approx_q$ --- the strong contextual congruence;
-\item $L_q=C_q/{\approx_q}$ --- the set of semantic classes;
-\item $f_X$ and $\bar f$ --- the corresponding syntactic and quotient semantic operations.
+\item $d_q:X_q\to C_q$ --- the \emph{content map}, which assigns to a parse its content, subject to the \emph{compositional contract} of Definition~\ref{p01:d07}: the content of the result of a syntactic constructor equals the result of the semantic constructor on the contents of the operands;
+\item $\approx_q$ --- the \emph{strong contextual congruence}, that is, the contextual equivalence of Definition~\ref{p01:d08}, which by Theorem~\ref{p01:t06} preserves definiteness and the results of operations;
+\item $L_q=C_q/{\approx_q}$ --- the set of \emph{semantic classes} of type~$q$, that is, the quotient structure of Definition~\ref{p01:d16}; a pair consisting of a type and a semantic class is a semantic unit;
+\item $f_X$ and $\bar f$ --- the corresponding syntactic and quotient semantic operations; $\bar f$ is induced on semantic classes by Theorem~\ref{p01:t06}.
 \end{itemize}
-The type accounts for the necessary shared roles, the world, the horizon, and the remaining semantic depth. When the content is not fully determined, the joint distribution is considered; the class is chosen relative to the declared system of observations, and not by an independent choice of alternatives for its parts.
+The type accounts for the necessary shared roles, the world, the horizon, and the remaining semantic depth (Definition~\ref{p01:d14} and Proposition~\ref{p01:t22}).
+\end{definition}
+
+When the content is not fully determined, the joint distribution is considered. The class is chosen relative to the declared system of observations, and not by an independent choice of alternatives for its parts.
+
+\begin{example}
+Let the expressions of one type be notations for sums of natural numbers, let the content of an expression be its value, let the only syntactic operation join two expressions with the sign ``$+$'', and let the observation report the parity of the value. A context adds a fixed number to the value, so two values are contextually equivalent if and only if they have the same parity. The set of semantic classes consists of two classes, the even and the odd, and the quotient operation is addition modulo~2. The expressions ``$2+3$'' and ``$1$'' lie in the class of odd values, and the class of the expression ``$(2+3)+1$'' equals the sum of two odd classes, that is, the even class.
+\end{example}
+
+The first map assigns to a parse the semantic class of its content. The following proposition states that this map carries syntactic composition to the quotient operation.
 
 \begin{proposition}[The first map]
 \label{ltint:p07:g2-01}
@@ -32,14 +51,31 @@ preserves every admissible syntactic composition:
  \bar d_q(f_X(x_1,\ldots,x_k))
  =\bar f(\bar d_{q_1}(x_1),\ldots,\bar d_{q_k}(x_k)).
 \end{equation}
-Here $q_1,\ldots,q_k$ are the types of the operands and $q$ is the type of the result. For bounded semantic depth, the corresponding transfer of k-equivalence is applied.
+Here
+\begin{itemize}
+\item $q_1,\ldots,q_k$ are the types of the operands;
+\item $q$ is the type of the result.
+\end{itemize}
+For bounded semantic depth, the corresponding transfer of k-equivalence is applied (Proposition~\ref{p01:t22}).
 \end{proposition}
 \begin{proof}
-The compositional contract gives equality of denotations up to factorization. The correctness of the quotient operation follows from Theorem~\ref{p01:t06}; for a bounded horizon, Proposition~\ref{p01:t22} is applied. Passing to classes gives~\eqref{p07:denotation}. The contract for a specific grammar is ensured by the results of Chapter~\ref{sec:p01}, in particular by Theorem~\ref{p01:t13}.
+The compositional contract gives equality of contents already before passing to the semantic classes. The correctness of the quotient operation follows from Theorem~\ref{p01:t06}; for a bounded horizon, Proposition~\ref{p01:t22} is applied. Passing to classes gives~\eqref{p07:denotation}. The contract for a specific grammar is ensured by the results of Chapter~\ref{sec:p01}, in particular by Theorem~\ref{p01:t13}.
 \end{proof}
 The converse preservation of the definiteness of syntax is not asserted.
 
-For ambiguous objects it is necessary to preserve the joint mass, and not only the individual distributions of the operands. As in Definition~\ref{p01:d21}, each role has a finite carrier. Denote by $X_i$ the set of joint states of the roles needed in the remainder of the declared history. We include in the carrier of each role a typed undefined value $\bot$. We introduce an operation $G_i:X_i\to X_{i+1}$: it performs the strict totalization of the constructor, adds the result, keeps all roles that are still needed, and removes only those that have been used for the last time. The world and compatibility are included in the state or fixed in the contract.
+An ambiguous object carries several alternatives with masses. If two roles are linked, for example if they refer to the same referent, then the result of an operation depends on the joint mass of the alternatives, and not only on the individual distributions of the roles. Therefore, for ambiguous objects it is necessary to preserve the joint mass, and not only the individual distributions of the operands, and the operations are defined on joint states of the roles.
+
+\begin{definition}[Joint states of roles]
+\label{ltint:p07:joint-state}
+Let, as in Definition~\ref{p01:d21}, each role have a finite carrier, and let a typed undefined value~$\bot$ be included in the carrier of each role. Let the steps of the declared history (Definition~\ref{p01:d06}) be numbered by an index~$i$. The following are considered:
+\begin{itemize}
+\item $X_i$ --- the set of joint states of the roles needed in the remainder of the declared history;
+\item $G_i:X_i\to X_{i+1}$ --- the operation of step~$i$: it performs the strict totalization of the constructor (Definition~\ref{p01:d08}), adds the result, keeps all roles that are still needed, and removes only those that have been used for the last time.
+\end{itemize}
+The world and compatibility are included in the state or fixed in the contract.
+\end{definition}
+
+The operation of a step acts linearly on the joint mass of states: the mass of each state is transferred to its image. The matrix of this transfer is a deterministic kernel in the sense of Definition~\ref{p01:d23}, built from the map~$G_i$.
 
 \begin{proposition}[Composition of joint semantic operations]
 \label{ltint:p07:g2-02}
@@ -48,46 +84,94 @@ For a finite signature and a finite declared history, define the matrix $B_i$ an
  B_i(y,x)&=\mathbf{1}_{\{y=G_i(x)\}},\label{p07:mass-matrix}\\
  m_{i+1}(y)&=\sum_{x\in X_i} B_i(y,x)m_i(x).\label{p07:mass-step}
 \end{align}
-Here $x\in X_i$, $y\in X_{i+1}$, and $m_i\geq0$ is a joint, not necessarily normalized, mass. Then
-\begin{align*}
- \sum_y m_{i+1}(y)&=\sum_x m_i(x),\\
- B_\ell\cdots B_1&=B_{G_\ell\circ\cdots\circ G_1}.
-\end{align*}
-The joint law of the preserved roles and of the result is the image of the initial joint mass. If a role is used several times, all its uses refer to one value in the initial state. For given stochastic kernels, the composition of kernels is applied in the same way.
+Here
+\begin{itemize}
+\item $x\in X_i$ is the joint state of the roles before the step;
+\item $y\in X_{i+1}$ is the joint state after the step;
+\item $m_i\geq0$ is a joint, not necessarily normalized, mass on $X_i$;
+\item $B_{G_\ell\circ\cdots\circ G_1}$ is the matrix built by formula~\eqref{p07:mass-matrix} for the composition of the step operations.
+\end{itemize}
+Then the following statements hold.
+\begin{enumerate}
+\item Mass is preserved:
+\[
+ \sum_y m_{i+1}(y)=\sum_x m_i(x).
+\]
+\item The step matrices obey the composition law:
+\[
+ B_\ell\cdots B_1=B_{G_\ell\circ\cdots\circ G_1}.
+\]
+\item The joint law of the preserved roles and of the result is the image of the initial joint mass.
+\item If a role is used several times, all its uses refer to one value in the initial state.
+\item For given stochastic kernels, the composition of kernels is applied in the same way.
+\end{enumerate}
 \end{proposition}
 \begin{proof}
-Each column of $B_i$ has sum one. Interchanging finite sums proves the preservation of mass and the composition law. For a directed acyclic graph, an admissible topological order is chosen; a shared role remains in the state until its last use. The details and an example in which equal marginals give different results are given in Appendix~\ref{p07:joint-proof}.
+Each column of $B_i$ has sum one. Interchanging finite sums proves the preservation of mass (item~1) and the composition law (item~2). For a directed acyclic graph, an admissible topological order is chosen; a shared role remains in the state until its last use, whence items~3 and~4 follow. Item~5 is obtained by the same argument, since the columns of a stochastic kernel also have sum one. The details and an example in which equal marginals give different results are given in Appendix~\ref{p07:joint-proof}.
 \end{proof}
+
+\begin{example}
+Let two roles with the carrier $\{a,b\}$ refer to the same referent, and let the joint mass equal $1/2$ on the pairs $(a,a)$ and $(b,b)$. Its individual distributions of the roles are the same as those of the product of masses equal to $1/4$ on each of the four pairs. For a constructor that checks the equality of the values of the two roles, the joint mass gives the answer ``yes'' with mass~$1$, and the product of masses gives it with mass~$1/2$.
+\end{example}
+
 Conditional observation multiplies the mass by a nonnegative likelihood. Normalization is admissible only for a positive total mass. Zero mass is not the undefined value $\bot$. The law~\eqref{p07:mass-step} describes the transformation of an already formed joint object, and not its extraction from arbitrary text.
 
 \subsection{Correspondence of Observable Responses}
 \label{p07:behavior}
 
-Fix one trained causal transformer with parameters $\theta$. The system of separating observations and the external domain of definition are specified independently of it. For a natural diagnostic use $d$, denote by $P_d$ the external conditional law, by $Q_d$ the law of the predictor, and by $\mu(d)>0$ the weight of the use. We use the excess risk
+Fix one trained causal transformer (Definition~\ref{p04:o5}) with parameters $\theta$ and compare its observable responses with the semantic algebra of the previous section. First, Remark~\ref{ltint:p07:terms} recalls the words that describe the trials of the model, and Definition~\ref{ltint:p07:diag} defines the excess risk on a diagnostic domain. Then Theorem~\ref{ltint:p07:g2-03} establishes the correspondence of observable responses at zero risk, and Corollary~\ref{ltint:p07:g2-04} establishes the distinguishability of classes at a small nonzero risk.
+
+The trials of the model compare its work on texts of the language with its work on states changed by an intervention. The following remark recalls where the names of these two kinds of work and of their parts are defined.
+
+\begin{remark}[Traces, uses, and substitutions]
+\label{ltint:p07:terms}
+The words that describe the trials of the model are defined in the previous chapters. A trace, a natural trace, and a modified trace are defined in Definition~\ref{ltint:p06:interface}: a trace is a run of the computation on one input, that is, the actual sequence of states of the instance (Definition~\ref{ltint:p00:f01}) while one text is processed. Natural inputs, states, and responses are defined in Definition~\ref{c4:r-realizations}; in this chapter a text is natural if it belongs to the declared family of texts of the language and is processed in the standard way, without interventions. A substitution, a donor, and a mixed input are defined in Definition~\ref{c4:r-substitution}, and the donor, the recipient, and the mixed states under a substitution of the record are defined in Definition~\ref{c5:x2-subst}. In the substitution of Subsection~\ref{p06:formed-record}, the value formed in the run of the donor is written into the ports of the run of the recipient, and the other data of the recipient are preserved; the resulting tuples, traces, and states are mixed (Fig.~\ref{fig:substitution}). A use, a separating use, a row of a constructor, and a defined and an undefined row are defined in Definition~\ref{ltint:p06:use}.
+\end{remark}
+
+To compare the responses of the model with the language, the system of separating observations is fixed in advance and independently of the model. Each diagnostic use compares the continuation law prescribed by the language with the law produced by the model. The excess risk sums these discrepancies with the weights of the uses.
+
+\begin{definition}[Excess risk on a diagnostic domain]
+\label{ltint:p07:diag}
+The system of separating observations and the external domain of definition are specified independently of the transformer. For a natural \emph{diagnostic} use~$d$ the following are considered:
+\begin{itemize}
+\item $P_d$ --- the external conditional law, that is, the continuation law prescribed by the language;
+\item $Q_d$ --- the law of the predictor, that is, the continuation law produced by the model;
+\item $\mu(d)>0$ --- the weight of the use.
+\end{itemize}
+The \emph{excess risk} on the diagnostic domain is the quantity
 \begin{equation}\label{p07:risk}
  \Delta=\sum_d\mu(d)\operatorname{KL}(P_d\Vert Q_d).
 \end{equation}
-For the full observable continuation or the corresponding chain sum, this is the decomposition of Theorem~\ref{c4:t90}. The observations for the language and for the model must coincide; every verified use enters the declared decomposition. The external signature $P_q(s)$ of a class $s$ contains the data on type, definiteness, and required continuations, as in Chapter~\ref{sec:ltint-semantic-invariants}.
+\end{definition}
+
+For the full observable continuation or the corresponding chain sum, this is the decomposition of Theorem~\ref{c4:t90}. The observations for the language and for the model must coincide; every verified use enters the declared decomposition. The external signature $P_q(s)$ of a class $s$ contains the data on type, definiteness, and required continuations, as in Definition~\ref{ltint:p06:g6-01}. A \emph{response class} is a class of natural states with identical responses to all declared probes, as in Proposition~\ref{ltint:p06:g6-11}.
+
+Zero excess risk means that on every diagnostic use the model produces the same law as the language. The following theorem derives from this that the response classes of the model are in a one-to-one correspondence with the semantic classes, and that the operations on the response classes repeat the quotient operations of the language.
 
 \begin{theorem}[Correspondence of observable responses]
 \label{ltint:p07:g2-03}
-Let $\Delta=0$ on the declared diagnostic domain. Let the natural traces cover all declared representatives and results, and let the system of observations be sufficient to distinguish the declared semantic classes. Then between the covered classes and the classes of actual natural responses there is a unique bijection $\varphi_{\mathrm{beh},q}$ that matches the signatures.
-
-For each constructor $f$, consider the relation between actual input and output traces, including joint arguments and preserved roles. Its projection onto the response classes defines a single-valued operation $\bar F_{\mathrm{beh},f}$ on the covered domain, and
+Let $\Delta=0$ on the declared diagnostic domain. Let the natural traces cover all declared representatives and results, and let the system of observations be sufficient to distinguish the declared semantic classes.
+\begin{enumerate}
+\item Between the covered classes and the classes of actual natural responses there is a unique bijection $\varphi_{\mathrm{beh},q}$ that matches the signatures.
+\item For each constructor $f$, consider the relation between actual input and output traces, including joint arguments and preserved roles. Its projection onto the response classes defines a single-valued operation $\bar F_{\mathrm{beh},f}$ on the covered domain, and
 \begin{equation}\label{p07:behavior-eq}
  \bar F_{\mathrm{beh},f}(\varphi_{\mathrm{beh},q_1}(s_1),
  \ldots,\varphi_{\mathrm{beh},q_k}(s_k))
  =\varphi_{\mathrm{beh},q}(\bar f(s_1,\ldots,s_k)).
 \end{equation}
-The equality holds on all covered defined rows. For a strong partial homomorphism on the declared algebra, we additionally require coverage of all its admissible tuples and the correct observable $\bot$ on rows that are type-admissible but semantically undefined.
+The equality holds on all covered defined rows.
+\end{enumerate}
+For a strong partial homomorphism on the declared algebra, we additionally require coverage of all its admissible tuples and the correct observable $\bot$ on rows that are type-admissible but semantically undefined.
 \end{theorem}
 \begin{proof}
-The nonnegativity of each KL term and the positivity of the weight give $P_d=Q_d$ on the diagnostic domain. For finite laws with positive model probabilities this also follows from Pinsker's inequality~\cite{ltint-training-fedotov2003}. Under identical observations the external signatures and the actual responses coincide. On the complete live boundary the read determines the response, so the information criterion and the behavioral correspondence of Chapter~\ref{sec:ltint-semantic-invariants} (Proposition~\ref{ltint:p06:g6-11}) apply.
+\textit{Item~1.} The nonnegativity of each KL term and the positivity of the weight give $P_d=Q_d$ on the diagnostic domain. For finite laws with positive model probabilities this also follows from Pinsker's inequality~\cite{ltint-training-fedotov2003}. Under identical observations the external signatures and the actual responses coincide. On the complete live boundary (Definition~\ref{ltint:p00:boundary}) the reading determines the response, so the information criterion and the behavioral correspondence of Chapter~\ref{sec:ltint-semantic-invariants} (Proposition~\ref{ltint:p06:g6-11}) apply.
 
-If two actual traces have identical input classes and consistent roles, the strong congruence gives the same result class and the same definiteness. The accuracy of the signatures gives coincidence of the classes of actual output responses. Consequently, the projection of the relation is single-valued. Coverage ensures the existence of the operation on the declared domain; hence~\eqref{p07:behavior-eq}. Induction on the term preserves the composition of classes, but by itself does not ensure the physical realizability of sequential interventions.
+\textit{Item~2.} If two actual traces have identical input classes and consistent roles, the strong congruence gives the same result class and the same definiteness. The accuracy of the signatures gives coincidence of the classes of actual output responses. Consequently, the projection of the relation is single-valued. Coverage ensures the existence of the operation on the declared domain; hence~\eqref{p07:behavior-eq}. Induction on the term preserves the composition of classes, but by itself does not ensure the physical realizability of sequential interventions.
 \end{proof}
 
 An exact law with zero probabilities may be unattainable for a finite softmax. The theorem is conditional on the exact law, and not on the existence of a finite network realizing every such law. Moreover, the response classes are not the classes of all physical states of the network.
+
+At nonzero risk the law of the model is only close to the law of the language. If the discrepancy is small compared with the distance between the signatures of different classes, then each class is still recognized by the nearest signature.
 
 \begin{corollary}[Distinguishability at nonzero risk]
 \label{ltint:p07:g2-04}
@@ -98,56 +182,89 @@ Let the diagnostic system be finite, let $\mu(d)\geq\mu_{\min}>0$, and let the d
 \]
 Here:
 \begin{itemize}
+\item $\gamma$ is the smallest, over pairs of distinct classes of one type, distance between their signatures;
+\item $\operatorname{TV}$ is the total variation;
 \item $c$ is the separating context of the declared probe;
 \item $P_s^c$ is the external law of the class $s$ in the context $c$;
 \item $Q_d^c$ is the law of the predictor in the same context for the use $d$ that presents the class $s$.
 \end{itemize}
-If each KL term used enters~\eqref{p07:risk} with the indicated positive weight, or is bounded by the corresponding summand through a common observation, then
+Let each KL term used enter~\eqref{p07:risk} with the indicated positive weight, or be bounded by the corresponding summand through a common observation. Then the following statements hold.
+\begin{enumerate}
+\item The deviation of the law of the predictor from the external law is bounded:
 \[
  \max_c\operatorname{TV}(P_s^c,Q_d^c)
  \leq \sqrt{\frac{\Delta}{2\mu_{\min}}}.
 \]
-Under
+\item Under
 \begin{equation}\label{p07:gap-class}
  \Delta<\frac{\mu_{\min}\gamma^2}{2}
 \end{equation}
-the nearest class is unique and equal to the target one. On the covered rows, \eqref{p07:behavior-eq} is preserved for the classes of this fixed identification, including the declared definiteness.
+the nearest class is unique and equal to the target one.
+\item Under condition~\eqref{p07:gap-class}, on the covered rows \eqref{p07:behavior-eq} is preserved for the classes of this fixed identification, including the declared definiteness.
+\end{enumerate}
 \end{corollary}
 \begin{proof}
-Each nonnegative summand of the risk does not exceed the sum. Pinsker's inequality gives a squared distance of at most $\Delta/(2\mu_{\min})$. From~\eqref{p07:gap-class} we obtain a deviation strictly less than $\gamma/2$. By the triangle inequality and Proposition~\ref{ltint:p06:g6-35}, all other classes are farther away. We apply the proof of Theorem~\ref{ltint:p07:g2-03} to the identified classes.
+\textit{Item~1.} Each nonnegative summand of the risk does not exceed the sum. Pinsker's inequality gives a squared distance of at most $\Delta/(2\mu_{\min})$.
+
+\textit{Item~2.} From~\eqref{p07:gap-class} we obtain a deviation strictly less than $\gamma/2$. By the triangle inequality and Proposition~\ref{ltint:p06:g6-35}, all other classes are farther away.
+
+\textit{Item~3.} We apply the proof of Theorem~\ref{ltint:p07:g2-03} to the identified classes.
 \end{proof}
 This is distinguishability of fixed target classes, and not the recovery of an unknown partition. The probabilities may differ; physical computation of this identification is not assumed. Zero weights, $\gamma=0$, and uncovered contexts are not covered.
 
-\subsection{Internal Homomorphism on Computational Slices}
+\subsection{Internal Homomorphism on Sites}
 \label{p07:internal}
 
-The result on observable responses does not answer the question of whether the model uses a previously formed operand or recomputes the answer from the source text. For the second map we apply the criteria of formation and traceability of Chapter~\ref{sec:ltint-semantic-invariants}.
+The result on observable responses does not answer the question of whether the model uses a previously formed operand or recomputes the answer from the source text. For the second map we apply the criteria of formation and traceability of Chapter~\ref{sec:ltint-semantic-invariants}. This subsection introduces the representations of semantic units at sites and the second map (Definition~\ref{ltint:p07:g2-05} and Lemma~\ref{ltint:p07:int-correct}), proves the internal homomorphism (Theorem~\ref{ltint:p07:g2-06}) and the preservation of operations by the composition of the two maps (Corollary~\ref{ltint:p07:two-maps-cor}). Then Lemmas~\ref{ltint:p07:g2-07} and~\ref{ltint:p07:g2-08} give ways to verify the output condition of the theorem, and Theorem~\ref{p07:alg-A10} extends the correspondence to joint functional actions.
 
-\begin{definition}[Representations of a semantic unit on computational slices]
+A semantic unit inside the network is represented by a value on some group of ports. At different parts of the computation the same unit may be represented differently: in another group of ports, in another dimension, and in another encoding. The second map assigns to a semantic class not one such value, but the class of all its representations at the declared sites.
+
+\begin{definition}[Representations of a semantic unit at sites]
 \label{ltint:p07:g2-05}
-For each declared computational slice $i$ of type $q$ (a group of physical ports), under the conditions of Corollary~\ref{ltint:p06:g6-19} and Definition~\ref{ltint:p06:g6-21}, the following are fixed:
+A site is understood in the sense of Definition~\ref{ltint:p06:interface}: it is a declared group of physical ports on the complete live boundary (Definition~\ref{ltint:p00:boundary}). For each declared site $i$ of type $q$, under the conditions of Corollary~\ref{ltint:p06:g6-19} and Definition~\ref{ltint:p06:g6-21}, the following are fixed:
 \begin{itemize}
 \item $L_i\subseteq L_q$ --- the covered domain of semantic classes;
-\item $J_i:L_i\to V_i$ --- the invariant representation in the declared group of physical ports $V_i$, whose origin and actual use have been established;
-\item a sufficient system of actual separating uses and the full state of the remaining live arguments.
+\item $J_i:L_i\to V_i$ --- the invariant \emph{representation} in the declared group of physical ports $V_i$, whose origin and actual use have been established; this is a verified record of the class in the sense of Definition~\ref{ltint:p06:g6-20};
+\item a sufficient system of actual separating uses and the full state (Definition~\ref{ltint:p00:boundary}) of the remaining live arguments.
 \end{itemize}
-Under the conditions of Corollary~\ref{ltint:p06:g6-19}, the representation $J_i$ is injective on $L_i$. On the disjoint union of labeled natural images, the representations $(i,J_i(s))$ and $(j,J_j(t))$ of the same type are identified if and only if $s=t$. Denote by $I_q^{\mathrm{int}}$ the resulting quotient set, and by
+The set $J_i(L_i)$ is called the \emph{natural image} of the site $i$. On the disjoint union of labeled natural images, the representations $(i,J_i(s))$ and $(j,J_j(t))$ of the same type are identified if and only if $s=t$. Denote by $I_q^{\mathrm{int}}$ the resulting quotient set, and by
 \[
  \varphi_{\mathrm{int},q}(s)=[(i,J_i(s))]
 \]
 the correspondence on the union of the covered domains.
 \end{definition}
-The correspondence is single-valued and bijective on the covered quotient: the injectivity of each representation makes it possible to determine its class, and the identification relation removes the dependence on the choice of location. A consistent change of coordinates together with the readers, the marking, and the interventions preserves the correspondence. Each class of this quotient set is a class of equivalent representations of one semantic unit. The quotient set itself is an auxiliary mathematical object, and not a physical reader or a transmission mechanism. At each slice there is its own domain of represented semantic units and its own local invariant representations of these units. Equivalence in meaning does not presuppose a common physical invariant, identical coordinates, or a universal transformation between slices.
 
-\begin{theorem}[Internal homomorphism on computational slices]
+\begin{lemma}[Correctness of the second map]
+\label{ltint:p07:int-correct}
+\begin{enumerate}
+\item Under the conditions of Corollary~\ref{ltint:p06:g6-19}, the representation $J_i$ is injective on $L_i$.
+\item The correspondence $\varphi_{\mathrm{int},q}$ is single-valued and bijective on the covered quotient.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\textit{Item~1} is Corollary~\ref{ltint:p06:g6-19}. \textit{Item~2.} The injectivity of each representation makes it possible to determine its class, and the identification relation removes the dependence on the choice of site.
+\end{proof}
+
+A consistent change of coordinates together with the readers, the marking, and the interventions preserves the correspondence. Each class of the quotient set $I_q^{\mathrm{int}}$ is a class of equivalent representations of one semantic unit. The quotient set itself is an auxiliary mathematical object, and not a physical reader or a component of the computation that transmits values. At each site there is its own domain of represented semantic units and its own local invariant representations of these units. Equivalence in meaning does not presuppose a common physical invariant, identical coordinates, or a universal transformation between sites.
+
+\begin{example}
+Let $L_q=\{s,t\}$ and let two sites cover both classes. At the site~$i$ with the space $V_i=\mathbb R$ the representations are $J_i(s)=0$ and $J_i(t)=1$, and at the site~$j$ with the space $V_j=\mathbb R^2$ they are $J_j(s)=(1,0)$ and $J_j(t)=(0,1)$. Then the quotient set $I_q^{\mathrm{int}}$ consists of the two classes $\{(i,0),(j,(1,0))\}$ and $\{(i,1),(j,(0,1))\}$. The representations of one class at the two sites have different dimensions and encodings, but fall into one class of the quotient set.
+\end{example}
+
+A computational segment of the network carries the representations of the operands at the input sites to a value at the output site. The internal homomorphism means that this segment performs on classes of representations the same operation that the language performs on semantic classes. A \emph{computational segment} is the part of the computation of an instance from the input groups of ports to the output group, as in Definition~\ref{ltint:p06:g6-20}.
+
+\begin{theorem}[Internal homomorphism on sites]
 \label{ltint:p07:g2-06}
 For each constructor $f$ of the entire declared signature, let an actual computational segment $F$ be given independently of $\varphi_{\mathrm{int}}$, covering the declared type-admissible natural and mixed tuples. The input groups and the output group $j$ satisfy Definition~\ref{ltint:p07:g2-05}. Assume:
 \begin{enumerate}
 \item All required operands have already been formed and are actually read. An admissible donor replacement preserves the consistent remaining live arguments; shared roles are substituted jointly.
-\item On a defined row, the actual computation and the a priori specified physical read of the output give $J_j(\bar f(s_1,\ldots,s_k))$; on an undefined row, the prescribed $\bot$ is observed. The test of Definition~\ref{ltint:p06:g6-20} or the sufficient condition of Lemmas~\ref{ltint:p07:g2-07}--\ref{ltint:p07:g2-08} is applied.
+\item On a defined row, the actual computation and the a priori specified physical reading of the output give $J_j(\bar f(s_1,\ldots,s_k))$; on an undefined row, the prescribed $\bot$ is observed. The trial of Definition~\ref{ltint:p06:g6-20} or the sufficient condition of Lemmas~\ref{ltint:p07:g2-07}--\ref{ltint:p07:g2-08} is applied.
 \item For each subsequent operation, the actual transfer gives the required input code $J_{i'}(s)$, preserving the other still needed live data, compatibility, and admissibility. For sequential interventions, the condition is verified on the recursively reached states.
 \end{enumerate}
-Then the projection of the actual relation between the input and output groups onto $I_q^{\mathrm{int}}$ is the graph of a unique partial operation $\bar F_{\mathrm{int},f}$ on the covering. On all covered defined rows,
+Then the following statements hold.
+\begin{enumerate}
+\item[(a)] The projection of the actual relation between the input and output groups onto $I_q^{\mathrm{int}}$ is the graph of a unique partial operation $\bar F_{\mathrm{int},f}$ on the covering.
+\item[(b)] On all covered defined rows,
 \begin{equation}\label{p07:internal-eq}
 \begin{split}
  \varphi_{\mathrm{int},q}(\bar f(s_1,\ldots,s_k))
@@ -156,27 +273,49 @@ Then the projection of the actual relation between the input and output groups o
  &\varphi_{\mathrm{int},q_k}(s_k)).
 \end{split}
 \end{equation}
-With full coverage of the declared defined and undefined rows, the definiteness also coincides. For the declared histories, the composition of actual segments preserves the correspondence with the external term and the joint mass.
+\item[(c)] With full coverage of the declared defined and undefined rows, the definiteness also coincides.
+\item[(d)] For the declared histories, the composition of actual segments preserves the correspondence with the external term and the joint mass.
+\end{enumerate}
 \end{theorem}
 \begin{proof}
-The actual relation is projected independently of the external operation. For identical quotient inputs and consistent roles, the contextual congruence gives the same result class and the same definiteness. The second condition certifies the corresponding output representations. Therefore the projection is single-valued, and coverage ensures existence on the declared domain. This gives~\eqref{p07:internal-eq}, without assigning the physical $F$ as a transfer of the external operation through a decoder.
+\textit{Statements~(a)--(c).} The actual relation is projected independently of the external operation. For identical quotient inputs and consistent roles, the contextual congruence gives the same result class and the same definiteness. The second condition certifies the corresponding output representations. Therefore the projection is single-valued, and coverage ensures existence on the declared domain. This gives~\eqref{p07:internal-eq}, without assigning the physical $F$ as a transfer of the external operation through a decoder.
 
-For a history, induction on the actual topological order is used. The invariant contains the correct representations of all operands that are still needed and the admissibility of the remaining arguments. The first and third conditions give the actual inputs of the next step, the second gives its correct output, and the third gives preservation of the invariant. A detailed verification of the descent and of the history is given in Appendix~\ref{p07:history-proof}.
+\textit{Statement~(d).} For a history, induction on the actual topological order is used. The invariant contains the correct representations of all operands that are still needed and the admissibility of the remaining arguments. The first and third conditions give the actual inputs of the next step, the second gives its correct output, and the third gives preservation of the invariant. A detailed verification of the descent and of the history is given in Appendix~\ref{p07:history-proof}.
 \end{proof}
-The second homomorphism is established through local correspondences on the input and output computational slices. The conditions of the theorem ensure the consistency of these correspondences with the actual operations: the input slices may be different, and preservation of meaning under transfer does not require preservation of the way it is represented. Closure of the whole semantic algebra at each individual slice is not assumed. The factorization serves to match local representations by meaning. In particular, the composition of the two maps
+
+The second homomorphism is established through local correspondences on the input and output sites. The conditions of the theorem ensure the consistency of these correspondences with the actual operations: the input sites may be different, and preservation of meaning under transfer does not require preservation of the way it is represented. Closure of the whole semantic algebra at each individual site is not assumed. The factorization serves to match local representations by meaning.
+
+Now all three objects of the chapter are joined into one chain: the first map carries a parse of an expression to a semantic class, and the second map carries the semantic class to the class of its internal representations.
+
+\begin{corollary}[Composition of the two maps]
+\label{ltint:p07:two-maps-cor}
+Under the conditions of Proposition~\ref{ltint:p07:g2-01} and Theorem~\ref{ltint:p07:g2-06}, the composition of the two maps
 \begin{equation}\label{p07:two-maps}
  X_q\xrightarrow{\bar d_q}L_q
  \xrightarrow{\varphi_{\mathrm{int},q}} I_q^{\mathrm{int}}
 \end{equation}
-preserves the corresponding operations on the declared covering. Different physical locations may have different dimensions and encodings. For an essential operand, a compatible substitution that changes the independent target while keeping the remaining arguments fixed changes the distinguishable representation or response by the second condition; this is a causal use. For an inessential operand, no artificial effect is required.
+preserves the corresponding operations on the declared covering.
+\end{corollary}
+\begin{proof}
+The first map carries the syntactic composition to the quotient operation by~\eqref{p07:denotation}, and the second carries the quotient operation to the operation $\bar F_{\mathrm{int},f}$ by~\eqref{p07:internal-eq}. Substituting the first equality into the second gives the statement.
+\end{proof}
 
-Experimental studies of internal operations show the necessity of distinguishing the availability of a state, the causal use of a representation, and the closure of a family of operations. Chen et al.~\cite[Secs.~3--7]{g10-chen2026assembly} study the connection of verified interfaces, and Yang~\cite[Secs.~3, 5--6]{g10-yang2026} separates these checks for affine actions on a bounded catalog. The success of one test does not ensure the remaining conditions of the theorem.
+Different physical sites may have different dimensions and encodings. For an essential operand, a compatible substitution that changes the independent target while keeping the remaining arguments fixed changes the distinguishable representation or response by the second condition; this is a causal use. For an inessential operand, no artificial effect is required.
 
-There are two ways to certify the output equality without accepting it as an unverified assumption.
+Experimental studies of internal operations show the necessity of distinguishing the availability of a state, the causal use of a representation, and the closure of a family of operations. Chen et al.~\cite[Secs.~3--7]{g10-chen2026assembly} study the connection of verified interfaces, and Yang~\cite[Secs.~3, 5--6]{g10-yang2026} separates these checks for affine actions on a bounded catalog. The success of one trial does not ensure the remaining conditions of the theorem.
+
+There are two ways to certify the output equality of the second condition of Theorem~\ref{ltint:p07:g2-06} without accepting it as an unverified assumption. The first way compares the responses of one and the same reader (Definition~\ref{p03a:d4}) to the actual output and to the representations of all classes.
 
 \begin{lemma}[Controlled response and output representation]
 \label{ltint:p07:g2-07}
-Let $w$ be an actual output representation and $s_*$ a target class from $L_j$. Let $P(s)=(P_c(s))_c$ be a sufficient, i.e., injective, signature. For each probe $c$, the same actual reader $A_c$ is applied at the same full residual state $r_c$. Assume
+Let the following be given:
+\begin{itemize}
+\item $w$ --- an actual output representation;
+\item $s_*$ --- a target class from $L_j$;
+\item $P(s)=(P_c(s))_c$ --- a sufficient, that is, injective, signature;
+\item $A_c$ --- the actual reader of the probe $c$; for each probe it is applied at the same full residual state $r_c$.
+\end{itemize}
+Assume
 \begin{align*}
  A_c(J_j(s);r_c)&=P_c(s) &&\text{for all }s,c,\\
  A_c(w;r_c)&=P_c(s_*) &&\text{for all }c,\\
@@ -187,24 +326,33 @@ Then $w=J_j(s_*)$.
 \begin{proof}
 Membership in the image gives $w=J_j(s')$ for some $s'\in L_j$. The first two equalities with one reader and one residual give $P(s')=P(s_*)$. The injectivity of the signature gives $s'=s_*$.
 \end{proof}
-If the residuals differ, even a correct response to representations from a natural image is insufficient. For example, for $A(v,r)=v+r$ with the natural $r=0$ and the target representation $1$, the mixed representation $-1$ with the residual $2$ gives the same answer $1$. If membership in the image has not been verified, the correct sign may be obtained with half of the required representation (Definition~\ref{ltint:p06:g6-20} and the counterexample following it). The next operator is entitled to distinguish these representations.
 
-\begin{lemma}[Economic condition for the output test]
+Both additional conditions of the lemma are essential. If the residuals differ, even a correct response to representations from a natural image is insufficient. If membership in the image has not been verified, the correct sign may be obtained with half of the required representation (Definition~\ref{ltint:p06:g6-20} and the counterexample following it). The next operator is entitled to distinguish these representations.
+
+\begin{example}
+Let the reader add the representation to the residual, $A(v,r)=v+r$, let the natural residual be $r=0$, and let the target representation be $1$. The mixed representation $-1$ with the residual $2$ gives the same answer $1$, although it differs from the target one. Therefore a comparison at a reader without a common residual does not certify the representation.
+\end{example}
+
+The second way relies on the economic condition of Chapter~\ref{c5:chapter}: at the cost minimum, a substitution of the donor representation reproduces the natural response of the donor.
+
+\begin{lemma}[Economic condition for the output trial]
 \label{ltint:p07:g2-08}
-Let the conditions of Corollary~\ref{p07:t06b} and Proposition~\ref{ltint:p06:g6-10} hold for the declared group. If the independent target of the mixed experiment coincides with the natural response of the donor under the same positive contexts and consistent preserved roles, then the actual response coincides with this target. When the remaining conditions of Lemma~\ref{ltint:p07:g2-07} hold, this gives the exact output representation.
-
-If, however, the previously declared preserved vector of actual outputs and its resource contract already include the physical representation, and the natural donor with the same residual has the representation $J_j(s_*)$, then the equality of the whole vector directly gives $w=J_j(s_*)$.
+Let the conditions of Corollary~\ref{p07:t06b} and Proposition~\ref{ltint:p06:g6-10} hold for the declared group.
+\begin{enumerate}
+\item If the independent target of the mixed experiment coincides with the natural response of the donor under the same positive contexts and consistent preserved roles, then the actual response coincides with this target. When the remaining conditions of Lemma~\ref{ltint:p07:g2-07} hold, this gives the exact output representation.
+\item If, however, the previously declared preserved vector of actual outputs and its resource contract already include the physical representation, and the natural donor with the same residual has the representation $J_j(s_*)$, then the equality of the whole vector directly gives $w=J_j(s_*)$.
+\end{enumerate}
 \end{lemma}
 \begin{proof}
-We apply the donor result of Chapter~\ref{c5:chapter} with its conditions of admissible competitors, cost, orthogonal decomposition, and residual estimate. In the first case it gives equality of responses; we apply Lemma~\ref{ltint:p07:g2-07}. In the second case we project the equality of the preserved vector onto the physical representation already included in it.
+We apply the donor result of Chapter~\ref{c5:chapter} with its conditions of admissible competitors, cost, orthogonal decomposition, and residual estimate. \textit{Item~1.} The donor result gives equality of responses; we apply Lemma~\ref{ltint:p07:g2-07}. \textit{Item~2.} We project the equality of the preserved vector onto the physical representation already included in it.
 \end{proof}
 It is not permissible, after the experiment, to extend the cost criterion that originally referred only to the response and to regard the former cost minimum condition as preserved. For the extended vector, a separate proven resource contract is necessary. It is not assumed that an arbitrary trained transformer attains the cost minimum.
 
-Suppose that on each separating probe the target of the substitution coincides with the natural
+We now combine the ways of verification. Suppose that on each separating probe the target of the substitution coincides with the natural
 response of the donor. Under the conditions of Lemma~\ref{ltint:p07:g2-08}, the computation
 reproduces these responses. If the output belongs to the set of natural
-records of the given location, Lemma~\ref{ltint:p07:g2-07} gives equality of the target and the
-actual records when compared at the same reader with identical
+representations of the given site, Lemma~\ref{ltint:p07:g2-07} gives equality of the target and the
+actual representations when compared at the same reader with identical
 remaining arguments. Given a verified transfer, Theorem~\ref{ltint:p07:g2-06}
 establishes the single-valuedness of the operation on semantic classes and the preservation of
 composition along the declared history. To extend the result to new
@@ -212,21 +360,21 @@ histories, it is necessary to establish that their actually reached states belon
 to the verified domain.
 
 \paragraph*{The boundary of causal inference.}
-Proposition~\ref{c4:t21}, Theorem~\ref{c4:t22}, Corollary~\ref{c4:t23} on identical natural predictions with different participation of internal components, and the counterexample of Chapter~\ref{sec:ltint-semantic-invariants} show why the conditions of the second and third items of Theorem~\ref{ltint:p07:g2-06} do not follow from the natural NLL. There is also an independent limitation of observability: worlds with $E_r=E^2$ and $E_r=E^3$ may have the same text law if the text does not distinguish the truth of the law. Then even behavioral preservation of the whole external algebra cannot be derived from such training. For the internal theorem, observability and actual certificates of computations are needed simultaneously. An experimental example of the dependence of intermediate representations on a shared argument of several paths is considered by Chang et al.~\cite[Sec.~7, App.~H.4]{p07-chang2026}; this is an example of the importance of controlling shared roles, and not a proof of a general statement about an arbitrary model.
+Proposition~\ref{c4:t21}, Theorem~\ref{c4:t22}, Corollary~\ref{c4:t23} on identical natural predictions with different participation of internal components, and the counterexample of Chapter~\ref{sec:ltint-semantic-invariants} show why the conditions of the second and third items of Theorem~\ref{ltint:p07:g2-06} do not follow from the negative log-likelihood (NLL) on natural texts. There is also an independent limitation of observability: worlds with $E_r=E^2$ and $E_r=E^3$ may have the same text law if the text does not distinguish the truth of the law. Then even behavioral preservation of the whole external algebra cannot be derived from such training. For the internal theorem, observability and actual certificates of computations are needed simultaneously, that is, the verified conditions of the second and third items. An experimental example of the dependence of intermediate representations on a shared argument of several paths is considered by Chang et al.~\cite[Sec.~7, App.~H.4]{p07-chang2026}; this is an example of the importance of controlling shared roles, and not a proof of a general statement about an arbitrary model.
 
 \paragraph{Extension of the internal correspondence to joint functional classes.}
 Theorem~\ref{ltint:p07:g2-06} refers to invariant local representations and establishes their physical correspondence.
-For the interacting ensembles of Chapter~\ref{p03b:chapter}, the physical coordinates
+For the interacting ensembles of Chapter~\ref{p03b:chapter} (Definition~\ref{p03b:alg-ensemble}), the physical coordinates
 of different realizations may differ even when all
 essential joint responses coincide. In this case one can establish a
-correspondence at the level of joint actions (Fig.~\ref{fig:ensembles}).
+correspondence at the level of joint actions (Fig.~\ref{fig:ensembles}): the class of a state is its contextual class by joint responses, and not the coordinates of one site.
 
 \begin{theorem}[Exact correspondence of functional actions]\label{p07:alg-A10}
 Let $L_i$ be the covered external joint types and
 $X_i$ the actual reached full states of the
 declared histories. On them, there are fixed in advance sufficient
 signatures, joint observations, and semantically consistent
-contexts of Chapter~\ref{p03b:chapter} are fixed. Assume:
+contexts of Chapter~\ref{p03b:chapter}. Assume:
 \begin{enumerate}
 \item The independent linguistic target $s(z)$ of each reached
 state is exactly recovered from its sufficient
@@ -250,6 +398,13 @@ actual actions $\bar F_f$ we have
  \varphi_j\circ f=\bar F_f\circ\varphi_i,\qquad
  \Phi(g\circ f)=\Phi(g)\circ\Phi(f).
 \end{equation}
+Here
+\begin{itemize}
+\item $z$ is a reached state, and $[z]$ is its class in the contextual quotient;
+\item $s(z)$ is the independent linguistic target of the state $z$;
+\item $\bar F_f$ is the action on the contextual quotient induced by the actual action that realizes the external action $f$;
+\item $\Phi$ is the assignment to an external action $f$ of the induced action, $\Phi(f)=\bar F_f$.
+\end{itemize}
 Domains and identities are preserved. With full coverage of
 the declared generators and their compositions, $\Phi$ is an
 isomorphism of the generated covered algebras of actions.
@@ -262,23 +417,26 @@ isomorphism of the generated covered algebras of actions.
 \label{fig:ensembles}
 \end{figure}
 
-The proof is given in Appendix~\ref{p07:alg-factor-proof}.
-For a partial action $f$, the equality~\eqref{p07:alg-A11}
-means coincidence of the domains $\operatorname{dom}\bar F_f
-=\varphi_i(\operatorname{dom}f)$ on the covering and equality of the values
-$\bar F_f(\varphi_i(s))=\varphi_j(f(s))$
-for $s\in\operatorname{dom}f$ on this covering. The first condition
+\begin{proof}
+The proof is given in Appendix~\ref{p07:alg-factor-proof}. The first condition
 of the theorem establishes the correspondence of classes. The second gives
 definiteness, lifting, and independence of the value from the representative.
 The third ensures the execution of sequential actions
 with actual transfer on the internal side.
+\end{proof}
+
+For a partial action $f$, the equality~\eqref{p07:alg-A11}
+means coincidence of the domains $\operatorname{dom}\bar F_f
+=\varphi_i(\operatorname{dom}f)$ on the covering and equality of the values
+$\bar F_f(\varphi_i(s))=\varphi_j(f(s))$
+for $s\in\operatorname{dom}f$ on this covering.
 
 For saturated domains of deterministic actions, the
 contextual descent of Chapter~\ref{p03b:chapter} is applied. For different domains of alternative
-methods, Theorem~\ref{p03b:alg-rel-desc} is used,
+ways of computing, Theorem~\ref{p03b:alg-rel-desc} is used,
 and for random actions on joint laws,
 condition~\eqref{p03b:alg-C1}.
-It is not required that one physical method be available
+It is not required that one physical way of computing be available
 for all representatives. The whole physical algebra is not identified
 with the algebra of the language. Without the causal condition, the conclusion would be
 a correspondence of observable responses, and not an internal homomorphism.
@@ -286,14 +444,15 @@ a correspondence of observable responses, and not an internal homomorphism.
 \subsection{A Single Learnable Witness}
 \label{p07:existence}
 
-Finite interpolation and its architectural realization are established by Theorems~\ref{ltint:p00:f16} and~\ref{ltint:p00:src:a11:thm:bridge}. Here we additionally require the joint realization of the semantic operations and of their causal use; it does not follow from the interpolation of external answers alone.
-
+Finite interpolation and its architectural realization are established by Theorems~\ref{ltint:p00:f16} and~\ref{ltint:p00:src:a11:thm:bridge}. Here we additionally require the joint realization of the semantic operations and of their causal use; it does not follow from the interpolation of external answers alone. This subsection proves the existence of one finite profile in which the conditions of the internal correspondence hold for the whole signature and the correct operation table is chosen by the expected risk (Theorem~\ref{ltint:p07:g2-09}). Then Lemma~\ref{ltint:p07:mass-error-lemma} estimates the accumulation of the error of the joint mass.
 
 The next task is to show that the conditions of the internal correspondence can hold jointly for the whole finite signature, and not for individual convenient operations. We use the language of the full signature from Proposition~\ref{p01:t51}. Before training, we choose the term length bound $M_{\rm term}$, the profile capacity bound $M_{\rm profile}$, a sufficient finite architecture, the syntactic selectors, and the initial recognizers. In the notation of Proposition~\ref{p01:t51}, the quantity $M_{\rm term}$ equals $M$. For texts of the full signature, including the initial token BOS, the question, the answer, and the end of line, the capacity
 \[
  M_{\rm profile}\geq M_{\rm term}+3
 \]
-suffices for predicting the symbol $\mathrm{EOS}$; if this symbol is also stored in the history, $M_{\rm profile}\geq M_{\rm term}+4$ suffices. All other declared histories must also fit in the profile. The operation tables remain unknown. The structure of the computational blocks is given by the construction. The operation table is chosen from a finite family by the expected risk. The attainability of the parameters of these blocks by gradient descent from an arbitrary initial point is not studied here.
+suffices for predicting the symbol $\mathrm{EOS}$; if this symbol is also stored in the history, $M_{\rm profile}\geq M_{\rm term}+4$ suffices. All other declared histories must also fit in the profile.
+
+An \emph{operation table} is an assignment of the values of all constructors of the signature on all their rows. It is precisely the operation tables that remain unknown. The structure of the computational blocks is given by the construction. The operation table is chosen from a finite family by the expected risk (Definition~\ref{p04:o1}). The attainability of the parameters of these blocks by gradient descent from an arbitrary initial point is not studied here.
 
 For the permutation composition task, Wang et al.~\cite[Theorems~4, 7--8]{pci-wang2025composition} establish the expressibility by a transformer and give guarantees of gradient training under staged presentation or mixing of examples of different depths. Their theoretical result refers to an encoder, a particular task, special output heads, and training schemes. In our setting something else is essential: the joint realization of a partial typed signature, actual substitutions, and the transfer of joint laws. The following theorem does not assert convergence of descent over the whole weight space.
 
@@ -301,7 +460,12 @@ For the permutation composition task, Wang et al.~\cite[Theorems~4, 7--8]{pci-wa
 \label{ltint:p07:g2-09}
 For each finite many-sorted partial algebra of Chapter~\ref{sec:p01} and each finite term length bound $M_{\rm term}$ that permits observation of all single-use tuples, there exist a single finite causal profile and a finite family of tables $H$ of the whole signature with the following properties.
 \begin{enumerate}
-\item \emph{Exact reference.} In the profile with identity normalization, the working representations are actually formed and are read in the standard way. On all declared admissible natural and consistent mixed histories, the pointwise output equals $e_{f^+(s)}$, and the output for a formed joint object equals $B_i m_i$. Here $e_s$ is the unit code of the class and $f^+$ is the strict totalization. The required roles and transfers are preserved; all constructors are covered.
+\item \emph{Exact reference.} In the profile with identity normalization, the working representations are actually formed and are read in the standard way. On all declared admissible natural and consistent mixed histories, the pointwise output equals $e_{f^+(s)}$, and the output for a formed joint object equals $B_i m_i$. Here
+\begin{itemize}
+\item $e_s$ is the unit code of the class;
+\item $f^+$ is the strict totalization.
+\end{itemize}
+The required roles and transfers are preserved; all constructors are covered.
 \item \emph{Choice of the table by the expected risk.} The correct table $h_*\in H$ is the unique minimum of the expected risk, equal to the expectation of the sum of the negative logarithms of the token probabilities of one text, among the tables, if incorrect candidates exist. The lower bound of the gap is
 \begin{equation}\label{p07:risk-gap}
  \delta=\mu_{\min}\lambda\log 3>0.
@@ -313,31 +477,48 @@ Here:
 \item $\log$ is the natural logarithm.
 \end{itemize}
 For independent identically distributed texts, the empirical risk minimizer almost surely selects $h_*$ from some sample size on.
-\item \emph{Normalized profile.} In one sufficient finite dense profile with pre-RMSNorm, $\varepsilon>0$, and fixed RoPE, the exact reference is uniformly approximated on the declared compact natural and mixed domains, including all marked representations and actual reads, with the deviation of the risk of each table smaller than $\delta/4$. The empirical choice in the prepared finite family still almost surely eventually yields $h_*$. With a strict margin, the discrete classes and the causally distinguishable substitutions on a finite separable domain are preserved. Continuous probabilistic representations and laws are only approximated.
+\item \emph{Normalized profile.} In one sufficient finite dense profile with pre-RMSNorm, $\varepsilon>0$, and fixed RoPE, the exact reference is uniformly approximated on the declared compact natural and mixed domains, including all marked representations and actual readings, with the deviation of the risk of each table smaller than $\delta/4$. The empirical choice in the prepared finite family still almost surely eventually yields $h_*$. With a strict margin, the discrete classes and the causally distinguishable substitutions on a finite separable domain are preserved. Continuous probabilistic representations and laws are only approximated.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-The details are given in Appendix~\ref{p07:witness-proof}. For the first item, the common deterministic kernel~\eqref{p07:mass-matrix} is used, and not a special formula for each type. The postfix parse determines the completion addresses of the operands. Causal attention with zero queries and keys and a single initial token BOS gives the positional signal $1/(i+1)$ by Proposition~\ref{ltint:p00:bos}. Obtaining the absolute position from the causal mask and the initial token is proved in~\cite[Theorem~1, App.~C.1]{p07-kazemnejad2023}; the inverse width of a selector with an initial token was computed earlier in~\cite[App.~B.1]{p07-weiss2021}, and the same device is used in~\cite{p07-hayakawa2025}. The marked value blocks return the actual earlier representations; finite fully connected transformations apply the deterministic kernel and write the result into a fresh register. Induction over the phases preserves all roles that are still needed. The compilation of prespecified programs into a transformer with labeled coordinates and tabular fully connected transformations is known from Tracr~\cite[Sec.~3, Appendix~D.1--D.3]{g10-lindner2023}. Here we additionally require the choice of the unknown semantic tables by the expected risk and the preservation of the declared mixed histories and joint masses.
+The details are given in Appendix~\ref{p07:witness-proof}.
 
-For the second item, each incorrect table differs in at least one row observed by Proposition~\ref{p01:t51}. Let the true result of this row be $u$ and the candidate one be $v$, with $u\ne v$. In the full language there are two different questions: about the equality of the result $u$ and about the equality of the result $v$. The probabilities of the answer ``yes'' in the true and candidate laws for the first question are $3/4$ and $1/4$, and for the second they are $1/4$ and $3/4$. The relative entropy equals $\log(3)/2$ in each case; the common background multiplies each contribution by $\lambda$. Both questions have weight at least $\mu_{\min}$, and the remaining summands are nonnegative. This gives~\eqref{p07:risk-gap}. The simultaneous convergence of all empirical risks follows from the strong law of large numbers and the finiteness of the family.
+\textit{Item~1.} The common deterministic kernel~\eqref{p07:mass-matrix} is used, and not a special formula for each type. The postfix parse determines the completion addresses of the operands. Causal attention with zero queries and keys and a single initial token BOS gives the positional signal $1/(i+1)$ by Proposition~\ref{ltint:p00:bos}. Obtaining the absolute position from the causal mask and the initial token is proved in~\cite[Theorem~1, App.~C.1]{p07-kazemnejad2023}; the inverse width of a selector with an initial token was computed earlier in~\cite[App.~B.1]{p07-weiss2021}, and the same device is used in~\cite{p07-hayakawa2025}. The marked value blocks return the actual earlier representations; finite fully connected transformations apply the deterministic kernel and write the result into a fresh register. Induction over the phases preserves all roles that are still needed. The compilation of prespecified programs into a transformer with labeled coordinates and tabular fully connected transformations is known from Tracr~\cite[Sec.~3, Appendix~D.1--D.3]{g10-lindner2023}. Here we additionally require the choice of the unknown semantic tables by the expected risk and the preservation of the declared mixed histories and joint masses.
 
-For the third item, the compensated RMSNorm of small hidden states uniformly approximates the identity transformation on a compact set. SiLU after rescaling uniformly approximates ReLU. A finite composition, including the physical substitutions, preserves uniform convergence. One profile is chosen for all tables and declared histories. The continuity of the NLL on the positive support and the approximation of zero probabilities by finite logits preserve a gap greater than $\delta/2$. The strict margin of the separating probes preserves the discrete classes and the causally distinguishable results of substitutions.
+\textit{Item~2.} Each incorrect table differs in at least one row observed by Proposition~\ref{p01:t51}. Let the true result of this row be $u$ and the candidate one be $v$, with $u\ne v$. In the full language there are two different questions: about the equality of the result $u$ and about the equality of the result $v$. The probabilities of the answer ``yes'' in the true and candidate laws for the first question are $3/4$ and $1/4$, and for the second they are $1/4$ and $3/4$. The relative entropy equals $\log(3)/2$ in each case; the common background multiplies each contribution by $\lambda$. Both questions have weight at least $\mu_{\min}$, and the remaining summands are nonnegative. This gives~\eqref{p07:risk-gap}. The simultaneous convergence of all empirical risks follows from the strong law of large numbers and the finiteness of the family.
+
+\textit{Item~3.} The compensated RMSNorm of small hidden states uniformly approximates the identity transformation on a compact set. SiLU after rescaling uniformly approximates ReLU. A finite composition, including the physical substitutions, preserves uniform convergence. One profile is chosen for all tables and declared histories. The continuity of the NLL on the positive support and the approximation of zero probabilities by finite logits preserve a gap greater than $\delta/2$. The strict margin of the separating probes preserves the discrete classes and the causally distinguishable results of substitutions.
 \end{proof}
-In the exact reference, the joint mass has already been formed at the input of the corresponding segment. For natural ambiguous manifestations, a finite prespecified catalog of such masses with separating text probes is admissible. The learning of an arbitrary hidden posterior distribution from raw text has not been proved.
+In the exact reference, the joint mass has already been formed at the input of the corresponding segment. For natural ambiguous manifestations, that is, occurrences of expressions reached in texts (Definition~\ref{ltint:p06:g6-01}), a finite prespecified catalog of such masses with separating text probes is admissible. The learning of an arbitrary hidden posterior distribution from raw text has not been proved.
 
-Let $\widehat m_i$ be the actually approximated mass, and let $\epsilon_i$ be an upper bound of the local defect relative to $B_i\widehat m_i$ on the actually reached input. If the admissibility of the messages is preserved,
+In the approximate profile, the mass at each step is computed with a local error. Since the step matrix does not increase the $\ell_1$ norm, the local errors add up but are not amplified.
+
+\begin{lemma}[Accumulation of the error of the joint mass]
+\label{ltint:p07:mass-error-lemma}
+Let the following be given:
+\begin{itemize}
+\item $\widehat m_i$ --- the actually approximated mass after step $i$;
+\item $\epsilon_i$ --- an upper bound of the local defect relative to $B_i\widehat m_i$ on the actually reached input.
+\end{itemize}
+If the admissibility of the messages is preserved,
 \begin{equation}\label{p07:mass-error}
  \|\widehat m_\ell-m_\ell\|_1
  \leq \|\widehat m_0-m_0\|_1+\sum_{i=1}^{\ell}\epsilon_i.
 \end{equation}
-Indeed, $\|B_i\|_{1\to1}=1$, and the triangle inequality is applied at each step. Normalization at small mass requires separate control.
+\end{lemma}
+\begin{proof}
+We have $\|B_i\|_{1\to1}=1$, and the triangle inequality is applied at each step.
+\end{proof}
+Normalization at small mass requires separate control.
 
 This result concerns the choice of tables in a prepared finite family by minimization of the ordinary NLL; it is not a convergence theorem for gradient training over the whole weight space. In the normalized profile, the following are not asserted: exact invariance of continuous representations, the exact absence of all bypass paths, or stability in finite machine arithmetic. Transfer to an arbitrary LayerNorm, to tying of input and output weights, or to an arbitrary prespecified profile is not assumed. The question of going beyond a prespecified length differs in principle from the finite construction: special restrictions of positional embeddings in length generalization are studied in~\cite[version~v1, Sec.~IV, Definition~3 and Theorems~1--2]{g10-chen2025positions}. This comparison refers to the version of the preprint that was read, and not to a later journal edition. In closely related experimental studies, compositional use and its change are observed under interventions~\cite{p07-tang2026}; these experiments are not used as a proof of the existence of our full signature.
 
 \subsection{Correspondence in Text Generation}
 \label{p07:generation}
 
-The established correspondences also apply to sequential generation, if the conditional law is updated in the standard way and the coverage conditions are preserved. We use the joint measure and the law after observing a prefix from Theorems~\ref{ltint:p00:f14} and~\ref{ltint:p00:src:a10:thm:posterior}; preservation of the semantic correspondence requires an additional condition on the actual updates.
+The established correspondences also apply to sequential generation, if the conditional law is updated in the standard way and the coverage conditions are preserved. We use the joint measure and the law after observing a prefix from Theorems~\ref{ltint:p00:f14} and~\ref{ltint:p00:src:a10:thm:posterior}; preservation of the semantic correspondence requires an additional condition on the actual updates. This subsection proves the autoregressive correspondence (Theorem~\ref{ltint:p07:g2-10}), then establishes the availability of natural joint operations (Lemma~\ref{ltint:p07:availability}) and describes the relation of actual histories under calibrated transitions (Lemma~\ref{ltint:p07:calibrated}).
+
+In text generation, both the language and the model refine their continuation law after each token. If the continuation laws coincide before generation, and in both cases the refinement is a conditional probability, then the laws coincide after any positive prefix.
 
 \begin{theorem}[Autoregressive correspondence]
 \label{ltint:p07:g2-10}
@@ -346,50 +527,84 @@ Let the external state $s_0$ and the model state $z_0$ have the same continuatio
  P_{D_a s}(w)&=\frac{P_s(aw)}{P_s(a)},\\
  Q_{U_a z}(w)&=\frac{Q_z(aw)}{Q_z(a)}.
 \end{align*}
-Here $w$ is the residual continuation. Then the prefix probabilities and the continuation laws after them coincide. On a distinguishable covered quotient, the behavioral correspondence is preserved. For any common independently specified stochastic kernel $B(E\mid w)$ of observations of the full text,
+Here
+\begin{itemize}
+\item $w$ is the residual continuation;
+\item $P_s$ is the continuation law of the external state $s$;
+\item $Q_z$ is the continuation law of the model state $z$;
+\item $B(E\mid w)$ is the stochastic kernel of observation of a structural event $E$ from the full text.
+\end{itemize}
+Then the following statements hold.
+\begin{enumerate}
+\item The prefix probabilities and the continuation laws after them coincide.
+\item On a distinguishable covered quotient, the behavioral correspondence is preserved.
+\item For any common independently specified stochastic kernel $B(E\mid w)$ of observations of the full text,
 \[
  \Pr_\theta(E\mid z_0)=
  \sum_w Q_{z_0}(w)B(E\mid w)
  =\sum_w P_{s_0}(w)B(E\mid w).
 \]
-If the conditions of Theorem~\ref{ltint:p07:g2-06} hold on the actual subsequent acts, the internal correspondence is also preserved in its domain.
+\item If the conditions of Theorem~\ref{ltint:p07:g2-06} hold on the actual subsequent acts, the internal correspondence is also preserved in its domain.
+\end{enumerate}
 \end{theorem}
 \begin{proof}
-The update formulas are the chain rule and~\eqref{p06:conditional}. Induction on the length of a positive prefix gives equality of the residual laws. With common EOS and horizon this gives equality of the laws of complete texts, and application of the same kernel gives equality of joint structural events. Both processes may use a common random choice of tokens. For the physical correspondence, the induction of Theorem~\ref{ltint:p07:g2-06} is applied.
+The update formulas are the chain rule and~\eqref{p06:conditional}. \textit{Items~1 and~2.} Induction on the length of a positive prefix gives equality of the residual laws. \textit{Item~3.} With common EOS and horizon this gives equality of the laws of complete texts, and application of the same kernel gives equality of joint structural events. Both processes may use a common random choice of tokens. \textit{Item~4.} For the physical correspondence, the induction of Theorem~\ref{ltint:p07:g2-06} is applied.
 \end{proof}
-If the laws distinguish only the predictive factor, the conclusion refers precisely to it. For an inexact law, for one diagnostic use we have the same bound as before
+If the laws distinguish only the predictive factor (Definition~\ref{p01:d25}), the conclusion refers precisely to it. For an inexact law, for one diagnostic use we have the same bound as in Corollary~\ref{ltint:p07:g2-04}
 \[
  \operatorname{TV}(P_d,Q_d)\leq
  \sqrt{\frac{\Delta}{2\mu(d)}}.
 \]
-The monotonicity of the total variation under a single kernel bounds the difference of the probabilities of a structural event by the same quantity, which does not exceed one after truncation. Rare conditional prefixes require a separate estimate of the weight. From the equality of the generation law it does not follow that a complete plan was written in advance, or that a particular physical group is used.
+The monotonicity of the total variation under a single kernel bounds the difference of the probabilities of a structural event by the same quantity, which does not exceed one after truncation. Rare conditional prefixes require a separate estimate of the weight. From the equality of the generation law it does not follow that a complete plan was written in advance, or that a particular group of elements is used.
 
 \paragraph{Availability of natural joint operations.}
-For two manifestations with the same complete residual
+To apply a semantic operation to a natural manifestation, one must present a continuation in which this operation is used. The following lemma shows that a continuation available for one of two manifestations with the same residual law is available for the other as well.
+
+\begin{lemma}[Availability of natural continuations]
+\label{ltint:p07:availability}
+\begin{enumerate}
+\item For two manifestations with the same complete residual
 law on the given horizon, every continuation $c$
 of positive conditional mass is available to both and preserves
 the correspondence of the residual laws after refinement.
-This follows from the chain rule of conditional probability
-and Proposition~\ref{p01:t28}. On a finite chain of refinements,
+\item On a finite chain of refinements,
 each positive conditional mass preserves the naturalness
-of the new full prefix. This concerns the continuation presented,
+of the new full prefix.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Both items follow from the chain rule of conditional probability
+and Proposition~\ref{p01:t28}.
+\end{proof}
+This concerns the continuation presented,
 and not a guarantee that the model will happen to generate it.
 For an arbitrary constructor, an independently established
-family context is required, with an actual admissible use
-from each representative; the existence of separate positive
+family context with an actual admissible use
+from each representative is required; the existence of individual positive
 uses does not ensure this. Under the causal certificates
 of Chapter~\ref{sec:ltint-semantic-invariants}, these natural actions give an actual lift.
 
-If every actual transition is calibrated,
-$\pi(y)=f(\pi(x))$, then for a finite word of actions
-$w=(f_1,\ldots,f_n)$ the projection of the relation of actual histories
+A sequence of actions is executed on the actual intermediate states. If each individual transition carries the class of a state to the correct class, then the whole sequence carries the class of the input to the class prescribed by the composition of the actions.
+
+\begin{lemma}[Calibrated transitions]
+\label{ltint:p07:calibrated}
+Let $\pi$ assign to an actual state its class. An actual transition $x\to y$ of an action $f$ is called \emph{calibrated} if
+$\pi(y)=f(\pi(x))$. Let every actual transition be calibrated, and let a finite word of actions
+$w=(f_1,\ldots,f_n)$ be given.
+\begin{enumerate}
+\item The projection of the relation of actual histories of the word $w$
 is contained in the graph of $f_n\circ\cdots\circ f_1$.
-Equality on the declared domain holds exactly when
-there exists at least one full actual history from
-each input class of this domain.
-The proof is by induction on the actual intermediate
-states and the reverse inclusion along an existing history.
-This is a weaker coverage than a lift from each physical
+\item Let the composition $f_n\circ\cdots\circ f_1$ be defined on each input class of the declared domain.
+Then equality on this domain holds exactly when
+there exists at least one complete actual history from
+each of its input classes.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\textit{Item~1} is induction on the actual intermediate
+states. \textit{Item~2} is the reverse inclusion along an existing history.
+\end{proof}
+This is a weaker coverage than a lift from every physical
 representative by Theorem~\ref{p03b:alg-rel-desc}.
 Gluing the transitions of different representatives without an actual
 consistent history is insufficient.
@@ -397,23 +612,42 @@ consistent history is insufficient.
 \subsection{Homomorphism Defect}
 \label{p07:structural-score}
 
-The exact correspondence established in Theorem~\ref{ltint:p07:g2-06} specifies a target that can be approached in training. To study this approach, a measure is needed that accounts not only for the correctness of natural predictions, but also for the actual formation, reading, and transfer of semantic representations. The term ``structural compositionality'' is used in~\cite{p07-lepori2023} in an experimental study of modular execution of subtasks by means of subnetwork extraction. Their criterion is not identical to the homomorphism defect given below. Here we measure the preservation of the operations of an independently specified language by the actual computations of one model.
+The exact correspondence established in Theorem~\ref{ltint:p07:g2-06} specifies a target that can be approached in training. To study this approach, a measure is needed that accounts not only for the correctness of natural predictions, but also for the actual formation, reading, and transfer of semantic representations. The term ``structural compositionality'' is used in~\cite{p07-lepori2023} in an experimental study of modular execution of subtasks by means of subnetwork extraction. Their criterion is not identical to the homomorphism defect given below. Here we measure the preservation of the operations of an independently specified language by the actual computations of one model. This subsection introduces the trial catalog and the discrepancy vectors (Definitions~\ref{ltint:p07:catalog} and~\ref{ltint:p07:discrepancy}), the homomorphism defect (Definition~\ref{ltint:p07:asym-score}), and the functional defect (Definition~\ref{p07:alg-DF}), and gives the simplest estimates for them.
 
-Consider, for example, the statements: ``Anna handed the key to Pete. Pete hung the same key on the hook with the room number and made an entry in the log.'' When inferring Pete's probable official role, the already recognized events, the shared participant, and the identity of the key matter. If the parse is ambiguous, the joint mass of alternatives is preserved, and not a product of separate probabilities. When the use is tested, the previously formed representation of one value is changed, the independent data of the receiver are preserved, and the dependent roles are changed consistently. The possibility of reading the source words again is not prohibited. What is essential is whether a change of the transmitted value leads to a corresponding change of the result, including the representation available to the next act.
+Consider, for example, the statements: ``Anna handed the key to Pete. Pete hung the same key on the hook with the room number and made an entry in the log.'' When inferring Pete's probable official role, the already recognized events, the shared participant, and the identity of the key matter. If the parse is ambiguous, the joint mass of alternatives is preserved, and not a product of separate probabilities. When the use is tested, the previously formed representation of one value is changed, the independent data of the recipient are preserved, and the dependent roles are changed consistently. The possibility of reading the source words again is not prohibited. What is essential is whether a change of the transmitted value leads to a corresponding change of the result, including the representation available to the next act.
 
-\paragraph*{Test system.}
-Before training we fix a finite profile, a signature of semantic operations, a horizon, a finite set of histories $H$, and positive weights $\mu_h$ with sum one. The natural part of the choice of histories and their weights rely on the law of the language and on the labeled hierarchies of Chapter~\ref{sec:p01}. When there are several occurrences, the rule for choosing the occurrence is established in advance. For each history we fix a finite family of tests with positive weights $\lambda_{hj}$ whose sum over $j$ equals one. The histories include all declared constructors, sequential uses, consistent mixed substitutions, and tests of definiteness. The weight of a test is not a natural probability assigned to an artificial text.
+The defect is measured on a previously fixed set of trials. Each trial belongs to one history of uses and has its own weight, so the set determines which operations enter the measure and to what extent.
 
-Let $\theta_t$ be the actual parameters after $t$ training steps in the sense of Definition~\ref{p04:o2}. For all tests at this step the same parameters are used. The rules of marking, extraction, matching of representatives, and carrying out admissible interventions are fixed independently of the success of the test. Roles that were omitted in training are not excluded from the catalog. In a sequential test, the next act is executed on the actually obtained state without returning to the natural reference representation.
+\begin{definition}[Trial catalog]
+\label{ltint:p07:catalog}
+Before training, a finite profile (Definition~\ref{ltint:p00:f01}), a signature of semantic operations, a horizon, and the following data are fixed:
+\begin{itemize}
+\item $H$ --- a finite set of histories;
+\item $\mu_h>0$ --- the weight of a history $h\in H$, with $\sum_h\mu_h=1$;
+\item for each history $h$, a finite family of \emph{trials} with indices $j$ and positive weights $\lambda_{hj}$, where the sum of $\lambda_{hj}$ over $j$ equals one.
+\end{itemize}
+These data together are called the \emph{trial catalog}. The histories include all declared constructors, sequential uses, consistent mixed substitutions, and trials of definiteness.
+\end{definition}
 
-In each test we choose a discrepancy vector $y_{hj}(\theta_t)$ of norm at most one.
+The natural part of the choice of histories and their weights rely on the law of the language and on the labeled hierarchies of Chapter~\ref{sec:p01}. When there are several occurrences, the rule for choosing the occurrence is established in advance. The weight of a trial is not a natural probability assigned to an artificial text.
+
+Let $\theta_t$ be the actual parameters after $t$ training steps in the sense of Definition~\ref{p04:o2}. For all trials at this step the same parameters are used. The rules of marking, extraction, matching of representatives, and carrying out admissible interventions are fixed independently of the success of the trial. Roles that were omitted in training are not excluded from the catalog. In a sequential trial, the next act is executed on the actually obtained state without returning to the natural reference representation.
+
+Each trial compares the actual result with the target and expresses the discrepancy by a vector of norm at most one. The form of the vector depends on what is tested: a law, a representation, or the presence of a mandatory link.
+
+\begin{definition}[Discrepancy vector]
+\label{ltint:p07:discrepancy}
+In each trial a \emph{discrepancy vector} $y_{hj}(\theta_t)$ of norm at most one is chosen.
 \begin{itemize}
 \item For a probabilistic law, we take the difference of the actual and target laws divided by $\sqrt{2}$. Natural answers, joint alternatives, and separating uses under substitutions are tested.
-\item For formation and transfer, we take the difference $v$ of the actual representation and the corresponding reference natural representation in the ports of the receiver. The normalized vector equals $v/\sqrt{1+\|v\|^2}$. Together with the required representation, the preserved shared roles and live data are tested. The metric is transported along with a consistent change of coordinates.
-\item The omission of a necessary carrier, the absence of an admissible transfer, or an incorrect definiteness are accounted for by a unit failure flag of the corresponding test. When a mandatory link of the whole history is absent, unit flags are assigned to all its tests. A correctly reproduced semantic $\bot$ counts as a success, whereas physical non-executability by itself does not count as $\bot$.
+\item For formation and transfer, we take the difference $v$ of the actual representation and the corresponding reference natural representation in the ports of the recipient. The normalized vector equals $v/\sqrt{1+\|v\|^2}$. Together with the required representation, the preserved shared roles and live data are tested. The metric is transported along with a consistent change of coordinates.
+\item The omission of a necessary carrier, the absence of an admissible transfer, or an incorrect definiteness are accounted for by a unit \emph{failure flag} of the corresponding trial. When a mandatory link of the whole history is absent, unit flags are assigned to all its trials. A correctly reproduced semantic $\bot$ counts as a success, whereas physical non-executability by itself does not count as $\bot$.
 \end{itemize}
+\end{definition}
 
 The conditions of origin of the representation, actual reading, and transfer from Chapters~\ref{c5:chapter}--\ref{sec:ltint-semantic-invariants} and Definition~\ref{ltint:p07:g2-05} apply. For different classes, separating probes are required, and for an essential operand, meaningful substitutions with fixed independent arguments. The correctness of a single answer after the representation is removed does not certify the reading of its value. If Lemma~\ref{ltint:p07:g2-07} is applied instead of a direct comparison of physical representations, membership in the image and a common reader with a consistent residual are required; for a nonzero defect, a stable reverse distinction is also required. The presence of a duplicate representation or the possibility of a bypass does not by itself lower the score.
+
+The homomorphism defect is the weighted mean of the squares of the discrepancies over the whole catalog. It equals zero exactly when all trials of the catalog are passed exactly, and it equals one when all trials have failed.
 
 \begin{definition}[Homomorphism defect]
 \label{ltint:p07:asym-score}
@@ -424,36 +658,59 @@ For a fixed catalog we define
  \mathcal C_t&=\sum_h\mu_h c_t(h),\notag\\
  D_t&=1-\mathcal C_t=\|Y_t\|^2,\label{p07:asym-score}
 \end{align}
-where $Y_t=Y(\theta_t)$ is the vector of all discrepancies with the multipliers $\sqrt{\mu_h\lambda_{hj}}$. When the whole history fails, the rule of unit flags stated above applies.
+where
+\begin{itemize}
+\item $e_t(h)$ is the mean square of the discrepancy of the history $h$ at step $t$;
+\item $Y_t=Y(\theta_t)$ is the vector of all discrepancies with the multipliers $\sqrt{\mu_h\lambda_{hj}}$.
+\end{itemize}
+When the whole history fails, the rule of unit flags stated above applies.
 
-The quantity $D_t$ is the homomorphism defect on the declared test catalog. The complement $\mathcal C_t\in[0,1]$ is used only as an auxiliary notation in estimates. The condition $D_t\leq\varepsilon$ bounds the mean square of the normalized defect over the tests by the quantity $\varepsilon$. Here $\varepsilon$ bounds the mean square, and not its root. This condition by itself does not mean convergence in the limit.
+The quantity $D_t$ is called the \emph{homomorphism defect} on the declared trial catalog. The complement $\mathcal C_t\in[0,1]$ is used only as an auxiliary notation in estimates.
 \end{definition}
 
-From the nonnegativity of the summands, the following estimates follow immediately:
+The condition $D_t\leq\varepsilon$ bounds the mean square of the normalized defect over the trials by the quantity $\varepsilon$. Here $\varepsilon$ bounds the mean square, and not its root. This condition by itself does not mean convergence in the limit.
+
+\begin{example}
+Let the catalog contain one history of weight $\mu_h=1$ and two trials with weights $\lambda_{h1}=\lambda_{h2}=1/2$. In the first trial the target law is $(1,0)$ and the actual one is $(1/2,1/2)$; the squared norm of the discrepancy vector equals $\bigl((1/2)^2+(1/2)^2\bigr)/2=1/4$. In the second trial a necessary carrier is absent, and the failure flag gives the squared norm~$1$. Then $e_t(h)=5/8$, the homomorphism defect is $D_t=5/8$, and $\mathcal C_t=3/8$.
+\end{example}
+
+A small mean defect bounds the share of bad histories and the discrepancy of each individual trial, but with a multiplier inverse to its weight.
+
+\begin{lemma}[Estimates by histories and trials]
+\label{ltint:p07:individual}
+For any $u>0$ and any trial $(h,j)$,
 \begin{align}
  \sum_{h:e_t(h)\geq u}\mu_h&\leq\frac{D_t}{u},\qquad u>0,\notag\\
  \|y_{hj}(\theta_t)\|^2&\leq\frac{D_t}{\mu_h\lambda_{hj}}.\label{p07:asym-individual}
 \end{align}
-For $D_t=0$ on the full declared coverage, the tests of the exact Theorem~\ref{ltint:p07:g2-06} hold. A zero error on a part of the signature does not certify the preservation of the omitted operations. In particular, a good mean score with a small weight of some history does not guarantee the accuracy of that history.
+\end{lemma}
+\begin{proof}
+Both estimates follow immediately from the nonnegativity of the summands in~\eqref{p07:asym-score}.
+\end{proof}
+For $D_t=0$ on the full declared coverage, the trials of the exact Theorem~\ref{ltint:p07:g2-06} hold. A zero error on a part of the signature does not certify the preservation of the omitted operations. In particular, a good mean score with a small weight of some history does not guarantee the accuracy of that history.
 
 \paragraph{Functional defect on the same catalog.}
 The defect $D$ of Definition~\ref{ltint:p07:asym-score} accounts,
 among other things, for discrepancies of physical representations. On the same
-catalog we single out the error of reproducing joint functions.
+catalog we single out the error of reproducing joint functions: it accounts for the observable laws and the mandatory statuses, but not for the coordinates of representations.
 
 \begin{definition}[Functional defect]\label{p07:alg-DF}
-On a previously declared finite catalog $H$ with all
+Let a previously declared finite catalog $H$ be given with all
 original weights $\omega_{hj}=\mu_h\lambda_{hj}>0$
-and weight sum one, for a comparable probabilistic observation
-we set $e^F_{hj}=\|q_{hj}-p_{hj}\|^2/2$.
-For a mandatory absent formation, use,
+and weight sum one. The losses of the trials are defined as follows.
+\begin{itemize}
+\item For a comparable probabilistic observation
+we set $e^F_{hj}=\|q_{hj}-p_{hj}\|^2/2$, where $q_{hj}$ is the actual law and $p_{hj}$ is the target law.
+\item For a mandatory absent formation, use,
 transfer, erroneous failure, or incorrect definiteness,
 a unit loss is retained with the corresponding original weight,
 taking into account the rule of failure of the whole history.
-For a provided and correctly executed undefined
+\item For a provided and correctly executed undefined
 action, the status loss equals zero.
-An unverified row has a separate status of unknown
+\item An unverified row has a separate status of unknown
 and is not declared successful.
+\end{itemize}
+The \emph{functional defect} is the quantity
 \[
  D_F=\sum_{h,j}\omega_{hj}e^F_{hj}.
 \]
@@ -461,78 +718,140 @@ On an unverified row the actual loss is unknown;
 in estimation its conservative upper bound equals one.
 \end{definition}
 $D_F$ does not by itself include the deviation of functionally
-equivalent physical coordinates from one chosen record.
-In general $D_F$ and $D$ may differ. For the application of
+equivalent physical coordinates from one chosen representation.
+In the general case $D_F$ and $D$ may differ. For the application of
 Theorem~\ref{ltint:p07:g2-06}, physical checks are also required.
-Matching of hidden joint laws is admissible only
+The comparison of hidden joint laws is admissible only
 under conditions~\eqref{p06:alg-F6}; otherwise the
 observable factor is compared.
 
-On a natural support with at most $m$ covered
-probabilistic observations and weights not below $w_{\min}$,
-Pinsker's inequality and the chain rule for KL give the signature error
-$e^0_h\leq C_h\sqrt{L_{Z(h)}}$,
+\begin{example}
+Let in a transfer trial the actual representation differ from the reference one by a vector $v\ne0$, while all observable laws and statuses coincide with the target ones. Then the contribution of this trial to the homomorphism defect equals $\omega_{hj}\|v\|^2/(1+\|v\|^2)>0$, and its contribution to the functional defect equals zero.
+\end{example}
+
+On successful rows the functional defect is estimated through the natural risk and through a proven bound on the deviation of a mixed input from the natural support. The \emph{natural support} of a trial is the natural state with which the actually reached mixed input is compared.
+
+\begin{lemma}[Signature error through the natural risk]
+\label{ltint:p07:fun-signature}
+Let the natural support of a history $h$ contain at most $m$ covered
+probabilistic observations with weights not below $w_{\min}$, and let $L_{Z(h)}$ be the natural excess risk on this support.
+\begin{enumerate}
+\item The signature error on the support satisfies the estimate
+$e^0_h\leq C_h\sqrt{L_{Z(h)}}$ with
 $C_h\leq\sqrt{2m/w_{\min}}$.
-If the actually reached mixed input is connected to
+\item Let the actually reached mixed input be connected with
 the support by a proven bound $\mathcal B_h$ of the full response
-by Chapter~\ref{p03b:chapter}, then on successful comparable rows
+by Chapter~\ref{p03b:chapter}. Then on successful comparable rows
 \begin{equation}\label{p07:alg-A7}
  D_{\rm fun}^{\rm raw}
  \leq2\sum_h\mu_h C_h^2L_{Z(h)}
        +2\sum_h\mu_h\mathcal B_h^2 ,
 \end{equation}
 where $D_{\rm fun}^{\rm raw}$ is the unnormalized sum
-of the squared signature errors with their established weights.
-This is an immediate consequence of
+of the squares of the signature errors with their established weights.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\textit{Item~1.} Pinsker's inequality and the chain rule for KL give the estimate of the signature error. \textit{Item~2} is an immediate consequence of
 $(e^0_h+\mathcal B_h)^2\leq2(e^0_h)^2+2\mathcal B_h^2$.
-Next, the second summand is estimated through the proven
-physical and price bounds on the corresponding domains;
+\end{proof}
+Below, the second summand is estimated through proven
+physical and cost bounds on the corresponding domains;
 its smallness is not assumed by itself. No actually obtained
-intermediate input is replaced by a reference one.
+intermediate input is replaced by the reference one.
 
-\subsection{Execution Cost and Acquisition Cost}
+\subsection{Cost of Execution and Cost of Acquisition}
 \label{p07:acquisition-price}
 
-As a general framework for comparing ways of execution we use the analysis of resource rationality by Lieder and Griffiths~\cite{ltint-lieder2020}. In the transformer considered here, repeated use of a lower semantic unit creates an opportunity for saving: the formation of its value has already been paid for in learning other constructions, and for a new consumer it may be cheaper to obtain a ready representation than to recompute it from the words. However, the presence of such an opportunity and the direction of the actual training step are different statements.
+As a general framework for comparing ways of execution, we use the analysis of resource rationality of Lieder and Griffiths~\cite{ltint-lieder2020}. In the transformer considered here, the repeated use of a lower semantic unit (Definition~\ref{c5:target}) creates a possibility of saving: the formation of its value has already been paid for in the acquisition of other constructions, and for a new consumer it may be cheaper to obtain a ready representation than to recompute it from the words. However, the presence of such a possibility and the direction of the actual training step are different statements. This subsection introduces the saving at execution (Definition~\ref{ltint:p07:asym-economy}) and, separately, the cost of acquisition, that is, the cost of changing the parameters (Lemma~\ref{ltint:p07:contrast}).
 
-\begin{definition}[Saving in execution]
+One and the same requirement of a history can be fulfilled in two ways: by reading a previously formed value or by computing it anew. The saving at execution shows by how much the first way is cheaper than the second in the current model.
+
+\begin{definition}[Saving at execution]
 \label{ltint:p07:asym-economy}
-For a history $h$ and the current model, compare two admissible ways of fulfilling the same requirement while preserving the remaining declared functions and a consistent quality. Denote by $K_t^{\mathrm{read}}(h)$ and $K_t^{\mathrm{new}}(h)$ the infima of the cost in the corresponding classes of ways: reading a previously formed value and recomputation. The cost includes the necessary connection, transfer, and preservation of the representation; shared costs are counted once. Given established comparability, nonempty admissible classes, and finite infima, set
+For a history $h$ and the current model, compare two admissible ways of fulfilling the same requirement while preserving the other declared functions and a consistent quality. The following are considered:
+\begin{itemize}
+\item $K_t^{\mathrm{read}}(h)$ --- the infimum of the cost over the class of ways that read a previously formed value;
+\item $K_t^{\mathrm{new}}(h)$ --- the infimum of the cost over the class of ways that compute the value anew.
+\end{itemize}
+The cost includes the necessary connection, transfer, and preservation of the representation; common expenses are counted once. When comparability has been established, the admissible classes are nonempty, and the infima are finite, the \emph{saving at execution} is the quantity
 \begin{equation}
  G_t(h)=[K_t^{\mathrm{new}}(h)-K_t^{\mathrm{read}}(h)]_+ .
  \label{p07:asym-execution-gap}
 \end{equation}
-If comparability is not established, a positive saving for this history is not considered proved; in estimates that use $G_t$, a zero lower bound can be taken for it.
+Here $[a]_+=\max(a,0)$ is the positive part of a number. If comparability has not been established, a positive saving for this history is not considered proved; in estimates that use $G_t$, the zero lower bound may be taken for it.
 \end{definition}
 
-The quantity $G_t$ is the positive part of the difference of the costs of the two ways of execution, and not an independent principle of optimality or an opportunity cost. It refers to execution within the declared resource contract of Chapter~\ref{c5:chapter}. It is not an additional term of the expected risk. In particular, a positive saving in the sensitivity and scale of representations does not mean a decrease in the number of dense operations. The cost minimum also remains an independent condition.
+The quantity $G_t$ is the positive part of the difference of the costs of two ways of execution, and not an independent principle of optimality or an opportunity cost. It refers to execution within the declared resource contract of Chapter~\ref{c5:chapter} (Definition~\ref{c5:price}). It is not an additional term of the expected risk. In particular, a positive saving in the sensitivity and scale of representations does not mean a decrease in the number of dense operations. The cost minimum also remains an independent condition.
 
-For gradient training we consider separately the cost of changing the independent parameters, namely the squared norm of an admissible correction in the Euclidean metric of Definition~\ref{p04:o2}. Let $a$ and $b$ be the projections of the gradients of two contributions to one contrast onto the space of admissible changes. The difference of the derivatives of these contributions in the direction $a+b$ equals $\|a\|^2-\|b\|^2$: the mixed inner products cancel. For a finite small step this is a statement about first-order increments. It does not assume independence of their parameters. The actual use of a value is determined by donor probes, and not by such a decomposition alone. The effects of joint training and of bias toward feature reuse have been studied, in particular, for diagonal linear and one-hidden-layer ReLU networks in~\cite{p07-lippl2024}; the conclusions for these models do not transfer automatically to a transformer.
+For gradient training we consider separately the \emph{cost of acquisition}, that is, the cost of changing the independent parameters: the squared norm of an admissible correction in the Euclidean metric of Definition~\ref{p04:o2}. The following lemma compares two contributions to one contrast along their common direction.
 
-Thus the step of full gradient descent is determined by the expected risk of next-token prediction. The squared norm of the correction to the parameters serves as a measure of the acquisition cost. In estimate~\eqref{p07:asym-directed}, the error of the history $h$ enters with the weight $\mu_h G_t(h)$, which accounts for its original weight and the saving in execution. Mixed tests do not enter the training risk. As Proposition~\ref{ltint:p07:asym-64} shows, a positive saving is compatible with the preservation of the transfer error in the training limit.
+\begin{lemma}[Comparison of two contributions along a common direction]
+\label{ltint:p07:contrast}
+Let $a$ and $b$ be the projections of the gradients of two contributions to one contrast onto the space of admissible changes. The difference of the derivatives of these contributions in the direction $a+b$ equals $\|a\|^2-\|b\|^2$.
+\end{lemma}
+\begin{proof}
+The difference of the derivatives equals the difference of the inner products of $a$ and $b$ with the vector $a+b$; the mixed inner products cancel.
+\end{proof}
+For a finite small step, this is a statement about first-order increments. It does not assume independence of the parameters of the two contributions. The actual use of a value is determined by donor probes, and not by one such decomposition. The effects of joint training and the bias toward reuse of features have been studied, in particular, for diagonal linear and one-layer ReLU networks in~\cite{p07-lippl2024}; conclusions for these models do not transfer automatically to a transformer.
 
-\subsection{Change of the Homomorphism Defect in Training}
+Thus, a step of full gradient descent is determined by the expected risk of next-token prediction. The squared norm of the correction to the parameters serves as a measure of the cost of acquisition. In estimate~\eqref{p07:asym-directed}, the error of a history $h$ enters with the weight $\mu_h G_t(h)$, which accounts for its original weight and the saving at execution. Mixed trials do not enter the training risk. As Proposition~\ref{ltint:p07:asym-64} shows, a positive saving is compatible with the persistence of the transfer error in the limit of training.
+
+\subsection{Change of the Homomorphism Defect During Training}
 \label{p07:trajectory}
 
-We decompose the vector of tests
+Training decreases the expected risk, whereas the homomorphism defect does not enter the risk. To relate them, the vector of trials is divided into a part accessible through the expected risk and a remainder (Definition~\ref{ltint:p07:XV}). Lemma~\ref{ltint:p07:natural-part} estimates the first part through the excess risk, Proposition~\ref{ltint:p07:asym-59} estimates the defect along the trajectory, and Lemma~\ref{ltint:p07:overlap} shows how repeated use affects this estimate.
+
+\begin{definition}[Natural and residual parts of the vector of trials]
+\label{ltint:p07:XV}
+Decompose the vector of trials
 \[
  Y(\theta)=X(\theta)+V(\theta).
 \]
-For a natural row of a probabilistic test, we include in $X$ its normalized prediction error with the weight of the test; if there is no failure, $X=Y$ in this block. In a test of a mixed probabilistic law whose independent target is the law of the corresponding natural donor row, we include in $X$ the prediction error on this natural row with the same weight and normalization. For tests that have no such natural row, including direct checks of representations, we set $X=0$. With a failure flag, the rule for computing $X$ does not change: the flag enters $Y$, and does not replace the natural probabilistic error in $X$. We set $V=Y-X$. Thus $X$ measures the part of the error that is accessible through the expected risk, and $V$ includes the discrepancy between the transferred and natural results, the physical representations, and the requirements that do not enter this risk. The quantity $V$ is not merely the error of recomputation.
+The \emph{natural part} $X$ is defined by blocks of trials.
+\begin{itemize}
+\item For a natural row of a probabilistic trial, that is, a trial on a natural prefix, we include in $X$ its normalized prediction error with the weight of the trial; if there is no failure, in this block $X=Y$.
+\item In a trial of a mixed probabilistic law whose independent target is the law of the corresponding natural donor row, we include in $X$ the prediction error on this natural row with the same weight and normalization.
+\item For trials that have no such natural row, including direct checks of representations, we set $X=0$.
+\end{itemize}
+Under a failure flag the rule for computing $X$ does not change: the flag enters $Y$, and does not replace the natural probabilistic error in $X$. The \emph{residual part} is $V=Y-X$.
+\end{definition}
 
-Denote $\Delta_t=R(\theta_t)-R_B$, where $R_B$ is defined in Definition~\ref{p04:o1}. For each natural prefix $x$, let $w_x$ be the total weight of the next-symbol tests assigned to it. If only such rows are present, one can take $\kappa=\max_x w_x/P(x)$, and when continuation laws are added, the total coefficients over common descendant prefixes are taken into account (Lemma~\ref{p04:risk-prefix} and Theorem~\ref{p04:ladder-L}). If the natural component is absent, we take $\kappa=0$. Then
+Thus $X$ measures the part of the error that is accessible through the expected risk, and $V$ includes the discrepancy between the transferred and the natural results, the physical representations, and the requirements that do not enter this risk. The quantity $V$ is not merely the error of recomputation.
+
+The natural part is estimated through the excess risk. For this a coefficient is needed that compares the weights of the trials assigned to a natural prefix with the probability of this prefix in the law of the language.
+
+\begin{lemma}[Natural part of the defect]
+\label{ltint:p07:natural-part}
+Denote $\Delta_t=R(\theta_t)-R_B$, where $R_B$ is given in Definition~\ref{p04:o1}. For each natural prefix $x$, let $w_x$ be the total weight of the next-symbol trials assigned to it. The constant $\kappa$ is chosen as follows.
+\begin{itemize}
+\item If only such rows are present, one may take $\kappa=\max_x w_x/P(x)$.
+\item When continuation laws are added, the total coefficients over common descendant prefixes are accounted for (Lemma~\ref{p04:risk-prefix} and Theorem~\ref{p04:ladder-L}).
+\item If the natural component is absent, we take $\kappa=0$.
+\end{itemize}
+Then
 \begin{equation}
  \|X_t\|^2\leq\kappa\Delta_t .
  \label{p07:asym-natural}
 \end{equation}
-For a normalized difference of two distributions, the squared norm does not exceed the square of the total variation, which by Pinsker's inequality is at most half the KL. For the continuation law the corresponding estimate follows from the hierarchy theorem. Summation with the prespecified weights gives~\eqref{p07:asym-natural}; the constant chosen is conservative.
+\end{lemma}
+\begin{proof}
+For a normalized difference of two distributions, the squared norm does not exceed the square of the total variation, which by Pinsker's inequality is at most half of the KL. For the continuation law, the corresponding estimate follows from Theorem~\ref{p04:ladder-L} on the hierarchy. Summation with the previously specified weights gives~\eqref{p07:asym-natural}; the chosen constant is conservative.
+\end{proof}
 
-\begin{proposition}[Estimate of the defect along a trajectory]
+The residual part changes only together with the parameters. If its change at each step is bounded by the length of the step and a jump, then the total change is estimated through the decrease of the risk, since the sum of the squared step lengths of gradient descent is bounded by this decrease.
+
+\begin{proposition}[Estimate of the defect along the trajectory]
 \label{ltint:p07:asym-59}
-Let the conditions of Lemma~\ref{p04:o4} hold. On the segment of each step $t$, the change of $V$ is bounded by the quantity
+Let the conditions of Lemma~\ref{p04:o4} hold, and let $\eta$ be the step of gradient descent (Definition~\ref{p04:o2}). On the segment of each step $t$, the change of $V$ is bounded by
 \[
  b_t\|\theta_{t+1}-\theta_t\|+j_t,\qquad b_t,j_t\geq0.
 \]
+Here
+\begin{itemize}
+\item $b_t$ is the bound of the sensitivity of $V$ to the parameters on the segment of the step;
+\item $j_t$ is the bound of the jumps of $V$ on the segment of the step.
+\end{itemize}
 In particular, on a smooth segment it suffices that $\|DV\|\leq b_t$ and $j_t=0$; for a piecewise smooth change, $j_t$ includes the sum of the norms of the jumps. Then for any $l<T$
 \begin{equation}
  \sqrt{D_T}\leq
@@ -543,104 +862,142 @@ In particular, on a smooth segment it suffices that $\|DV\|\leq b_t$ and $j_t=0$
 \end{equation}
 \end{proposition}
 \begin{proof}
-Lemma~\ref{p04:o4} gives $\sum_{t=l}^{T-1}\|\theta_{t+1}-\theta_t\|^2\leq2\eta(\Delta_l-\Delta_T)$. We sum the estimates of the change of $V$, apply the Cauchy inequality to the products $b_t\|\theta_{t+1}-\theta_t\|$, and then~\eqref{p07:asym-natural}.
+Lemma~\ref{p04:o4} gives $\sum_{t=l}^{T-1}\|\theta_{t+1}-\theta_t\|^2\leq2\eta(\Delta_l-\Delta_T)$. We sum the estimates of the change of $V$, apply the Cauchy--Schwarz inequality to the products $b_t\|\theta_{t+1}-\theta_t\|$, and then apply~\eqref{p07:asym-natural}.
 \end{proof}
 
-To estimate the cost of changing $V$, control of the derivative over all admissible parameter directions is required. If $\|DV(\theta_t)\|_{\mathrm{op}}\leq b_t$ on these directions, then for any correction $u$ with $\|DV(\theta_t)[u]\|=1$ we have $1\leq b_t\|u\|$. For $b_t>0$ the lower bound $\|u\|^2\geq 1/b_t^2$ follows, and for $b_t=0$ a unit change is impossible to first order. An estimate of the increment along the actual step does not by itself give such a conclusion. In estimating $b_t$, the changes of the reference representations, of the residual, and of all shared parameters are taken into account. For smooth segments this quantity can be estimated from the differentials of the standard operators, without assuming the correctness of the mixed answer. At jumps, the corresponding part of the error must be accounted for separately.
+To estimate the cost of changing $V$, control of the derivative over all admissible parameter directions is required. If $\|DV(\theta_t)\|_{\mathrm{op}}\leq b_t$ on these directions, then for any correction $u$ with $\|DV(\theta_t)[u]\|=1$ we have $1\leq b_t\|u\|$. For $b_t>0$ this gives the lower bound $\|u\|^2\geq 1/b_t^2$, and for $b_t=0$ a unit change is impossible to first order. An estimate of the increment along the actual step does not by itself give such a conclusion. In estimating $b_t$, the changes of the reference representations, of the residual, and of all shared parameters are accounted for. For smooth segments this quantity can be estimated through the differentials of the standard operators, without assuming the correctness of the mixed answer. For jumps, the corresponding part of the error must be accounted for separately.
 
-\paragraph*{Influence of several uses.}
+\paragraph*{The influence of several uses.}
+The sensitivity of $V$ is composed of the sensitivities of the individual histories. If the histories are sensitive to different directions of the parameters, then their contributions to the total sensitivity are averaged, and not added.
+
+\begin{lemma}[Sensitivity under several uses]
+\label{ltint:p07:overlap}
 Let $V_h$ be the block of $V$ without the multiplier $\sqrt{\mu_h}$ (the internal weights $\lambda_{hj}$ are retained). Assume that for each parameter direction $u$
 \[
  \|DV_h u\|\leq B\|P_h u\|+\xi\|u\|,
 \]
-where $P_h$ is the orthogonal projector onto the parameter directions to which the remaining computations of the history $h$ are sensitive, and $B,\xi\geq0$ are common. Then
+where
+\begin{itemize}
+\item $P_h$ is the orthogonal projector onto the parameter directions to which the remaining computation of the history $h$ is sensitive;
+\item $B,\xi\geq0$ are constants common to all histories.
+\end{itemize}
+Then
 \begin{equation}
  \|DV\|\leq B\sqrt{\left\|\sum_h\mu_hP_h\right\|}+\xi .
  \label{p07:asym-overlap}
 \end{equation}
-Indeed, we apply the triangle inequality in the direct sum over $h$ and the equality
+\end{lemma}
+\begin{proof}
+We apply the triangle inequality in the direct sum over $h$ and the equality
 $\sum_h\mu_h\|P_hu\|^2=\langle u,(\sum_h\mu_hP_h)u\rangle$.
-For $k$ equally weighted requirements with $\|\sum_hP_h\|\leq m$ we obtain $B\sqrt{m/k}+\xi$. Disjoint spaces give $m=1$, and identical nonzero projectors give $m=k$. Thus multiple use creates a quantitative advantage under bounded overlap of directions, and not by itself. A common bypass that uses the same set of parameters for all requirements may have no such advantage.
+\end{proof}
+For $k$ equally weighted requirements with $\|\sum_hP_h\|\leq m$ we obtain $B\sqrt{m/k}+\xi$. Disjoint spaces give $m=1$, and identical nonzero projectors give $m=k$. Thus repeated use creates a quantitative advantage under bounded overlap of the directions, and not by itself. A common bypass that uses the same set of parameters for all requirements may have no such advantage.
 
-\subsection{Acquisition Cost and Estimate of the Defect}
+\subsection{Cost of Acquisition and an Estimate of the Defect}
 \label{p07:learning-economy}
 
-In the preceding estimate, the sum of sensitivities may grow with the number of steps. We obtain an estimate valid on the whole trajectory up to a local minimum, by comparing the cost of the available improvement of the natural prediction with the cost of changing the residual discrepancy $V$.
+In the previous estimate the sum of the sensitivities may grow with the number of steps. We obtain an estimate that holds on the whole trajectory up to a local minimum, by comparing the cost of the accessible improvement of the natural prediction with the cost of changing the residual discrepancy $V$. Theorem~\ref{ltint:p07:asym-60} gives this estimate, Lemma~\ref{ltint:p07:progress-equiv} rewrites its main condition through the gradient, and the remarks after it show how the quantitative conditions are verified.
 
-The proof uses the known estimate of the length of the gradient descent trajectory under the Polyak--\L{}ojasiewicz condition: see~\cite[Theorem~9 and Appendix~B]{p07-gupta2021}. Here the gradient condition is derived from the cost of the available improvement, and the length estimate is applied locally to the change of the homomorphism defect.
+The proof uses a known estimate of the length of the trajectory of gradient descent under the Polyak--{\L}ojasiewicz condition: see~\cite[Theorem~9 and Appendix~B]{p07-gupta2021}. Here the condition on the gradient is derived from the cost of the accessible improvement, and the length estimate is applied locally to the change of the homomorphism defect.
 
-\begin{theorem}[Gradient training under comparison of the acquisition cost]
+The main condition of the theorem says that at every point there exists a cheap correction of the parameters that decreases the excess risk by an amount of the same order as the remaining excess. Then the descent converges quickly, its trajectory is short, and the residual part $V$ has time to change only little.
+
+\begin{theorem}[Gradient training under a comparison of the cost of acquisition]
 \label{ltint:p07:asym-60}
-The count starts from step $l$. Let $R$ satisfy the conditions of Lemma~\ref{p04:o4} on a convex domain of independent weights, let $\Delta=R-R_B\geq d\geq0$, and let $V$ be Lipschitz with the constant $1/\sqrt J$, $J>0$. Denote $L=\Delta-d$. Assume that at each point of the domain, for $L>0$, there exists an admissible tangent correction $u$ of all independent parameters with
+The count starts from step $l$. Let $R$ satisfy the conditions of Lemma~\ref{p04:o4} on a convex domain of independent weights, let $\Delta=R-R_B\geq d\geq0$, and let $V$ be Lipschitz with the constant $1/\sqrt J$, $J>0$. Denote $L=\Delta-d$. Here
+\begin{itemize}
+\item $d$ is the attainable level of the excess risk;
+\item $L$ is the excess of the excess risk over this level;
+\item $J>0$ is the quantity inverse to the square of the Lipschitz constant of the residual part $V$.
+\end{itemize}
+Assume that at each point of the domain with $L>0$ there exists an admissible tangent correction $u$ of all independent parameters with
 \begin{align}
  DR[u]&\leq-L,\notag\\
  \|u\|^2&\leq K L,\qquad K>0 .
  \label{p07:asym-progress}
 \end{align}
-For comparison with the learning of a common reader, it suffices to exhibit such a correction in its admissible directions; the actual optimizer is not restricted to these directions.
+For a comparison with the acquisition by a common reader, it suffices to present such a correction in its admissible directions; the actual optimizer is not restricted to these directions.
 
-Let the closed ball of radius $4\sqrt{K L_l}$ centered at $\theta_l$ lie inside the admissible domain, let the estimates hold in its neighborhood with a margin for the full next step, and let $K$ be increased, if necessary, so that
+Let the closed ball of radius $4\sqrt{K L_l}$ centered at $\theta_l$ lie inside the admissible domain, let the estimates hold in its neighborhood with a margin for the full next step, and let $K$ be increased if necessary so that
 \[
  q=1-\frac{\eta}{2K}\in[0,1),\qquad
  s=4\sqrt{\frac KJ}.
 \]
-Then the actual gradient descent converges to a trained configuration in the sense of Definition~\ref{p04:o5} with $\Delta_\infty=d$ and
+Set
+\[
+ F=\sqrt{\kappa d}+\|V_l\|+s\sqrt{L_l}.
+\]
+Then the following statements hold.
+\begin{enumerate}
+\item The actual gradient descent converges to a configuration trained in the sense of Definition~\ref{p04:o5} with $\Delta_\infty=d$, and
 \begin{align}
  L_T&\leq q^{T-l}L_l,\notag\\
  \sqrt{D_T}&\leq\sqrt{\kappa d}+\|V_l\|
        +s\sqrt{L_l}+(\sqrt\kappa-s)\sqrt{L_T}.
  \label{p07:asym-growth}
 \end{align}
-For $s<\sqrt\kappa$ the right-hand side decreases together with $L_T$; an explicit nonincreasing upper bound is obtained by replacing $\sqrt{L_T}$ with $q^{(T-l)/2}\sqrt{L_l}$. This is a decrease of the guaranteed upper bound on the defect, and not monotonicity of $\mathcal C_t$ at each step.
-
-Set
-\[
- F=\sqrt{\kappa d}+\|V_l\|+s\sqrt{L_l}.
-\]
-The limit $\mathcal C_\infty$ exists. If $F<\|X_l\|-\|V_l\|$, then the defect strictly decreases between the start and the limit:
+\item For $s<\sqrt\kappa$ the right-hand side of~\eqref{p07:asym-growth} decreases together with $L_T$; an explicit nonincreasing upper bound is obtained by replacing $\sqrt{L_T}$ with $q^{(T-l)/2}\sqrt{L_l}$.
+\item The limit $\mathcal C_\infty$ exists.
+\item If $F<\|X_l\|-\|V_l\|$, then the defect strictly decreases between the start and the limit:
 \begin{equation}
  \mathcal C_\infty-\mathcal C_l
  \geq(\|X_l\|-\|V_l\|)^2-F^2>0.
  \label{p07:asym-strict}
 \end{equation}
+\end{enumerate}
 \end{theorem}
 \begin{proof}
 See Appendix~\ref{p07:asym-training-proof}.
 \end{proof}
+The second statement is a decrease of the guaranteed upper bound of the defect, and not monotonicity of $\mathcal C_t$ at each step.
 
-For $L>0$ and admissible corrections forming a linear
-subspace $E$, condition~\eqref{p07:asym-progress}
-is equivalent to $\|g_E\|^2\geq L/K$, where $g_E=P_E\nabla R$
-and $P_E$ is the orthogonal projection onto $E$. For necessity
+If the admissible corrections form a linear subspace, condition~\eqref{p07:asym-progress} is equivalent to a lower bound for the norm of the projection of the gradient onto this subspace.
+
+\begin{lemma}[Progress condition through the gradient]
+\label{ltint:p07:progress-equiv}
+Let $L>0$, let the admissible corrections form a linear
+subspace $E$, let $P_E$ be the orthogonal projection onto $E$, and let $g_E=P_E\nabla R$. Then condition~\eqref{p07:asym-progress}
+is equivalent to $\|g_E\|^2\geq L/K$.
+\end{lemma}
+\begin{proof}
+For necessity,
 we apply the Cauchy--Schwarz inequality to $\langle g_E,u\rangle$.
-In the converse direction we take $u=-Lg_E/\|g_E\|^2$. Then $DR[u]=-L$
-and $\|u\|^2\leq KL$. In all available directions of the parameter space,
+In the reverse direction we take $u=-Lg_E/\|g_E\|^2$. Then $DR[u]=-L$
+and $\|u\|^2\leq KL$.
+\end{proof}
+For all available directions of the parameter space,
 $g_E=\nabla R$. In a concrete profile it is checked separately
-which corrections are available to a common reader, taking into account
-all of its uses. For the passage from the length of the trajectory to an estimate
-of the defect, the Lipschitz condition on $V$ is used.
+which corrections are available to the common reader, taking into account
+all its uses. For the passage from the length of the trajectory to an estimate of
+the defect, the Lipschitz condition on $V$ is used.
 
-\paragraph*{Verification of the quantitative conditions.}
-Condition~\eqref{p07:asym-progress} gives an upper bound on the cost of one available improvement of the expected risk. For example, consider the table $Z$ of natural logits and an attainable reference table $Z^0$ of risk $R_B+d$. If for the actual differential one can solve
+\begin{remark}[Verification of the quantitative conditions]
+\label{ltint:p07:progress-check}
+Condition~\eqref{p07:asym-progress} gives an upper bound for the cost of one accessible improvement of the expected risk. For example, consider the table $Z$ of natural logits and an attainable reference table $Z^0$ of risk $R_B+d$. If for the actual differential one can solve
 \[
  DZ[u]=Z^0-Z,\qquad \|u\|^2\leq K L,
 \]
-then~\eqref{p07:asym-progress} follows from the convexity of the cross-entropy in the logits. It suffices to have the estimate $\|Z^0-Z\|^2\leq M L$, membership of the right-hand side in the image of the differential under consideration, and a lower bound $\sigma>0$ for its nonzero singular values: then $K=M/\sigma^2$ is suitable. For a common reader, the differential is taken jointly over all its applications. Null directions are not inverted. With a mandatory EOS, the exact target table may have no finite logits; in that case condition~\eqref{p07:asym-progress} is used with an attainable local level $d$, or the finite estimate~\eqref{p07:asym-path}.
+then~\eqref{p07:asym-progress} follows from the convexity of the cross-entropy in the logits. Sufficient are the estimate $\|Z^0-Z\|^2\leq M L$, the membership of the right-hand side in the image of the differential under consideration, and a lower bound $\sigma>0$ for its nonzero singular values: then $K=M/\sigma^2$ is suitable. For a common reader, the differential is taken jointly over all its applications. The zero directions are not inverted. With a mandatory EOS, the exact target table may have no finite logits; in that case one uses condition~\eqref{p07:asym-progress} with an attainable local level $d$, or the finite estimate~\eqref{p07:asym-path}.
 
-With the estimate of $1/\sqrt J$ by~\eqref{p07:asym-overlap}, the term $s\sqrt{L_l}$ can be bounded above by
+When $1/\sqrt J$ is estimated by~\eqref{p07:asym-overlap}, the term $s\sqrt{L_l}$ can be bounded above by
 \[
  4B\sqrt{KmL_l/k}+4\xi\sqrt{KL_l}.
 \]
-For fixed $B,K,L_l$ and bounded $m$, the first term decreases with the number of equally weighted uses. The second accounts for the remaining common directions. The already existing discrepancy $\|V_l\|$ is retained in the guarantee: the repetition of uses does not automatically remove bypasses that have already formed.
+For fixed $B,K,L_l$ and bounded $m$, the first term decreases with the number of equally weighted uses. The second accounts for the remaining common directions. The already existing discrepancy $\|V_l\|$ is retained in the guarantee: the repetition of uses does not automatically eliminate bypasss that have already formed.
+\end{remark}
 
-\subsection{Probabilistic Estimate of the Defect}
+\subsection{A Probabilistic Estimate of the Defect}
 \label{p07:learning-probability}
 
-The probabilities of texts and the probabilities of the initial parameters are of different nature. Let $\nu$ be the law of the initial independent parameters, specified before training. After the start is chosen, full gradient descent is deterministic. For $l>0$ the image of $\nu$ under the same training process is used. We assume measurability of the rules for choosing representations and tests.
+The probabilities of texts and the probabilities of the initial parameters have different natures. This subsection first transfers the estimate of Theorem~\ref{ltint:p07:asym-60} to a random start of training (Corollary~\ref{ltint:p07:asym-61}). Then it estimates the functional error of a whole history: through a direct contract for a mosaic (Proposition~\ref{ltint:p07:mosaic}), through a general quantitative bound (Theorem~\ref{p07:alg-J2}), and by groups of the catalog (Proposition~\ref{ltint:p07:groups}). Finally, Theorem~\ref{p07:alg-J6} shows when, at a nonzero error, the discrete functional factor is recovered exactly.
+
+Let $\nu$ be the law of the initial independent parameters, specified before training. After the start is chosen, full gradient descent is deterministic. For $l>0$ the image of $\nu$ under the same training process is used. We assume the measurability of the rules for choosing representations and trials.
+
+If the conditions of Theorem~\ref{ltint:p07:asym-60} hold for almost all starts and the initial discrepancies are small on average, then by Markov's inequality its conclusion holds with high probability.
 
 \begin{corollary}[Probabilistic estimate of the decrease of the defect]
 \label{ltint:p07:asym-61}
-Let the general conditions of Theorem~\ref{ltint:p07:asym-60} with the same constants be established for all starts except a set of measure at most $\delta_0$, and on this domain let $L_l\leq H_0$. For a fixed reference table $X^0$, let
+Let the general conditions of Theorem~\ref{ltint:p07:asym-60} with the same constants be established for all starts except a set of measure at most $\delta_0$, and let $L_l\leq H_0$ on this domain. For a fixed reference table $X^0$, let
 \[
  \mathbb E_\nu\|V_l\|^2\leq m_V,\qquad
  \mathbb E_\nu\|X_l-X^0\|^2\leq m_X.
@@ -652,6 +1009,13 @@ For $v,x>0$ set
  \delta&=\delta_0+m_V/v^2+m_X/x^2.
  \label{p07:asym-prob-parameters}
 \end{align}
+Here
+\begin{itemize}
+\item $v$ and $x$ are the chosen thresholds for $\|V_l\|$ and $\|X_l-X^0\|$;
+\item $F_0$ is an upper bound for the quantity $F$ of Theorem~\ref{ltint:p07:asym-60} on the good event;
+\item $B_0$ is a lower bound for the difference $\|X_l\|-\|V_l\|$ on the good event;
+\item $\delta$ is the total measure of the exceptions.
+\end{itemize}
 If $B_0>F_0$ and $\delta<1$, then with probability at least $1-\delta$ simultaneously
 \begin{align}
  \mathcal C_\infty&\geq1-F_0^2,\notag\\
@@ -660,77 +1024,98 @@ If $B_0>F_0$ and $\delta<1$, then with probability at least $1-\delta$ simultane
 \end{align}
 \end{corollary}
 \begin{proof}
-Markov's inequality for the squared norms and the union bound for the probability of the exceptional sets give, with probability at least $1-\delta$, the validity of the conditions of the theorem, $\|V_l\|\leq v$, and $\|X_l-X^0\|\leq x$. On this event $\|X_l\|-\|V_l\|\geq B_0$, and $F\leq F_0$. We apply~\eqref{p07:asym-growth}--\eqref{p07:asym-strict}. Independence of the events is not required.
+Markov's inequality for the squared norms and the estimate of the probability of a union of exceptions give, with probability at least $1-\delta$, the conditions of the theorem, $\|V_l\|\leq v$, and $\|X_l-X^0\|\leq x$. On this event $\|X_l\|-\|V_l\|\geq B_0$ and $F\leq F_0$. We apply~\eqref{p07:asym-growth}--\eqref{p07:asym-strict}. Independence of the events is not required.
 \end{proof}
 
-In particular, the conditions can be verified on a single ball of starts. Let $\mathbb E_\nu\|\theta_0-\bar\theta\|^2\leq m$. In the ball of radius $r$ around $\bar\theta$ we establish $L_0\leq H_0$, and the conditions on the risk and on the operators we verify up to the radius $r+4\sqrt{KH_0}$ with a margin for the step. For $l=0$ we take $X^0=X(\bar\theta)$, $v=\|V(\bar\theta)\|+r/\sqrt J$, and $x=r\,\operatorname{Lip}(X)$, with positive upper bounds when the quantities vanish. Then for~\eqref{p07:asym-prob} it suffices to exclude a set of measure $\delta=m/r^2$ by a single application of Markov's inequality under the same condition $B_0>F_0$. For centered independent deviations, $m$ can be taken as the sum of the variances. The share of successful internal links is not assumed; estimates on the declared law of starts are precisely what is needed.
+\begin{remark}[Verification on a ball of starts]
+\label{ltint:p07:ball}
+In particular, the conditions can be verified on one ball of starts. Let $\mathbb E_\nu\|\theta_0-\bar\theta\|^2\leq m$. In the ball of radius $r$ around $\bar\theta$ we establish $L_0\leq H_0$, and we verify the conditions on the risk and the operators up to radius $r+4\sqrt{KH_0}$ with a margin for a step. For $l=0$ we take $X^0=X(\bar\theta)$, $v=\|V(\bar\theta)\|+r/\sqrt J$ and $x=r\,\operatorname{Lip}(X)$, with positive upper bounds when the quantities are zero. Then for~\eqref{p07:asym-prob} it suffices to exclude a set of measure $\delta=m/r^2$ by a single application of Markov's inequality under the same condition $B_0>F_0$. For centered independent deviations, $m$ can be taken as the sum of the variances. The share of successful internal connections is not assumed; estimates on the declared law of starts are necessary.
+\end{remark}
 
-\paragraph{Joint estimate of a whole history.}
+\paragraph{A joint estimate for a whole history.}
 Let $G_h=F_n\circ\cdots\circ F_1$ be the full actual
 composition of one declared history. Its input includes
 all necessary source data, donors, and shared roles,
 and the output signature includes all required intermediate
 and final observations with the original weights.
-For alternative admissible executions, all
-declared methods are taken into account; a random action specifies
+For alternative admissible executions, all declared ways
+are taken into account; a random action specifies
 a joint law. If the natural histories and the mixed
-full inputs satisfy the joint price contract
-of Chapter~\ref{c5:chapter}, its bounds apply directly to $G_h$.
+full inputs satisfy the joint cost contract
+of Chapter~\ref{c5:chapter} (Definition~\ref{c5:price}), its bounds are applied directly to $G_h$.
 The sensitivity is measured for the whole response, and not necessarily
-as a sum of the sensitivities of the individual paths.
-Smallness of the physical spread at each slice is not required.
+as a sum of the sensitivities of individual paths.
+Smallness of the physical spread at each site is not required.
 At the same time, the separate checks of formation, reading, transfer,
 and failure on the required segments are not replaced by the final answer.
 
-For an arbitrary admissible mosaic with an actual natural
-support $y$ of the same joint format, a more
-direct contract is admissible. Suppose that on actual full pairs it is proved that
+A \emph{mosaic} is an admissible assembly of the full mixed input of a history from representations and residuals taken from the runs of several natural sources, as in the physical assembly of donors after Proposition~\ref{c5:alg-I11}. For a mosaic with a natural support of the same format (Definition~\ref{p03b:alg-joint}), the deviation of the full response is estimated through the deviations of the assembled representations and residuals from the reference ones.
+
+\begin{proposition}[Direct contract for a mosaic]
+\label{ltint:p07:mosaic}
+Let an arbitrary admissible mosaic be given with an actual natural
+support $y$ of the same joint format, and let it be proved on actual full pairs that
 \begin{equation}\label{p07:alg-I19}
  \|G(J^h,R^h)-G(J(y),R(y))\|
  \leq L'_J\|J^h-J(y)\|+L'_R\|R^h-R(y)\|+j_h .
 \end{equation}
-Here $j_h$ is a proved bound on the jump; it is not required
+Here
+\begin{itemize}
+\item $J^h$ and $R^h$ are the assembled representation and residual of the history $h$, and $J(y)$ and $R(y)$ are the same quantities of the support;
+\item $L'_J,L'_R$ are the constants of the contract;
+\item $j_h$ is a proved bound of the jump; it is not required
 that $(J(y),R^h)$ be an admissible intermediate state.
-Under a common Lipschitz estimate of the full action one can take
+\end{itemize}
+Under a common Lipschitz estimate of the full action one may take
 $L'_J=L'_R$, $j_h=0$; for a composition, the actual
-pairwise bounds are applied. Let $J_e^h=J_e(x_e^J(h))$,
-$R_e^h=R_e(x_e^R(h))$ be obtained from the natural sources
-by an actually permitted assembly, with shared blocks counted once,
+pairwise bounds are applied. Let $J_e^h=J_e(x_e^J(h))$ and
+$R_e^h=R_e(x_e^R(h))$ be obtained from natural sources
+by an actually permitted assembly, let the common blocks be counted once,
 and let the metric be a consistent direct sum.
-For $M_J^2=\sum_h\mu_h\|J^h-J(y(h))\|^2$,
-$J_{\rm jump}^2=\sum_h\mu_hj_h^2$, and the spectral constant
-$\kappa_R$ of the residual donor pairs from Chapter~\ref{c5:chapter} we obtain
+Set $M_J^2=\sum_h\mu_h\|J^h-J(y(h))\|^2$ and
+$J_{\rm jump}^2=\sum_h\mu_hj_h^2$, and denote by $\kappa_R$ the spectral constant
+of the residual donor pairs of Chapter~\ref{c5:chapter}. The quantity $B_{\rm act}$ is the weighted sum of the squared deviations of the actual full response, as in Proposition~\ref{c5:alg-I11}.
+\begin{enumerate}
+\item The following estimate holds:
 \begin{equation}\label{p07:alg-I20}
  \sqrt{B_{\rm act}}\leq L'_JM_J+
     L'_R\sqrt{\kappa_R}\|R\|_\mu+J_{\rm jump}.
 \end{equation}
-Given additionally a proved price contract with the same
-constants $L'_J,L'_R$ and price $\mathcal C'$:
+\item Under an additionally proved cost contract with the same
+constants $L'_J,L'_R$ and cost $\mathcal C'$,
 \begin{equation}\label{p07:alg-I21}
  \sqrt{B_{\rm act}}\leq L'_JM_J+
     \sqrt{\kappa_R}\frac{\mathcal C'-a}{1-\alpha}
     +J_{\rm jump}.
 \end{equation}
-This is the triangle inequality in $L^2$ and the spectral bound of
-Proposition~\ref{c5:alg-I11}. $M_J$ can also be bounded by
-the spectral form of the corresponding pairs on the semantic
-subspace. The price estimate~\eqref{p07:alg-I21} is applicable
-if, in the estimate of the response and in the definition of the price, the
-same constants $L'_J,L'_R$ are used. If the constants do not coincide,
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Both items follow from the triangle inequality in $L^2$ and the spectral bound
+of Proposition~\ref{c5:alg-I11}.
+\end{proof}
+$M_J$ can also be bounded
+by the spectral form of the corresponding pairs on the semantic
+subspace. The cost estimate~\eqref{p07:alg-I21} is applicable
+if the same constants $L'_J,L'_R$ are used in the estimate of the response and in the definition of the cost.
+If the constants do not coincide,
 the direct estimate~\eqref{p07:alg-I20} is applied.
 The case without a support is considered below. The absence of a mandatory
 operation is accounted for by the failure rule.
 
-A general estimate of the transfer of a finite law in terms of stepwise differences is established by Proposition~\ref{ltint:p00:f15}. Below, the estimate refers to a fixed catalog of actual tests, including mixed ones, and separately controls the absence of a natural semantic support.
+A general estimate of the transfer of a finite law in terms of stepwise differences is established by Proposition~\ref{ltint:p00:f15}. Below, the estimate refers to a fixed catalog of actual trials, including mixed ones, and separately controls the absence of a natural semantic support. The error of a trial is decomposed into three parts: the error of the natural support, the deviation of the response from the response of the support, and the difference of the targets.
 
-\begin{theorem}[General quantitative bound on the functional error]\label{p07:alg-J2}
+\begin{theorem}[General quantitative bound of the functional error]\label{p07:alg-J2}
 On a fixed group of actually executed comparable
 probabilistic observations, choose natural supports $n(h)$
-not according to the correctness of the predictions. Let the total weights of the supports
-be at most $c$ multiples of the natural weights,
-let $L_N$ be the corresponding natural excess risk,
-let $r_h$ be a proved bound on $\|q_h-q_{n(h)}\|$ of the full response,
-and let $s_h=\|p_h-p_{n(h)}\|$ be the difference of the independent targets.
+not by the correctness of predictions. Let
+\begin{itemize}
+\item the total weights of the supports
+be at most $c$ times the natural weights;
+\item $L_N$ be the corresponding natural excess of risk;
+\item $r_h$ be a proved bound of $\|q_h-q_{n(h)}\|$ for the full response;
+\item $s_h=\|p_h-p_{n(h)}\|$ be the difference of the independent targets.
+\end{itemize}
 Then
 \begin{equation}\label{p07:alg-J2-eq}
  \sqrt{\sum_h\omega_h\|q_h-p_h\|^2}\leq
@@ -738,39 +1123,45 @@ Then
  +\sqrt{\sum_h\omega_h r_h^2}
  +\sqrt{\sum_h\omega_h s_h^2}.
 \end{equation}
-For an actual common affine output read
-$q=\operatorname{softmax}(Wa+b)$ one can take
+For an actual common affine output reading
+$q=\operatorname{softmax}(Wa+b)$ one may take
 $r_h=\|W(a_h-a_{n(h)})\|\leq\|W\|\|a_h-a_{n(h)}\|$.
 For nonlinear actions, their proved
-pairwise operator contract is applied. Without a stronger estimate
-for probability vectors one can take $r_h=\sqrt2$.
+pairwise operator contract is applied. Without a stronger estimate,
+for probability vectors one may take $r_h=\sqrt2$.
 \end{theorem}
+\begin{proof}
 The proof is given in Appendix~\ref{p07:alg-bound-proof}.
+\end{proof}
 The last bound is unconditional, but does not guarantee a small error.
-If the natural support belongs to a different class,
-the summand with $s_h$ accounts for the difference of targets.
-In the absence of a comparable natural observation, the
-unit normalized bound remains. Hidden physical data
+If the natural support belongs to another class,
+the summand with $s_h$ accounts for the difference of the targets.
+In the absence of a comparable natural observation, the unit normalized
+bound remains. Hidden physical data
 are not recovered from this estimate alone.
 
-For each group of the same prespecified catalog,
-the strongest proved contract is applied:
-\begin{itemize}
-\item On a naturally covered group $N$, directly
+The catalog is divided into disjoint groups by the kind of proved coverage, and for each group the strongest contract proved for it is applied. The group $N$ is covered by natural observations, the group $A$ contrastively (Chapter~\ref{c4:chapter}), the group $E$ by the cost contract of Chapter~\ref{c5:chapter}, and the group $P$ by the physical checks of Chapter~\ref{sec:ltint-semantic-invariants}.
+
+\begin{proposition}[Summary bound by groups of the catalog]
+\label{ltint:p07:groups}
+For each group of the same previously specified catalog
+the following estimates hold.
+\begin{enumerate}
+\item On a naturally covered group $N$ one has directly
 $D_i^{\rm raw}\leq2c_i L_i$ by Chapter~\ref{sec:ltint-semantic-invariants}.
-\item On a contrast-covered group $A$, we use
-\eqref{c4:alg-E12}, \eqref{c4:alg-F8}, and \eqref{c4:alg-H5}.
-For a common affine read, the residual is determined by
+\item On a contrastively covered group $A$,
+\eqref{c4:alg-E12}, \eqref{c4:alg-F8}, and \eqref{c4:alg-H5} are used.
+For a common affine reading the remainder is defined by
 $C_i=H_i^+D_i^{\rm feat}$,
 $U_i=(I-H_iH_i^+)D_i^{\rm feat}$,
 $T_i^*=L_i^*C_i$ for the same target:
 $r_i\leq\sqrt{2L_i/\mu_i}\|C_i\|+\|T_i^*+W_iU_i\|_F$.
-A zero residual requires proved contrast coverage.
-\item For a group $i\in E$, denote by $K_i^{\mathrm{exec}}$
-the execution price $\mathcal C$ from Chapter~\ref{c5:chapter}.
-If the price estimate jointly covers the set of consistent
+A zero remainder requires proved contrastive coverage.
+\item For a group $i\in E$ denote by $K_i^{\mathrm{exec}}$
+the cost of execution $\mathcal C$ of Chapter~\ref{c5:chapter}.
+If the cost estimate covers jointly the set of consistent
 donors and the whole actual composition,
-Proposition~\ref{c5:alg-I11} implies
+Proposition~\ref{c5:alg-I11} gives
 \begin{equation}\label{p07:alg-J3}
  \sqrt{D_i^{\rm raw}}\leq\sqrt{2c_i L_i}
        +\frac{\sqrt{\kappa_i}}{1-\alpha_i}(K_i^{\mathrm{exec}}-a_i).
@@ -781,11 +1172,10 @@ Without neutral removal, the auxiliary
 budget of Chapter~\ref{c5:chapter} is applied under its own conditions.
 \item For groups $i\in P$ with physical coverage, the
 estimate~\eqref{p06:rr-S} and the corresponding theorems on operators are applied.
-The additional residuals $E_i$ are accounted for explicitly.
-\end{itemize}
-Thus, on disjoint groups with
+The additional remainders $E_i$ are accounted for explicitly.
+\item On disjoint groups with
 consistent scales, with zero additional
-contrast and mosaic residuals,
+contrastive and mosaic remainders,
 \begin{align}
  D_{\rm fun}^{\rm raw}\leq&
  \sum_{i\in N}2c_iL_i+
@@ -795,52 +1185,67 @@ contrast and mosaic residuals,
  +\sum_{i\in P}(\sqrt{2c_iL_i}+E_i)^2 .
  \label{p07:alg-I18}
 \end{align}
-$C_{i,0}$ is the proved risk coefficient of the corresponding
-contrast group, and not an execution price.
-Nonzero residuals and uncovered mass are not excluded,
+Here $C_{i,0}$ is the proved risk coefficient of the corresponding
+contrastive group, not the cost of execution.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Items~1--4 are the indicated results of Chapters~\ref{c4:chapter}--\ref{sec:ltint-semantic-invariants} applied to the corresponding group. Item~5 is obtained by summing the estimates of items~1--4 over disjoint groups.
+\end{proof}
+Nonzero remainders and uncovered mass are not excluded,
 but are accounted for by the general bound.
 
 For the full continuation law, instead of independent
-token marginals we use the chain estimate of the perturbation of
-the conditional kernels. The general principle and uniform estimates are known
+token marginals we use a chain estimate of the perturbation of
+conditional kernels. The general principle and uniform estimates are known
 from~\cite[Theorems~1--2 and Lemma~1]{p01-abate2014}; for
 approximate probabilistic bisimulation of finite traces
 see~\cite[Theorems~4--5]{ltint-alg-bian2017}. In our finite
 catalog we retain the error averaged over the target prefixes,
 without replacing it by a uniform constant.
-For conditional kernels $p,q$ and horizon $n$,
+
+\begin{lemma}[Chain estimate of the total variation]
+\label{ltint:p07:chain-tv}
+Let $p,q$ be the conditional continuation kernels of the language and of the model, let $P,Q$ be the laws of texts that they generate on the horizon $n$, and let $P_k$ be the law of prefixes of length $k$ under $P$. Then
 \begin{equation}\label{p07:alg-J4}
  \operatorname{TV}(P,Q)\leq
  \sum_{k=0}^{n-1}\mathbb E_{c\sim P_k}
  \operatorname{TV}(p(\cdot|c),q(\cdot|c)).
 \end{equation}
-Here the end of the text and the failure status are taken into account, and
+Here the end of the text and the failure status are accounted for, and
 $q$ is defined on the required prefixes by the actual contract.
-The proof is by successive addition and subtraction of
-$P_kq$ and contraction of TV under a single kernel.
-For an observable function of the joint law, the same
-contraction is applied; for a hidden law,
+\end{lemma}
+\begin{proof}
+We successively add and subtract
+$P_kq$ and cancel the TV under one kernel.
+\end{proof}
+For an observable function of the joint law the same
+cancellation is applied; for a hidden law,
 \eqref{p06:alg-F6} with a positive singular scale.
 
-When computing the upper bound, one first checks the mandatory
-links of each history. If the absence of such a link has been established,
+\begin{remark}[Accounting for unverified links]
+\label{ltint:p07:unknown-rule}
+When computing an upper bound, one first checks the mandatory
+links of each history. If the absence of such a link is established,
 the contribution of the whole history to $D_F$ equals $\mu_h$. If the presence of a link
-has not yet been checked, the same mass $\mu_h$ is counted in the upper bound,
+has not yet been checked, the same mass $\mu_h$ is accounted for in the upper bound,
 retaining the status of unknown. In both cases the weights of the individual
-tests of this history are not added again. Only after
+trials of this history are not added again. Only after
 all mandatory links have been confirmed is an unverified local
-test counted separately with its original weight $\omega_{hj}$.
+trial accounted for separately with its original weight $\omega_{hj}$.
+\end{remark}
 
-\begin{theorem}[Exact discrete functional factor at nonzero error]\label{p07:alg-J6}
-On the full fixed catalog, let $\mathcal E$
-be obtained by summing the proved normalized
+If the sum of the proved upper bounds is smaller than a threshold determined by the smallest weight of a block and the distance between the signatures of different classes, then each sufficient block of observations indicates the correct discrete class. Then on the discrete classes the correspondence of functional actions holds exactly, although the probabilities still contain an error.
+
+\begin{theorem}[Exact discrete functional factor at a nonzero error]\label{p07:alg-J6}
+On a full fixed catalog, let $\mathcal E$ be
+obtained by summing the proved normalized
 upper bounds over disjoint groups.
-We divide the observable quadratic bound by two
-and truncate by the full mass of the group; for a mandatory failure
-or any unverified row we count the whole
-original weight, taking into account the rule stated above for the whole history.
-Unknown and established failure are distinguished.
-Then $0\leq D_F\leq\mathcal E\leq1$.
+The observable quadratic bound is divided by two
+and truncated by the full mass of the group; for a mandatory failure
+or any unverified row, the whole
+original weight is accounted for, subject to the rule of Remark~\ref{ltint:p07:unknown-rule} for the whole history.
+Unknown status and established failure are distinguished.
 
 For each sufficient block of observations $B$ we introduce
 $w_B=\sum_{j\in B}\omega_j$ and
@@ -848,82 +1253,101 @@ $w_B=\sum_{j\in B}\omega_j$ and
  d_B(P,Q)^2=\sum_{j\in B}
        \frac{\omega_j}{w_B}\frac{\|P_j-Q_j\|^2}{2}.
 \]
-Let $\gamma_{\rm norm}>0$ be the minimum of the pairwise distances
-between the signatures of different independently specified discrete classes
+Let
+\begin{itemize}
+\item $\gamma_{\rm norm}>0$ be the minimum of the pairwise distances
+between the signatures of distinct independently specified discrete classes
 (separability of each sufficient block is assumed)
-in the corresponding metric, and let $w_*>0$ be the minimum of the masses
+in the corresponding metric;
+\item $w_*>0$ be the minimum of the masses
 of all required sufficient blocks and of the weights of all
-mandatory status checks, including the certification of the mandatory
+mandatory status checks, including the certification of mandatory
 rows. For a mandatory observation without a separate status check,
-its own weight is counted in determining $w_*$. The weights of the original
-catalog are not changed.
-If
+its own weight is accounted for in determining $w_*$. The weights of the original
+catalog do not change.
+\end{itemize}
+Then the following statements hold.
+\begin{enumerate}
+\item $0\leq D_F\leq\mathcal E\leq1$.
+\item If
 \begin{equation}\label{p07:alg-J6-eq}
  \mathcal E<w_*\min(1,\gamma_{\rm norm}^2/4),
 \end{equation}
 then all sufficient blocks uniquely identify
 the correct discrete class; there are no absent or
 uncertified mandatory rows.
-Under the established causal conditions of Chapter~\ref{sec:ltint-semantic-invariants},
-correct definiteness, sufficiency of the full catalog
+\item Let~\eqref{p07:alg-J6-eq} hold, and let the causal conditions of Chapter~\ref{sec:ltint-semantic-invariants} be established,
+as well as correct definiteness, sufficiency of the full catalog
 for all declared normal executions, and an actual lift
-from each representative, we obtain
+from each representative. Then
 \[
  \varphi_j\circ f=\bar F_f\circ\varphi_i,\qquad
  \Phi(g\circ f)=\Phi(g)\circ\Phi(f)
 \]
 on the covered discrete quotient.
+\end{enumerate}
 \end{theorem}
+\begin{proof}
 The proof is in Appendix~\ref{p07:alg-bound-proof}.
+\end{proof}
 Overlapping sufficient blocks may use
-the same tests, but in $D_F$ they are counted once.
+the same trials, but they are counted once in $D_F$.
 For the included essential pairs, with a corresponding
 independent gap,
 Proposition~\ref{p06:alg-A8} applies.
-The discrete factor at nonzero error may be
+At a nonzero error the discrete factor may be
 coarser than the factor of exact equality of contextual responses.
 Exact joint probabilistic laws require
-the corresponding defect to be zero or exact
+a zero corresponding defect or exact
 descent of the kernel. For continuous domains without a positive
-gap, only a quantitative approximation remains.
-The mathematical classification is not an external
-physical decoder and does not create an unavailable action.
+gap, a quantitative approximation remains.
+A mathematical classification is not an external
+physical decoder and does not create an inaccessible action.
 
 \subsection{Directed Change of the Homomorphism Defect}
 \label{p07:directed-growth}
 
-The comparison of the acquisition cost gives estimates along the whole trajectory. We now establish sufficient conditions under which a decrease of the defect at the next step can be linked to a positive saving in the execution of operations not yet learned. Denote
+The comparison of the cost of acquisition gives estimates along the whole trajectory. We now establish sufficient conditions under which a decrease of the defect at the next step can be related to a positive saving at execution of operations that have not yet been acquired. Theorem~\ref{ltint:p07:asym-62} gives a differential condition for such a decrease, Corollary~\ref{ltint:p07:asym-63} describes the limiting defect, Proposition~\ref{ltint:p07:directed-contract} weakens the condition of the theorem, and Lemma~\ref{ltint:p07:rank} shows what limits the verification of the conditions for all directions.
+
+The more weight a history has and the larger its saving at execution, the more important its error is for the estimate. The error weighted by the saving
 \[
- S_t=\sum_h\mu_hG_t(h)e_t(h).
+ S_t=\sum_h\mu_hG_t(h)e_t(h)
 \]
-The required estimate has the form
+adds up the errors of the histories $e_t(h)$ (Definition~\ref{ltint:p07:asym-score}) with the weights $\mu_hG_t(h)$, where $G_t(h)$ is the saving at execution (Definition~\ref{ltint:p07:asym-economy}). The desired estimate has the form
 \begin{equation}
  \mathcal C_{t+1}-\mathcal C_t\geq a S_t-r_t,
  \qquad a>0,\quad r_t\geq0,\quad \sum_t r_t<\infty .
  \label{p07:asym-directed}
 \end{equation}
-It admits individual deteriorations and bypasses.
+Here $a$ is the coefficient of directed decrease of the defect, and $r_t$ is a summable remainder of step $t$. The estimate admits individual deteriorations and bypasss.
+
+The following theorem compares two vectors in the parameter space: the gradient of the natural risk and the differential of the trials in the direction of the actual defect. If they are consistent, and the readings of the trials are sufficiently changeable where the saving is positive, then a step of gradient descent decreases the defect.
 
 \begin{theorem}[Differential condition for the decrease of the defect]
 \label{ltint:p07:asym-62}
-On a smooth segment of the actual trajectory of full gradient descent, set
+On a smooth segment of the actual trajectory of full gradient descent set
 \[
  U=DY,\qquad
  Z=(\sqrt{P(x)}\,\ell_x)_x,\qquad A=DZ,\qquad
  z=(\sqrt{P(x)}(q_x-p_x))_x.
 \]
-Here $\ell_x$ are the natural logits, $q_x$ is the current prediction, and $p_x$ is the target law on the prefix $x$; $D$ before a map denotes the differential with respect to all independent parameters, including shared applications. By Lemma~\ref{p04:o3}, the gradient is $g=\nabla R=A^*z$.
+Here
+\begin{itemize}
+\item $\ell_x$ are the natural logits, $q_x$ is the current prediction, and $p_x$ is the target law on the prefix $x$;
+\item $D$ before a map denotes the differential with respect to all independent parameters, including shared applications.
+\end{itemize}
+By Lemma~\ref{p04:o3} the gradient is $g=\nabla R=A^*z$.
 
-Let $T$ be a fixed linear map from the space of weighted tests to the space of natural errors, specified in advance by matching tests with natural rows (repeated representations of one row are matched once). Set $w=z-TY$ and $B=T^*A-U$.
+Let $T$ be a fixed linear map from the space of weighted trials to the space of natural errors, specified in advance by matching the trials with natural rows (repeated representations of one row are matched once). Set $w=z-TY$ and $B=T^*A-U$.
 
-At the steps under consideration, assume that for the vector of actual discrepancies $u=Y_t$ the following hold:
+At the steps under consideration assume that for the vector of actual discrepancies $u=Y_t$
 \begin{align}
  \|B^*u\|&\leq\rho\|U^*u\|,\notag\\
  \|U^*u\|^2&\geq m\sum_h G_t(h)\|u_h\|^2,
  \qquad 0\leq\rho<1,\quad m>0.
  \label{p07:asym-forms}
 \end{align}
-Here $u_h$ is the weighted block of one history. Additionally, let $\|A^*w\|\leq b_t$, $\sum_tb_t^2<\infty$, let the gradient of the function $D=\|Y\|^2$ be Lipschitz with a common constant $M$ on the segments of steps, and let the conditions of Lemma~\ref{p04:o4} hold.
+Here $u_h$ is the weighted block of one history. In addition, let $\|A^*w\|\leq b_t$, $\sum_tb_t^2<\infty$, let the gradient of the function $D=\|Y\|^2$ be Lipschitz with a common constant $M$ on the segments of the steps, and let the conditions of Lemma~\ref{p04:o4} hold.
 
 Then~\eqref{p07:asym-directed} holds with
 \begin{align}
@@ -932,153 +1356,202 @@ Then~\eqref{p07:asym-directed} holds with
        +\frac{M\eta^2}{2}\|g_t\|^2 .
  \label{p07:asym-remainder}
 \end{align}
-For piecewise smooth routes, a finite initial part can be discarded, and separately proved summable losses at route changes can be included in $r_t$. For arbitrary jumps this estimate is not established.
+For piecewise smooth routes, a finite beginning can be discarded, and separately proved summable losses at the changes of route can be included in $r_t$. For arbitrary jumps this estimate is not established.
 \end{theorem}
 \begin{proof}
 See Appendix~\ref{p07:asym-training-proof}.
 \end{proof}
 
-The first condition of~\eqref{p07:asym-forms} compares the action of the natural training signal and the differential of the tests in the direction of the actual defect. The second requires sufficient variability of the test readings in this direction under a positive difference of costs. Both conditions are used only on the vector $Y_t$. Their validity for all $u$ of a prespecified space of tests containing the possible $Y$ is sufficient but not necessary. For example, the second condition for all $u$ follows if for any vector $v$ of the space of tests one can solve
+The first condition~\eqref{p07:asym-forms} compares the action of the natural training signal and of the differential of the trials in the direction of the actual defect. The second requires sufficient changeability of the readings of the trials in this direction when the difference of costs is positive. Both conditions are used only on the vector $Y_t$. Their validity for all $u$ of a previously specified space of trials that contains the possible $Y$ is sufficient, but not necessary. For example, the second condition for all $u$ follows if for any vector $v$ of the space of trials one can solve
 \[
  Ud=(\sqrt{G_t(h)}\,v_h)_h,\qquad \|d\|\leq\|v\|/\sqrt m .
 \]
-It suffices to take the inner product with $u$ and the maximum over unit $v$. If all natural rows are contained in the tests with positive weights and without failures, their exact extraction in $T$ makes it possible to obtain $w=0$. But if the actual defect is concentrated on an individual mixed row, the first condition may be violated. In a verification for all $u$, narrowing the space of tests is allowed only according to independently established dependencies of the graph. A positive $G_t$ ensures neither of the two comparisons.
+It suffices to take the inner product with $u$ and the maximum over unit $v$. If all natural rows are contained in the trials with positive weights and without failures, their exact extraction in $T$ makes it possible to obtain $w=0$. But if the actual defect is concentrated on a separate mixed row, the first condition may be violated. In verification for all $u$, the space of trials may be narrowed only by independently established dependencies of the graph. A positive $G_t$ ensures neither of the two comparisons.
 
 The quantity $G_t(h)$ is taken from the comparison of admissible ways of
-execution according to Definition~\ref{ltint:p07:asym-economy}.
-In the second inequality of~\eqref{p07:asym-forms} it relates the difference of
-costs to the sensitivity of the tests to changes of the parameters.
+execution by Definition~\ref{ltint:p07:asym-economy}.
+In the second inequality~\eqref{p07:asym-forms} it relates the difference of
+costs to the sensitivity of the trials to a change of the parameters.
 The subsequent summation is applicable to any nonnegative weights
-for which this lower bound holds. In applying the theorem
-to the saving, it is necessary to justify the inequality for the established
+for which this lower estimate holds. When the theorem is applied
+to the saving, one must justify the inequality for the established
 differences of costs through the differential of the actual computation
 with a common constant $m$ on the segment of training under consideration.
 
+If estimate~\eqref{p07:asym-directed} holds on the whole trajectory, then the errors weighted by the saving are summable. Therefore the error of each history with a stably positive saving tends to zero.
+
 \begin{corollary}[Limiting defect under directed decrease]
 \label{ltint:p07:asym-63}
-Let~\eqref{p07:asym-directed} hold along the trajectory. Then $\mathcal C_\infty$ exists and
+Let~\eqref{p07:asym-directed} hold along the trajectory. Then the following statements hold.
+\begin{enumerate}
+\item The limit $\mathcal C_\infty$ exists and
 \[
  \sum_t S_t\leq
  \frac{1-\mathcal C_0+\sum_t r_t}{a}.
 \]
-For each history of positive weight for which $\liminf_tG_t(h)>0$, we have $e_t(h)\to0$. If the total weight of such histories equals $p$, then $\mathcal C_\infty\geq p$. If $\liminf_tG_t(h)>0$ for every history $h\in H$, then $p=1$ and $\mathcal C_\infty=1$. A strict decrease of the defect relative to the start follows, for example, when $a\sum_tS_t>\sum_t r_t$.
-
-If $G_t(h)\geq g_0>0$ for all histories and steps, then, decreasing $a$ if necessary so that $ag_0\leq1$, we obtain
+\item For each history of positive weight for which $\liminf_tG_t(h)>0$, we have $e_t(h)\to0$.
+\item If the total weight of such histories equals $p$, then $\mathcal C_\infty\geq p$.
+\item If $\liminf_tG_t(h)>0$ for every history $h\in H$, then $p=1$ and $\mathcal C_\infty=1$.
+\item A strict decrease of the defect relative to the start follows, for example, when $a\sum_tS_t>\sum_t r_t$.
+\item If $G_t(h)\geq g_0>0$ for all histories and steps, then, decreasing $a$ if necessary so that $ag_0\leq1$, we obtain
 \begin{equation}
  D_t\leq (1-ag_0)^t D_0+
  \sum_{j<t}(1-ag_0)^{t-1-j}r_j\longrightarrow0 .
  \label{p07:asym-geometric}
 \end{equation}
-If all conditions are established on one event of starts of measure at least $1-\delta$, the conclusions hold simultaneously with the same probability.
+\item If all conditions are established on one event of starts of measure at least $1-\delta$, the conclusions of items~1--6 hold simultaneously with the same probability.
+\end{enumerate}
 \end{corollary}
 \begin{proof}
 See Appendix~\ref{p07:asym-training-proof}.
 \end{proof}
 
 \paragraph{A more general sufficient directed contract.}
-In the notation of Theorem~\ref{ltint:p07:asym-62},
+The condition of Theorem~\ref{ltint:p07:asym-62} compares the norms of two maps. For the conclusion a weaker requirement suffices: that the natural signal and the differential of the trials be consistent in direction, although their scales may differ.
+
+\begin{proposition}[Directed contract]
+\label{ltint:p07:directed-contract}
+In the notation of Theorem~\ref{ltint:p07:asym-62}
 set $C=A^*T$, $e=A^*(z-TY)$.
-Instead of an estimate of the norm of the difference of two maps, it suffices
-that, for $u=Y_t$, the following conditions hold
+Let at $u=Y_t$ the following conditions hold:
 \begin{align*}
  \langle U^*u,Cu\rangle&\geq c\|U^*u\|^2, &
  \|U^*u\|^2&\geq m\sum_hG_t(h)\|u_h\|^2,\\
  |\langle U^*u,e\rangle|&\leq b_t\|U^*u\|, &
- c,m&>0,\qquad\sum_t b_t^2<\infty.
+ c,m&>0,\qquad\sum_t b_t^2<\infty,
 \end{align*}
-Under the same conditions of smoothness and of the actual step,
+and also the conditions of smoothness and of the actual step of Theorem~\ref{ltint:p07:asym-62}.
+\begin{enumerate}
+\item The following estimate holds:
 \begin{equation}\label{p07:rr-P}
  D_{t+1}-D_t\leq-\eta cm S_t+
  \eta b_t^2/c+(M\eta^2/2)\|g_t\|^2 .
 \end{equation}
-Hence, if the remainder is summable, we again obtain
-the conclusion of Corollary~\ref{ltint:p07:asym-63}. For
-$\|U^*u-\lambda Cu\|\leq\delta\|Cu\|$,
-$\lambda>\delta\geq0$, one can take
+If the remainder is summable, the conclusion of Corollary~\ref{ltint:p07:asym-63}
+is again obtained from it.
+\item If
+$\|U^*u-\lambda Cu\|\leq\delta\|Cu\|$ with
+$\lambda>\delta\geq0$, one may take
 $c=(\lambda-\delta)/(\lambda+\delta)^2$.
 If $\|Cu\|^2\geq m_0\sum_hG_t(h)\|u_h\|^2$,
 then $m=(\lambda-\delta)^2m_0$.
-For a natural block $Y=Lz_Z$ with $L^*L=d^2I$, $d>0$,
-on the required centered space and $Tu=i_Zv$ for
-$u=Lv$, we have $Cu=A_Z^*v$, $U^*u=d^2A_Z^*S_Zv$,
-where $S_Z$ are the blocks of the softmax Hessian.
-For $\mu I\preceq S_Z\preceq MI$ and
-$\sigma\|v\|\leq\|A_Z^*v\|\leq\Lambda\|v\|$
-the following suffice
+\item Let the natural block have the form $Y=Lz_Z$ with $L^*L=d^2I$, $d>0$,
+on the required centered space, and let $Tu=i_Zv$ for
+$u=Lv$. Then $Cu=A_Z^*v$ and $U^*u=d^2A_Z^*S_Zv$, where
+$S_Z$ are the blocks of the softmax Hessian.
+If $\mu I\preceq S_Z\preceq MI$ and
+$\sigma\|v\|\leq\|A_Z^*v\|\leq\Lambda\|v\|$,
+it suffices to take
 $\lambda=d^2(\mu+M)/2$ and
 $\delta=d^2(\Lambda/\sigma)(M-\mu)/2<\lambda$.
-For $G_t(h)\leq G_{\max}$, $G_{\max}>0$, one can take
+If $G_t(h)\leq G_{\max}$ with $G_{\max}>0$, one may take
 $m=d^2\sigma^2\mu^2/G_{\max}$.
-The interaction with other labeled samples is bounded by
-\eqref{c5:rr-N}; for
-$\|A_ZA_B^*z_B\|\leq\sigma b_t$ the last scalar
-condition follows from the Cauchy inequality. The proof is given
+\item The interaction with other labeled samples is bounded by
+\eqref{c5:rr-N}; if
+$\|A_ZA_B^*z_B\|\leq\sigma b_t$, the last scalar
+condition follows from the Cauchy--Schwarz inequality.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The proof is given
 in Appendix~\ref{p07:alg-directed-proof}.
-This is a condition for an independently proved natural
-observable block, and not a conclusion that the differentials of
-arbitrary mixed tests coincide from the closeness of their values.
-Even an exact linear relation between observations does not by itself
-guarantee the norm assumption of Theorem~\ref{ltint:p07:asym-62}.
-For example, on a centered one-dimensional binary probabilistic block
-with $Y=z/\sqrt2$, $T=\sqrt2 I$, and $w=0$, the eigenvalue of the Jacobian of the
-softmax equals $\lambda=2q(1-q)\in(0,1/2]$. Here
+\end{proof}
+This condition is for an independently proved natural
+observable block, and it is not a conclusion that the differentials of
+arbitrary mixed trials coincide from the closeness of their values.
+Even an exact linear relation of observations does not by itself
+guarantee the norm premise of Theorem~\ref{ltint:p07:asym-62}.
+
+\begin{example}
+Consider a centered one-dimensional binary probabilistic block
+with $Y=z/\sqrt2$, $T=\sqrt2 I$, and $w=0$. The eigenvalue of the Jacobian of
+the softmax is $\lambda=2q(1-q)\in(0,1/2]$. Here
 $U=(\lambda/\sqrt2)A$, so for $A^*u\ne0$
 \[
  \frac{\|(T^*A-U)^*u\|}{\|U^*u\|}=2/\lambda-1\ge3 .
 \]
-Despite the violation of the norm assumption, the directions
-of the natural and of the test gradients are positively proportional.
-This is precisely why the weakened contract is verified through directional
-agreement, and not through coincidence of scales.
+The norm premise of Theorem~\ref{ltint:p07:asym-62} is violated, although the directions
+of the natural and of the trial gradients are positively proportional.
+This is exactly why the weakened contract is verified through directional
+consistency, and not through coincidence of scales.
+\end{example}
 
-\paragraph{A restriction on the rank under verification for all directions.}
-Suppose that the estimates~\eqref{p07:asym-forms} are verified for all $u$
-of the space of tests $E_Y$. On a subspace $E_+$ where
-$\sum_hG_t(h)\|u_h\|^2\geq g_0\|u\|^2$, $g_0>0$, from both forms of
-the estimates, it then follows that
+\paragraph{A rank restriction under verification for all directions.}
+If the conditions of the theorem are verified not only on the actual defect vector, but on all vectors of the space of trials, then they require that the natural signal distinguish all directions with a positive saving. Therefore there are no more such directions than the rank of the differential of the natural logits.
+
+\begin{lemma}[Rank restriction]
+\label{ltint:p07:rank}
+\begin{enumerate}
+\item Let the estimates~\eqref{p07:asym-forms} be verified for all $u$
+of the space of trials $E_Y$, and let $E_+\subseteq E_Y$ be a subspace on which
+$\sum_hG_t(h)\|u_h\|^2\geq g_0\|u\|^2$, $g_0>0$. Then
 \begin{equation}\label{p07:rr-E1}
  \|A^*Tu\|\geq(1-\rho)\sqrt{mg_0}\,\|u\|,\qquad u\in E_+.
 \end{equation}
-Indeed, $A^*T=U^*+B^*$ and the reverse triangle
-inequality is applicable. Therefore $\dim E_+\leq\operatorname{rank}A\leq n$,
+\item Under the conditions of item~1, $\dim E_+\leq\operatorname{rank}A\leq n$,
 where $n$ is the dimension of the parameter space, and
-$E_+\cap\ker T=\{0\}$. Under such a verification, independent mixed
-directions not observed by the natural signal cannot be excluded
+$E_+\cap\ker T=\{0\}$.
+\item For the directed contract of Proposition~\ref{ltint:p07:directed-contract}, at steps
+with $S_t>0$ the vector $Y_t$ does not lie in the kernel of $T$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\textit{Item~1.} We have $A^*T=U^*+B^*$, and the reverse triangle
+inequality is applicable together with both estimates~\eqref{p07:asym-forms}. \textit{Item~2} follows from~\eqref{p07:rr-E1}: on $E_+$ the map $A^*T$ is injective. \textit{Item~3.} If $TY_t=0$, then $CY_t=0$, and the scalar estimate of
+consistency implies $U^*Y_t=0$. For $S_t>0$ this is incompatible
+with the lower estimate for $\|U^*Y_t\|^2$.
+\end{proof}
+Under such a verification, independent mixed
+directions that are not observed by the natural signal cannot be excluded
 from $E_Y$ without an independently justified dependence.
 Theorem~\ref{ltint:p07:asym-62} requires estimates only on the vector
-$Y_t$, so it contains no restriction on the dimension.
+$Y_t$, so it contains no dimension restriction.
 
-For the directed contract, the same argument applies to the
-vector $Y_t$ itself. If $TY_t=0$, then $CY_t=0$ and the scalar estimate of
-agreement implies $U^*Y_t=0$. For $S_t>0$ this is incompatible
-with the lower bound on $\|U^*Y_t\|^2$. Consequently, at the steps
-with $S_t>0$ the vector $Y_t$ does not lie in the kernel of $T$.
-
-\subsection{The Boundary of Inference from the Saving in Execution}
+\subsection{The Boundary of an Inference from the Saving at Execution}
 \label{p07:execution-boundary}
 
-The saving in execution and the acquisition cost of an internal link must be distinguished. The following example shows that even when the lower and upper operations are learned equally well and an economical reader is available, gradient descent may stop at a bypass realization.
+The saving at execution and the cost of acquiring an internal connection must be distinguished. The following example shows that even when the lower and upper operations are acquired equally well and an economical reader is available, gradient descent may stop at a bypass realization. The example is formalized as Proposition~\ref{ltint:p07:asym-64}.
 
-\begin{proposition}[Saving in execution does not determine the trajectory]
+\begin{proposition}[The saving at execution does not determine the trajectory]
 \label{ltint:p07:asym-64}
-For the reading cost of Chapter~\ref{c5:chapter}, there exist one finite smooth causal profile, one finite language with repeated distinguishing uses, and an open set of starts of ordinary full gradient descent, with the following properties. With the same natural predictions and a fixed profile, the use of a previously computed representation has a strict cost advantage over recomputation. Nevertheless, the training limits from this set retain a nonzero error of the required transfer. Consequently, from a positive saving in execution and Definition~\ref{p04:o5}, \eqref{p07:asym-directed} with a constant $a>0$ and a summable remainder does not follow.
+For the cost of reading of Chapter~\ref{c5:chapter} (Definition~\ref{c5:price}) there exist one finite smooth causal profile, one finite language with repeated distinguishing uses, and an open domain of starts of ordinary full gradient descent with the following properties.
+\begin{enumerate}
+\item With the same natural predictions and a fixed profile, the use of a previously computed representation has a strict cost advantage over recomputation.
+\item The limits of training from this domain retain a nonzero error of the required transfer.
+\end{enumerate}
+Consequently, a positive saving at execution and Definition~\ref{p04:o5} do not imply~\eqref{p07:asym-directed} with a constant $a>0$ and a summable remainder.
 \end{proposition}
 \begin{proof}
 The construction and the verification of the strict difference in cost are given in Appendix~\ref{p07:asym-obstruction-proof}.
 \end{proof}
 
-In the example, costs are compared in the sense of the sensitivity and scale of representations on the full cut, and not as the number of attention operations. Moreover, for the two mechanisms there exists a smooth path of redistribution of weights along which all natural predictions are unchanged and the risk is stationary. The availability of such a path does not mean that gradient descent follows it. For a normal law of initial weights centered inside the indicated open set, with variance $\sigma^2$ per coordinate and dimension $p_\theta$, the probability of failure is at least $1-p_\theta\sigma^2/r^2$ if the ball of radius $r>0$ around the center lies in this set. The estimate follows from Markov's inequality for the squared distance to the center. The center is chosen to verify a universal statement; this is not an estimate of the failure frequency for a concrete industrial initialization.
+In the example, costs are compared in the sense of the sensitivity and scale of representations on the complete live boundary (Definition~\ref{ltint:p00:boundary}), and not by the number of attention operations. Moreover, for two mechanisms there is a smooth path of redistribution of weights along which all natural predictions are unchanged and the risk is stationary. The availability of such a path does not mean that gradient descent follows it.
 
-Thus the existence of a cheaper execution does not replace conditions~\eqref{p07:asym-progress}, \eqref{p07:asym-forms}, or~\eqref{p07:training-consistency}. The example does not refute the directed effect during the acquisition of a link in the domain where these conditions are proved.
+The probability of falling into the domain of failure is estimated for a normal law of the initial weights. Let its center lie inside the indicated open domain, let the variance per coordinate be $\sigma^2$, and let $p_\theta$ be the dimension of the parameter space. If the ball of radius $r>0$ around the center lies in this domain, then the probability of failure is at least $1-p_\theta\sigma^2/r^2$. The estimate follows from Markov's inequality for the squared distance to the center. The center is chosen to verify a universal statement; this is not an estimate of the frequency of failures under a particular industrial initialization.
 
-\subsection{The Accommodative Homomorphism}
+Thus the existence of a cheaper execution does not replace the conditions~\eqref{p07:asym-progress}, \eqref{p07:asym-forms}, or~\eqref{p07:training-consistency}. The example does not refute the directed effect during the acquisition of a connection in a domain where these conditions are proved.
+
+\subsection{The Accommodation Homomorphism}
 \label{p07:asymptotic}
 
-We call accommodation the process of restructuring the internal organization of a transformer under the influence of ordinary training. The term goes back to the notion of accommodation of cognitive schemata in Piaget~\cite{ltint-piaget1952}; here it refers to a change of the actual computational structures, and not to a special objective function or a presupposed convergence. Internalization characterizes the acquisition of the semantic structure of the language, whereas accommodation characterizes the restructuring of internal mechanisms during this acquisition. The semantic map of the language, independent of the parameters, is preserved throughout training. Internal representations and actual operators, by contrast, may change. Therefore the asymptotic correspondence under study is considered in the course of accommodation as a family of typed local maps with vanishing defect, and not as an unchanging system of physical coordinates. The term ``asymptotic homomorphism'' is used, in particular, in the theory of operator algebras~\cite[p.~210, Definition~4.1.3]{p07-shtern2007}; here the accommodative homomorphism is introduced as an asymptotic internal correspondence of partial typed operations and verified physical representations that arises in the process of accommodation, without transferring theorems on $C^*$-algebras.
+We call \emph{accommodation} the process of restructuring the internal organization of a transformer under the influence of ordinary training. The term goes back to the notion of accommodation of cognitive schemas in Piaget~\cite{ltint-piaget1952}; here it refers to a change of the actual computational structures, and not to a special objective function or to a convergence assumed in advance. Internalization characterizes the acquisition of the semantic structure of the language, whereas accommodation characterizes the restructuring of the internal computational structures in the course of this acquisition. The semantic map of the language, which does not depend on the parameters, is preserved throughout training. The internal representations and the actual operators, on the contrary, may change. Therefore the asymptotic correspondence under study is regarded, in the course of accommodation, as a family of typed local maps with a vanishing defect, and not as an unchanging system of physical coordinates. The term ``asymptotic homomorphism'' is used, in particular, in the theory of operator algebras~\cite[p.~210, Definition~4.1.3]{p07-shtern2007}; here the accommodation homomorphism is introduced as an asymptotic internal correspondence of partial typed operations and verified physical representations arising in the process of accommodation, without transferring theorems on $C^*$-algebras.
 
-\begin{definition}[Accommodative homomorphism]
+This subsection defines the accommodation homomorphism (Definition~\ref{ltint:p07:asym-limit}), relates it to the homomorphism defect and to the limiting configuration of training, and then estimates the functional defect along the training trajectory (Proposition~\ref{ltint:p07:fun-accommodation}). The main theorem on the accommodation homomorphism is given in Section~\ref{p07:main-accommodation}.
+
+In contrast to the exact correspondence of Definition~\ref{ltint:p07:g2-05}, at each finite training step the representations may be inexact, and individual links may be absent. The accommodation homomorphism requires only that all needed links appear from some step on, and that the discrepancy between the representation of the result and the result of the actual operation on the representations of the operands tend to zero.
+
+\begin{definition}[Accommodation homomorphism]
 \label{ltint:p07:asym-limit}
-Let $\varphi_{t,q}$ denote the matching of semantic classes of type $q$ with their physical realizations at step $t$ by prespecified rules for choosing and matching locations. In contrast to the exact correspondence of Definition~\ref{ltint:p07:g2-05}, at finite $t$ the presence of all traced representations and exact matching are not assumed; the absence of a required link is accounted for as a failure. The matching is specified through local representations on the declared slices, and their semantic equivalence does not identify the ways of physical realization. A family is called an accommodative homomorphism on the declared covering if for each necessary link, from some step on, there are traceable representations and admissible tests, in the limit the distinguishability of classes, definiteness, shared roles, and actual transfer are preserved, and for each defined constructor $\bar f$ and each declared history
+Let $\varphi_{t,q}$ denote the assignment of semantic classes of type $q$ and their physical realizations at step $t$ according to previously specified rules for choosing and matching sites. For finite $t$, the presence of all traced representations and exact matching are not assumed; the absence of a required link is accounted for as a failure. The assignment is given through local representations at the declared sites, and their equivalence in meaning does not identify the ways of physical realization. The following are considered:
+\begin{itemize}
+\item $F_{t,f}$ --- before exact descent, the actual segment on representatives that realizes the constructor $f$ at step $t$;
+\item $d_{t,q}$ --- the distance in the ports of the recipient at step $t$.
+\end{itemize}
+The family $(\varphi_{t,q})$ is called an \emph{accommodation homomorphism} on the declared covering if three conditions hold.
+\begin{enumerate}
+\item For each necessary link, from some step on there are traceable representations and admissible trials.
+\item In the limit, the distinguishability of classes, the definiteness, the shared roles, and the actual transfer are preserved.
+\item For each defined constructor $\bar f$ and each declared history,
 \begin{equation}
  \begin{split}
  d_{t,q}\bigl(&\varphi_{t,q}(\bar f(s_1,\ldots,s_n)),\\
@@ -1087,92 +1560,107 @@ Let $\varphi_{t,q}$ denote the matching of semantic classes of type $q$ with the
  \end{split}
  \label{p07:asym-hom}
 \end{equation}
-Before exact descent, $F_{t,f}$ denotes the actual segment on representatives; the comparison is made in the ports of the receiver and extends to all declared representatives and recursively reached states. On undefined rows, limiting preservation of the prescribed $\bot$ and of the admissibility of the test is required. For joint distributions, the joint law is checked.
+\end{enumerate}
+The comparison in~\eqref{p07:asym-hom} is made in the ports of the recipient and extends to all declared representatives and to recursively reached states. On undefined rows, limiting preservation of the provided $\bot$ and of the admissibility of the trial is required. For joint distributions, the joint law is checked.
 \end{definition}
 
-In a direct physical test, denote by $\delta_{hj,t}$ the distance between the actual and the target representation in the ports of the receiver. Its squared normalized defect has the form
+\begin{example}
+Let a constructor $f$ transfer a class $s$ from one site to another without changing the class, let the representations at both sites at step $t$ equal the unit vector $e_s$, and let the actual transfer at step $t$ multiply the representation by $1-1/t$. Then the distance in condition~\eqref{p07:asym-hom} equals $\|e_s-(1-1/t)e_s\|=1/t$ and tends to zero, although at no finite step is the transfer exact. This is a special case of the third condition of the definition; the first two conditions are verified separately.
+\end{example}
+
+The homomorphism defect is related to the distances of Definition~\ref{ltint:p07:asym-limit} by an explicit formula. In a direct physical trial, denote by $\delta_{hj,t}$ the distance between the actual and the target representation in the ports of the recipient. The square of its normalized defect has the form
 \[
  \|y_{hj}(\theta_t)\|^2=
  \begin{cases}
- \delta_{hj,t}^2/(1+\delta_{hj,t}^2),&\text{for an admissible test},\\
+ \delta_{hj,t}^2/(1+\delta_{hj,t}^2),&\text{for an admissible trial},\\
  1,&\text{for a failure}.
  \end{cases}
 \]
 If the square of the normalized discrepancy equals $e<1$, then
-$\delta_{hj,t}^2=e/(1-e)$. For a probabilistic test,
+$\delta_{hj,t}^2=e/(1-e)$. For a probabilistic trial
 the Euclidean distance between the laws equals $\sqrt{2}\|y_{hj}\|$.
 On a fixed finite catalog with positive weights,
 the vanishing of all discrepancies is equivalent to $\mathcal C_t\to1$
 by~\eqref{p07:asym-individual}. When the horizon is extended or
 the weights are changed, a separate estimate of the coverage and of the weights is required.
 
-The completeness of the tests refers to all declared operations,
+The completeness of the trials refers to all declared operations,
 sequential uses, and consistent mixed
 substitutions. A numerical estimate by itself does not establish
-the origin of the records or the distinguishability of the semantic classes.
+the origin of the representations or the distinguishability of the semantic classes.
 In the main Theorem~\ref{ltint:p07:main-accommodation}
-we will indicate which physical checks and separation conditions
-make it possible to pass from the convergence of errors to the accommodative
+we shall indicate which physical checks and separation conditions
+make it possible to pass from the convergence of errors to an accommodation
 homomorphism.
 
-\paragraph*{Limiting configuration.}
-If the parameters converge inside the admissible profile, all operations and extractions used are continuous at the limit, the routes are preserved or their limits are consistent, and the classes remain distinguishable, then at each act of a finite history one can pass to the limit. Induction on the actual acts preserves shared roles and transfers. When~\eqref{p07:asym-hom} and the remaining requirements of the definition hold, the exact correspondence of Theorem~\ref{ltint:p07:g2-06} is obtained for the limiting network. Instead of convergence of the parameters, it suffices to have the corresponding convergence of the representations, of the operators, and of the domains of their admissibility in consistent coordinates. The single statement $\mathcal C_t\to1$ does not establish convergence of weights or of encodings. If $\mathcal C_\infty<1$, then the limiting defect is positive and the accommodative homomorphism on the full catalog is not established.
+\begin{remark}[Limiting configuration]
+\label{ltint:p07:limit-config}
+If the parameters converge inside the admissible profile, all operations and extractions used are continuous in the limit, the routes are preserved or their limits are consistent, and the classes remain distinguishable, then in each act of a finite history one can pass to the limit. Induction on the actual acts preserves the shared roles and transfers. When~\eqref{p07:asym-hom} and the other requirements of the definition hold, the exact correspondence of Theorem~\ref{ltint:p07:g2-06} is obtained for the limiting network. Instead of the convergence of the parameters, the corresponding convergence of the representations, operators, and domains of their admissibility in consistent coordinates suffices. The single statement $\mathcal C_t\to1$ does not establish the convergence of weights or encodings. If $\mathcal C_\infty<1$, then the limiting defect is positive and the accommodation homomorphism on the full catalog is not established.
+\end{remark}
 
-One can separately consider a sequence of trained models for which the bounds $F_0$ and $\delta$ in~\eqref{p07:asym-prob-parameters} tend to zero and the conditions of Corollary~\ref{ltint:p07:asym-61} hold. Then $1-\mathcal C_\infty$ converges to zero in probability, and on a common space of experiments, for summable $\delta$, almost surely: the probability of at least one exception after the index $n$ is at most the tail of the corresponding series. This is the index of a sequence of trained models, and not the step number of one model. For a conclusion about each test, the conditions of a fixed catalog (or of a separate control of the weights) are retained, and for a physical homomorphism, the indicated requirements of distinguishability and transfer.
+\begin{remark}[A sequence of trained models]
+\label{ltint:p07:model-sequence}
+One may consider separately a sequence of trained models for which the bounds $F_0$ and $\delta$ in~\eqref{p07:asym-prob-parameters} tend to zero and the conditions of Corollary~\ref{ltint:p07:asym-61} hold. Then $1-\mathcal C_\infty$ converges to zero in probability, and on a common space of experiments, for summable $\delta$, almost surely: the probability of at least one exception after the index $n$ is at most the tail of the corresponding series. This is the index of a sequence of trained models, and not the number of a step of one model. For a conclusion about each trial, the conditions of the fixed catalog (or of a separate control of the weights) are retained, and for the physical homomorphism, the indicated requirements of distinguishability and transfer.
+\end{remark}
 
 \paragraph{Accommodation of joint functional actions.}
-Consider, on the same training trajectory by the expected risk,
-a fixed group $i\in E$ from~\eqref{p07:alg-J3}.
-At step $t$, denote the execution price in this group by
+Consider on the same training trajectory by the expected risk
+a fixed group $i\in E$ from~\eqref{p07:alg-J3}. Its functional defect is bounded by the natural risk and by the excess of the cost of execution over the lower bound, so along the trajectory it follows these two quantities.
+
+\begin{proposition}[Functional defect along the training trajectory]
+\label{ltint:p07:fun-accommodation}
+At step $t$ denote the cost of execution in the group $i$ by
 $K_{i,t}^{\mathrm{exec}}$, and its excess over the lower bound
-$a_{i,t}$ by $\xi_t=K_{i,t}^{\mathrm{exec}}-a_{i,t}\geq0$.
-With constants $c,\kappa\geq0$, $0\leq\alpha<1$ uniform in $t$
-and in the absence of additional discrepancies, \eqref{p07:alg-J3} implies
+$a_{i,t}$ by $\xi_t=K_{i,t}^{\mathrm{exec}}-a_{i,t}\geq0$. Let the constants $c,\kappa\geq0$, $0\leq\alpha<1$ be uniform in $t$, and let the additional discrepancies in~\eqref{p07:alg-J3} be absent.
+\begin{enumerate}
+\item The following estimate holds:
 \begin{equation}\label{p07:alg-J8}
  \sqrt{D_{F,t}^{\rm raw}}
  \leq\sqrt{2cL_t}+\frac{\sqrt\kappa}{1-\alpha}\xi_t .
 \end{equation}
-For $L_t\to d\geq0$, $\limsup \xi_t\leq \xi_*$ we obtain
+\item If $L_t\to d\geq0$ and $\limsup \xi_t\leq \xi_*$, then
 \begin{equation}\label{p07:alg-J9}
  \limsup D_{F,t}^{\rm raw}\leq
  \left(\sqrt{2cd}+\frac{\sqrt\kappa}{1-\alpha}\xi_*\right)^2 .
 \end{equation}
-On the whole catalog, the normalized summation
-and the status checks of Theorem~\ref{p07:alg-J6} are applied. Uniformity of the
-constants is required on the trajectory under consideration, and the expected risk refers to the same domain of observations as the price contract.
-A residual error does not exclude the exact correspondence
-of discrete classes if its finite threshold is satisfied.
-When all right-hand terms vanish and admissibility
-is preserved, an asymptotic approximation of
-joint probabilistic laws is obtained. Summability of the squares of
-the right-hand terms gives summability of the corresponding defect.
-An exact limiting physical correspondence requires the above
-conditions of existence and continuity of the limiting
-representations and actual operations.
-Neither monotonicity at each step nor the disappearance of all
-alternative executions is assumed.
-
-Under the same price rule with fixed
-constants $L_J,L_R$ and admissible domains, let
+\item Let, under the same cost rule with fixed
+constants $L_J,L_R$ and admissible domains,
 the full tables of natural physical states $Z$
 and of actual joint responses $Y$ be Lipschitz in the parameters
-along the segments under consideration with constants $M_Z,M_Y$.
-The orthoprojectors onto the semantic space and the residual are fixed.
+along the segments under consideration with the constants $M_Z,M_Y$,
+and let the orthogonal projectors onto the semantic space and the residual be fixed.
 Then for $K_{\xi}=(L_J+L_R)M_Z+M_Y$
 \[
  |\xi_t-\xi_l|\leq K_{\xi}\sum_{n=l}^{t-1}
                        \|\theta_{n+1}-\theta_n\|.
 \]
-Under the conditions of Theorem~\ref{ltint:p07:asym-60}, for the corresponding
+\item Under the conditions of item~3 and of Theorem~\ref{ltint:p07:asym-60} for the corresponding
 expected risk with the attained level $d$,
 \begin{equation}\label{p07:alg-J10}
  \xi_t\leq \xi_l+4K_{\xi}\sqrt K\sqrt{L_l-d}.
 \end{equation}
-This is the reverse triangle inequality for norms and
-the estimate of the length of the tail from the theorem already proved.
-At jumps, their proved total tail is taken into account.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\textit{Item~1} follows from~\eqref{p07:alg-J3}. \textit{Item~2} is obtained by passing to the upper limit in~\eqref{p07:alg-J8}. \textit{Items~3 and~4} are the reverse triangle inequality for norms and
+the estimate of the length of the tail from the already proved Theorem~\ref{ltint:p07:asym-60}.
+\end{proof}
+On the whole catalog, the normalized summation
+and the status checks of Theorem~\ref{p07:alg-J6} are applied. The uniformity
+of the constants is required on the trajectory under consideration, and the expected risk refers to the same domain of observations as the cost contract.
+A residual error does not exclude exact correspondence
+of the discrete classes if its finite threshold is satisfied.
+When all right-hand terms vanish and admissibility is preserved,
+an asymptotic approximation of the joint probabilistic laws is obtained.
+Summability of the squares of the right-hand terms gives summability of the corresponding defect.
+Exact limiting physical correspondence requires the conditions stated above
+for the existence and continuity of the limiting
+representations and actual operations.
+Neither monotonicity of each step nor the disappearance of all
+alternative executions is assumed.
+In the presence of jumps, their proved total tail is accounted for.
 When the minimal sensitivity constants change,
-this formula refers to a fixed upper estimate of the price,
-and not to an arbitrarily changing optimal price.
+formula~\eqref{p07:alg-J10} refers to a fixed upper estimate of the cost,
+and not to an arbitrarily changing optimal cost.
 
 \input{sections/chapter-08-accommodation.tex}

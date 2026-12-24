@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 487, 488. -/
+In the paper: Appendix G.5.
+Related paper statements: Theorem 840, Corollary 841. -/
 import LTIntRelease.Chapter06.Core.LegacyIndexActualFinalRisk
 
 namespace LTIntRelease.LTInt.P05
@@ -33,7 +34,7 @@ def indexPortLogits (H : (Fin n×Fin n)→(∀ j,Y j)→IndexFullToken n→ℝ)
 
 open scoped Classical in
 
-/- Paper statement 487 (partial). -/
+/- Paper: Theorem 840 "Price of separate responses" (Appendix G.5). -/
 theorem index_T95_actual_port_risk (hn : 0<n) (u0 : Fin n)
     (H : (Fin n×Fin n)→(∀ j,Y j)→IndexFullToken n→ℝ)
     (S : ∀ j,IndexBits n→Fin n×Fin n→Y j)
@@ -72,7 +73,7 @@ theorem index_T95_actual_port_risk (hn : 0<n) (u0 : Fin n)
 -- A fixed positive risk threshold r is sufficient for a strict
 -- comparison; the sharper inverse entropy bound remains packet 70.
 
-/- Paper statement 487 (partial). -/
+/- Paper: Theorem 840 "Price of separate responses" (Appendix G.5). -/
 theorem index_T95_separate_risk_lower (hn : 0<n) (u0 : Fin n)
     (H : (Fin n×Fin n)→(∀ j,Y j)→IndexFullToken n→ℝ)
     (S : ∀ j,IndexBits n→Fin n×Fin n→Y j)
@@ -113,7 +114,7 @@ theorem index_T95_separate_risk_lower (hn : 0<n) (u0 : Fin n)
   have hb := mul_le_mul_of_nonneg_left (sub_le_sub_left hdiv 1) hm.le
   linarith
 
-/- Paper statement 488 (partial). -/
+/- Paper: Corollary 841 "Joint distinction" (Appendix G.5). -/
 theorem index_T97_actual_collective_gap (hn : 0<n) (u0 : Fin n)
     (H : (Fin n×Fin n)→(∀ j,Y j)→IndexFullToken n→ℝ)
     (S : ∀ j,IndexBits n→Fin n×Fin n→Y j)

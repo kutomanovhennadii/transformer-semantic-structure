@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 347, 364, 368, 391. -/
+In the paper: Sections 6.4, 6.7, 7.2.
+Related paper statements: Definition 602, Theorem 639, Proposition 644, Definition 686. -/
 import LTIntRelease.Chapter06.Core.SignedKR
 
 namespace LTIntRelease.LTInt.P05
@@ -108,7 +109,8 @@ theorem basisCoeff_contextCenter (mu : X→ℝ) (h : I→X→ℝ) (nu : C→ℝ)
 
 -- Q_U is explicitly synthesized on the declared span. Orthogonality,
 -- idempotence and norm equality are not postulated scalar diagnostics.
-/- Paper statements 347 (partial), 391 (partial). -/
+/- Paper: Definition 602 "Two differences" (Section 6.4);
+   Definition 686 "Projection of a record" (Section 7.2). -/
 def directionalProjection (mu : X→ℝ) (h : I→X→ℝ) (nu : C→ℝ)
     (F : X→C→H) : X→PiLp 2 (fun _ : C=>H) :=
   basisProject mu h (fun x=>contextCentered nu (F x))
@@ -151,7 +153,7 @@ theorem residualDirection_first_moment_zero (mu : X→ℝ) (h : I→X→ℝ)
   rw [he]
   exact hr
 
-/- Paper statement 364 (partial). -/
+/- Paper: Theorem 639 "Repeated recognition after deletion" (Section 6.7). -/
 theorem directional_affine_common_cancel
     (mu : X→ℝ) (h : I→X→ℝ) (nu : C→ℝ) (hn1 : ∑ c,nu c=1)
     (hc : ∀ i,∑ x,mu x*h i x=0)
@@ -188,9 +190,9 @@ theorem directional_affine_common_cancel
     (LinearMap.id : H→ₗ[ℝ] H) (weightedMean p common) c
   simpa [add_comm] using hcenter
 
--- R-N for the actual mixed reader with an arbitrary declared U;
+-- The estimate for the actual mixed reader with an arbitrary declared U;
 -- no full-class conditional-mean hypothesis is imposed here.
-/- Paper statement 368 (partial). -/
+/- Paper: Proposition 644 "Estimate by directions" (Section 6.7). -/
 theorem actual_directed_transport_corrected
     (mu : X→ℝ) (h : I→X→ℝ) (nu : C→ℝ)
     (hm : ∀ x,0≤ mu x)

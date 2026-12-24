@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 489. -/
+In the paper: Appendix G.5.
+Related paper statements: Proposition 842. -/
 import LTIntRelease.Chapter06.Core.LegacyIndex
 
 import Mathlib.Data.Quot
@@ -36,7 +37,7 @@ theorem actual_query_representative
       read w (q t x) :=
   (Quotient.mk_out (s:=adaptiveQuerySetoid T q read t) x) w hw
 
-/- Paper statement 489 (partial). -/
+/- Paper: Proposition 842 "How many queries must be distinguished" (Appendix G.5). -/
 theorem query_representative_code_recovers
     (T : Ω→C) (q : C→X→Q) (read : Ω→Q→R)
     (t : C) (K : Type*) (code : Quotient (adaptiveQuerySetoid T q read t)→Ω→K)
@@ -101,7 +102,7 @@ variable {Ω X Q R : Type*} [Fintype Ω] [Fintype X] [DecidableEq X]
 -- Each actual round is the complete table over all address pairs.
 -- q_j is computed from precisely the previous actual tables.
 
-/- Paper statement 489 (partial). -/
+/- Paper: Proposition 842 "How many queries must be distinguished" (Appendix G.5). -/
 theorem actual_F1 (mu : Ω→ℝ) (hmu : ∀ w,0≤ mu w)
     (h1 : ∑ w,mu w=1) (m J : ℕ) (hm : 0< m)
     (B : ℕ→Ω→Bool)
@@ -145,7 +146,7 @@ theorem actual_F1 (mu : Ω→ℝ) (hmu : ∀ w,0≤ mu w)
 
 -- Numerical excess cannot be hidden by cancellation among rounds.
 
-/- Paper statement 489 (partial). -/
+/- Paper: Proposition 842 "How many queries must be distinguished" (Appendix G.5). -/
 theorem adaptive_some_round_above_roles {J : Type*} [Fintype J]
     (c EN : J→ℝ) (n demand : ℝ) (hc : ∀ j,0≤c j)
     (hbound : demand≤∑ j,c j*EN j) (hgap : n*(∑ j,c j)<demand) :

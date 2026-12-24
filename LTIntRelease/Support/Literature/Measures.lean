@@ -223,7 +223,7 @@ theorem empirical_attention (s : Finset I) (y : I → Y)
 
 end Empirical
 
--- Correct pointwise substitute for LT-03 (46a)/(53a).
+-- Correct pointwise form of the bound.
 theorem ratio_pointwise_bound (a b c d I J : ℝ)
     (hI : 0 < I) (ha : I ≤ a) (hc : I ≤ c) (hd : |d| ≤ J) :
     |b/a-d/c| ≤ |b-d|/I + J*|c-a|/(I*I) := by

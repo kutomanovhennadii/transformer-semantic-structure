@@ -26,10 +26,10 @@ preserving the other necessary data. The theorem on the internal
 homomorphism shows that the correspondence is then preserved
 along the entire sequence of computations.
 
-The same content may be represented differently at different stages of the
+The same content may be represented differently at different steps of the
 computation. Transforming it sometimes requires
 the joint action of several functional ensembles. We establish
-under what conditions the algebra of actions on the semantic ensembles of the language
+under what conditions the algebra of actions on the ensembles of semantic patterns
 is isomorphic to the algebra of joint actions of the functional ensembles of the
 transformer on the corresponding classes of states. One of these conditions is~---
 full coverage of the generating operations and their compositions.
@@ -41,7 +41,7 @@ the distance between the discrete semantic classes, then the composition of
 operations on these classes can be preserved exactly, even though the network still makes errors
 in estimating the probabilities of individual interpretations.
 
-The composition error does not enter the training objective. Why then
+The homomorphism defect does not enter the training objective. Why then
 can it decrease when we train the transformer to predict
 the next token?
 
@@ -55,10 +55,10 @@ result in a new situation; in the other,~--- to recompute it
 from the original data.
 
 We establish under what conditions gradient descent, while reducing
-the prediction error, also contributes to reducing the composition error.
+the prediction error, also contributes to reducing the homomorphism defect.
 Under these conditions, for each of the sequences of operations under consideration
 in which reuse retains a stable
-economic advantage, the composition error tends to zero.
+economic advantage, the homomorphism defect tends to zero.
 At individual training steps it may also increase.
 
 Studying the \emph{accommodative homomorphism}, we will see that the

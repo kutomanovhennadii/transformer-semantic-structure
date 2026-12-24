@@ -1,5 +1,6 @@
 /- Shared formal support for the paper results.
-Related numbered paper statements: 34. -/
+In the paper: Section 1.4.
+Related paper statements: Theorem 57. -/
 import LTIntRelease.Support.LTabs.A04.Core
 import LTIntRelease.Support.Propagation
 
@@ -20,7 +21,7 @@ theorem rate_mass (J : Finset I) (a h : I → ℝ) (ha : mass J a=1) :
   simp only [mul_sub, Finset.sum_sub_distrib, ← Finset.sum_mul, smul_eq_mul]
   rw [ha, one_mul, sub_self]
 
-/- Paper statement 34 (full). -/
+/- Paper: Theorem 57 "Total differential of attention" (Section 1.4). -/
 def rateCLM (J : Finset I) (a : I → ℝ) (du : I → E →L[ℝ] ℝ) (j : I) :
     E →L[ℝ] ℝ := a j • (du j - ∑ k ∈ J, a k • du k)
 
@@ -29,7 +30,7 @@ theorem rateCLM_apply (J : Finset I) (a : I → ℝ)
     rateCLM J a du j h=rate J a (fun k => du k h) j := by
   simp [rateCLM, rate, avg, ContinuousLinearMap.sum_apply, smul_eq_mul]
 
-/- Paper statement 34 (full). -/
+/- Paper: Theorem 57 "Total differential of attention" (Section 1.4). -/
 /-- Full Fréchet derivative; u may be a function of all common parameters. -/
 theorem soft_hasFDerivAt (J : Finset I) (hJ : J.Nonempty)
     (u : I → E → ℝ) (du : I → E →L[ℝ] ℝ) (x : E)
@@ -64,12 +65,12 @@ theorem soft_hasFDerivAt (J : Finset I) (hJ : J.Nonempty)
   field_simp [hn']
   ring
 
-/- Paper statement 34 (full). -/
+/- Paper: Theorem 57 "Total differential of attention" (Section 1.4). -/
 def outputCLM (J : Finset I) (a : I → ℝ) (v : I → F)
     (du : I → E →L[ℝ] ℝ) (dv : I → E →L[ℝ] F) : E →L[ℝ] F :=
   ∑ j ∈ J, (a j • dv j + (rateCLM J a du j).smulRight (v j))
 
-/- Paper statement 34 (full). -/
+/- Paper: Theorem 57 "Total differential of attention" (Section 1.4). -/
 theorem attend_hasFDerivAt (J : Finset I) (hJ : J.Nonempty)
     (u : I → E → ℝ) (v : I → E → F)
     (du : I → E →L[ℝ] ℝ) (dv : I → E →L[ℝ] F) (x : E)
@@ -80,7 +81,7 @@ theorem attend_hasFDerivAt (J : Finset I) (hJ : J.Nonempty)
   unfold attend avg outputCLM
   exact HasFDerivAt.sum (fun j hj => (soft_hasFDerivAt J hJ u du x hu j hj).smul (hv j hj))
 
-/- Paper statement 34 (full). -/
+/- Paper: Theorem 57 "Total differential of attention" (Section 1.4). -/
 theorem outputCLM_centered (J : Finset I) (a : I → ℝ)
     (v : I → F) (du : I → E →L[ℝ] ℝ) (dv : I → E →L[ℝ] F)
     (h : E) :
@@ -103,7 +104,7 @@ theorem outputCLM_centered (J : Finset I) (a : I → ℝ)
   congr 1
   exact Finset.sum_congr rfl (fun k _ => smul_assoc _ _ _)
 
-/- Paper statement 34 (full). -/
+/- Paper: Theorem 57 "Total differential of attention" (Section 1.4). -/
 theorem kernel_hasFDerivAt (J : Finset I) (hJ : J.Nonempty)
     (w : I → E → ℝ) (v : I → E → F)
     (dw : I → E →L[ℝ] ℝ) (dv : I → E →L[ℝ] F) (x : E)

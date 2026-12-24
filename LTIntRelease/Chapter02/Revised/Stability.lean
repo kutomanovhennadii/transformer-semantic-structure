@@ -1,5 +1,6 @@
 /- Language and semantic patterns.
-Related numbered paper statements: 134. -/
+In the paper: Section 2.14.
+Related paper statements: Lemma 203. -/
 import Mathlib
 
 /- Stability of observation classes. Laws on finite outcomes Out use weights; total variation is TV(p,q) = (1/2) Σ_o |p(o) − q(o)|. Object distance d(a,b) is the maximum total variation over a finite nonempty context family. -/
@@ -35,7 +36,7 @@ theorem tvO_le_dmax (P : A → Cc → Out → ℝ) (a b : A) (c : Cc) :
     tvO (P a c) (P b c) ≤ dmax P a b :=
   Finset.le_sup' (fun c => tvO (P a c) (P b c)) (mem_univ c)
 
-/- Paper statement 134 (partial). -/
+/- Paper: Lemma 203 "Stability of observation classes" (Section 2.14). -/
 theorem dmax_close (P Q : A → Cc → Out → ℝ) {ε : ℝ} (h : ∀ a c, tvO (Q a c) (P a c) ≤ ε)
     (a b : A) : |dmax Q a b - dmax P a b| ≤ 2 * ε := by
   have hPQ : dmax P a b ≤ dmax Q a b + 2 * ε := by
@@ -63,7 +64,7 @@ theorem dmax_close (P Q : A → Cc → Out → ℝ) {ε : ℝ} (h : ∀ a c, tvO
 
 /- For t in (2ε, m − 2ε), the partition is recovered by thresholding. The inequality 4ε < m follows from nonemptiness of the threshold interval. -/
 
-/- Paper statement 134 (partial). -/
+/- Paper: Lemma 203 "Stability of observation classes" (Section 2.14). -/
 theorem classes_recovered (P Q : A → Cc → Out → ℝ) {ε m t : ℝ} (R : A → A → Prop)
     (h : ∀ a c, tvO (Q a c) (P a c) ≤ ε) (hR : ∀ a b, R a b ↔ dmax P a b = 0)
     (hm : ∀ a b, ¬ R a b → m ≤ dmax P a b) (ht1 : 2 * ε < t) (ht2 : t < m - 2 * ε) (a b : A) :
@@ -109,7 +110,7 @@ def exP' : Fin 3 → Unit → Bool → ℝ := fun a _ => bern (![1 / 10, 5 / 10,
 
 /- At ε = m/4, two systems with the same m = 0.4 and different partitions are within ε = 0.1 of the same q; a rule using only q cannot recover both partitions. -/
 
-/- Paper statement 134 (partial). -/
+/- Paper: Lemma 203 "Stability of observation classes" (Section 2.14). -/
 theorem classes_threshold_sharp :
     (∀ a c, tvO (exQ a c) (exP a c) ≤ 1 / 10) ∧ (∀ a c, tvO (exQ a c) (exP' a c) ≤ 1 / 10) ∧
     dmax exP 0 1 = 0 ∧ dmax exP 0 2 = 4 / 10 ∧ dmax exP 1 2 = 4 / 10 ∧

@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 375, 378, 382, 383. -/
+In the paper: Section 6.8.
+Related paper statements: Proposition 654, Lemma 657, Corollary 662, Theorem 664. -/
 import LTIntRelease.Chapter06.Core.KernelResource
 
 namespace LTIntRelease.LTInt.P05
@@ -8,17 +9,19 @@ open scoped BigOperators RealInnerProductSpace
 noncomputable section
 section Resource
 
--- The following are the arithmetic consequences of T164a/T166b and SC4.
+-- The following are the arithmetic consequences of the port resource bounds.
 -- All b,B,a,ρ must be computed from one fixed physical port contract.
 -- No identification of C with FLOPs or the whole model risk is made.
-/- Paper statements 375 (partial), 383 (partial). -/
+/- Paper: Proposition 654 "Simultaneous payment for two ways of reading" (Section 6.8);
+   Theorem 664 "Joint economic gap" (Section 6.8). -/
 theorem resource_slack (a b B rho : ℝ) (hr : rho<1)
     (h : a≤b+rho*B) :
     B≤(b+B-a)/(1-rho) := by
   apply (le_div_iff₀ (by linarith : 0<1-rho)).mpr
   nlinarith
 
-/- Paper statements 375 (partial), 382 (partial). -/
+/- Paper: Proposition 654 "Simultaneous payment for two ways of reading" (Section 6.8);
+   Corollary 662 "Exact substitution at the cost minimum" (Section 6.8). -/
 theorem economic_zero_regeneration (a b B rho : ℝ)
     (hB : 0≤B) (hr : rho<1) (ha : a=b+B)
     (h : a≤b+rho*B) : B=0 := by
@@ -26,7 +29,7 @@ theorem economic_zero_regeneration (a b B rho : ℝ)
   rw [ha,sub_self,zero_div] at H
   exact le_antisymm H hB
 
-/- Paper statement 375 (partial). -/
+/- Paper: Proposition 654 "Simultaneous payment for two ways of reading" (Section 6.8). -/
 theorem double_cost_lower (a av b B r r0 rmax : ℝ)
     (hr : 0<r) (hv : av≤b) (hread : a-r0≤b) (hregen : rmax≤r*B) :
     max av (a-r0)+rmax/r≤b+B := by
@@ -54,9 +57,9 @@ theorem economic_inf_price (a C : ℝ) (hmin : ∀ η:ℝ,0<η→C≤a+η)
   have hp : 0<(C-a)/2 := by linarith
   linarith [hmin ((C-a)/2) hp]
 
--- T162's independent alternative-cover certificate, using the actual
+-- The independent alternative-cover certificate, using the actual
 -- finite sets that each alternative reader covers.
-/- Paper statement 378 (full). -/
+/- Paper: Lemma 657 "Comparison of complete ways of computing" (Section 6.8). -/
 theorem alternative_cover_lower {E J : Type*} [Fintype E] [Fintype J] [DecidableEq E]
     (covers : J → Finset E) (cost : J → ℝ) (price : E → ℝ)
     (hprice : ∀ e,0≤price e)
@@ -88,7 +91,7 @@ section Pair
 variable {X H : Type*} [Fintype X]
   [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
--- T06a: independently drawing two recipients doubles the centered
+-- Independently drawing two recipients doubles the centered
 -- residual variance, not an independence assumption on internal errors.
 theorem centered_pair_variance (mu : X → ℝ) (R : X → H)
     (hm : ∑ x,mu x=1) (hcenter : weightedMean mu R=0) :

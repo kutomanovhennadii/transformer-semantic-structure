@@ -1,5 +1,7 @@
 /- Shared formal support for the paper results.
-Related numbered paper statements: 37, 38, 39, 40, 41. -/
+In the paper: Section 1.5.
+Related paper statements: Definition 60, Proposition 62, Proposition 64, Definition 65,
+  Proposition 66. -/
 import LTIntRelease.Support.LTabs.A01
 import LTIntRelease.Support.LTabs.A04.FinalBridges
 import Mathlib
@@ -10,7 +12,8 @@ open Set
 noncomputable section
 
 -- Domains are part of the intervention, not an artificial totalization.
-/- Paper statements 37 (partial), 38 (partial). -/
+/- Paper: Definition 60 "Structural intervention" (Section 1.5);
+   Proposition 62 "Composition of interventions" (Section 1.5). -/
 structure Intervention (M N : Type*) where
   dom : Set M
   act : M → N
@@ -26,12 +29,12 @@ def Intervention.identity (M : Type*) : Intervention M M :=
 def Intervention.Agrees {M N : Type*} (I J : Intervention M N) : Prop :=
   I.dom = J.dom ∧ ∀ m ∈ I.dom, I.act m = J.act m
 
-/- Paper statement 38 (partial). -/
+/- Paper: Proposition 62 "Composition of interventions" (Section 1.5). -/
 theorem intervention_comp_dom {M N P : Type*}
     (J : Intervention N P) (I : Intervention M N) (m : M) :
     m ∈ (J.comp I).dom ↔ m ∈ I.dom ∧ I.act m ∈ J.dom := Iff.rfl
 
-/- Paper statement 38 (partial). -/
+/- Paper: Proposition 62 "Composition of interventions" (Section 1.5). -/
 theorem intervention_comp_assoc {M N P Q : Type*}
     (K : Intervention P Q) (J : Intervention N P) (I : Intervention M N) :
     (K.comp J).comp I = K.comp (J.comp I) := by
@@ -42,25 +45,25 @@ theorem intervention_comp_assoc {M N P Q : Type*}
     ((m ∈ I.dom ∧ I.act m ∈ J.dom) ∧ J.act (I.act m) ∈ K.dom)
   tauto
 
-/- Paper statement 38 (partial). -/
+/- Paper: Proposition 62 "Composition of interventions" (Section 1.5). -/
 theorem intervention_identity_left {M N : Type*} (I : Intervention M N) :
     (Intervention.identity N).comp I = I := by
   cases I
   simp [Intervention.identity, Intervention.comp, Function.comp_def]
 
-/- Paper statement 38 (partial). -/
+/- Paper: Proposition 62 "Composition of interventions" (Section 1.5). -/
 theorem intervention_identity_right {M N : Type*} (I : Intervention M N) :
     I.comp (Intervention.identity M) = I := by
   cases I
   simp [Intervention.identity, Intervention.comp, Function.comp_def]
 
 -- Update a slot of a dependent product. Shared parameters are single slots.
-/- Paper statement 39 (partial). -/
+/- Paper: Proposition 64 "Independent assignments and order" (Section 1.5). -/
 def assignSlot {J : Type*} [DecidableEq J] {G : J → Type*}
     (a : J) (v : G a) (g : ∀ j, G j) : ∀ j, G j :=
   Function.update g a v
 
-/- Paper statement 39 (partial). -/
+/- Paper: Proposition 64 "Independent assignments and order" (Section 1.5). -/
 theorem assignSlot_comm {J : Type*} [DecidableEq J] {G : J → Type*}
     (a b : J) (v : G a) (w : G b) (g : ∀ j, G j) (hab : a ≠ b) :
     assignSlot a v (assignSlot b w g) = assignSlot b w (assignSlot a v g) := by
@@ -73,7 +76,7 @@ theorem assignSlot_comm {J : Type*} [DecidableEq J] {G : J → Type*}
       simp [assignSlot, Function.update, hab, Ne.symm hab]
     · simp [assignSlot, Function.update, ha, hb]
 
-/- Paper statement 39 (partial). -/
+/- Paper: Proposition 64 "Independent assignments and order" (Section 1.5). -/
 theorem assignSlot_last {J : Type*} [DecidableEq J] {G : J → Type*}
     (a : J) (v w : G a) (g : ∀ j, G j) :
     assignSlot a v (assignSlot a w g) = assignSlot a v g := by
@@ -93,12 +96,13 @@ theorem zero_shift_not_commute (δ : ℝ) (hδ : δ ≠ 0) :
 
 -- Gates control the whole contribution after all affine biases
 -- which are part of that contribution; shared b is kept outside the sum.
-/- Paper statements 40 (full), 41 (full). -/
+/- Paper: Definition 65 "Contribution multipliers" (Section 1.5);
+   Proposition 66 "Exact effect of switching off" (Section 1.5). -/
 def gateSum {J X Y : Type*} [Fintype J] [AddCommGroup Y] [Module ℝ Y]
     (R b : X → Y) (C : J → X → Y) (g : J → ℝ) (x : X) : Y :=
   R x + b x + ∑ j, g j • C j x
 
-/- Paper statement 41 (full). -/
+/- Paper: Proposition 66 "Exact effect of switching off" (Section 1.5). -/
 theorem gateSum_delta {J X Y : Type*} [Fintype J]
     [AddCommGroup Y] [Module ℝ Y] (R b : X → Y) (C : J → X → Y)
     (g k : J → ℝ) (x : X) :
@@ -112,7 +116,7 @@ theorem gateSum_all_zero {J X Y : Type*} [Fintype J]
     gateSum R b C (fun _ => 0) x = R x+b x := by
   simp [gateSum]
 
-/- Paper statement 41 (full). -/
+/- Paper: Proposition 66 "Exact effect of switching off" (Section 1.5). -/
 theorem gateSum_keep {J X Y : Type*} [Fintype J] [DecidableEq J]
     [AddCommGroup Y] [Module ℝ Y] (R b : X → Y) (C : J → X → Y)
     (S : Finset J) (x : X) :
@@ -201,7 +205,7 @@ theorem agreement_comp {M N P : Type*} (I I' : Intervention M N)
     change J.act (I.act m)=J'.act (I'.act m)
     rw [hJa _ hm.2,hIa _ hm.1]
 
-/- Paper statement 39 (partial). -/
+/- Paper: Proposition 64 "Independent assignments and order" (Section 1.5). -/
 def runWord {M : Type*} (w : List (M → M)) (m : M) : M :=
   w.foldl (fun x f => f x) m
 
@@ -211,7 +215,7 @@ theorem runWord_swap {M : Type*} (u v : List (M → M))
   simp only [runWord,List.foldl_append,List.foldl_cons]
   rw [h]
 
-/- Paper statement 39 (partial). -/
+/- Paper: Proposition 64 "Independent assignments and order" (Section 1.5). -/
 theorem runWord_perm {M : Type*} (w v : List (M → M))
     (hp : w.Perm v) (h : ∀ F G : M → M, F ∈ w → G ∈ w →
       ∀ x, F (G x)=G (F x)) (m : M) : runWord w m=runWord v m := by
@@ -279,7 +283,7 @@ theorem ordered_interaction {Y : Type*} [AddCommGroup Y]
     fSP-fS-fP+f0=(fSP-fS)-(fP-f0) := by abel
 
 
-/- Paper statement 41 (full). -/
+/- Paper: Proposition 66 "Exact effect of switching off" (Section 1.5). -/
 theorem gateSum_remove {J X Y : Type*} [Fintype J] [DecidableEq J]
     [AddCommGroup Y] [Module ℝ Y] (R b : X→Y) (C : J→X→Y)
     (S : Finset J) (x : X) :
@@ -328,7 +332,7 @@ theorem order_second_split {M Y : Type*} [AddCommGroup Y]
 
 
 -- Equality on the common declared domain; domain equality is separate.
-/- Paper statement 39 (partial). -/
+/- Paper: Proposition 64 "Independent assignments and order" (Section 1.5). -/
 theorem restricted_slot_comm {J : Type*} [DecidableEq J] {G : J→Type*}
     (a b : J) (v : G a) (w : G b) (D : Set (∀ j,G j)) (hab : a≠b) :
     Set.EqOn (assignSlot a v ∘ assignSlot b w)
@@ -387,7 +391,7 @@ theorem gate_contDiff {J X Y : Type*} [Fintype J]
     ((hC j).comp contDiff_fst)
 
 -- Extensional End carrier; arbitrary partial maps do not get totalized.
-/- Paper statement 38 (partial). -/
+/- Paper: Proposition 62 "Composition of interventions" (Section 1.5). -/
 theorem end_closed {M : Type*} (S : Set (M→M)) (hid : id∈S)
     (hc : ∀ f∈S,∀ g∈S,f∘g∈S) (w : List (M→M))
     (hw : ∀ f∈w,f∈S) : (fun x=>runWord w x)∈S := by
@@ -401,7 +405,7 @@ theorem end_closed {M : Type*} (S : Set (M→M)) (hid : id∈S)
 
 
 -- Local common domain, not global smoothness.
-/- Paper statement 41 (full). -/
+/- Paper: Proposition 66 "Exact effect of switching off" (Section 1.5). -/
 theorem gate_contDiffOn {J X Y : Type*} [Fintype J]
     [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup Y] [NormedSpace ℝ Y]

@@ -1,5 +1,6 @@
 /- Shared formal support for the paper results.
-Related numbered paper statements: 11, 12. -/
+In the paper: Section 1.3.
+Related paper statements: Definition 25, Definition 34. -/
 import LTIntRelease.Support.LTabs.A02.Coordinates
 namespace LTIntRelease.LTabs.A02
 open Set Function Filter
@@ -10,7 +11,7 @@ section Param
 variable {P P' : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
   [NormedAddCommGroup P'] [NormedSpace ℝ P']
 
-/- Paper statement 11 (partial). -/
+/- Paper: Definition 25 "Continuous reparameterization" (Section 1.3). -/
 /-- A local C¹ coordinate change: inverse laws are required only on the declared
     open domains. Functions elsewhere are technical continuations. -/
 structure Reparam (P P' : Type*) [NormedAddCommGroup P] [NormedSpace ℝ P]
@@ -102,23 +103,23 @@ variable {X X' Y Y' P P' : Type*}
   [NormedAddCommGroup Y] [NormedSpace ℝ Y] [NormedAddCommGroup Y'] [NormedSpace ℝ Y']
   [NormedAddCommGroup P] [NormedSpace ℝ P] [NormedAddCommGroup P'] [NormedSpace ℝ P']
 
-/- Paper statement 11 (partial). -/
+/- Paper: Definition 25 "Continuous reparameterization" (Section 1.3). -/
 def jointChange (c : X ≃L[ℝ] X') (d : Y ≃L[ℝ] Y') (r : Reparam P P')
     (f : X × P → Y) : X' × P' → Y' :=
   fun z => d (f (c.symm z.1,r.backward z.2))
 
-/- Paper statement 11 (partial). -/
+/- Paper: Definition 25 "Continuous reparameterization" (Section 1.3). -/
 def jointChangeDomain (c : X ≃L[ℝ] X') (r : Reparam P P') (U : Set (X × P)) :
     Set (X' × P') :=
   {z | z.2 ∈ r.target ∧ (c.symm z.1,r.backward z.2) ∈ U}
 
-/- Paper statement 11 (partial). -/
+/- Paper: Definition 25 "Continuous reparameterization" (Section 1.3). -/
 theorem jointChange_apply (c : X ≃L[ℝ] X') (d : Y ≃L[ℝ] Y') (r : Reparam P P')
     (f : X × P → Y) (x : X) (p : P) (hp : p ∈ r.source) :
     jointChange c d r f (c x,r.forward p) = d (f (x,p)) := by
   simp [jointChange,r.left_inv hp]
 
-/- Paper statement 11 (partial). -/
+/- Paper: Definition 25 "Continuous reparameterization" (Section 1.3). -/
 theorem jointChangeDomain_iff (c : X ≃L[ℝ] X') (r : Reparam P P') (U : Set (X × P))
     (x : X) (p : P) (hp : p ∈ r.source) :
     (c x,r.forward p) ∈ jointChangeDomain c r U ↔ (x,p) ∈ U := by
@@ -153,7 +154,7 @@ variable {X Y : ℕ → Type*} {P P' : Type*}
   [NormedAddCommGroup P] [NormedSpace ℝ P]
   [NormedAddCommGroup P'] [NormedSpace ℝ P']
 
-/- Paper statement 11 (partial). -/
+/- Paper: Definition 25 "Continuous reparameterization" (Section 1.3). -/
 theorem jointChange_run (c : ∀ l, X l ≃L[ℝ] Y l) (r : Reparam P P')
     (f : ParamStep X P) (x : X 0) (p : P) (hp : p ∈ r.source) (L : ℕ) :
     runOn (fun l => jointChange (c l) (c (l+1)) r (f l)) L (c 0 x,r.forward p) =
@@ -184,10 +185,10 @@ end JointRun
 section Observe
 variable {A X Y Z P : Type*}
 
-/- Paper statement 12 (partial). -/
+/- Paper: Definition 34 "Three kinds of agreement of computations" (Section 1.3). -/
 def FunctionalAgreement (S : Set A) (f g : A → Z) : Prop := Set.EqOn f g S
 
-/- Paper statement 12 (partial). -/
+/- Paper: Definition 34 "Three kinds of agreement of computations" (Section 1.3). -/
 def ParameterSymmetry (S : Set A) (D : Set P) (eval : P → A → Z)
     (g h : P → P) : Prop :=
   MapsTo g D D ∧ MapsTo h D D ∧ LeftInvOn h g D ∧ RightInvOn h g D ∧
@@ -202,7 +203,7 @@ theorem readout_invariant (c : X ≃ Y) (f : A → X) (H : X → Z) (a : A) :
 
 theorem deterministic_decode_same {B : Type*} (decode : Z → B) (z w : Z) (h : z=w) :
     decode z = decode w := congrArg decode h
-/- Paper statement 12 (partial). -/
+/- Paper: Definition 34 "Three kinds of agreement of computations" (Section 1.3). -/
 def CoordinateAgreement {X Y : ℕ → Type*} {A Z : Type*}
     (L : ℕ) (S : Set A) (c : ∀ l, X l ≃ Y l)
     (f : ∀ l, X l → X (l+1)) (g : ∀ l, Y l → Y (l+1))
@@ -354,7 +355,7 @@ end Readout
 section DomainAgreement
 variable {X Y : ℕ → Type*} {A Z : Type*}
 
-/- Paper statement 12 (partial). -/
+/- Paper: Definition 34 "Three kinds of agreement of computations" (Section 1.3). -/
 def CoordinateAgreementOn (L : ℕ) (S : Set A) (c : ∀ l, X l ≃ Y l)
     (f : ∀ l, X l → X (l+1)) (g : ∀ l, Y l → Y (l+1))
     (U : ∀ l, Set (X l)) (E : A → X 0) (E' : A → Y 0) (H : X L → Z) (H' : Y L → Z) : Prop :=

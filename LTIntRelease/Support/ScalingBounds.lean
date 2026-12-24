@@ -81,7 +81,7 @@ theorem attention_equal_values {n d : ℕ} (mode : MaskKind) (L : Layer d)
       rw [hv j hj]
     _ = a := by rw [← Finset.sum_mul,weight_sum _ _ (keys_nonempty mode i),one_mul]
 
--- M-095: there can be arbitrarily many keys with identically zero derivative.
+-- There can be arbitrarily many keys with identically zero derivative.
 theorem rate_equal_values_zero {n d : ℕ} (mode : MaskKind) (L : Layer d)
     (dQ dK : Mat d) (v : Seq (Vec d) n) (i : Fin n) (k : Fin d) (a : ℝ)
     (hv : ∀ j ∈ keys mode i, v j k = a) :
@@ -101,7 +101,7 @@ theorem many_keys_zero_rate (n : ℕ) (i : Fin (n+1)) (L : Layer 1)
     rate .encoder L dQ dK (fun _ _ => a) i 0 = 0 := by
   exact ⟨encoder_keys_card i,rate_equal_values_zero _ _ _ _ _ _ _ a (fun _ _ => rfl)⟩
 
--- M-021: maximum of energies, not the variance of a random vector.
+-- Maximum of energies, not the variance of a random vector.
 noncomputable def maxEnergy {I Ω : Type*} (s : Finset I) (hs : s.Nonempty)
     (E : I → Ω → ℝ) (w : Ω) : ℝ := s.sup' hs (fun i => (E i w)^2)
 
@@ -178,7 +178,7 @@ theorem last_position_counterexample (a : ℝ) (ha : 0 < a) :
   rw [max_eq_left (by nlinarith [sq_nonneg a] : (0:ℝ)^2 ≤ a^2)]
   simpa using pow_pos ha 2
 
--- Relate the S2 trace maximum to a uniform bound on every prefix.
+-- Relate the trace maximum to a uniform bound on every prefix.
 theorem trace_bound {T : Type} (e : List T → ℝ) (s ys : List T) (B : ℝ)
     (hB : 0 ≤ B) (h : ∀ x ∈ prefixes s ys, e x ≤ B) :
     traceMax e s ys ≤ B := by
@@ -193,7 +193,7 @@ theorem trace_bound {T : Type} (e : List T → ℝ) (s ys : List T) (B : ℝ)
 section Layer
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
--- S3 joint derivative D(1,x) decomposes into parameter and input terms.
+-- The joint derivative D(1,x) decomposes into parameter and input terms.
 theorem joint_direction_split (D : (ℝ × E) →L[ℝ] E) (x : E) :
     D (1,x) = D (1,0) + D (0,x) := by
   rw [← map_add]
@@ -311,7 +311,7 @@ theorem fixed_layer_can_shrink {Ω : Type*} [MeasurableSpace Ω] (μ : Measure �
   rw [variance_mul]
   linarith
 
--- M-145: global A1 with one pair of fixed parameters, not a new pair per c.
+-- Global A1 with one pair of fixed parameters, not a new pair per c.
 def FixedA1 {T : Type} {d : ℕ} (F : ModelFamily T d)
     (close : F.Param → F.Param → Prop) (ideal eff : F.Param)
     (task : ℕ → Task T) (run : F.Param → List T → Option (List T)) : Prop :=
@@ -347,7 +347,7 @@ theorem constant_variance_zero {Ω : Type*} [MeasurableSpace Ω]
   rw [variance_eq_integral aemeasurable_const]
   simp
 
--- Actual S2 model family with one fixed nonzero parameter displacement.
+-- Actual model family with one fixed nonzero parameter displacement.
 -- At every positive input length and every ensemble supported on that length,
 -- the coordinate variance is zero; positive A4 cannot follow from A1 alone.
 theorem fixed_A1_zero_variance {Ω : Type*} [MeasurableSpace Ω]

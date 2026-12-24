@@ -1,5 +1,8 @@
 /- Training risk and causal use.
-Related numbered paper statements: 278, 281, 282, 283, 288, 289, 290, 306, 310, 317, 391, 394, 400, 497. -/
+In the paper: Sections 5.5, 5.6, 5.8, 5.9, 7.2; Appendix H.3.
+Related paper statements: Definition 485, Theorem 488, Theorem 489, Theorem 495, Theorem 503,
+  Theorem 509, Proposition 512, Corollary 536, Theorem 541, Theorem 554, Definition 686,
+  Proposition 692, Proposition 700, Proposition 850. -/
 import Mathlib
 
 open scoped InnerProductSpace
@@ -10,9 +13,11 @@ section
 variable {E Z : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [NormedAddCommGroup Z] [NormedSpace ℝ Z]
 
--- The E228 quantity, with exactly the natural orientation. Only used
+-- The directional effect, with exactly the natural orientation. Only used
 -- as a certificate when the natural projected observation is nonzero.
-/- Paper statements 278 (partial), 281 (partial), 283 (partial). -/
+/- Paper: Definition 485 "Directional effect" (Section 5.5);
+   Theorem 488 "Forced use of a difference" (Section 5.5);
+   Theorem 495 "Sign after a joint removal" (Section 5.5). -/
 theorem directedUse_eq_inner (y yminus : E) (hy : 0 < ‖y‖) :
     (‖y‖ - ⟪(‖y‖⁻¹ : ℝ) • y, yminus⟫_ℝ) = ⟪(‖y‖⁻¹ : ℝ) • y, y-yminus⟫_ℝ := by
   have heq : ‖y‖⁻¹ * ‖y‖^2 = ‖y‖ := by
@@ -21,12 +26,16 @@ theorem directedUse_eq_inner (y yminus : E) (hy : 0 < ‖y‖) :
   simp only [inner_sub_right, real_inner_smul_left,
     real_inner_self_eq_norm_sq, heq]
 
-/- Paper statements 278 (partial), 290 (partial), 306 (partial). -/
+/- Paper: Definition 485 "Directional effect" (Section 5.5);
+   Proposition 512 "Affine reading" (Section 5.6);
+   Corollary 536 "Coincidence of states" (Section 5.8). -/
 theorem directedUse_self (y : E) (hy : 0 < ‖y‖) :
     (‖y‖ - ⟪(‖y‖⁻¹ : ℝ) • y, y⟫_ℝ) = 0 := by
   rw [directedUse_eq_inner y y hy, sub_self, inner_zero_right]
 
-/- Paper statements 278 (partial), 281 (partial), 400 (partial). -/
+/- Paper: Definition 485 "Directional effect" (Section 5.5);
+   Theorem 488 "Forced use of a difference" (Section 5.5);
+   Proposition 700 "Directed joint causal contrast" (Section 7.2). -/
 theorem directedUse_lower (y yminus : E) (B : ℝ)
     (hy : 0 < ‖y‖) (hb : ‖yminus‖ ≤ B) :
     ‖y‖ - B ≤ (‖y‖ - ⟪(‖y‖⁻¹ : ℝ) • y, yminus⟫_ℝ) := by
@@ -37,7 +46,8 @@ theorem directedUse_lower (y yminus : E) (B : ℝ)
   rw [hu, one_mul] at hc
   linarith only [hc, hb]
 
-/- Paper statements 281 (partial), 290 (partial). -/
+/- Paper: Theorem 488 "Forced use of a difference" (Section 5.5);
+   Proposition 512 "Affine reading" (Section 5.6). -/
 theorem projected_target_lower (Q : E →ₗ[ℝ] E)
     (hQ : ∀ v, ‖Q v‖ ≤ ‖v‖) (Y F : E) (e : ℝ)
     (herr : ‖Y-F‖ ≤ e) :
@@ -51,7 +61,8 @@ theorem projected_target_lower (Q : E →ₗ[ℝ] E)
 
 -- Taylor/Jensen supplies the decomposition and remainder norm from
 -- operators; no causal sign or ablated response bound is postulated.
-/- Paper statements 281 (partial), 282 (partial). -/
+/- Paper: Theorem 488 "Forced use of a difference" (Section 5.5);
+   Theorem 489 "Directional estimate" (Section 5.5). -/
 theorem projected_remainder_bound (Q : E →ₗ[ℝ] E)
     (hQ : ∀ v, ‖Q v‖ ≤ ‖v‖) (Yminus base linear rem : E) (B : ℝ)
     (hbase : Q base = 0) (hlinear : Q linear = 0)
@@ -60,10 +71,15 @@ theorem projected_remainder_bound (Q : E →ₗ[ℝ] E)
   rw [hTaylor, map_add, map_add, hbase, hlinear, zero_add, zero_add]
   exact (hQ rem).trans hrem
 
--- T171a/T172a: use the very same suffix G on the entire live table
+-- Use the very same suffix G on the entire live table
 -- before and after removal. The abstract weighted Hilbert table and
 -- orthogonal projectors are instantiated by the analytical bridge.
-/- Paper statements 278 (partial), 281 (partial), 282 (partial), 391 (partial), 394 (partial), 497 (partial). -/
+/- Paper: Definition 485 "Directional effect" (Section 5.5);
+   Theorem 488 "Forced use of a difference" (Section 5.5);
+   Theorem 489 "Directional estimate" (Section 5.5);
+   Definition 686 "Projection of a record" (Section 7.2);
+   Proposition 692 "Correspondence of classes and actual responses" (Section 7.2);
+   Proposition 850 "Transfer of the estimate to the contrast" (Appendix H.3). -/
 theorem t171_projected_budget (P : Z →ₗ[ℝ] Z) (Q : E →ₗ[ℝ] E)
     (G : Z → E) (z : Z) (F base linear rem : E) (e B : ℝ)
     (hQ : ∀ v, ‖Q v‖ ≤ ‖v‖)
@@ -90,7 +106,9 @@ theorem t171_projected_budget (P : Z →ₗ[ℝ] Z) (Q : E →ₗ[ℝ] E)
   rw [hz, sub_zero, directedUse_self _ hap] at hsign
   exact (lt_irrefl 0) hsign
 
-/- Paper statements 281 (partial), 282 (partial), 288 (partial). -/
+/- Paper: Theorem 488 "Forced use of a difference" (Section 5.5);
+   Theorem 489 "Directional estimate" (Section 5.5);
+   Theorem 503 "Transmission of strong directions" (Section 5.6). -/
 theorem component_norm_lower (P : Z →ₗ[ℝ] Z) (Q : E →ₗ[ℝ] E)
     (G : Z → E) (z : Z) (F : E) (e B L : ℝ)
     (hQ : ∀ v, ‖Q v‖ ≤ ‖v‖)
@@ -107,8 +125,11 @@ theorem component_norm_lower (P : Z →ₗ[ℝ] Z) (Q : E →ₗ[ℝ] E)
   apply (div_le_iff₀ hL).2
   linarith only [ha, hb, ht, hl, mul_comm L ‖P z‖]
 
--- T140: one fixed group intervention, natural orientation.
-/- Paper statements 281 (partial), 283 (partial), 289 (partial), 400 (partial). -/
+-- One fixed group intervention, natural orientation.
+/- Paper: Theorem 488 "Forced use of a difference" (Section 5.5);
+   Theorem 495 "Sign after a joint removal" (Section 5.5);
+   Theorem 509 "Transfer over natural states" (Section 5.6);
+   Proposition 700 "Directed joint causal contrast" (Section 7.2). -/
 theorem directional_form_positive (a b : E) (h : ‖b‖ < ‖a‖) :
     0 < ⟪a, a-b⟫_ℝ := by
   rw [inner_sub_right, real_inner_self_eq_norm_sq]
@@ -117,8 +138,8 @@ theorem directional_form_positive (a b : E) (h : ‖b‖ < ‖a‖) :
   have hp := mul_pos hpos (sub_pos.mpr h)
   nlinarith only [hc, hp]
 
--- T141 (47.5): conditional log-normalizer term remains explicit.
-/- Paper statement 310 (partial). -/
+-- Conditional log-normalizer term remains explicit.
+/- Paper: Theorem 541 "Cost of removal and sign" (Section 5.8). -/
 theorem risk_sign_lower (q t d : E) (gamma Rd Phi : ℝ)
     (hg : 0 ≤ gamma) (hR : Rd-Phi = gamma*⟪t,d⟫_ℝ) :
     Rd-Phi-gamma*‖q-t‖*‖d‖ ≤ gamma*⟪q,d⟫_ℝ := by
@@ -137,7 +158,10 @@ variable {H M V : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
 -- SA.2 and its directional consequence, on the declared spectral
 -- subspace. The Hilbert-Schmidt/SVD and physical Jacobian links remain
 -- analytical; the factor bound is not inferred from output accuracy alone.
-/- Paper statements 288 (partial), 289 (partial), 290 (partial), 317 (partial). -/
+/- Paper: Theorem 503 "Transmission of strong directions" (Section 5.6);
+   Theorem 509 "Transfer over natural states" (Section 5.6);
+   Proposition 512 "Affine reading" (Section 5.6);
+   Theorem 554 "Share of direct reading" (Section 5.9). -/
 theorem spectral_factor_lower (A : H →ₗ[ℝ] V)
     (J : H →ₗ[ℝ] M) (D : M →ₗ[ℝ] V)
     (v : H) (s delta L : ℝ)
@@ -151,7 +175,11 @@ theorem spectral_factor_lower (A : H →ₗ[ℝ] V)
     exact norm_add_le _ _
   nlinarith only [hs, he, hD, htri]
 
-/- Paper statements 281 (partial), 288 (partial), 289 (partial), 290 (partial), 317 (partial). -/
+/- Paper: Theorem 488 "Forced use of a difference" (Section 5.5);
+   Theorem 503 "Transmission of strong directions" (Section 5.6);
+   Theorem 509 "Transfer over natural states" (Section 5.6);
+   Proposition 512 "Affine reading" (Section 5.6);
+   Theorem 554 "Share of direct reading" (Section 5.9). -/
 theorem spectral_factor_injective (J : H →ₗ[ℝ] M) (s L : ℝ)
     (hs : 0 < s) (h : ∀ v, s*‖v‖ ≤ L*‖J v‖) :
     Function.Injective J := by

@@ -1,5 +1,6 @@
 /- Language and semantic patterns.
-Related numbered paper statements: 150, 456. -/
+In the paper: Section 2.17; Appendix B.5.
+Related paper statements: Proposition 236, Lemma 809. -/
 import Mathlib
 
 /- Unique parsing of postfix notation. Symbols have arity ar : α → ℕ. A term is a string t₁ ⋯ t_m σ with m = ar σ and terms t₁,…,t_m. Arguments are indexed by Fin (ar σ). The parse tree is a derivation Deriv, a type rather than a proposition, so its uniqueness is expressed as Subsingleton (Deriv ar z). -/
@@ -78,7 +79,7 @@ theorem wt_prefix_flatten {L : List (List α)}
 
 /- W(t) = 1 for every term t, and W(z) ≥ 1 for every nonempty prefix z of a term. -/
 
-/- Paper statement 456 (full). -/
+/- Paper: Lemma 809 "Unique readability of postfix notation" (Appendix B.5). -/
 theorem term_weight {t : List α} (ht : IsTerm ar t) :
     wt ar t = 1 ∧ ∀ z w, z ++ w = t → z ≠ [] → 1 ≤ wt ar z := by
   induction ht with
@@ -133,7 +134,7 @@ theorem IsTerm.ne_nil {t : List α} (ht : IsTerm ar t) : t ≠ [] := by
 
 /- No term is a proper suffix of another term. -/
 
-/- Paper statement 456 (full). -/
+/- Paper: Lemma 809 "Unique readability of postfix notation" (Appendix B.5). -/
 theorem term_not_proper_suffix {t t' z : List α} (ht : IsTerm ar t) (ht' : IsTerm ar t')
     (h : t = z ++ t') : z = [] := by
   by_contra hz
@@ -145,7 +146,7 @@ theorem term_not_proper_suffix {t t' z : List α} (ht : IsTerm ar t) (ht' : IsTe
 
 /- A concatenation of terms has a unique partition into terms. -/
 
-/- Paper statement 456 (full). -/
+/- Paper: Lemma 809 "Unique readability of postfix notation" (Appendix B.5). -/
 theorem terms_flatten_inj {L L' : List (List α)} (hL : ∀ t ∈ L, IsTerm ar t)
     (hL' : ∀ t ∈ L', IsTerm ar t) (h : L.flatten = L'.flatten) : L = L' := by
   induction L using List.reverseRecOn generalizing L' with
@@ -183,7 +184,8 @@ theorem terms_flatten_inj {L L' : List (List α)} (hL : ∀ t ∈ L, IsTerm ar t
 
 /- Every term has a unique expression t₁ ⋯ t_m σ with term arguments t₁,…,t_m. -/
 
-/- Paper statements 150 (partial), 456 (full). -/
+/- Paper: Proposition 236 "Language of the full signature" (Section 2.17);
+   Lemma 809 "Unique readability of postfix notation" (Appendix B.5). -/
 theorem term_decomp_unique {σ σ' : α} {ts : Fin (ar σ) → List α} {ts' : Fin (ar σ') → List α}
     (hts : ∀ i, IsTerm ar (ts i)) (hts' : ∀ i, IsTerm ar (ts' i))
     (h : (List.ofFn ts).flatten ++ [σ] = (List.ofFn ts').flatten ++ [σ']) :
@@ -225,12 +227,13 @@ instance instSubsingletonDeriv (z : List α) : Subsingleton (Deriv ar z) :=
 
 /- Every term has a unique parse tree. -/
 
-/- Paper statements 150 (partial), 456 (full). -/
+/- Paper: Proposition 236 "Language of the full signature" (Section 2.17);
+   Lemma 809 "Unique readability of postfix notation" (Appendix B.5). -/
 theorem deriv_unique (z : List α) : Subsingleton (Deriv ar z) := inferInstance
 
 /- Terms are exactly the strings admitting parse trees. -/
 
-/- Paper statement 456 (full). -/
+/- Paper: Lemma 809 "Unique readability of postfix notation" (Appendix B.5). -/
 theorem isTerm_iff_nonempty_deriv {z : List α} : IsTerm ar z ↔ Nonempty (Deriv ar z) := by
   constructor
   · intro h

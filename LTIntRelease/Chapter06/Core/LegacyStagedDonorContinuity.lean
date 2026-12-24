@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 484. -/
+In the paper: Appendix G.4.
+Related paper statements: Proposition 837. -/
 import LTIntRelease.Chapter06.Core.LegacyStagedDonorChain
 
 namespace LTIntRelease.LTInt.P05
@@ -63,7 +64,7 @@ variable (w : H→ℝ) (p : H→Y→ℝ)
 def actualRefinedLaw (j : ℕ) (h : H) : C j→ℝ :=
   riskMarginal (f j) (p h)
 
-/- Paper statement 484 (partial). -/
+/- Paper: Proposition 837 "Cost of substitution in logarithmic risk" (Appendix G.4). -/
 theorem actual_refined_chain_law (k : ℕ)
     (hw : ∀ h,0<w h) (hw1 : ∑ h,w h=1)
     (hp : ∀ h y,0<p h y) (hp1 : ∀ h,∑ y,p h y=1)
@@ -183,7 +184,7 @@ theorem continuousAt_observed_stage_cost (g : C→D) (w : H→ℝ) (p : H→C→
 -- Natural q and the intervened q are two outputs of the same actual
 -- reader on matched complete states. No separately fitted donor head.
 
-/- Paper statement 484 (partial). -/
+/- Paper: Proposition 837 "Cost of substitution in logarithmic risk" (Appendix G.4). -/
 theorem observed_stage_positive_stable (g : C→D) (w : H→ℝ) (p : H→C→ℝ)
     (q : X→H→H→C→ℝ) (x : X)
     (hc : ∀ h k c,ContinuousAt (fun z=>q z h k c) x)

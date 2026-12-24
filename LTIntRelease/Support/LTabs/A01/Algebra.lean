@@ -1,5 +1,7 @@
 /- Shared formal support for the paper results.
-Related numbered paper statements: 3, 10, 15, 16, 17, 28. -/
+In the paper: Sections 1.1, 1.3, 1.4.
+Related paper statements: Proposition 10, Definition 24, Definition 41, Definition 43,
+  Theorem 44, Proposition 48. -/
 import LTIntRelease.Support.LTabs.A01.Spaces
 
 namespace LTIntRelease.LTabs.A01
@@ -19,7 +21,7 @@ theorem causal_id (U : Set (State E × Θ)) :
   intro x y hx hy hp i h
   exact h i le_rfl
 
-/- Paper statement 3 (partial). -/
+/- Paper: Proposition 10 "Causal composition" (Section 1.1). -/
 theorem depends_comp (R S : Fin n → Fin n → Prop)
     (U : Set (State E × Θ)) (V : Set (State F × Θ))
     (f : State E × Θ → State F) (g : State F × Θ → State G)
@@ -33,7 +35,7 @@ theorem depends_comp (R S : Fin n → Fin n → Prop)
   intro j hj
   exact h j ⟨k,hk,hj⟩
 
-/- Paper statement 3 (partial). -/
+/- Paper: Proposition 10 "Causal composition" (Section 1.1). -/
 theorem causal_comp (U : Set (State E × Θ)) (V : Set (State F × Θ))
     (f : State E × Θ → State F) (g : State F × Θ → State G)
     (hf : PrefixCausalOn U f) (hg : PrefixCausalOn V g) :
@@ -44,7 +46,7 @@ theorem causal_comp (U : Set (State E × Θ)) (V : Set (State F × Θ))
   intro k hk
   exact hf x y hx.1 hy.1 hp k (fun j hj => h j (hj.trans hk))
 
-/- Paper statement 3 (partial). -/
+/- Paper: Proposition 10 "Causal composition" (Section 1.1). -/
 theorem depends_sum [∀ i, Add (F i)]
     (R S : Fin n → Fin n → Prop) (U V : Set (State E × Θ))
     (f g : State E × Θ → State F)
@@ -55,7 +57,7 @@ theorem depends_sum [∀ i, Add (F i)]
   rw [hf x y hx.1 hy.1 hp i (fun j hj => h j (Or.inl hj)),
       hg x y hx.2 hy.2 hp i (fun j hj => h j (Or.inr hj))]
 
-/- Paper statement 3 (partial). -/
+/- Paper: Proposition 10 "Causal composition" (Section 1.1). -/
 theorem causal_add [∀ i, Add (F i)]
     (U V : Set (State E × Θ)) (f g : State E × Θ → State F)
     (hf : PrefixCausalOn U f) (hg : PrefixCausalOn V g) :
@@ -64,7 +66,7 @@ theorem causal_add [∀ i, Add (F i)]
   change f x i + g x i = f y i + g y i
   rw [hf x y hx.1 hy.1 hp i h, hg x y hx.2 hy.2 hp i h]
 
-/- Paper statement 3 (partial). -/
+/- Paper: Proposition 10 "Causal composition" (Section 1.1). -/
 theorem depends_parallel (R S : Fin n → Fin n → Prop)
     (U V : Set (State E × Θ)) (f : State E × Θ → State F)
     (g : State E × Θ → State G)
@@ -76,7 +78,7 @@ theorem depends_parallel (R S : Fin n → Fin n → Prop)
     (hf x y hx.1 hy.1 hp i (fun j hj => h j (Or.inl hj)))
     (hg x y hx.2 hy.2 hp i (fun j hj => h j (Or.inr hj)))
 
-/- Paper statement 3 (partial). -/
+/- Paper: Proposition 10 "Causal composition" (Section 1.1). -/
 theorem causal_parallel (U V : Set (State E × Θ))
     (f : State E × Θ → State F) (g : State E × Θ → State G)
     (hf : PrefixCausalOn U f) (hg : PrefixCausalOn V g) :
@@ -85,7 +87,7 @@ theorem causal_parallel (U V : Set (State E × Θ))
   intro x y hx hy hp i h
   exact Prod.ext (hf x y hx.1 hy.1 hp i h) (hg x y hx.2 hy.2 hp i h)
 
-/- Paper statement 3 (partial). -/
+/- Paper: Proposition 10 "Causal composition" (Section 1.1). -/
 theorem no_path_no_dependence (R : Fin n → Fin n → Prop)
     (U : Set (State E × Θ)) (f : State E × Θ → State F)
     (hf : DependsOnOn R U f) (x y : State E × Θ)
@@ -109,7 +111,7 @@ theorem consistent_id (cap : ℕ) :
   intro m n hm h hn z hz
   exact ⟨Set.mem_univ _,rfl⟩
 
-/- Paper statement 3 (partial). -/
+/- Paper: Proposition 10 "Causal composition" (Section 1.1). -/
 theorem consistent_comp (cap : ℕ)
     (U : (n : ℕ) → Set (FamilyState E n × Θ))
     (V : (n : ℕ) → Set (FamilyState F n × Θ))
@@ -130,7 +132,7 @@ theorem consistent_comp (cap : ℕ)
       g m (f m (restrictPrefix h z.1,z.2),z.2)
     simpa only [hf'] using hg'
 
-/- Paper statement 3 (partial). -/
+/- Paper: Proposition 10 "Causal composition" (Section 1.1). -/
 theorem consistent_add [∀ i, Add (F i)] (cap : ℕ)
     (U V : (n : ℕ) → Set (FamilyState E n × Θ))
     (f g : (n : ℕ) → FamilyState E n × Θ → FamilyState F n)
@@ -143,7 +145,7 @@ theorem consistent_add [∀ i, Add (F i)] (cap : ℕ)
   funext i
   exact congrArg₂ (·+·) (congrFun he i) (congrFun hg' i)
 
-/- Paper statement 3 (partial). -/
+/- Paper: Proposition 10 "Causal composition" (Section 1.1). -/
 theorem consistent_parallel (cap : ℕ)
     (U V : (n : ℕ) → Set (FamilyState E n × Θ))
     (f : (n : ℕ) → FamilyState E n × Θ → FamilyState F n)
@@ -162,7 +164,7 @@ end FamilyAlgebra
 section Reach
 variable {n : ℕ} {E : ℕ → Fin n → Type*} {Θ : Type*}
 
-/- Paper statement 28 (partial). -/
+/- Paper: Proposition 48 "Decomposition of blocks over paths" (Section 1.4). -/
 def reach (R : ℕ → Fin n → Fin n → Prop) : ℕ → Fin n → Fin n → Prop
   | 0, i, j => i = j
   | l+1, i, j => ∃ k, R l i k ∧ reach R l k j
@@ -180,7 +182,7 @@ theorem causal_reach_le (R : ℕ → Fin n → Fin n → Prop)
     rintro i j ⟨k,hk,hj⟩
     exact (ih k j hj).trans (hR l i k hk)
 
-/- Paper statement 3 (partial). -/
+/- Paper: Proposition 10 "Causal composition" (Section 1.1). -/
 theorem depends_run (R : ℕ → Fin n → Fin n → Prop)
     (f : ParamStep (fun l => State (E l)) Θ)
     (U : (l : ℕ) → Set (State (E l) × Θ))
@@ -343,7 +345,7 @@ theorem commute_run (f : (l : ℕ) → X l → X (l+1))
       g l (simpleRun g l (c 0 x))
     rw [h l (by omega), ih (fun k hk => h k (by omega))]
 
-/- Paper statement 17 (full). -/
+/- Paper: Theorem 44 "Commutativity of consistent computations" (Section 1.3). -/
 theorem readout_agreement {Z : Type*}
     (f : (l : ℕ) → X l → X (l+1))
     (g : (l : ℕ) → Y l → Y (l+1))
@@ -361,12 +363,12 @@ theorem commute_comp {A B C D E F : Type*}
     (h1 : ∀ x, cb (f x) = u (ca x)) (h2 : ∀ y, cc (g y) = v (cb y))
     (x : A) : cc (g (f x)) = v (u (ca x)) := by rw [h2,h1]
 
-/- Paper statement 16 (full). -/
+/- Paper: Definition 43 "Commutativity defect" (Section 1.3). -/
 def diagramDefect {A B C D : Type*} [Sub D]
     (f : A → B) (g : C → D) (c : A → C) (c' : B → D) (x : A) : D :=
   g (c x) - c' (f x)
 
-/- Paper statement 16 (full). -/
+/- Paper: Definition 43 "Commutativity defect" (Section 1.3). -/
 theorem aligned_step_defect {A B C D : Type*} [Sub D]
     (f : A → B) (g : C → D) (c : A → C) (c' : B → D)
     (x : A) (y : C) (h : y = c x) :
@@ -574,8 +576,9 @@ end FiniteLengthStack
 section CausalInterfaces
 variable {n : ℕ} {E F G : Fin n → Type*}
 
-/- Paper statements 10 (full), 15 (full). -/
-/-- D-018: a raw typed map becomes an admissible causal bridge on a specified domain. -/
+/- Paper: Definition 24 "Two-sided causal change of coordinates" (Section 1.3);
+   Definition 41 "Causal map" (Section 1.3). -/
+/-- A raw typed map becomes an admissible causal bridge on a specified domain. -/
 def CausalBridgeOn (U : Set (State E)) (C : State E → State F) : Prop :=
   ∀ x y, x ∈ U → y ∈ U → ∀ i, (∀ j ≤ i, x j=y j) → C x i=C y i
 
@@ -603,13 +606,13 @@ theorem causalBridge_comp (U : Set (State E)) (V : Set (State F))
   intro k hk
   exact hC x y hx.1 hy.1 k (fun j hj => he j (hj.trans hk))
 
-/- Paper statement 17 (full). -/
+/- Paper: Theorem 44 "Commutativity of consistent computations" (Section 1.3). -/
 theorem diagramDefect_zero_iff {A B C D : Type*} [AddCommGroup D]
     (f : A → B) (g : C → D) (c : A → C) (c' : B → D) (x : A) :
     diagramDefect f g c c' x = 0 ↔ c' (f x)=g (c x) := by
   rw [diagramDefect,sub_eq_zero,eq_comm]
 
-/- Paper statement 17 (full). -/
+/- Paper: Theorem 44 "Commutativity of consistent computations" (Section 1.3). -/
 theorem commute_run_of_zero_defect {X Y : ℕ → Type*}
     [∀ l, AddCommGroup (Y l)]
     (f : (l : ℕ) → X l → X (l+1))

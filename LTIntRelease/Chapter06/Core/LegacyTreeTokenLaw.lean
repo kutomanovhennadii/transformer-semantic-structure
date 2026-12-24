@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 492. -/
+In the paper: Appendix G.5.
+Related paper statements: Proposition 845. -/
 import LTIntRelease.Chapter06.Core.LegacyOrderedTree
 
 namespace LTIntRelease.LTInt.P05
@@ -173,7 +174,7 @@ theorem learned_common_observed_correlation (N : ℕ) (t : LearnedTree)
   subst N
   simpa [learnedCommonTextMass] using learned_observed_correlation t m hm rho i j
 
-/- Paper statement 492 (partial). -/
+/- Paper: Proposition 845 "Training in a finite class of trees" (Appendix G.5). -/
 theorem learned_token_law_identifies {C : Type*} (N : ℕ) (trees : C → LearnedTree)
     (counts : ∀ t, learnedLeafCount (trees t) = N)
     (m : ℕ) (hm : 0 < m) (i₀ j₀ : Fin N)

@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 329, 338, 339. -/
+In the paper: Sections 6.2, 6.3.
+Related paper statements: Lemma 573, Definition 585, Theorem 589. -/
 import Mathlib
 import LTIntRelease.Chapter02.Revised.Contrasts
 import LTIntRelease.Chapter05.Core.LadderTraining
@@ -41,11 +42,11 @@ theorem classSum_mul_right (sigma : X → S) (d : X → ℝ)
   simp only [ite_mul, zero_mul]
   simp
 
-/- Paper statement 338 (partial). -/
+/- Paper: Definition 585 "Labeled sample" (Section 6.3). -/
 noncomputable def classMass (sigma : X → S) (w : X → ℝ) (s : S) : ℝ :=
   classSum sigma w s
 
-/- Paper statement 338 (partial). -/
+/- Paper: Definition 585 "Labeled sample" (Section 6.3). -/
 noncomputable def classMean (sigma : X → S) (w f : X → ℝ) (s : S) : ℝ :=
   classSum sigma (fun x => w x * f x) s / classMass sigma w s
 
@@ -173,7 +174,7 @@ section MatrixReader
 variable {X S I J : Type*} [Fintype X] [Fintype S] [DecidableEq S]
 
 -- Outer-product equality for all coordinates; no fixed dimension or scalar reduction.
-/- Paper statement 329 (full). -/
+/- Paper: Lemma 573 "Gradient with respect to an element" (Section 6.2). -/
 theorem classReader_force (sigma : X → S) (delta : X → I → ℝ)
     (alpha : S → J → ℝ) :
     (fun i j => ∑ x, delta x i * alpha (sigma x) j) =
@@ -181,7 +182,7 @@ theorem classReader_force (sigma : X → S) (delta : X → I → ℝ)
   funext i j
   exact classSum_mul_right sigma (fun x => delta x i) (fun s => alpha s j)
 
-/- Paper statement 339 (partial). -/
+/- Paper: Theorem 589 "Gradient contributions and their balance" (Section 6.3). -/
 theorem matrix_total_cross_moment (sigma : X → S) (w : X → ℝ)
     (d : X → I → ℝ) (a : X → J → ℝ)
     (hm : ∀ s, classMass sigma w s ≠ 0) :
@@ -196,7 +197,7 @@ theorem matrix_total_cross_moment (sigma : X → S) (w : X → ℝ)
   funext i j
   exact total_cross_moment sigma w (fun x => d x i) (fun x => a x j) hm
 
-/- Paper statement 339 (partial). -/
+/- Paper: Theorem 589 "Gradient contributions and their balance" (Section 6.3). -/
 theorem represented_indicator_balance {E : Type*} [Fintype E]
     (delta : X → I → ℝ) (a : E → X → ℝ) (coeff : E → ℝ)
     (indicator : X → ℝ)

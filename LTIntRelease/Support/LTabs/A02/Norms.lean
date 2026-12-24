@@ -1,5 +1,6 @@
 /- Shared formal support for the paper results.
-Related numbered paper statements: 13. -/
+In the paper: Section 1.3.
+Related paper statements: Definition 26. -/
 import LTIntRelease.Support.LTabs.A02.Transfer
 namespace LTIntRelease.LTabs.A02
 open Set Function
@@ -10,7 +11,7 @@ variable {X X' Y Y' : Type*}
   [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup X'] [NormedSpace ℝ X']
   [NormedAddCommGroup Y] [NormedSpace ℝ Y] [NormedAddCommGroup Y'] [NormedSpace ℝ Y']
 
-/- Paper statement 13 (partial). -/
+/- Paper: Definition 26 "Transported norm and distance" (Section 1.3). -/
 def transportedNorm (c : X ≃L[ℝ] X') (x : X') : ℝ := ‖c.symm x‖
 
 theorem transportedNorm_nonneg (c : X ≃L[ℝ] X') (x : X') :
@@ -29,7 +30,7 @@ theorem transportedNorm_smul (c : X ≃L[ℝ] X') (a : ℝ) (x : X') :
 @[simp] theorem transportedNorm_apply (c : X ≃L[ℝ] X') (x : X) :
     transportedNorm c (c x) = ‖x‖ := by simp [transportedNorm]
 
-/- Paper statement 13 (partial). -/
+/- Paper: Definition 26 "Transported norm and distance" (Section 1.3). -/
 def transportedDist (c : X ≃ X') (x y : X') : ℝ := dist (c.symm x) (c.symm y)
 
 theorem transportedDist_triangle (c : X ≃ X') (x y z : X') :

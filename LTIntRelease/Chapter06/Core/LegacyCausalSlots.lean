@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 385, 464. -/
+In the paper: Section 6.9; Appendix G.1.
+Related paper statements: Theorem 668, Proposition 817. -/
 import LTIntRelease.Chapter06.Core.LegacyFreshTable
 
 import LTIntRelease.Chapter06.Core.LegacySemanticPhysicalWitness
@@ -42,7 +43,7 @@ theorem semantic_raw_mean (hq : 0 < q) (Q K : PositionOp q)
     nsmul_eq_mul,mul_one,Hardy.card_mask]
   simp only [semanticHead,physical_linear_local_eval]
 
-/- Paper statement 464 (partial). -/
+/- Paper: Proposition 817 "What a nontrivial minor gives" (Appendix G.1). -/
 theorem semantic_block_eval (eps : ℝ) (he : 0 < eps)
     (hq : 0 < q) (Q K : PositionOp q)
     (L : V d →ₗ[ℝ] V v) (O : V v →ₗ[ℝ] V d)
@@ -92,7 +93,8 @@ theorem semantic_single_mean (i k : ℕ) (hk : k ≤ i)
   intro j hj hne
   rw [hz j (by simpa [Hardy.mask,Nat.lt_succ_iff] using hj) hne,smul_zero]
 
-/- Paper statements 385 (partial), 464 (partial). -/
+/- Paper: Theorem 668 "Two signs for one law" (Section 6.9);
+   Proposition 817 "What a nontrivial minor gives" (Appendix G.1). -/
 theorem semantic_group_heads {n : ℕ} (H : Fin n → Head d)
     (k : Fin n) (x : State d) (i : ℕ)
     (hz : ∀ j, j ≠ k → ∀ u, evalMap (H j).out u = 0) :

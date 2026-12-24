@@ -1,5 +1,6 @@
 /- Shared formal support for the paper results.
-Related numbered paper statements: 35. -/
+In the paper: Section 1.4.
+Related paper statements: Proposition 58. -/
 import LTIntRelease.Support.LTabs.A04.Differential
 
 namespace LTIntRelease.LTabs.A04
@@ -8,7 +9,7 @@ noncomputable section
 variable {Q K F : Type*} [AddCommGroup Q] [Module ℝ Q]
   [AddCommGroup K] [Module ℝ K] [AddCommGroup F] [Module ℝ F]
 
-/- Paper statement 35 (partial). -/
+/- Paper: Proposition 58 "Difference and differential of the projection" (Section 1.4). -/
 theorem affine_delta (W W' : Q →ₗ[ℝ] F) (x x' : Q) (b b' : F) :
     (W' x'+b')-(W x+b)=
       W (x'-x)+(W'-W) x+(W'-W) (x'-x)+(b'-b) := by
@@ -27,7 +28,7 @@ variable {E X Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup X] [NormedSpace ℝ X]
   [NormedAddCommGroup Y] [NormedSpace ℝ Y]
 
-/- Paper statement 35 (partial). -/
+/- Paper: Proposition 58 "Difference and differential of the projection" (Section 1.4). -/
 theorem affine_hasFDerivAt (W : E → X →L[ℝ] Y)
     (dW : E →L[ℝ] X →L[ℝ] Y) (x : E → X) (dx : E →L[ℝ] X)
     (b : E → Y) (db : E →L[ℝ] Y) (p : E)

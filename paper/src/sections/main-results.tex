@@ -35,7 +35,7 @@ algebras~\cite{kracht2006}.
 
 The first homomorphism assigns a semantic unit to each admissible parse
 of an expression. It is determined by the type of content and the class of interchangeable
-contents~(Theorem~\ref{p01:t06}, Proposition~\ref{ltint:p07:g2-01}).
+contents~(Definition~\ref{p01:unit}, Theorem~\ref{p01:t06}, Proposition~\ref{ltint:p07:g2-01}).
 For an ambiguous text, we take into account the joint distribution of
 interpretations of its parts. If one semantic role enters into several
 operations, then within each interpretation its value in all these
@@ -103,7 +103,7 @@ a collection of features, each of which taken separately changes
 while the meaning is preserved.
 
 Let $(u,v)$ range over the whole binary square, let the accessible
-observation be $R=u$, and let the semantic signature be $P=v$.
+observation be $R=u$, and let the external signature be $P=v$.
 Each class of $P$ contains both values of $u$, hence every
 semantic invariant accessible through $R$ is constant. If the linguistic
 task sets $P=u$, the same reader already distinguishes all the classes.
@@ -168,17 +168,17 @@ minimizes the error of next-token prediction.
 
 The cost of executing an operation and the cost of learning it play
 different roles. For an already formed feature, we establish
-when connecting a new receiver requires a smaller change of
+when connecting a new recipient requires a smaller change of
 weights than learning the whole computation anew~(Proposition~\ref{c5:rr-C}).
 Even if it is cheaper to read a ready value than to compute
 it again, the error of transmitting this value may persist
 in the limit of training as well~(Proposition~\ref{ltint:p07:asym-64}).
 
 We establish under what conditions a change of weights directed
-at reducing the prediction error also contributes to reducing the error of
-composition~(Theorem~\ref{ltint:p07:asym-62}). The bound admits
+at reducing the prediction error also contributes to reducing the
+homomorphism defect~(Theorem~\ref{ltint:p07:asym-62}). The bound admits
 a temporary deterioration of accuracy at individual steps. When the
-conditions of the theorem hold, the composition error tends to zero for each
+conditions of the theorem hold, the homomorphism defect tends to zero for each
 sequence of operations of positive weight under consideration,
 on which the cost advantage of reuse
 is stably maintained~(Corollary~\ref{ltint:p07:asym-63}).
@@ -191,10 +191,10 @@ we establish how an asymptotically exact correspondence
 between operations on meanings and actions on their internal representations
 arises in the course of training.
 
-If training is consistent with the decrease of the composition error,
+If training is consistent with the decrease of the homomorphism defect,
 and the saving from reuse that is minimal over the fixed catalog
-has an infinite sum over the training steps, then the composition
-error admits a nonincreasing upper bound tending
+has an infinite sum over the training steps, then the homomorphism
+defect admits a nonincreasing upper bound tending
 to zero. The saving may decrease in the course of training.
 Under the conditions stated in the theorem for the verification of internal operations
 and the separation of semantic classes, this conclusion extends

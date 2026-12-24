@@ -1,5 +1,7 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 348, 354, 355, 358, 359. -/
+In the paper: Sections 6.4, 6.5, 6.6.
+Related paper statements: Proposition 605, Theorem 621, Theorem 623, Corollary 626,
+  Corollary 627. -/
 import LTIntRelease.Chapter06.Core.ReuseAssembly
 
 namespace LTIntRelease.LTInt.P05
@@ -189,7 +191,8 @@ theorem naturalContent_nonzero_iff_raw {sigma : X→S}
   push_neg
   rfl
 
-/- Paper statements 354 (partial), 359 (partial). -/
+/- Paper: Theorem 621 "Decomposition and test by substitution" (Section 6.5);
+   Corollary 627 "Formation from the value" (Section 6.6). -/
 theorem actual_class_code_separation {sigma : X→S}
     (M : MarkedMix (C:=C) (E:=E) (H:=H) sigma)
     (mu : X→ℝ) (nu : C→ℝ) (f : S→C→H) (s t : S)
@@ -220,10 +223,11 @@ section GraphBirth
 variable {n : ℕ} {X S C : Type*} [Fintype X] [Fintype S] [Fintype C]
   {V : Fin n→Type*} [∀ i,AddCommGroup (V i)] [∀ i,Module ℝ (V i)]
 
--- SC3': relevant is instantiated as the ancestor closure of the observed
+-- Relevant is instantiated as the ancestor closure of the observed
 -- group. Boundary source ports depend on at most one of value/context.
 -- All physical parents, including preserved context ports, are included.
-/- Paper statements 348 (partial), 358 (full). -/
+/- Paper: Proposition 605 "First formation" (Section 6.4);
+   Corollary 626 "First connection of the record with the context" (Section 6.6). -/
 theorem first_mixed_value_birth
     (parents : Fin n→Finset (Fin n)) (marked : Set (Fin n))
     (htop : ∀ i j,j∈parents i→j.val< i.val)
@@ -282,9 +286,9 @@ theorem first_mixed_value_birth
   apply hnz
   rw [he,mixedRawQ_affine pi mu nu hn F L b,hF s c,map_zero]
 
--- SC2(b): retain neutral donor. Quantitative local_same_act_scores gives
+-- Retain neutral donor. Quantitative local_same_act_scores gives
 -- hchange at this very event. Both traversals have the same context.
-/- Paper statement 355 (partial). -/
+/- Paper: Theorem 623 "Reading in a natural act" (Section 6.6). -/
 theorem actual_changed_event_has_marked_parent
     (parents : Fin n→Finset (Fin n)) (marked : Set (Fin n))
     (htop : ∀ i j,j∈parents i→j.val< i.val)
@@ -316,8 +320,9 @@ variable {X S C P H : Type*} [Fintype X] [Fintype S] [DecidableEq S] [Fintype C]
   {V : P→Type*} [∀ i,AddCommGroup (V i)] [∀ i,Module ℝ (V i)]
   [AddCommGroup H] [Module ℝ H]
 
--- SC2(a): affine input span on every actual parent port.
-/- Paper statements 348 (partial), 355 (partial). -/
+-- Affine input span on every actual parent port.
+/- Paper: Proposition 605 "First formation" (Section 6.4);
+   Theorem 623 "Reading in a natural act" (Section 6.6). -/
 theorem natural_birth_nonaffine_ports (sigma : X→S) (mu : X→ℝ) (nu : C→ℝ)
     (hn : ∑ c,nu c=1) (F : X→C→((j : P)→V j)) (Y : X→C→H)
     (hin : ∀ j s c,rawQ sigma mu nu (fun x c=>F x c j) s c=0)

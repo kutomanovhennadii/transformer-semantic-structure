@@ -1,5 +1,6 @@
 /- Operational factorization and semantic capacity.
-Related numbered paper statements: 166, 167, 168, 457, 458. -/
+In the paper: Section 3.4; Appendix C.2.
+Related paper statements: Theorem 269, Corollary 270, Theorem 273, Proposition 810, Lemma 811. -/
 import LTIntRelease.Chapter04.Core.Operator
 import LTIntRelease.Chapter04.Core.Supplement
 import LTIntRelease.Chapter04.Core.Saturation
@@ -17,9 +18,9 @@ noncomputable section
 open Module
 open scoped BigOperators
 
-/- Paper statement 457 (full). -/
+/- Paper: Proposition 810 "Coefficient image of causal mixing" (Appendix C.2). -/
 /-- Each scalar coordinate of the freely selected output maps can be
-    chosen independently. This is the exact tensor-span criterion P2. -/
+    chosen independently. This is the exact tensor-span criterion. -/
 theorem causalCoefficientImage_eq {I J K : Type*} [Fintype I]
     (A : I → J → ℝ) (B : K → J → ℝ) :
     (∃ O : I → K → ℝ, ∀ k j, B k j = ∑ h, A h j * O h k) ↔
@@ -84,7 +85,7 @@ private theorem lagPrefixSum_pos {N : ℕ} (a : Fin N → ℝ) (ha : ∀ j, 0 < 
   rw [hi] at hle
   exact lt_of_lt_of_le (ha i) hle
 
-/- Paper statement 458 (full). -/
+/- Paper: Lemma 811 "Sufficient condition for completeness of the causal coefficient space" (Appendix C.2). -/
 theorem lagNormalization_rowSum {N : ℕ} (a : Fin N → ℝ)
     (ha : ∀ j, 0 < a j) (i : Fin N) :
     (∑ j, lagNormalizedTable a i j) = 1 := by
@@ -285,7 +286,7 @@ private theorem same_row_of_other_entries {N : ℕ}
   have hv := Finset.sum_erase_add (Finset.univ : Finset (Fin N)) v (Finset.mem_univ i)
   linarith
 
-/- Paper statement 458 (full). -/
+/- Paper: Lemma 811 "Sufficient condition for completeness of the causal coefficient space" (Appendix C.2). -/
 /-- Exact finite span in lag coordinates; no limiting attention,
     no zero potential, no unproved independence of head weights. -/
 theorem positiveLag_span_eq {n : ℕ} (lo hi : Fin (n+1) → ℝ)
@@ -452,7 +453,7 @@ theorem lagPositionEquiv_preserves_space {N : ℕ} :
 
 
 
-/- Paper statement 458 (full). -/
+/- Paper: Lemma 811 "Sufficient condition for completeness of the causal coefficient space" (Appendix C.2). -/
 /-- Explicit source-position form of the normalized lag table. -/
 theorem lagPositionEquiv_table {N : ℕ} (a : Fin N → ℝ) (i j : Fin N) :
     lagPositionEquiv N (lagNormalizedTable a) i j =
@@ -463,7 +464,7 @@ theorem lagPositionEquiv_table {N : ℕ} (a : Fin N → ℝ) (i j : Fin N) :
     simp [lagPositionEquiv,reverseLagIndex,lagNormalizedTable,hj,hlag]
   · simp [lagPositionEquiv,reverseLagIndex,lagNormalizedTable,hj]
 
-/- Paper statement 458 (full). -/
+/- Paper: Lemma 811 "Sufficient condition for completeness of the causal coefficient space" (Appendix C.2). -/
 theorem positiveSourceLag_span_eq {n : ℕ} (lo hi : Fin (n+1) → ℝ)
     (hlo : ∀ j,0 ≤ lo j) (hbox : ∀ j,lo j < hi j) :
     Submodule.span ℝ ((lagPositionEquiv (n+1)) '' positiveLagSet lo hi) =
@@ -567,7 +568,7 @@ private def coefficientCoordinates (n : ℕ) :
     · funext p
       simp [L,M,p.property]
 
-/- Paper statement 458 (full). -/
+/- Paper: Lemma 811 "Sufficient condition for completeness of the causal coefficient space" (Appendix C.2). -/
 /-- Finite positive context cap. For N=n+1 this is 1+N(N-1)/2. -/
 theorem causalCoeffSpace_finrank (n : ℕ) :
     finrank ℝ (causalCoeffSpace (n+1)) = 1+(n+1)*n/2 := by
@@ -576,7 +577,7 @@ theorem causalCoeffSpace_finrank (n : ℕ) :
     Module.finrank_self,Module.finrank_fintype_fun_eq_card,strictLowerCoord_card]
   simp
 
-/- Paper statement 458 (full). -/
+/- Paper: Lemma 811 "Sufficient condition for completeness of the causal coefficient space" (Appendix C.2). -/
 /-- A basis is chosen from the ACTUAL positive lag tables in the declared
     open box. Its cardinality, not just an upper bound, is the head count. -/
 theorem finiteLag_basis_exists {n : ℕ} (lo hi : Fin (n+1) → ℝ)
@@ -594,7 +595,7 @@ theorem finiteLag_basis_exists {n : ℕ} (lo hi : Fin (n+1) → ℝ)
   rw [positiveSourceLag_span_eq lo hi hlo hbox] at hspan
   exact ⟨t,ht,hn,hspan,hli⟩
 
-/- Paper statement 166 (partial). -/
+/- Paper: Theorem 269 "The group of causal shifts and its complete invariant" (Section 3.4). -/
 /-- Complete invariant under a free anchored correction. Pi may be the
     orthogonal projection onto ker H; the proof uses precisely its range.
     Arbitrary ranks, including H=0, are covered. -/
@@ -642,7 +643,7 @@ theorem anchorShift_projected_complete
     change Z' x=Z x+(Z' x-Z x)
     abel
 
-/- Paper statement 166 (partial). -/
+/- Paper: Theorem 269 "The group of causal shifts and its complete invariant" (Section 3.4). -/
 /-- An independently available opposite shift preserves any subsequent
     external observation on the common domain. -/
 theorem anchorShift_preserves_observation {A L Y : Type*} [AddCommGroup L]
@@ -780,7 +781,7 @@ private theorem anchorNew_span (f : ℝ → ℝ) :
 
 -- Keep all original coordinates and one independent late channel. This
 -- is the same fixed dimension before and after the nonlinear shift.
-/- Paper statement 167 (partial). -/
+/- Paper: Corollary 270 "The affine hull is not universal" (Section 3.4). -/
 theorem nonlinear_anchor_affine_rank_change (f : ℝ → ℝ)
     (hf : f 2-f 1≠f 1-f 0) :
     finrank ℝ (affineSpace anchorOld)=4 ∧
@@ -830,7 +831,7 @@ def forgottenReaderRelation (Z Z' : Fin 2 → Fin 2 → ℝ) : Prop :=
   ∃ k : Fin 2, ∃ u : Fin 2 → ℝ, ∀ i j,
     Z' i j-Z i j=u i*readerRow k j
 
-/- Paper statement 168 (partial). -/
+/- Paper: Theorem 273 "Necessity of preserving the reading interface" (Section 3.4). -/
 theorem readerForgotten_not_transitive :
     ¬ Transitive forgottenReaderRelation := by
   intro h

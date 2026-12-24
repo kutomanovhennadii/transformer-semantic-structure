@@ -1,5 +1,6 @@
 /- Operational factorization and semantic capacity.
-Related numbered paper statements: 169, 203. -/
+In the paper: Sections 3.4, 4.2.
+Related paper statements: Proposition 274, Theorem 337. -/
 import LTIntRelease.Chapter04.Core.Operator
 
 namespace LTIntRelease.LTInt.P03
@@ -25,9 +26,10 @@ def transferSpan {n : ℕ} (L : Submodule ℝ (Fin n → H)) :
     Submodule ℝ (Fin n → H) :=
     Submodule.span ℝ {y | ∃ i j x, j ≤ i ∧ x ∈ L ∧ y = coordinateTransfer i j x}
 
--- E29: exact saturation via all lower-triangular coefficient matrices
+-- Exact saturation via all lower-triangular coefficient matrices
 -- with nonzero diagonal, including zero/rank-deficient source families.
-/- Paper statements 169 (partial), 203 (partial). -/
+/- Paper: Proposition 274 "Saturation under a causal linear action" (Section 3.4);
+   Theorem 337 "Orbit factor of an actual reading" (Section 4.2). -/
 theorem causal_saturation_eq {n : ℕ} (L : Submodule ℝ (Fin n → H)) :
     mixOrbitSpan L = transferSpan L := by
   classical

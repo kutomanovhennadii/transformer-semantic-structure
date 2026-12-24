@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 486. -/
+In the paper: Appendix G.5.
+Related paper statements: Lemma 839. -/
 import LTIntRelease.Chapter06.Core.LegacyPolynomialLocalCertificates
 
 namespace LTIntRelease.LTInt.P05
@@ -104,7 +105,7 @@ theorem dense_stack_error_homogeneous (M : ℕ→ℝ) (R0 e : ℝ) (K : ℕ) :
 -- stage. Thus the chosen radius is valid throughout the entire
 -- product of cover balls, not only on the natural trajectory.
 
-/- Paper statement 486 (partial). -/
+/- Paper: Lemma 839 "What must be transmitted across the memory boundary" (Appendix G.5). -/
 theorem dense_stack_uniform_stability (M : ℕ→ℝ) (R0 D0 e : ℝ)
     (hM : ∀ l,0≤M l) (hR : 0≤R0)
     (p : ℕ) (x y : DenseSuffix d k)

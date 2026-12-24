@@ -1,5 +1,7 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 372, 373, 374, 380, 383. -/
+In the paper: Section 6.8.
+Related paper statements: Definition 650, Theorem 652, Corollary 653, Proposition 660,
+  Theorem 664. -/
 import LTIntRelease.Chapter06.Core.LegacyNaturalEconomicSwap
 import LTIntRelease.Chapter06.Core.ClassKernel
 
@@ -16,7 +18,8 @@ variable {X I J K H : Type*}
 
 -- Arbitrary declared H, not just the full class-factor frame.
 -- f is the actual context-centered deleted response.
-/- Paper statements 373 (partial), 383 (partial). -/
+/- Paper: Theorem 652 "Price of the residual path" (Section 6.8);
+   Theorem 664 "Joint economic gap" (Section 6.8). -/
 theorem general_basis_residual_port_bound
     (mu : X→ℝ) (hm : ∀ x,0< mu x) (hm1 : ∑ x,mu x=1)
     (h : J→X→ℝ) (hc : ∀ j,∑ x,mu x*h j x=0)
@@ -39,7 +42,7 @@ theorem general_basis_residual_port_bound
     (physicalResidualLift_basis_zero mu h L R hHR)
     (fun x y=>(hLip x y).trans (physicalResidualLift_dominates mu hm L hL R x y)) hk
 
-/- Paper statement 383 (partial). -/
+/- Paper: Theorem 664 "Joint economic gap" (Section 6.8). -/
 theorem resource_kernel_rho_range (M : ℝ) (hM : 0≤M) :
     0≤Real.sqrt (M/(1+M)) ∧ Real.sqrt (M/(1+M))<1 := by
   refine ⟨Real.sqrt_nonneg _,?_⟩
@@ -89,7 +92,8 @@ theorem basis_read_contraction (mu : X→ℝ) (hm : ∀ x,0≤ mu x)
 -- The actual natural and deleted functions are the two evaluations
 -- of the same reader at J and 0. Its deletion bound must include all
 -- marked J ports and be proved from the admitted mixed-domain steps.
-/- Paper statements 373 (partial), 380 (partial). -/
+/- Paper: Theorem 652 "Price of the residual path" (Section 6.8);
+   Proposition 660 "Free coordinates of an actual channel" (Section 6.8). -/
 theorem general_basis_economic_bounds
     (mu : X→ℝ) (hm : ∀ x,0< mu x) (hm1 : ∑ x,mu x=1)
     (h : J→X→ℝ) (hc : ∀ j,∑ x,mu x*h j x=0)
@@ -143,9 +147,9 @@ end GeneralH
 section DirectedPrice
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
--- E228 uses the independently fixed metric on the full projected
+-- The directional effect uses the independently fixed metric on the full projected
 -- actual response. This is the normalized directed reaction.
-/- Paper statement 372 (partial). -/
+/- Paper: Definition 650 "Price on a complete live boundary" (Section 6.8). -/
 def economicDirected (y d : E) : ℝ :=
   ‖y‖-inner (𝕜 := ℝ) ((‖y‖)⁻¹ • y) d
 
@@ -157,16 +161,16 @@ theorem economic_directed_ge (y d : E) (hy : 0<‖y‖) :
     inv_mul_cancel₀ hy.ne',one_mul] at h
   linarith
 
-/- Paper statement 373 (partial). -/
+/- Paper: Theorem 652 "Price of the residual path" (Section 6.8). -/
 theorem economic_general_directed_bound (y d : E) (hy : 0<‖y‖)
     (b B rho : ℝ) (hr0 : 0≤rho) (hr1 : rho<1)
     (hA : ‖y‖≤b+rho*B) (hd : ‖d‖≤rho*B) :
     (‖y‖-rho*(b+B))/(1-rho)≤economicDirected y d :=
   resource_directed_lower _ b B rho _ _ hr0 hr1 hA hd (economic_directed_ge y d hy)
 
--- T163 sharper bound from independent one-role response comparisons.
+-- Sharper bound from independent one-role response comparisons.
 -- p and r are the corresponding costs, not assumed equal.
-/- Paper statement 374 (full). -/
+/- Paper: Corollary 653 "Two independent roles" (Section 6.8). -/
 theorem economic_additive_residual_bound (y d : E) (hy : 0<‖y‖)
     (p r b : ℝ) (hp : ‖d‖≤p) (hr : ‖d‖≤r)
     (hb : ‖y-d‖≤b) :

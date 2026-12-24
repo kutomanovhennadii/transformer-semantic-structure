@@ -118,7 +118,7 @@ theorem binary_residual_law (mu : X→ℝ) (sigma : X→Bool) (R : X→D)
   rw [show 1-classMass sigma mu true=classMass sigma mu false by linarith]
   exact h'.symm
 
--- X3: the RMS of the two conditional-to-mixture distances is exactly
+-- The RMS of the two conditional-to-mixture distances is exactly
 -- sqrt(p(1-p)) times the distance between the two conditional laws.
 theorem binary_conditional_W1_rms (mu : X→ℝ) (sigma : X→Bool) (R : X→D)
     (e : D→E) (hmu : ∀ x,0≤ mu x) (hmu1 : ∑ x,mu x=1)

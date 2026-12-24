@@ -1,0 +1,624 @@
+\newcommand{\LeanRepo}{https://github.com/kutomanovhennadii/transformer-semantic-structure/blob/v1.1.0/}
+\newcommand{\LeanLink}[2]{\href{\LeanRepo #1}{\texttt{#2}}}
+\newcommand{\LeanRow}[2]{\href{\LeanRepo README.md\#statement-#1}{#2}}
+\newcommand{\LeanDef}[3]{\expandafter\gdef\csname leanref@#1\endcsname{Lean (\LeanRow{#1}{#2}): #3.}}
+\newcommand{\LeanRefPrint}{\ifcsname leanref@\arabic{theorem}\endcsname
+  \par\nopagebreak\noindent{\normalfont\footnotesize\raggedright\csname leanref@\arabic{theorem}\endcsname\par}\fi}
+\AddToHook{env/theorem/end}{\LeanRefPrint}
+\AddToHook{env/proposition/end}{\LeanRefPrint}
+\AddToHook{env/lemma/end}{\LeanRefPrint}
+\AddToHook{env/corollary/end}{\LeanRefPrint}
+\AddToHook{env/definition/end}{\LeanRefPrint}
+\AddToHook{env/remark/end}{\LeanRefPrint}
+\AddToHook{env/example/end}{\LeanRefPrint}
+\LeanDef{1}{definition}{\LeanLink{LTIntRelease/Chapter01/Section01/Definitions.lean\#L15}{ComputationGraph}, \LeanLink{LTIntRelease/Chapter01/Section01/Definitions.lean\#L61}{OperatorType}, \LeanLink{LTIntRelease/Chapter01/Section01/Definitions.lean\#L73}{ArchitectureProfile} \LeanRow{1}{and 9 more}}%
+\LeanDef{3}{definition}{\LeanLink{LTIntRelease/Chapter01/Section01/Definitions.lean\#L195}{Division}, \LeanLink{LTIntRelease/Chapter01/Section01/Definitions.lean\#L212}{Live}, \LeanLink{LTIntRelease/Chapter01/Section01/Definitions.lean\#L228}{StateSpace} \LeanRow{3}{and 8 more}}%
+\LeanDef{5}{theorem}{\LeanLink{LTIntRelease/Chapter01/Section01.lean\#L29}{domain\_\allowbreak{}of\_\allowbreak{}composition}}%
+\LeanDef{6}{definition}{\LeanLink{LTIntRelease/Chapter01/Section01/Definitions.lean\#L283}{IsDependence}, \LeanLink{LTIntRelease/Support/LTabs/A01/Spaces.lean\#L225}{DependsOnOn}, \LeanLink{LTIntRelease/Support/LTabs/A01/Spaces.lean\#L230}{PrefixCausalOn} \LeanRow{6}{and 3 more}}%
+\LeanDef{8}{definition}{\LeanLink{LTIntRelease/Chapter01/Section01/Definitions.lean\#L306}{PrefixConsistentSteps}, \LeanLink{LTIntRelease/Support/LTabs/A01/Spaces.lean\#L290}{PrefixConsistentOn}, \LeanLink{LTIntRelease/Chapter03/Section01/Definitions.lean\#L210}{restrict} \LeanRow{8}{and 2 more}}%
+\LeanDef{9}{definition}{\LeanLink{LTIntRelease/Chapter01/Section01/Definitions.lean\#L318}{compositeDependence}, \LeanLink{LTIntRelease/Chapter01/Section01/Definitions.lean\#L322}{unionDependence}, \LeanLink{LTIntRelease/Chapter01/Section01/Definitions.lean\#L327}{composeStep} \LeanRow{9}{and 6 more}}%
+\LeanDef{10}{theorem}{\LeanLink{LTIntRelease/Chapter01/Section01.lean\#L73}{causal\_\allowbreak{}composition}}%
+\LeanDef{11}{definition}{\LeanLink{LTIntRelease/Chapter01/Section02/Definitions.lean\#L25}{PositionalInterface}, \LeanLink{LTIntRelease/Chapter01/Section02/Definitions.lean\#L41}{initialState}, \LeanLink{LTIntRelease/Chapter01/Section02/Definitions.lean\#L46}{FullCausal} \LeanRow{11}{and 3 more}}%
+\LeanDef{13}{definition}{\LeanLink{LTIntRelease/Support/LTabs/A04/Normalizer.lean\#L15}{Normalizer}, \LeanLink{LTIntRelease/Support/LTabs/A04/Normalizer.lean\#L25}{Symmetric}, \LeanLink{LTIntRelease/Chapter01/Section02/Definitions.lean\#L73}{weightedSum} \LeanRow{13}{and 6 more}}%
+\LeanDef{15}{theorem}{\LeanLink{LTIntRelease/Chapter01/Section02.lean\#L32}{aggregate\_\allowbreak{}properties}}%
+\LeanDef{16}{theorem}{\LeanLink{LTIntRelease/Chapter01/Section02.lean\#L70}{measure\_\allowbreak{}representation}}%
+\LeanDef{17}{definition}{\LeanLink{LTIntRelease/Chapter01/Section02/Definitions.lean\#L131}{mergeHeads}, \LeanLink{LTIntRelease/Chapter01/Section02/Definitions.lean\#L134}{mergedOutput}, \LeanLink{LTIntRelease/Chapter01/Section02/Definitions.lean\#L139}{outputProjection} \LeanRow{17}{and 4 more}}%
+\LeanDef{19}{definition}{\LeanLink{LTIntRelease/Chapter01/Section02/Definitions.lean\#L191}{normMap}, \LeanLink{LTIntRelease/Chapter01/Section02/Definitions.lean\#L195}{centeringMatrix}, \LeanLink{LTIntRelease/Chapter01/Section02/Definitions.lean\#L199}{centering} \LeanRow{19}{and 2 more}}%
+\LeanDef{21}{theorem}{\LeanLink{LTIntRelease/Chapter01/Section02.lean\#L154}{bos\_\allowbreak{}signal}}%
+\LeanDef{22}{definition}{\LeanLink{LTIntRelease/Chapter01/Section03/Definitions.lean\#L30}{changedStep}, \LeanLink{LTIntRelease/Chapter01/Section03/Definitions.lean\#L35}{changedDomain}}%
+\LeanDef{24}{definition}{\LeanLink{LTIntRelease/Support/LTabs/A02/Coordinates.lean\#L60}{BiCausal}, \LeanLink{LTIntRelease/Support/LTabs/A02/Coordinates.lean\#L98}{PrefixCompatible}}%
+\LeanDef{25}{definition}{\LeanLink{LTIntRelease/Chapter01/Section03/Definitions.lean\#L61}{reparamStep}, \LeanLink{LTIntRelease/Chapter01/Section03/Definitions.lean\#L66}{reparamDomain}, \LeanLink{LTIntRelease/Chapter01/Section03/Definitions.lean\#L72}{DomainOver}, \LeanLink{LTIntRelease/Support/LTabs/A02/Reparam.lean\#L17}{Reparam}}%
+\LeanDef{26}{definition}{\LeanLink{LTIntRelease/Chapter01/Section03/Definitions.lean\#L84}{transportedNormFn}, \LeanLink{LTIntRelease/Chapter01/Section03/Definitions.lean\#L88}{transportedDistance}, \LeanLink{LTIntRelease/Chapter01/Section03/Definitions.lean\#L95}{reparamDistance}}%
+\LeanDef{27}{definition}{\LeanLink{LTIntRelease/Chapter01/Section03/Definitions.lean\#L107}{observation}, \LeanLink{LTIntRelease/Chapter01/Section03/Definitions.lean\#L113}{IsSymmetry}, \LeanLink{LTIntRelease/Chapter01/Section03/Definitions.lean\#L118}{ActionPreserves}}%
+\LeanDef{29}{definition}{\LeanLink{LTIntRelease/Chapter01/Section03/Definitions.lean\#L129}{orbitSet}, \LeanLink{LTIntRelease/Chapter01/Section03/Definitions.lean\#L132}{stabilizerSet}, \LeanLink{LTIntRelease/Chapter01/Section03/Definitions.lean\#L135}{fiberSet}}%
+\LeanDef{31}{definition}{\LeanLink{LTIntRelease/Chapter01/Section03/Definitions.lean\#L149}{neutralDirections}, \LeanLink{LTIntRelease/Chapter01/Section03/Definitions.lean\#L156}{orbitMap}, \LeanLink{LTIntRelease/Chapter01/Section03/Definitions.lean\#L164}{orbitalDirections} \LeanRow{31}{and 2 more}}%
+\LeanDef{33}{theorem}{\LeanLink{LTIntRelease/Chapter01/Section03.lean\#L38}{exact\_\allowbreak{}and\_\allowbreak{}infinitesimal\_\allowbreak{}neutrality}}%
+\LeanDef{34}{definition}{\LeanLink{LTIntRelease/Chapter01/Section03/Definitions.lean\#L209}{CoordinateAgreementInstances}, \LeanLink{LTIntRelease/Chapter01/Section03/Definitions.lean\#L228}{CoordinateAgreementFamilies}, \LeanLink{LTIntRelease/Chapter01/Section03/Definitions.lean\#L279}{CausalAgreementInstances} \LeanRow{34}{and 9 more}}%
+\LeanDef{35}{theorem}{\LeanLink{LTIntRelease/Chapter01/Section03.lean\#L101}{compatible\_\allowbreak{}action\_\allowbreak{}on\_\allowbreak{}computation}}%
+\LeanDef{36}{theorem}{\LeanLink{LTIntRelease/Chapter01/Section03.lean\#L150}{residual\_\allowbreak{}addition}}%
+\LeanDef{37}{theorem}{\LeanLink{LTIntRelease/Chapter01/Section03.lean\#L165}{rms\_\allowbreak{}exact\_\allowbreak{}pairs}}%
+\LeanDef{38}{theorem}{\LeanLink{LTIntRelease/Chapter01/Section03.lean\#L187}{ln\_\allowbreak{}exact\_\allowbreak{}pairs}}%
+\LeanDef{39}{theorem}{\LeanLink{LTIntRelease/Chapter01/Section03.lean\#L222}{attention\_\allowbreak{}symmetries}}%
+\LeanDef{40}{definition}{\LeanLink{LTIntRelease/Chapter01/Section03/Definitions.lean\#L401}{trajectory}, \LeanLink{LTIntRelease/Chapter01/Section03/Definitions.lean\#L407}{IsAdmissibleTrajectory}, \LeanLink{LTIntRelease/Chapter01/Section03/Definitions.lean\#L414}{IsAttained}}%
+\LeanDef{41}{definition}{\LeanLink{LTIntRelease/Support/LTabs/A01/Algebra.lean\#L582}{CausalBridgeOn}}%
+\LeanDef{43}{definition}{\LeanLink{LTIntRelease/Support/LTabs/A01/Algebra.lean\#L367}{diagramDefect}, \LeanLink{LTIntRelease/Chapter01/Section03/Definitions.lean\#L441}{defectDomain}}%
+\LeanDef{44}{theorem}{\LeanLink{LTIntRelease/Chapter01/Section03.lean\#L258}{commutativity\_\allowbreak{}of\_\allowbreak{}consistent\_\allowbreak{}computations}}%
+\LeanDef{45}{definition}{\LeanLink{LTIntRelease/Support/LTabs/A01/Differential.lean\#L19}{jacobianState}, \LeanLink{LTIntRelease/Support/LTabs/A01/Differential.lean\#L24}{jacobianParam}, \LeanLink{LTIntRelease/Support/LTabs/A01/Differential.lean\#L30}{derivativeBlock}}%
+\LeanDef{46}{theorem}{\LeanLink{LTIntRelease/Chapter01/Section04.lean\#L34}{causal\_\allowbreak{}derivative}}%
+\LeanDef{47}{theorem}{\LeanLink{LTIntRelease/Chapter01/Section04.lean\#L79}{multilayer\_\allowbreak{}derivative}}%
+\LeanDef{48}{theorem}{\LeanLink{LTIntRelease/Chapter01/Section04.lean\#L144}{path\_\allowbreak{}decomposition}}%
+\LeanDef{49}{definition}{\LeanLink{LTIntRelease/Chapter01/Section04/Definitions.lean\#L72}{meanJacobian}}%
+\LeanDef{50}{theorem}{\LeanLink{LTIntRelease/Chapter01/Section04.lean\#L201}{exact\_\allowbreak{}transport}}%
+\LeanDef{51}{theorem}{\LeanLink{LTIntRelease/Chapter01/Section04.lean\#L259}{joint\_\allowbreak{}deviation}}%
+\LeanDef{53}{definition}{\LeanLink{LTIntRelease/Chapter01/Section04/Definitions.lean\#L101}{mixedDifference}}%
+\LeanDef{55}{theorem}{\LeanLink{LTIntRelease/Chapter01/Section04.lean\#L317}{interaction\_\allowbreak{}integral}}%
+\LeanDef{56}{theorem}{\LeanLink{LTIntRelease/Chapter01/Section04.lean\#L380}{aggregate\_\allowbreak{}difference}}%
+\LeanDef{57}{theorem}{\LeanLink{LTIntRelease/Chapter01/Section04.lean\#L425}{attention\_\allowbreak{}differential}}%
+\LeanDef{58}{theorem}{\LeanLink{LTIntRelease/Chapter01/Section04.lean\#L471}{projection\_\allowbreak{}difference}}%
+\LeanDef{59}{theorem}{\LeanLink{LTIntRelease/Chapter01/Section04.lean\#L538}{shared\_\allowbreak{}differential}}%
+\LeanDef{60}{definition}{\LeanLink{LTIntRelease/Chapter01/Section05/Definitions.lean\#L22}{Mechanism}, \LeanLink{LTIntRelease/Chapter01/Section05/Definitions.lean\#L30}{MechType}, \LeanLink{LTIntRelease/Chapter01/Section05/Definitions.lean\#L34}{MechIntervention} \LeanRow{60}{and 4 more}}%
+\LeanDef{62}{theorem}{\LeanLink{LTIntRelease/Chapter01/Section05.lean\#L23}{composition\_\allowbreak{}of\_\allowbreak{}interventions}}%
+\LeanDef{63}{definition}{\LeanLink{LTIntRelease/Support/LTabs/A06/Operations.lean\#L62}{assignSlot}, \LeanLink{LTIntRelease/Chapter01/Section05/Definitions.lean\#L63}{wordResult}}%
+\LeanDef{64}{theorem}{\LeanLink{LTIntRelease/Chapter01/Section05.lean\#L54}{independent\_\allowbreak{}assignments\_\allowbreak{}and\_\allowbreak{}order}}%
+\LeanDef{65}{definition}{\LeanLink{LTIntRelease/Support/LTabs/A06/Operations.lean\#L101}{gateSum}}%
+\LeanDef{66}{theorem}{\LeanLink{LTIntRelease/Chapter01/Section05.lean\#L110}{exact\_\allowbreak{}effect\_\allowbreak{}of\_\allowbreak{}switching\_\allowbreak{}off}}%
+\LeanDef{67}{definition}{\LeanLink{LTIntRelease/Chapter01/Section05/Definitions.lean\#L96}{ConfigurationSystem}, \LeanLink{LTIntRelease/Chapter01/Section05/Definitions.lean\#L111}{mechanism}, \LeanLink{LTIntRelease/Chapter01/Section05/Definitions.lean\#L117}{configFunction}, \LeanLink{LTIntRelease/Chapter01/Section05/Definitions.lean\#L123}{fullFunction}}%
+\LeanDef{68}{definition}{\LeanLink{LTIntRelease/Chapter01/Section05/Definitions.lean\#L133}{interactionCoefficient}}%
+\LeanDef{69}{theorem}{\LeanLink{LTIntRelease/Chapter01/Section05.lean\#L158}{finite\_\allowbreak{}inversion\_\allowbreak{}and\_\allowbreak{}additivity}}%
+\LeanDef{70}{definition}{\LeanLink{LTIntRelease/Support/LTabs/A09/Operations.lean\#L12}{transport}}%
+\LeanDef{71}{theorem}{\LeanLink{LTIntRelease/Chapter01/Section05.lean\#L193}{transport\_\allowbreak{}of\_\allowbreak{}a\_\allowbreak{}composition}}%
+\LeanDef{72}{definition}{\LeanLink{LTIntRelease/Chapter01/Section05/Definitions.lean\#L150}{ConfigurationObservation}, \LeanLink{LTIntRelease/Chapter01/Section05/Definitions.lean\#L166}{value}}%
+\LeanDef{73}{definition}{\LeanLink{LTIntRelease/Chapter01/Section05/Definitions.lean\#L178}{satisfying}, \LeanLink{LTIntRelease/Chapter01/Section05/Definitions.lean\#L184}{minimalCardinality}, \LeanLink{LTIntRelease/Chapter01/Section05/Definitions.lean\#L190}{IsMinimalByCardinality} \LeanRow{73}{and 2 more}}%
+\LeanDef{75}{theorem}{\LeanLink{LTIntRelease/Chapter01/Section05.lean\#L242}{invariance\_\allowbreak{}of\_\allowbreak{}configuration\_\allowbreak{}characteristic}}%
+\LeanDef{76}{theorem}{\LeanLink{LTIntRelease/Chapter01/Section05.lean\#L299}{transport\_\allowbreak{}of\_\allowbreak{}constants\_\allowbreak{}and\_\allowbreak{}projections}}%
+\LeanDef{77}{theorem}{\LeanLink{LTIntRelease/Chapter01/Section05.lean\#L327}{transport\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}mean\_\allowbreak{}ablation}}%
+\LeanDef{78}{theorem}{\LeanLink{LTIntRelease/Chapter01/Section05.lean\#L363}{transport\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}joint\_\allowbreak{}law}}%
+\LeanDef{79}{definition}{\LeanLink{LTIntRelease/Chapter01/Section06/Definitions.lean\#L38}{DecodingInterface}}%
+\LeanDef{80}{definition}{\LeanLink{LTIntRelease/Support/LTabs/A07/Core.lean\#L12}{Greedy}, \LeanLink{LTIntRelease/Support/LTabs/A07/Core.lean\#L18}{strictRegion}, \LeanLink{LTIntRelease/Support/LTabs/A07/Core.lean\#L29}{pointKernel}}%
+\LeanDef{81}{definition}{\LeanLink{LTIntRelease/Chapter01/Section06/Definitions.lean\#L59}{MeasurableKernel}}%
+\LeanDef{82}{definition}{\LeanLink{LTIntRelease/Support/LTabs/A07/Core.lean\#L167}{margin}, \LeanLink{LTIntRelease/Support/LTabs/A07/Core.lean\#L180}{competitors}, \LeanLink{LTIntRelease/Support/LTabs/A07/Core.lean\#L184}{minMargin}}%
+\LeanDef{83}{theorem}{\LeanLink{LTIntRelease/Chapter01/Section06.lean\#L38}{margin\_\allowbreak{}change}}%
+\LeanDef{84}{definition}{\LeanLink{LTIntRelease/Support/LTabs/A07/Decoders.lean\#L104}{softmaxT}}%
+\LeanDef{86}{theorem}{\LeanLink{LTIntRelease/Chapter01/Section06.lean\#L93}{unique\_\allowbreak{}max\_\allowbreak{}stable}}%
+\LeanDef{87}{definition}{\LeanLink{LTIntRelease/Chapter01/Section06/Definitions.lean\#L77}{JointRecord}, \LeanLink{LTIntRelease/Chapter01/Section06/Definitions.lean\#L111}{W}, \LeanLink{LTIntRelease/Chapter01/Section06/Definitions.lean\#L118}{law} \LeanRow{87}{and 4 more}}%
+\LeanDef{88}{definition}{\LeanLink{LTIntRelease/Chapter01/Section06/Definitions.lean\#L206}{FiniteProtocol}, \LeanLink{LTIntRelease/Chapter05/Section07/Definitions.lean\#L91}{T}}%
+\LeanDef{89}{theorem}{\LeanLink{LTIntRelease/Chapter01/Section06.lean\#L182}{joint\_\allowbreak{}measure}}%
+\LeanDef{90}{theorem}{\LeanLink{LTIntRelease/Chapter01/Section06.lean\#L260}{conditional\_\allowbreak{}after\_\allowbreak{}prefix}}%
+\LeanDef{91}{definition}{\LeanLink{LTIntRelease/Chapter01/Section06/Definitions.lean\#L288}{tvDist}, \LeanLink{LTIntRelease/Chapter01/Section06/Definitions.lean\#L293}{relEntropy}}%
+\LeanDef{92}{theorem}{\LeanLink{LTIntRelease/Chapter01/Section06.lean\#L375}{tv\_\allowbreak{}stepwise}}%
+\LeanDef{93}{theorem}{\LeanLink{LTIntRelease/Chapter01/Section06.lean\#L433}{relEntropy\_\allowbreak{}stepwise}}%
+\LeanDef{94}{definition}{\LeanLink{LTIntRelease/Chapter01/Section06/Definitions.lean\#L327}{WorkingState}, \LeanLink{LTIntRelease/Chapter01/Section06/Definitions.lean\#L330}{WorkingSequence}, \LeanLink{LTIntRelease/Chapter01/Section06/Definitions.lean\#L334}{workingNorm} \LeanRow{94}{and 17 more}}%
+\LeanDef{95}{definition}{\LeanLink{LTIntRelease/Chapter01/Section06/Definitions.lean\#L412}{IsInitialization}, \LeanLink{LTIntRelease/Chapter01/Section06/Definitions.lean\#L417}{StartOnlyAtZero}, \LeanLink{LTIntRelease/Chapter01/Section06/Definitions.lean\#L423}{causalAggregation} \LeanRow{95}{and 14 more}}%
+\LeanDef{96}{theorem}{\LeanLink{LTIntRelease/Chapter01/Section06.lean\#L576}{finite\_\allowbreak{}interpolation}}%
+\LeanDef{97}{theorem}{\LeanLink{LTIntRelease/Chapter01/Section06.lean\#L654}{realization\_\allowbreak{}bridge}}%
+\LeanDef{98}{definition}{\LeanLink{LTIntRelease/Chapter02/Section01/Definitions.lean\#L20}{Vocabulary}, \LeanLink{LTIntRelease/Chapter02/Section01/Definitions.lean\#L110}{LangSignature}, \LeanLink{LTIntRelease/Chapter02/Section01/Definitions.lean\#L130}{C} \LeanRow{98}{and 3 more}}%
+\LeanDef{99}{definition}{\LeanLink{LTIntRelease/Chapter02/Section01/Definitions.lean\#L41}{RawConfig}, \LeanLink{LTIntRelease/Chapter02/Section01/Definitions.lean\#L65}{externalInterface}, \LeanLink{LTIntRelease/Chapter02/Section01/Definitions.lean\#L72}{BondEnd} \LeanRow{99}{and 4 more}}%
+\LeanDef{101}{definition}{\LeanLink{LTIntRelease/Chapter02/Section02/Definitions.lean\#L21}{SchemeExpr}, \LeanLink{LTIntRelease/Chapter02/Section02/Definitions.lean\#L33}{Valuation}, \LeanLink{LTIntRelease/Chapter02/Section02/Definitions.lean\#L38}{eval} \LeanRow{101}{and 7 more}}%
+\LeanDef{103}{definition}{\LeanLink{LTIntRelease/Chapter02/Section02/Definitions.lean\#L104}{InvariantUnder}}%
+\LeanDef{105}{definition}{\LeanLink{LTIntRelease/Chapter02/Section02/Definitions.lean\#L116}{toScheme}, \LeanLink{LTIntRelease/Chapter02/Core/Patterns.lean\#L69}{graph}, \LeanLink{LTIntRelease/Chapter02/Core/Patterns.lean\#L74}{instances}}%
+\LeanDef{107}{theorem}{\LeanLink{LTIntRelease/Chapter02/Section02.lean\#L31}{joint\_\allowbreak{}substitution}}%
+\LeanDef{109}{definition}{\LeanLink{LTIntRelease/Chapter02/Section03/Definitions.lean\#L21}{jointDomain}, \LeanLink{LTIntRelease/Support/Literature/ModernDenseDecoder.lean\#L258}{D}, \LeanLink{LTIntRelease/Chapter02/Section03/Definitions.lean\#L27}{compositionInstances} \LeanRow{109}{and 12 more}}%
+\LeanDef{111}{definition}{\LeanLink{LTIntRelease/Chapter02/Section03/Definitions.lean\#L231}{specialize}, \LeanLink{LTIntRelease/Chapter02/Section03/Definitions.lean\#L237}{IsAbstraction}}%
+\LeanDef{112}{theorem}{\LeanLink{LTIntRelease/Chapter02/Section03.lean\#L30}{joint\_\allowbreak{}composition}}%
+\LeanDef{113}{definition}{\LeanLink{LTIntRelease/Chapter02/Section03/Definitions.lean\#L287}{RelBlock}, \LeanLink{LTIntRelease/Chapter02/Section03/Definitions.lean\#L253}{jointRelation}, \LeanLink{LTIntRelease/Chapter06/Section08/Definitions.lean\#L43}{J} \LeanRow{113}{and 7 more}}%
+\LeanDef{114}{theorem}{\LeanLink{LTIntRelease/Chapter02/Section03.lean\#L57}{exact\_\allowbreak{}projection}}%
+\LeanDef{115}{theorem}{\LeanLink{LTIntRelease/Chapter02/Section03.lean\#L82}{interface\_\allowbreak{}sufficiency}}%
+\LeanDef{117}{theorem}{\LeanLink{LTIntRelease/Chapter02/Section03.lean\#L104}{variable\_\allowbreak{}elimination}}%
+\LeanDef{118}{theorem}{\LeanLink{LTIntRelease/Chapter02/Section03.lean\#L124}{block\_\allowbreak{}marginal}}%
+\LeanDef{120}{definition}{\LeanLink{LTIntRelease/Chapter02/Core/Patterns.lean\#L166}{Level}, \LeanLink{LTIntRelease/Chapter02/Core/Patterns.lean\#L191}{Generated}}%
+\LeanDef{122}{theorem}{\LeanLink{LTIntRelease/Chapter02/Section04.lean\#L24}{closure\_\allowbreak{}and\_\allowbreak{}induction}}%
+\LeanDef{123}{definition}{\LeanLink{LTIntRelease/Chapter02/Section04/Definitions.lean\#L31}{TermGraph}, \LeanLink{LTIntRelease/Chapter02/Section04/Definitions.lean\#L51}{edge}, \LeanLink{LTIntRelease/Chapter02/Section04/Definitions.lean\#L56}{IsRoot} \LeanRow{123}{and 3 more}}%
+\LeanDef{125}{theorem}{\LeanLink{LTIntRelease/Chapter02/Section04.lean\#L48}{order\_\allowbreak{}and\_\allowbreak{}rank}}%
+\LeanDef{126}{definition}{\LeanLink{LTIntRelease/Chapter02/Section04/Definitions.lean\#L91}{order}, \LeanLink{LTIntRelease/Chapter02/Section04/Definitions.lean\#L82}{IsRank}, \LeanLink{LTIntRelease/Chapter02/Section04/Lemmas.lean\#L84}{order\_\allowbreak{}isRank} \LeanRow{126}{and 5 more}}%
+\LeanDef{128}{definition}{\LeanLink{LTIntRelease/Chapter02/Section05/Definitions.lean\#L23}{ExpressionSystem}, \LeanLink{LTIntRelease/Chapter08/Section06/Definitions.lean\#L98}{y}, \LeanLink{LTIntRelease/Chapter02/Section05/Definitions.lean\#L55}{Compositional} \LeanRow{128}{and 2 more}}%
+\LeanDef{130}{definition}{\LeanLink{LTIntRelease/Chapter02/Section05/Definitions.lean\#L76}{L}, \LeanLink{LTIntRelease/Chapter02/Section05/Definitions.lean\#L81}{WeaklyExpressible}, \LeanLink{LTIntRelease/Chapter02/Section05/Definitions.lean\#L86}{UnambiguouslyExpressible}}%
+\LeanDef{132}{definition}{\LeanLink{LTIntRelease/Chapter02/Section05/Definitions.lean\#L99}{AssertionData}, \LeanLink{LTIntRelease/Chapter02/Section05/Definitions.lean\#L121}{complete}, \LeanLink{LTIntRelease/Chapter02/Section05/Definitions.lean\#L128}{unconditional}}%
+\LeanDef{134}{definition}{\LeanLink{LTIntRelease/Chapter02/Section06/Definitions.lean\#L30}{ClosedExpr}, \LeanLink{LTIntRelease/Chapter02/Section06/Definitions.lean\#L50}{HoleExpr}, \LeanLink{LTIntRelease/Chapter02/Section06/Definitions.lean\#L68}{eval} \LeanRow{134}{and 7 more}}%
+\LeanDef{136}{definition}{\LeanLink{LTIntRelease/Chapter02/Core/Observation.lean\#L175}{StrongCongruence}, \LeanLink{LTIntRelease/Chapter02/Section06/Definitions.lean\#L92}{ContainedInKernel}}%
+\LeanDef{137}{theorem}{\LeanLink{LTIntRelease/Chapter02/Section06.lean\#L31}{greatest\_\allowbreak{}strong\_\allowbreak{}observational\_\allowbreak{}congruence}}%
+\LeanDef{138}{theorem}{\LeanLink{LTIntRelease/Chapter02/Section06.lean\#L61}{universal\_\allowbreak{}property\_\allowbreak{}sufficient\_\allowbreak{}abstraction}}%
+\LeanDef{139}{theorem}{\LeanLink{LTIntRelease/Chapter02/Section06.lean\#L89}{refinement\_\allowbreak{}of\_\allowbreak{}observations}}%
+\LeanDef{140}{definition}{\LeanLink{LTIntRelease/Chapter02/Revised/Graded.lean\#L26}{IsContextN}, \LeanLink{LTIntRelease/Chapter02/Revised/Graded.lean\#L88}{GradedRec}}%
+\LeanDef{143}{theorem}{\LeanLink{LTIntRelease/Chapter02/Section07.lean\#L23}{characterization\_\allowbreak{}by\_\allowbreak{}depth}}%
+\LeanDef{144}{theorem}{\LeanLink{LTIntRelease/Chapter02/Section07.lean\#L39}{transfer\_\allowbreak{}of\_\allowbreak{}k\_\allowbreak{}equivalence}}%
+\LeanDef{145}{theorem}{\LeanLink{LTIntRelease/Chapter02/Section07.lean\#L59}{stabilization\_\allowbreak{}exact\_\allowbreak{}depth\_\allowbreak{}bound}}%
+\LeanDef{146}{definition}{\LeanLink{LTIntRelease/Chapter02/Section07/Definitions.lean\#L37}{ExprContextSystem}, \LeanLink{LTIntRelease/Chapter02/Section07/Definitions.lean\#L44}{Equiv}, \LeanLink{LTIntRelease/Chapter02/Revised/Graded.lean\#L425}{ContextSystem} \LeanRow{146}{and 2 more}}%
+\LeanDef{147}{theorem}{\LeanLink{LTIntRelease/Chapter02/Section07.lean\#L124}{finite\_\allowbreak{}criterion\_\allowbreak{}of\_\allowbreak{}sufficiency}}%
+\LeanDef{148}{theorem}{\LeanLink{LTIntRelease/Chapter02/Section07.lean\#L162}{finite\_\allowbreak{}separating\_\allowbreak{}subsystem}}%
+\LeanDef{149}{definition}{\LeanLink{LTIntRelease/Chapter02/Section07/Definitions.lean\#L80}{quotientSignature}, \LeanLink{LTIntRelease/Chapter02/Section07/Definitions.lean\#L94}{coveredPart}, \LeanLink{LTIntRelease/Chapter02/Section06/Definitions.lean\#L113}{classObs} \LeanRow{149}{and 2 more}}%
+\LeanDef{151}{definition}{\LeanLink{LTIntRelease/Chapter02/Section07/Definitions.lean\#L105}{SemanticUnit}, \LeanLink{LTIntRelease/Chapter02/Section07/Definitions.lean\#L115}{valueOf}, \LeanLink{LTIntRelease/Chapter02/Section07/Definitions.lean\#L119}{expressedUnit}, \LeanLink{LTIntRelease/Chapter02/Section07/Definitions.lean\#L123}{Expresses}}%
+\LeanDef{153}{theorem}{\LeanLink{LTIntRelease/Chapter02/Section07.lean\#L199}{passage\_\allowbreak{}parse\_\allowbreak{}to\_\allowbreak{}unit\_\allowbreak{}value}}%
+\LeanDef{154}{definition}{\LeanLink{LTIntRelease/Chapter02/Section08/Definitions.lean\#L15}{SemanticOperation}, \LeanLink{LTIntRelease/Chapter02/Section08/Definitions.lean\#L22}{TruthData}, \LeanLink{LTIntRelease/Chapter02/Section08/Definitions.lean\#L30}{PremisesTrue} \LeanRow{154}{and 3 more}}%
+\LeanDef{155}{theorem}{\LeanLink{LTIntRelease/Chapter02/Section08.lean\#L19}{composition\_\allowbreak{}of\_\allowbreak{}relations}}%
+\LeanDef{157}{definition}{\LeanLink{LTIntRelease/Chapter02/Section08/Definitions.lean\#L78}{RelationExprs}, \LeanLink{LTIntRelease/Chapter02/Section08/Definitions.lean\#L96}{LawDescription}, \LeanLink{LTIntRelease/Chapter02/Section08/Definitions.lean\#L108}{IsTrue}}%
+\LeanDef{159}{definition}{\LeanLink{LTIntRelease/Chapter02/Section09/Definitions.lean\#L19}{IsText}, \LeanLink{LTIntRelease/Chapter02/Section09/Definitions.lean\#L24}{Text}, \LeanLink{LTIntRelease/Chapter02/Section09/Definitions.lean\#L36}{FiniteLanguage}}%
+\LeanDef{161}{definition}{\LeanLink{LTIntRelease/Chapter02/Section09/Definitions.lean\#L80}{cyl}, \LeanLink{LTIntRelease/Chapter02/Section09/Definitions.lean\#L84}{P}, \LeanLink{LTIntRelease/Chapter02/Section09/Definitions.lean\#L88}{cont} \LeanRow{161}{and 3 more}}%
+\LeanDef{163}{definition}{\LeanLink{LTIntRelease/Chapter02/Section09/Definitions.lean\#L110}{ObsHierarchy}, \LeanLink{LTIntRelease/Chapter02/Section09/Definitions.lean\#L130}{levelLaw}, \LeanLink{LTIntRelease/Chapter05/Section03/Definitions.lean\#L111}{IsObservationHierarchy}}%
+\LeanDef{165}{definition}{\LeanLink{LTIntRelease/Chapter02/Section09/Definitions.lean\#L139}{jointMass}, \LeanLink{LTIntRelease/Chapter02/Section09/Definitions.lean\#L145}{jointDist}}%
+\LeanDef{167}{theorem}{\LeanLink{LTIntRelease/Chapter02/Section09.lean\#L37}{refinement\_\allowbreak{}law}}%
+\LeanDef{168}{definition}{\LeanLink{LTIntRelease/Chapter02/Section10/Definitions.lean\#L22}{FactorSystem}, \LeanLink{LTIntRelease/Chapter02/Section10/Definitions.lean\#L46}{$\Psi$}, \LeanLink{LTIntRelease/Chapter02/Section10/Definitions.lean\#L49}{blockVars} \LeanRow{168}{and 4 more}}%
+\LeanDef{170}{theorem}{\LeanLink{LTIntRelease/Chapter02/Section10.lean\#L26}{factorization\_\allowbreak{}through\_\allowbreak{}block\_\allowbreak{}mass}}%
+\LeanDef{171}{theorem}{\LeanLink{LTIntRelease/Chapter02/Section10.lean\#L59}{composition\_\allowbreak{}of\_\allowbreak{}blocks}}%
+\LeanDef{172}{definition}{\LeanLink{LTIntRelease/Chapter02/Section10/Definitions.lean\#L87}{FragmentKernel}, \LeanLink{LTIntRelease/Chapter02/Section10/Definitions.lean\#L98}{operator}, \LeanLink{LTIntRelease/Chapter02/Section10/Definitions.lean\#L115}{ProjRel} \LeanRow{172}{and 3 more}}%
+\LeanDef{174}{theorem}{\LeanLink{LTIntRelease/Chapter02/Section10.lean\#L109}{fragment\_\allowbreak{}operators}}%
+\LeanDef{175}{definition}{\LeanLink{LTIntRelease/Chapter02/Section10/Definitions.lean\#L146}{detKernel}, \LeanLink{LTIntRelease/Chapter02/Section10/Definitions.lean\#L150}{massAction}, \LeanLink{LTIntRelease/Chapter02/Section10/Definitions.lean\#L155}{strictExt}}%
+\LeanDef{177}{theorem}{\LeanLink{LTIntRelease/Chapter02/Section10.lean\#L148}{linear\_\allowbreak{}form\_\allowbreak{}of\_\allowbreak{}constructors}}%
+\LeanDef{178}{definition}{\LeanLink{LTIntRelease/Chapter02/Section10/Definitions.lean\#L175}{MassOp}, \LeanLink{LTIntRelease/Chapter02/Section10/Definitions.lean\#L215}{massSignature}, \LeanLink{LTIntRelease/Chapter02/Section10/Definitions.lean\#L223}{ClosedVal} \LeanRow{178}{and 6 more}}%
+\LeanDef{179}{theorem}{\LeanLink{LTIntRelease/Chapter02/Section10.lean\#L250}{mass\_\allowbreak{}algebra\_\allowbreak{}congruence}}%
+\LeanDef{180}{theorem}{\LeanLink{LTIntRelease/Chapter02/Section10.lean\#L284}{mass\_\allowbreak{}composition\_\allowbreak{}invariant\_\allowbreak{}on\_\allowbreak{}quotient}}%
+\LeanDef{181}{theorem}{\LeanLink{LTIntRelease/Chapter02/Section11.lean\#L20}{fragment\_\allowbreak{}operator\_\allowbreak{}identification}}%
+\LeanDef{182}{definition}{\LeanLink{LTIntRelease/Chapter02/Section11/Definitions.lean\#L24}{PredictiveSetting}, \LeanLink{LTIntRelease/Chapter02/Section11/Definitions.lean\#L39}{S}}%
+\LeanDef{184}{theorem}{\LeanLink{LTIntRelease/Chapter02/Section11.lean\#L76}{predictive\_\allowbreak{}factor\_\allowbreak{}universal}}%
+\LeanDef{185}{theorem}{\LeanLink{LTIntRelease/Chapter02/Section11.lean\#L130}{three\_\allowbreak{}equivalences}}%
+\LeanDef{186}{theorem}{\LeanLink{LTIntRelease/Chapter02/Section11.lean\#L173}{linear\_\allowbreak{}identifiability\_\allowbreak{}of\_\allowbreak{}joint}}%
+\LeanDef{187}{definition}{\LeanLink{LTIntRelease/Chapter02/Section12/Definitions.lean\#L27}{resMass}, \LeanLink{LTIntRelease/Chapter02/Section12/Definitions.lean\#L31}{possTypes}, \LeanLink{LTIntRelease/Chapter02/Section12/Definitions.lean\#L37}{admFill} \LeanRow{187}{and 4 more}}%
+\LeanDef{190}{theorem}{\LeanLink{LTIntRelease/Chapter02/Section12.lean\#L27}{posterior\_\allowbreak{}distribution}}%
+\LeanDef{191}{theorem}{\LeanLink{LTIntRelease/Chapter02/Section12.lean\#L115}{early\_\allowbreak{}recognition\_\allowbreak{}stable}}%
+\LeanDef{192}{theorem}{\LeanLink{LTIntRelease/Chapter02/Section12.lean\#L135}{geometry\_\allowbreak{}of\_\allowbreak{}type\_\allowbreak{}tests}}%
+\LeanDef{193}{theorem}{\LeanLink{LTIntRelease/Chapter02/Section12.lean\#L207}{late\_\allowbreak{}contrast\_\allowbreak{}lemma}}%
+\LeanDef{194}{definition}{\LeanLink{LTIntRelease/Chapter02/Section09/Definitions.lean\#L84}{P}}%
+\LeanDef{195}{theorem}{\LeanLink{LTIntRelease/Chapter02/Section13.lean\#L20}{prefix\_\allowbreak{}probability\_\allowbreak{}additivity}}%
+\LeanDef{196}{definition}{\LeanLink{LTIntRelease/Chapter02/Section13/Definitions.lean\#L63}{SemanticHierarchy}, \LeanLink{LTIntRelease/Chapter02/Section13/Definitions.lean\#L87}{accUnit}, \LeanLink{LTIntRelease/Chapter02/Section13/Definitions.lean\#L91}{mass} \LeanRow{196}{and 4 more}}%
+\LeanDef{198}{theorem}{\LeanLink{LTIntRelease/Chapter02/Section13.lean\#L47}{addition\_\allowbreak{}over\_\allowbreak{}embedding}}%
+\LeanDef{199}{definition}{\LeanLink{LTIntRelease/Chapter02/Section13/Definitions.lean\#L107}{variants}, \LeanLink{LTIntRelease/Chapter02/Section13/Definitions.lean\#L111}{variantSupport}, \LeanLink{LTIntRelease/Chapter02/Section13/Definitions.lean\#L116}{ExactlyRecognized} \LeanRow{199}{and 2 more}}%
+\LeanDef{200}{theorem}{\LeanLink{LTIntRelease/Chapter02/Section13.lean\#L73}{narrowing\_\allowbreak{}of\_\allowbreak{}variants}}%
+\LeanDef{201}{theorem}{\LeanLink{LTIntRelease/Chapter02/Section13.lean\#L106}{next\_\allowbreak{}symbol\_\allowbreak{}mixture}}%
+\LeanDef{202}{definition}{\LeanLink{LTIntRelease/Chapter02/Section13/Definitions.lean\#L138}{AugmentedTerminal}, \LeanLink{LTIntRelease/Chapter02/Section13/Definitions.lean\#L142}{IsCompleteContinuation}, \LeanLink{LTIntRelease/Chapter02/Section13/Definitions.lean\#L164}{completeContinuations} \LeanRow{202}{and 10 more}}%
+\LeanDef{203}{theorem}{\LeanLink{LTIntRelease/Chapter02/Section14.lean\#L19}{observation\_\allowbreak{}class\_\allowbreak{}stability}}%
+\LeanDef{204}{definition}{\LeanLink{LTIntRelease/Chapter02/Section15/Definitions.lean\#L33}{FactorSetting}, \LeanLink{LTIntRelease/Chapter02/Section15/Definitions.lean\#L87}{centeredSpace}, \LeanLink{LTIntRelease/Chapter02/Section15/Definitions.lean\#L94}{firstRolesSpace} \LeanRow{204}{and 8 more}}%
+\LeanDef{206}{theorem}{\LeanLink{LTIntRelease/Chapter02/Section15.lean\#L39}{joint\_\allowbreak{}contrasts}}%
+\LeanDef{207}{definition}{\LeanLink{LTIntRelease/Chapter02/Section15/Definitions.lean\#L154}{factorCenteredSpace}, \LeanLink{LTIntRelease/Chapter02/Section15/Definitions.lean\#L170}{CorrelationImmune}}%
+\LeanDef{209}{definition}{\LeanLink{LTIntRelease/Chapter02/Section15/Definitions.lean\#L205}{PrefixContextLaw}, \LeanLink{LTIntRelease/Chapter02/Section15/Definitions.lean\#L237}{relevance}, \LeanLink{LTIntRelease/Chapter02/Revised/Demand.lean\#L36}{cmi}, \LeanLink{LTIntRelease/Chapter02/Section15/Definitions.lean\#L326}{prefixContextLaw}}%
+\LeanDef{211}{definition}{\LeanLink{LTIntRelease/Chapter02/Section15/Definitions.lean\#L388}{TextRealization}, \LeanLink{LTIntRelease/Chapter02/Section15/Definitions.lean\#L430}{resultClass}, \LeanLink{LTIntRelease/Chapter02/Section15/Definitions.lean\#L435}{manClass} \LeanRow{211}{and 7 more}}%
+\LeanDef{212}{theorem}{\LeanLink{LTIntRelease/Chapter02/Section15.lean\#L156}{separating\_\allowbreak{}system\_\allowbreak{}of\_\allowbreak{}contexts}}%
+\LeanDef{213}{definition}{\LeanLink{LTIntRelease/Chapter02/Section16/Definitions.lean\#L26}{SpeechClass}, \LeanLink{LTIntRelease/Chapter02/Section16/Definitions.lean\#L58}{T}, \LeanLink{LTIntRelease/Chapter02/Section16/Definitions.lean\#L62}{R} \LeanRow{213}{and 4 more}}%
+\LeanDef{214}{definition}{\LeanLink{LTIntRelease/Chapter02/Section16/Definitions.lean\#L123}{den}, \LeanLink{LTIntRelease/Chapter02/Section16/Definitions.lean\#L88}{Cat}, \LeanLink{LTIntRelease/Chapter02/Section16/Definitions.lean\#L108}{Den} \LeanRow{214}{and 6 more}}%
+\LeanDef{216}{definition}{\LeanLink{LTIntRelease/Chapter02/Section16/Definitions.lean\#L144}{SpeechGrammar}, \LeanLink{LTIntRelease/Chapter02/Section16/Definitions.lean\#L157}{RuleTree}, \LeanLink{LTIntRelease/Chapter02/Section16/Definitions.lean\#L282}{RuleLabel} \LeanRow{216}{and 23 more}}%
+\LeanDef{217}{theorem}{\LeanLink{LTIntRelease/Chapter02/Section16.lean\#L31}{semantic\_\allowbreak{}correctness}}%
+\LeanDef{218}{theorem}{\LeanLink{LTIntRelease/Chapter02/Section16.lean\#L65}{finiteness}}%
+\LeanDef{219}{theorem}{\LeanLink{LTIntRelease/Chapter02/Section16.lean\#L101}{canonical\_\allowbreak{}expressibility}}%
+\LeanDef{220}{definition}{\LeanLink{LTIntRelease/Chapter02/Section16/Definitions.lean\#L602}{propTriple}, \LeanLink{LTIntRelease/Chapter02/Section16/Definitions.lean\#L606}{propInverse}, \LeanLink{LTIntRelease/Chapter02/Section16/Definitions.lean\#L609}{IsNamedProp} \LeanRow{220}{and 9 more}}%
+\LeanDef{221}{theorem}{\LeanLink{LTIntRelease/Chapter02/Section16.lean\#L127}{operations\_\allowbreak{}correct}}%
+\LeanDef{235}{definition}{\LeanLink{LTIntRelease/Chapter02/Section17/Definitions.lean\#L32}{FullSignatureBound}, \LeanLink{LTIntRelease/Chapter06/Section02/Definitions.lean\#L97}{M}, \LeanLink{LTIntRelease/Chapter02/Section17/Definitions.lean\#L100}{language} \LeanRow{235}{and 6 more}}%
+\LeanDef{236}{theorem}{\LeanLink{LTIntRelease/Chapter02/Section17.lean\#L35}{language\_\allowbreak{}of\_\allowbreak{}full\_\allowbreak{}signature}}%
+\LeanDef{238}{definition}{\LeanLink{LTIntRelease/Chapter03/Section01/Definitions.lean\#L22}{Boundary}, \LeanLink{LTIntRelease/Chapter03/Section01/Definitions.lean\#L57}{prefixComputation}, \LeanLink{LTIntRelease/Chapter03/Section01/Definitions.lean\#L304}{prefixSteps} \LeanRow{238}{and 6 more}}%
+\LeanDef{239}{definition}{\LeanLink{LTIntRelease/Chapter03/Section01/Definitions.lean\#L82}{Diagram}, \LeanLink{LTIntRelease/Chapter03/Section01/Definitions.lean\#L96}{ofComputation}, \LeanLink{LTIntRelease/Chapter03/Section01/Definitions.lean\#L137}{elementaryDiagram} \LeanRow{239}{and 7 more}}%
+\LeanDef{241}{definition}{\LeanLink{LTIntRelease/Chapter03/Section01/Definitions.lean\#L217}{Representation}, \LeanLink{LTIntRelease/Chapter03/Section01/Definitions.lean\#L205}{PrefixState}, \LeanLink{LTIntRelease/Chapter03/Section01/Definitions.lean\#L226}{prefixMap} \LeanRow{241}{and 7 more}}%
+\LeanDef{242}{definition}{\LeanLink{LTIntRelease/Chapter03/Section01/Definitions.lean\#L271}{TransformationClass}, \LeanLink{LTIntRelease/Chapter03/Section01/Definitions.lean\#L284}{Equivalent}, \LeanLink{LTIntRelease/Chapter03/Section01/Definitions.lean\#L288}{IsInvariant}, \LeanLink{LTIntRelease/Chapter03/Section01/Definitions.lean\#L292}{IsCompleteInvariant}}%
+\LeanDef{244}{definition}{\LeanLink{LTIntRelease/Chapter03/Section02/Definitions.lean\#L31}{linearReadings}, \LeanLink{LTIntRelease/Chapter03/Section02/Definitions.lean\#L35}{affineReadings}, \LeanLink{LTIntRelease/Chapter03/Section02/Definitions.lean\#L40}{distinguishability} \LeanRow{244}{and 4 more}}%
+\LeanDef{246}{theorem}{\LeanLink{LTIntRelease/Chapter03/Section02.lean\#L23}{flags\_\allowbreak{}complete}, \LeanLink{LTIntRelease/Chapter03/Section02.lean\#L59}{boundary\_\allowbreak{}linear\_\allowbreak{}flags\_\allowbreak{}iff}}%
+\LeanDef{247}{definition}{\LeanLink{LTIntRelease/Chapter03/Section02/Definitions.lean\#L68}{prefixRestriction}, \LeanLink{LTIntRelease/Chapter03/Section02/Definitions.lean\#L73}{suffixKernel}, \LeanLink{LTIntRelease/Chapter03/Section02/Definitions.lean\#L79}{causalFlag} \LeanRow{247}{and 4 more}}%
+\LeanDef{250}{theorem}{\LeanLink{LTIntRelease/Chapter03/Section02.lean\#L90}{algebra\_\allowbreak{}of\_\allowbreak{}distinctions}}%
+\LeanDef{251}{theorem}{\LeanLink{LTIntRelease/Chapter03/Section02.lean\#L161}{reached\_\allowbreak{}bijections\_\allowbreak{}complete}}%
+\LeanDef{253}{definition}{\LeanLink{LTIntRelease/Chapter03/Section03/Definitions.lean\#L24}{Reader}, \LeanLink{LTIntRelease/Chapter03/Section03/Definitions.lean\#L32}{observable}, \LeanLink{LTIntRelease/Chapter03/Section03/Definitions.lean\#L40}{IsCarried}}%
+\LeanDef{254}{theorem}{\LeanLink{LTIntRelease/Chapter03/Section03.lean\#L18}{alignment\_\allowbreak{}of\_\allowbreak{}reading}}%
+\LeanDef{255}{theorem}{\LeanLink{LTIntRelease/Chapter03/Section03.lean\#L38}{extend\_\allowbreak{}reading\_\allowbreak{}equiv}}%
+\LeanDef{256}{theorem}{\LeanLink{LTIntRelease/Chapter03/Section03.lean\#L49}{complete\_\allowbreak{}marked\_\allowbreak{}flag\_\allowbreak{}invariant}}%
+\LeanDef{257}{definition}{\LeanLink{LTIntRelease/Chapter03/Section04/Definitions.lean\#L31}{relativeSum}, \LeanLink{LTIntRelease/Chapter03/Section04/Definitions.lean\#L37}{RelativeSpace}, \LeanLink{LTIntRelease/Chapter03/Section04/Definitions.lean\#L42}{relativeTransition} \LeanRow{257}{and 4 more}}%
+\LeanDef{258}{theorem}{\LeanLink{LTIntRelease/Chapter03/Section04.lean\#L28}{relative\_\allowbreak{}prefix\_\allowbreak{}quotients}}%
+\LeanDef{262}{definition}{\LeanLink{LTIntRelease/Chapter03/Section04/Definitions.lean\#L102}{upperTriangularInvertible}, \LeanLink{LTIntRelease/Chapter03/Section04/Definitions.lean\#L108}{vectorFlag}, \LeanLink{LTIntRelease/Chapter03/Section04/Definitions.lean\#L115}{scalarMixing}}%
+\LeanDef{263}{theorem}{\LeanLink{LTIntRelease/Chapter03/Section04.lean\#L62}{vector\_\allowbreak{}flag\_\allowbreak{}complete}}%
+\LeanDef{264}{theorem}{\LeanLink{LTIntRelease/Chapter03/Section04.lean\#L74}{orthogonal\_\allowbreak{}flag\_\allowbreak{}transfer}}%
+\LeanDef{265}{definition}{\LeanLink{LTIntRelease/Chapter03/Section04/Definitions.lean\#L130}{jointAction}, \LeanLink{LTIntRelease/Chapter03/Section04/Definitions.lean\#L138}{jointActionWithSupports}}%
+\LeanDef{266}{theorem, with a note}{\LeanLink{LTIntRelease/Chapter03/Section04.lean\#L107}{joint\_\allowbreak{}classification}}%
+\LeanDef{267}{theorem}{\LeanLink{LTIntRelease/Chapter03/Section04.lean\#L156}{affine\_\allowbreak{}rigidity}}%
+\LeanDef{269}{theorem}{\LeanLink{LTIntRelease/Chapter03/Section04.lean\#L182}{causal\_\allowbreak{}shift\_\allowbreak{}group}}%
+\LeanDef{270}{theorem}{\LeanLink{LTIntRelease/Chapter03/Section04.lean\#L211}{affine\_\allowbreak{}hull\_\allowbreak{}not\_\allowbreak{}universal}}%
+\LeanDef{272}{definition}{\LeanLink{LTIntRelease/Chapter03/Section04/Definitions.lean\#L309}{Probes}, \LeanLink{LTIntRelease/Chapter03/Section04/Definitions.lean\#L312}{probeRow}}%
+\LeanDef{273}{theorem}{\LeanLink{LTIntRelease/Chapter03/Section04.lean\#L280}{reading\_\allowbreak{}interface\_\allowbreak{}necessity}}%
+\LeanDef{274}{theorem}{\LeanLink{LTIntRelease/Chapter03/Section04.lean\#L305}{causal\_\allowbreak{}saturation}}%
+\LeanDef{275}{theorem}{\LeanLink{LTIntRelease/Chapter03/Section04.lean\#L318}{nested\_\allowbreak{}denominators}}%
+\LeanDef{276}{theorem}{\LeanLink{LTIntRelease/Chapter03/Section05.lean\#L17}{continuous\_\allowbreak{}invariant\_\allowbreak{}not\_\allowbreak{}complete}}%
+\LeanDef{278}{theorem}{\LeanLink{LTIntRelease/Chapter03/Section05.lean\#L40}{prefix\_\allowbreak{}topological\_\allowbreak{}invariant}}%
+\LeanDef{279}{theorem, with a note}{\LeanLink{LTIntRelease/Chapter03/Section05.lean\#L64}{residual\_\allowbreak{}bounded\_\allowbreak{}increment}}%
+\LeanDef{281}{theorem, with a note}{\LeanLink{LTIntRelease/Chapter03/Section05.lean\#L107}{residual\_\allowbreak{}invertible}}%
+\LeanDef{282}{theorem}{\LeanLink{LTIntRelease/Chapter03/Section05.lean\#L137}{two\_\allowbreak{}sided\_\allowbreak{}prefix\_\allowbreak{}tree}}%
+\LeanDef{283}{theorem}{\LeanLink{LTIntRelease/Chapter03/Section05.lean\#L151}{functional\_\allowbreak{}regularity\_\allowbreak{}criterion}}%
+\LeanDef{284}{theorem}{\LeanLink{LTIntRelease/Chapter03/Section05.lean\#L173}{polynomial\_\allowbreak{}readings\_\allowbreak{}rigid}}%
+\LeanDef{287}{definition}{\LeanLink{LTIntRelease/Chapter03/Section05/Definitions.lean\#L118}{fiberIdeal}, \LeanLink{LTIntRelease/Chapter03/Section05/Definitions.lean\#L105}{smoothPairs}}%
+\LeanDef{288}{theorem}{\LeanLink{LTIntRelease/Chapter03/Section05.lean\#L193}{double\_\allowbreak{}filtration}}%
+\LeanDef{289}{theorem}{\LeanLink{LTIntRelease/Chapter03/Section05.lean\#L233}{joint\_\allowbreak{}continuous\_\allowbreak{}lift}}%
+\LeanDef{291}{theorem}{\LeanLink{LTIntRelease/Chapter03/Section05.lean\#L266}{actual\_\allowbreak{}integration}}%
+\LeanDef{292}{definition}{\LeanLink{LTIntRelease/Chapter03/Section06/Definitions.lean\#L34}{ObservationFactors}, \LeanLink{LTIntRelease/Chapter03/Section06/Definitions.lean\#L27}{observationAlgebra}, \LeanLink{LTIntRelease/Chapter03/Section06/Definitions.lean\#L39}{fullRemainder}, \LeanLink{LTIntRelease/Chapter03/Section06/Definitions.lean\#L45}{affineRemainder}}%
+\LeanDef{293}{theorem}{\LeanLink{LTIntRelease/Chapter03/Section06.lean\#L21}{quotient\_\allowbreak{}spaces\_\allowbreak{}complete}}%
+\LeanDef{294}{theorem}{\LeanLink{LTIntRelease/Chapter03/Section06.lean\#L64}{contrast\_\allowbreak{}operator}}%
+\LeanDef{295}{theorem}{\LeanLink{LTIntRelease/Chapter03/Section06.lean\#L100}{broad\_\allowbreak{}comparison\_\allowbreak{}limit}}%
+\LeanDef{296}{theorem}{\LeanLink{LTIntRelease/Chapter03/Section06.lean\#L219}{irreversible\_\allowbreak{}collision}}%
+\LeanDef{297}{theorem}{\LeanLink{LTIntRelease/Chapter03/Section06.lean\#L264}{linear\_\allowbreak{}exponential\_\allowbreak{}gap}}%
+\LeanDef{298}{definition}{\LeanLink{LTIntRelease/Chapter03/Section07/Definitions.lean\#L67}{ResidualScheme}, \LeanLink{LTIntRelease/Chapter03/Section07/Definitions.lean\#L111}{ResidualDiagram}}%
+\LeanDef{299}{definition}{\LeanLink{LTIntRelease/Chapter03/Section07/Definitions.lean\#L145}{Recoding}, \LeanLink{LTIntRelease/Chapter03/Section07/Definitions.lean\#L182}{Aligns}, \LeanLink{LTIntRelease/Chapter03/Section07/Definitions.lean\#L208}{Aligned}}%
+\LeanDef{300}{definition}{\LeanLink{LTIntRelease/Chapter03/Section07/Definitions.lean\#L21}{normStabilizer}, \LeanLink{LTIntRelease/Chapter03/Section07/Definitions.lean\#L39}{NormContractN1}, \LeanLink{LTIntRelease/Chapter03/Section07/Definitions.lean\#L43}{NormContractN2}}%
+\LeanDef{302}{theorem}{\LeanLink{LTIntRelease/Chapter03/Section07.lean\#L43}{classifiability}}%
+\LeanDef{303}{theorem}{\LeanLink{LTIntRelease/Chapter03/Section07.lean\#L102}{rms\_\allowbreak{}stabilizer}}%
+\LeanDef{307}{definition}{\LeanLink{LTIntRelease/Chapter04/Section01/Definitions.lean\#L23}{eqRel}, \LeanLink{LTIntRelease/Chapter04/Section01/Definitions.lean\#L27}{factorAlgebra}, \LeanLink{LTIntRelease/Chapter04/Section01/Definitions.lean\#L31}{AccessibleThrough}}%
+\LeanDef{311}{definition}{\LeanLink{LTIntRelease/Chapter04/Section01/Definitions.lean\#L47}{IsCommonFactor}, \LeanLink{LTIntRelease/Chapter04/Section01/Definitions.lean\#L52}{commonSetoid}, \LeanLink{LTIntRelease/Chapter04/Section01/Definitions.lean\#L56}{CommonFactor} \LeanRow{311}{and 2 more}}%
+\LeanDef{312}{theorem}{\LeanLink{LTIntRelease/Chapter04/Section01.lean\#L41}{common\_\allowbreak{}factor}}%
+\LeanDef{313}{theorem}{\LeanLink{LTIntRelease/Chapter04/Section01.lean\#L86}{accessibility\_\allowbreak{}criteria}}%
+\LeanDef{314}{definition}{\LeanLink{LTIntRelease/Chapter04/Section01/Definitions.lean\#L72}{probeGraph}, \LeanLink{LTIntRelease/Chapter04/Section01/Definitions.lean\#L78}{IsBasisMatrix}, \LeanLink{LTIntRelease/Chapter04/Section01/Definitions.lean\#L83}{IsRootChoice} \LeanRow{314}{and 3 more}}%
+\LeanDef{315}{theorem}{\LeanLink{LTIntRelease/Chapter04/Section01.lean\#L130}{finite\_\allowbreak{}common\_\allowbreak{}factor}}%
+\LeanDef{317}{theorem}{\LeanLink{LTIntRelease/Chapter04/Section01.lean\#L173}{canonicity}}%
+\LeanDef{318}{definition}{\LeanLink{LTIntRelease/Chapter04/Section02/Definitions.lean\#L22}{jointObs}}%
+\LeanDef{322}{definition}{\LeanLink{LTIntRelease/Chapter04/Section02/Definitions.lean\#L22}{jointObs}}%
+\LeanDef{323}{theorem}{\LeanLink{LTIntRelease/Chapter04/Section02.lean\#L30}{joint\_\allowbreak{}reading}}%
+\LeanDef{325}{definition}{\LeanLink{LTIntRelease/Chapter04/Section02/Definitions.lean\#L30}{SufficientFor}, \LeanLink{LTIntRelease/Chapter04/Section02/Definitions.lean\#L35}{IsCarrier}, \LeanLink{LTIntRelease/Chapter04/Section02/Definitions.lean\#L40}{IsInvariantCarrier}}%
+\LeanDef{326}{theorem}{\LeanLink{LTIntRelease/Chapter04/Section02.lean\#L108}{sufficient\_\allowbreak{}carriers}}%
+\LeanDef{329}{definition}{\LeanLink{LTIntRelease/Chapter04/Section02/Definitions.lean\#L51}{targetPairs}, \LeanLink{LTIntRelease/Chapter04/Section02/Definitions.lean\#L54}{separatedPairs}, \LeanLink{LTIntRelease/Chapter04/Section02/Definitions.lean\#L58}{SufficientCoalition}, \LeanLink{LTIntRelease/Chapter04/Section02/Definitions.lean\#L64}{MinimalCoalition}}%
+\LeanDef{330}{theorem}{\LeanLink{LTIntRelease/Chapter04/Section02.lean\#L195}{coalitions}}%
+\LeanDef{336}{definition}{\LeanLink{LTIntRelease/Chapter04/Section02/Definitions.lean\#L71}{InducesAction}, \LeanLink{LTIntRelease/Chapter04/Section02/Definitions.lean\#L77}{HasInducedAction}}%
+\LeanDef{337}{theorem}{\LeanLink{LTIntRelease/Chapter04/Section02.lean\#L266}{orbit\_\allowbreak{}factor}}%
+\LeanDef{343}{theorem}{\LeanLink{LTIntRelease/Chapter04/Section02.lean\#L341}{classification}}%
+\LeanDef{345}{definition}{\LeanLink{LTIntRelease/Chapter04/Section03/Definitions.lean\#L18}{Saturated}, \LeanLink{LTIntRelease/Chapter04/Section03/Definitions.lean\#L26}{IsInduced}}%
+\LeanDef{346}{theorem}{\LeanLink{LTIntRelease/Chapter04/Section03.lean\#L24}{partial\_\allowbreak{}operation\_\allowbreak{}descent}}%
+\LeanDef{347}{theorem}{\LeanLink{LTIntRelease/Chapter04/Section03.lean\#L42}{graph\_\allowbreak{}composition\_\allowbreak{}loss}}%
+\LeanDef{348}{definition}{\LeanLink{LTIntRelease/Chapter04/Section03/Definitions.lean\#L72}{overrideOn}, \LeanLink{LTIntRelease/Chapter04/Section03/Definitions.lean\#L80}{contextualFactor}}%
+\LeanDef{349}{theorem}{\LeanLink{LTIntRelease/Chapter04/Section03.lean\#L137}{contextual\_\allowbreak{}factor\_\allowbreak{}coherence}}%
+\LeanDef{351}{definition}{\LeanLink{LTIntRelease/Chapter02/Core/Observation.lean\#L59}{ContextEquiv}, \LeanLink{LTIntRelease/Chapter02/Core/Observation.lean\#L41}{IsContext}, \LeanLink{LTIntRelease/Chapter02/Core/Observation.lean\#L82}{contextEquiv\_\allowbreak{}setoid}, \LeanLink{LTIntRelease/Chapter04/Section03/Definitions.lean\#L94}{inducedOp}}%
+\LeanDef{352}{theorem}{\LeanLink{LTIntRelease/Chapter04/Section03.lean\#L182}{strong\_\allowbreak{}contextual\_\allowbreak{}descent}}%
+\LeanDef{353}{definition}{\LeanLink{LTIntRelease/Chapter05/Section01/Definitions.lean\#L56}{R}, \LeanLink{LTIntRelease/Chapter04/Section03/Definitions.lean\#L113}{rel}}%
+\LeanDef{355}{theorem}{\LeanLink{LTIntRelease/Chapter04/Section03.lean\#L236}{relation\_\allowbreak{}descent}}%
+\LeanDef{356}{definition}{\LeanLink{LTIntRelease/Chapter04/Section03/Definitions.lean\#L178}{refineStep}, \LeanLink{LTIntRelease/Chapter04/Section03/Definitions.lean\#L182}{refinementSeq}, \LeanLink{LTIntRelease/Chapter05/Section07/Definitions.lean\#L91}{T}}%
+\LeanDef{357}{theorem}{\LeanLink{LTIntRelease/Chapter04/Section03.lean\#L271}{finite\_\allowbreak{}stable\_\allowbreak{}refinement}}%
+\LeanDef{359}{theorem}{\LeanLink{LTIntRelease/Chapter04/Section03.lean\#L294}{kernel\_\allowbreak{}descent}}%
+\LeanDef{363}{definition}{\LeanLink{LTIntRelease/Chapter04/Section03/Definitions.lean\#L196}{evalTransition}, \LeanLink{LTIntRelease/Chapter04/Core/RelativeCompletion.lean\#L22}{relativeFlag\_\allowbreak{}transition}}%
+\LeanDef{364}{theorem}{\LeanLink{LTIntRelease/Chapter04/Section03.lean\#L359}{relative\_\allowbreak{}module\_\allowbreak{}evaluation}}%
+\LeanDef{365}{definition}{\LeanLink{LTIntRelease/Chapter04/Section03/Definitions.lean\#L214}{SignGroup}, \LeanLink{LTIntRelease/Chapter04/Section03/Definitions.lean\#L217}{character}, \LeanLink{LTIntRelease/Chapter04/Section03/Definitions.lean\#L223}{projector} \LeanRow{365}{and 3 more}}%
+\LeanDef{366}{theorem}{\LeanLink{LTIntRelease/Chapter04/Section03.lean\#L403}{character\_\allowbreak{}laws}}%
+\LeanDef{367}{definition}{\LeanLink{LTIntRelease/Chapter04/Section04/Definitions.lean\#L21}{coordinateHull}, \LeanLink{LTIntRelease/Chapter04/Section04/Definitions.lean\#L27}{ancestralHull}, \LeanLink{LTIntRelease/Chapter04/Section04/Definitions.lean\#L33}{formationModule}}%
+\LeanDef{368}{theorem}{\LeanLink{LTIntRelease/Chapter04/Section04.lean\#L36}{formation\_\allowbreak{}criterion}}%
+\LeanDef{371}{definition}{\LeanLink{LTIntRelease/Chapter04/Section04/Definitions.lean\#L47}{coordSpace}, \LeanLink{LTIntRelease/Chapter04/Section04/Definitions.lean\#L61}{orderSpace}, \LeanLink{LTIntRelease/Chapter04/Section04/Definitions.lean\#L65}{relativeOrder}, \LeanLink{LTIntRelease/Chapter04/Section04/Definitions.lean\#L70}{gradedOrder}}%
+\LeanDef{373}{theorem}{\LeanLink{LTIntRelease/Chapter04/Section04.lean\#L112}{exact\_\allowbreak{}relative\_\allowbreak{}order}}%
+\LeanDef{375}{definition}{\LeanLink{LTIntRelease/Chapter04/Section04/Definitions.lean\#L105}{supportImage}, \LeanLink{LTIntRelease/Chapter04/Section04/Definitions.lean\#L110}{pureSupport}, \LeanLink{LTIntRelease/Chapter04/Section04/Definitions.lean\#L116}{IndepAccessible}, \LeanLink{LTIntRelease/Chapter04/Section04/Definitions.lean\#L121}{decompProj}}%
+\LeanDef{376}{theorem}{\LeanLink{LTIntRelease/Chapter04/Section04.lean\#L176}{coordinate\_\allowbreak{}support\_\allowbreak{}overlap}}%
+\LeanDef{378}{definition}{\LeanLink{LTIntRelease/Chapter04/Section04/Definitions.lean\#L137}{PolyGraph}, \LeanLink{LTIntRelease/Chapter04/Section04/Definitions.lean\#L165}{compositionDegree}, \LeanLink{LTIntRelease/Chapter04/Section04/Definitions.lean\#L173}{compPoly} \LeanRow{378}{and 7 more}}%
+\LeanDef{379}{theorem}{\LeanLink{LTIntRelease/Chapter04/Section04.lean\#L228}{operator\_\allowbreak{}order\_\allowbreak{}laws}}%
+\LeanDef{389}{definition}{\LeanLink{LTIntRelease/Chapter04/Section04/Definitions.lean\#L278}{QuadDecomp}, \LeanLink{LTIntRelease/Chapter04/Section04/Definitions.lean\#L294}{form}, \LeanLink{LTIntRelease/Chapter04/Section04/Definitions.lean\#L299}{pair}}%
+\LeanDef{390}{theorem}{\LeanLink{LTIntRelease/Chapter04/Section04.lean\#L327}{quadratic\_\allowbreak{}identification}}%
+\LeanDef{393}{definition}{\LeanLink{LTIntRelease/Chapter04/Section05/Definitions.lean\#L29}{klDiv}, \LeanLink{LTIntRelease/Chapter04/Section05/Definitions.lean\#L33}{mixLaw}, \LeanLink{LTIntRelease/Chapter04/Section05/Definitions.lean\#L38}{probGap}}%
+\LeanDef{394}{theorem}{\LeanLink{LTIntRelease/Chapter04/Section05.lean\#L37}{gap\_\allowbreak{}preservation}}%
+\LeanDef{396}{definition}{\LeanLink{LTIntRelease/Chapter04/Section05/Definitions.lean\#L78}{remainderTable}, \LeanLink{LTIntRelease/Chapter04/Section05/Definitions.lean\#L81}{relativeSpace}, \LeanLink{LTIntRelease/Chapter04/Section05/Definitions.lean\#L84}{relativeProj}}%
+\LeanDef{397}{theorem}{\LeanLink{LTIntRelease/Chapter04/Section05.lean\#L77}{metric\_\allowbreak{}representation\_\allowbreak{}transport}}%
+\LeanDef{398}{definition}{\LeanLink{LTIntRelease/Chapter04/Section05/Definitions.lean\#L96}{TwoSidedBound}, \LeanLink{LTIntRelease/Chapter04/Section05/Definitions.lean\#L100}{distRatio}, \LeanLink{LTIntRelease/Chapter04/Section05/Definitions.lean\#L104}{evalDist}, \LeanLink{LTIntRelease/Chapter04/Section05/Definitions.lean\#L107}{evalRatio}}%
+\LeanDef{399}{theorem}{\LeanLink{LTIntRelease/Chapter04/Section05.lean\#L104}{evaluation\_\allowbreak{}stability}}%
+\LeanDef{400}{definition}{\LeanLink{LTIntRelease/Chapter04/Section05/Definitions.lean\#L130}{responseMat}, \LeanLink{LTIntRelease/Chapter04/Section05/Definitions.lean\#L136}{sensitivityForm}, \LeanLink{LTIntRelease/Chapter04/Section05/Definitions.lean\#L148}{finiteSensitivity} \LeanRow{400}{and 5 more}}%
+\LeanDef{401}{theorem}{\LeanLink{LTIntRelease/Chapter04/Section05.lean\#L144}{functional\_\allowbreak{}sensitivity}}%
+\LeanDef{402}{definition}{\LeanLink{LTIntRelease/Chapter04/Section05/Definitions.lean\#L161}{PositiveLaw}, \LeanLink{LTIntRelease/Chapter04/Section05/Definitions.lean\#L170}{NestedObservations}, \LeanLink{LTIntRelease/Chapter04/Section05/Definitions.lean\#L177}{scoreFn} \LeanRow{402}{and 7 more}}%
+\LeanDef{403}{theorem}{\LeanLink{LTIntRelease/Chapter04/Section05.lean\#L258}{fisher\_\allowbreak{}decomposition}}%
+\LeanDef{404}{definition}{\LeanLink{LTIntRelease/Chapter04/Section05/Definitions.lean\#L234}{condMean}, \LeanLink{LTIntRelease/Chapter04/Section05/Definitions.lean\#L239}{fiberVariability}, \LeanLink{LTIntRelease/Chapter04/Section05/Definitions.lean\#L245}{FiberBounds}}%
+\LeanDef{405}{theorem}{\LeanLink{LTIntRelease/Chapter04/Section05.lean\#L413}{fiber\_\allowbreak{}variability\_\allowbreak{}transport}}%
+\LeanDef{407}{definition}{\LeanLink{LTIntRelease/Chapter04/Section05/Definitions.lean\#L260}{quotDist}, \LeanLink{LTIntRelease/Chapter04/Section05/Definitions.lean\#L268}{transport}, \LeanLink{LTIntRelease/Chapter04/Section05/Definitions.lean\#L274}{transferDefect}}%
+\LeanDef{408}{theorem}{\LeanLink{LTIntRelease/Chapter04/Section05.lean\#L473}{observational\_\allowbreak{}transport}}%
+\LeanDef{411}{definition}{\LeanLink{LTIntRelease/Chapter04/Section05/Definitions.lean\#L306}{AdmissibleSection}, \LeanLink{LTIntRelease/Chapter04/Section05/Definitions.lean\#L292}{sectionBound}}%
+\LeanDef{412}{theorem}{\LeanLink{LTIntRelease/Chapter04/Section05.lean\#L575}{response\_\allowbreak{}estimate}}%
+\LeanDef{413}{theorem}{\LeanLink{LTIntRelease/Chapter04/Section05.lean\#L601}{response\_\allowbreak{}corollary}}%
+\LeanDef{414}{definition}{\LeanLink{LTIntRelease/Chapter04/Section06/Definitions.lean\#L25}{IsExtension}, \LeanLink{LTIntRelease/Chapter04/Section06/Definitions.lean\#L30}{IsTargetExtension}, \LeanLink{LTIntRelease/Chapter04/Section06/Definitions.lean\#L36}{oldRelation} \LeanRow{414}{and 3 more}}%
+\LeanDef{416}{theorem}{\LeanLink{LTIntRelease/Chapter04/Section06.lean\#L39}{extension\_\allowbreak{}of\_\allowbreak{}factor\_\allowbreak{}systems}}%
+\LeanDef{417}{definition}{\LeanLink{LTIntRelease/Chapter04/Section06/Definitions.lean\#L109}{vanishingIdeal}, \LeanLink{LTIntRelease/Chapter04/Section06/Definitions.lean\#L117}{vanishing}, \LeanLink{LTIntRelease/Chapter04/Section06/Definitions.lean\#L135}{naturalRemainder} \LeanRow{417}{and 2 more}}%
+\LeanDef{418}{theorem}{\LeanLink{LTIntRelease/Chapter04/Section06.lean\#L148}{natural\_\allowbreak{}remainder}}%
+\LeanDef{420}{definition}{\LeanLink{LTIntRelease/Chapter04/Section06/Definitions.lean\#L184}{RemovalData}, \LeanLink{LTIntRelease/Chapter04/Section06/Definitions.lean\#L196}{RemovalFamily}, \LeanLink{LTIntRelease/Chapter04/Section06/Definitions.lean\#L210}{matrix} \LeanRow{420}{and 8 more}}%
+\LeanDef{421}{theorem}{\LeanLink{LTIntRelease/Chapter04/Section06.lean\#L212}{consistent\_\allowbreak{}removal}}%
+\LeanDef{422}{definition}{\LeanLink{LTIntRelease/Chapter04/Section06/Definitions.lean\#L298}{transportNorm}, \LeanLink{LTIntRelease/Chapter04/Section06/Definitions.lean\#L302}{totalVariation}, \LeanLink{LTIntRelease/Chapter04/Section06/Definitions.lean\#L309}{Collapsed} \LeanRow{422}{and 8 more}}%
+\LeanDef{424}{theorem, with a note}{\LeanLink{LTIntRelease/Chapter04/Section06.lean\#L282}{relative\_\allowbreak{}transport\_\allowbreak{}norm}}%
+\LeanDef{425}{definition}{\LeanLink{LTIntRelease/Chapter04/Section06/Definitions.lean\#L343}{ProjectorPair}, \LeanLink{LTIntRelease/Chapter04/Section06/Definitions.lean\#L360}{d2}, \LeanLink{LTIntRelease/Chapter04/Section06/Definitions.lean\#L365}{lateMixed} \LeanRow{425}{and 3 more}}%
+\LeanDef{426}{theorem}{\LeanLink{LTIntRelease/Chapter04/Section06.lean\#L331}{finite\_\allowbreak{}tangent\_\allowbreak{}mixed\_\allowbreak{}response}}%
+\LeanDef{429}{definition}{\LeanLink{LTIntRelease/Chapter04/Core/Suffix.lean\#L29}{Reads}}%
+\LeanDef{430}{definition}{\LeanLink{LTIntRelease/Chapter04/Section07/Definitions.lean\#L19}{overlapGraph}, \LeanLink{LTIntRelease/Chapter04/Core/Suffix.lean\#L89}{posterior}}%
+\LeanDef{431}{theorem}{\LeanLink{LTIntRelease/Chapter04/Section07.lean\#L32}{extraction}}%
+\LeanDef{432}{theorem}{\LeanLink{LTIntRelease/Chapter04/Section07.lean\#L64}{common\_\allowbreak{}factor\_\allowbreak{}relation}}%
+\LeanDef{433}{theorem}{\LeanLink{LTIntRelease/Chapter04/Section07.lean\#L94}{finite\_\allowbreak{}record}}%
+\LeanDef{434}{theorem}{\LeanLink{LTIntRelease/Chapter04/Section07.lean\#L129}{independent\_\allowbreak{}features}}%
+\LeanDef{436}{definition}{\LeanLink{LTIntRelease/Chapter05/Section05/Definitions.lean\#L285}{S}, \LeanLink{LTIntRelease/Chapter04/Core/Suffix.lean\#L158}{code\_\allowbreak{}iff}}%
+\LeanDef{437}{theorem}{\LeanLink{LTIntRelease/Chapter04/Section07.lean\#L187}{max\_\allowbreak{}messages}}%
+\LeanDef{438}{theorem}{\LeanLink{LTIntRelease/Chapter04/Section07.lean\#L220}{table\_\allowbreak{}messages}}%
+\LeanDef{440}{theorem}{\LeanLink{LTIntRelease/Chapter04/Section07.lean\#L256}{refinement\_\allowbreak{}threshold}}%
+\LeanDef{442}{theorem}{\LeanLink{LTIntRelease/Chapter04/Section07.lean\#L304}{two\_\allowbreak{}messages\_\allowbreak{}one\_\allowbreak{}component}}%
+\LeanDef{443}{definition}{\LeanLink{LTIntRelease/Chapter04/Section08/Definitions.lean\#L17}{OperationalData}, \LeanLink{LTIntRelease/Chapter04/Section08/Definitions.lean\#L47}{OperationalSystem}, \LeanLink{LTIntRelease/Chapter04/Section08/Definitions.lean\#L72}{IsTypedIso}}%
+\LeanDef{444}{theorem}{\LeanLink{LTIntRelease/Chapter04/Section08.lean\#L27}{operational\_\allowbreak{}completeness}}%
+\LeanDef{445}{theorem}{\LeanLink{LTIntRelease/Chapter04/Section08.lean\#L239}{restriction\_\allowbreak{}of\_\allowbreak{}algebra}}%
+\LeanDef{446}{definition}{\LeanLink{LTIntRelease/Chapter05/Section01/Definitions.lean\#L18}{PredictionSetting}}%
+\LeanDef{447}{definition}{\LeanLink{LTIntRelease/Chapter05/Section01/Definitions.lean\#L52}{textLoss}, \LeanLink{LTIntRelease/Chapter05/Section01/Definitions.lean\#L56}{R}, \LeanLink{LTIntRelease/Chapter05/Section01/Definitions.lean\#L59}{p} \LeanRow{447}{and 3 more}}%
+\LeanDef{449}{theorem}{\LeanLink{LTIntRelease/Chapter05/Section01.lean\#L39}{risk\_\allowbreak{}over\_\allowbreak{}prefixes}}%
+\LeanDef{450}{definition}{\LeanLink{LTIntRelease/Chapter05/Section01/Definitions.lean\#L75}{Training}}%
+\LeanDef{451}{theorem}{\LeanLink{LTIntRelease/Chapter05/Section01.lean\#L58}{gradient\_\allowbreak{}over\_\allowbreak{}repetitions}}%
+\LeanDef{452}{theorem}{\LeanLink{LTIntRelease/Chapter05/Section01.lean\#L130}{risk\_\allowbreak{}decrease}}%
+\LeanDef{453}{definition}{\LeanLink{LTIntRelease/Chapter05/Section01/Definitions.lean\#L92}{IsTrained}}%
+\LeanDef{454}{definition}{\LeanLink{LTIntRelease/Chapter05/Section02/Definitions.lean\#L14}{SemanticHierarchy}, \LeanLink{LTIntRelease/Chapter05/Section02/Definitions.lean\#L27}{Unit}, \LeanLink{LTIntRelease/Chapter05/Section02/Definitions.lean\#L30}{unit} \LeanRow{454}{and 7 more}}%
+\LeanDef{455}{theorem}{\LeanLink{LTIntRelease/Chapter05/Section02.lean\#L33}{refinement\_\allowbreak{}of\_\allowbreak{}model\_\allowbreak{}distribution}}%
+\LeanDef{456}{theorem}{\LeanLink{LTIntRelease/Chapter05/Section02.lean\#L85}{recognition\_\allowbreak{}hierarchy}}%
+\LeanDef{457}{definition}{\LeanLink{LTIntRelease/Support/Literature/ModernS61KL.lean\#L14}{Z}, \LeanLink{LTIntRelease/Chapter05/Section06/Operators.lean\#L334}{q}}%
+\LeanDef{460}{definition}{\LeanLink{LTIntRelease/Chapter05/Section03/Definitions.lean\#L71}{relEntropy}}%
+\LeanDef{461}{definition}{\LeanLink{LTIntRelease/Chapter05/Section03/Definitions.lean\#L85}{excessLoss}, \LeanLink{LTIntRelease/Chapter05/Section03/Definitions.lean\#L90}{readingLoss}, \LeanLink{LTIntRelease/Chapter05/Section03/Definitions.lean\#L123}{levelExcess} \LeanRow{461}{and 2 more}}%
+\LeanDef{462}{theorem}{\LeanLink{LTIntRelease/Chapter05/Section03.lean\#L28}{two\_\allowbreak{}components}}%
+\LeanDef{463}{definition}{\LeanLink{LTIntRelease/Chapter05/Section03/Definitions.lean\#L152}{predictiveFactor}, \LeanLink{LTIntRelease/Chapter05/Section03/Definitions.lean\#L161}{separationSq}, \LeanLink{LTIntRelease/Chapter05/Section03/Definitions.lean\#L166}{recoveryError}}%
+\LeanDef{464}{theorem, with a note}{\LeanLink{LTIntRelease/Chapter05/Section03.lean\#L80}{sufficient\_\allowbreak{}boundary}}%
+\LeanDef{465}{theorem}{\LeanLink{LTIntRelease/Chapter05/Section03.lean\#L152}{transfer\_\allowbreak{}of\_\allowbreak{}loss}}%
+\LeanDef{469}{definition}{\LeanLink{LTIntRelease/Chapter05/Section03/Definitions.lean\#L201}{naturalExcessRisk}, \LeanLink{LTIntRelease/Chapter05/Section03/Definitions.lean\#L205}{naturalVariability}, \LeanLink{LTIntRelease/Chapter05/Section03/Definitions.lean\#L209}{naturalSqError}}%
+\LeanDef{470}{theorem}{\LeanLink{LTIntRelease/Chapter05/Section03.lean\#L205}{natural\_\allowbreak{}risk\_\allowbreak{}consistency}}%
+\LeanDef{471}{definition}{\LeanLink{LTIntRelease/Chapter05/Section03/Definitions.lean\#L229}{score}, \LeanLink{LTIntRelease/Chapter05/Section03/Definitions.lean\#L233}{levelScore}, \LeanLink{LTIntRelease/Chapter05/Section03/Definitions.lean\#L237}{levelProj} \LeanRow{471}{and 5 more}}%
+\LeanDef{472}{theorem}{\LeanLink{LTIntRelease/Chapter05/Section03.lean\#L311}{fisher\_\allowbreak{}decomposition}}%
+\LeanDef{473}{theorem}{\LeanLink{LTIntRelease/Chapter05/Section03.lean\#L440}{transfer\_\allowbreak{}along\_\allowbreak{}transition}}%
+\LeanDef{476}{theorem}{\LeanLink{LTIntRelease/Chapter05/Section04.lean\#L24}{merging\_\allowbreak{}obstruction}}%
+\LeanDef{477}{theorem}{\LeanLink{LTIntRelease/Chapter05/Section04.lean\#L129}{recoverable\_\allowbreak{}classes}}%
+\LeanDef{478}{definition}{\LeanLink{LTIntRelease/Chapter05/Section04/Definitions.lean\#L30}{PortDomain}, \LeanLink{LTIntRelease/Chapter05/Section04/Definitions.lean\#L66}{pj}, \LeanLink{LTIntRelease/Chapter05/Section04/Definitions.lean\#L69}{qj} \LeanRow{478}{and 3 more}}%
+\LeanDef{480}{theorem}{\LeanLink{LTIntRelease/Chapter05/Section04.lean\#L163}{port\_\allowbreak{}sets}}%
+\LeanDef{481}{theorem}{\LeanLink{LTIntRelease/Chapter05/Section04.lean\#L238}{computational\_\allowbreak{}contexts}}%
+\LeanDef{482}{definition}{\LeanLink{LTIntRelease/Chapter05/Section05/Definitions.lean\#L158}{projU}, \LeanLink{LTIntRelease/Chapter05/Section05/Definitions.lean\#L163}{centerC}, \LeanLink{LTIntRelease/Chapter05/Section05/Definitions.lean\#L183}{Qop} \LeanRow{482}{and 3 more}}%
+\LeanDef{484}{definition}{\LeanLink{LTIntRelease/Chapter05/Section05/Definitions.lean\#L198}{JointReader}, \LeanLink{LTIntRelease/Chapter05/Section05/Definitions.lean\#L231}{Gc}, \LeanLink{LTIntRelease/Chapter05/Section05/Definitions.lean\#L241}{Y}, \LeanLink{LTIntRelease/Chapter05/Section05/Definitions.lean\#L244}{Fs}}%
+\LeanDef{485}{definition}{\LeanLink{LTIntRelease/Chapter05/Section05/Definitions.lean\#L249}{Zminus}, \LeanLink{LTIntRelease/Chapter05/Section05/Definitions.lean\#L252}{Yminus}, \LeanLink{LTIntRelease/Chapter05/Section05/Definitions.lean\#L258}{Cu} \LeanRow{485}{and 5 more}}%
+\LeanDef{486}{definition}{\LeanLink{LTIntRelease/Chapter05/Section05/Definitions.lean\#L279}{zi0}, \LeanLink{LTIntRelease/Chapter05/Section05/Definitions.lean\#L282}{z0}, \LeanLink{LTIntRelease/Chapter05/Section05/Definitions.lean\#L285}{S} \LeanRow{486}{and 3 more}}%
+\LeanDef{487}{definition}{\LeanLink{LTIntRelease/Chapter05/Section05/Definitions.lean\#L333}{Tik}, \LeanLink{LTIntRelease/Chapter05/Section05/Definitions.lean\#L337}{BU}, \LeanLink{LTIntRelease/Chapter05/Section05/Definitions.lean\#L341}{B0}}%
+\LeanDef{488}{theorem}{\LeanLink{LTIntRelease/Chapter05/Section05.lean\#L49}{forced\_\allowbreak{}use}}%
+\LeanDef{489}{theorem}{\LeanLink{LTIntRelease/Chapter05/Section05.lean\#L75}{directional\_\allowbreak{}estimate}}%
+\LeanDef{490}{theorem}{\LeanLink{LTIntRelease/Chapter05/Section05.lean\#L112}{content\_\allowbreak{}error}}%
+\LeanDef{491}{theorem}{\LeanLink{LTIntRelease/Chapter05/Section05.lean\#L349}{two\_\allowbreak{}operations}}%
+\LeanDef{492}{definition}{\LeanLink{LTIntRelease/Chapter05/Section05/Definitions.lean\#L353}{zeroMean}, \LeanLink{LTIntRelease/Chapter05/Section05/Definitions.lean\#L403}{tabOp}, \LeanLink{LTIntRelease/Chapter05/Section05/Definitions.lean\#L410}{hsNorm} \LeanRow{492}{and 2 more}}%
+\LeanDef{494}{definition}{\LeanLink{LTIntRelease/Chapter05/Section05/Definitions.lean\#L444}{symEffect}, \LeanLink{LTIntRelease/Chapter05/Section05/Definitions.lean\#L450}{lamMax}, \LeanLink{LTIntRelease/Chapter05/Section05/Definitions.lean\#L454}{lamMin} \LeanRow{494}{and 7 more}}%
+\LeanDef{495}{theorem}{\LeanLink{LTIntRelease/Chapter05/Section05.lean\#L382}{sign\_\allowbreak{}after\_\allowbreak{}removal}}%
+\LeanDef{497}{definition}{\LeanLink{LTIntRelease/Chapter05/Section05/Definitions.lean\#L533}{NaturalCatalog}, \LeanLink{LTIntRelease/Chapter05/Section05/Definitions.lean\#L564}{q}, \LeanLink{LTIntRelease/Chapter05/Section05/Definitions.lean\#L567}{law} \LeanRow{497}{and 3 more}}%
+\LeanDef{498}{theorem}{\LeanLink{LTIntRelease/Chapter05/Section05.lean\#L427}{insensitivity\_\allowbreak{}price}}%
+\LeanDef{499}{theorem}{\LeanLink{LTIntRelease/Chapter05/Section05.lean\#L445}{natural\_\allowbreak{}joint\_\allowbreak{}contrast}}%
+\LeanDef{501}{theorem}{\LeanLink{LTIntRelease/Chapter05/Section05.lean\#L479}{logit\_\allowbreak{}contrast}}%
+\LeanDef{502}{definition}{\LeanLink{LTIntRelease/Chapter05/Section06/Operators.lean\#L163}{remTab}, \LeanLink{LTIntRelease/Chapter05/Section06/Operators.lean\#L185}{opDl}, \LeanLink{LTIntRelease/Chapter05/Section06/Operators.lean\#L189}{opMl}}%
+\LeanDef{503}{theorem, with a note}{\LeanLink{LTIntRelease/Chapter05/Section06.lean\#L37}{strong\_\allowbreak{}directions}}%
+\LeanDef{507}{definition}{\LeanLink{LTIntRelease/Chapter05/Section06/Operators.lean\#L147}{krNorm}}%
+\LeanDef{509}{theorem}{\LeanLink{LTIntRelease/Chapter05/Section06.lean\#L177}{transfer\_\allowbreak{}natural\_\allowbreak{}states}}%
+\LeanDef{511}{definition}{\LeanLink{LTIntRelease/Chapter05/Section06/Operators.lean\#L248}{U0}, \LeanLink{LTIntRelease/Chapter05/Section06/Operators.lean\#L304}{m}, \LeanLink{LTIntRelease/Chapter05/Section06/Operators.lean\#L307}{Fstab} \LeanRow{511}{and 8 more}}%
+\LeanDef{512}{theorem, with a note}{\LeanLink{LTIntRelease/Chapter05/Section06.lean\#L266}{affine\_\allowbreak{}reading}}%
+\LeanDef{513}{theorem}{\LeanLink{LTIntRelease/Chapter05/Section06.lean\#L332}{curvature\_\allowbreak{}free\_\allowbreak{}output}}%
+\LeanDef{514}{theorem}{\LeanLink{LTIntRelease/Chapter05/Section06.lean\#L355}{ensemble\_\allowbreak{}volume}}%
+\LeanDef{515}{theorem}{\LeanLink{LTIntRelease/Chapter05/Section06.lean\#L400}{natural\_\allowbreak{}cancellation}}%
+\LeanDef{516}{theorem}{\LeanLink{LTIntRelease/Chapter05/Section06.lean\#L433}{roles\_\allowbreak{}cancellation}}%
+\LeanDef{517}{definition}{\LeanLink{LTIntRelease/Chapter05/Section07/Definitions.lean\#L15}{ReadBlock}, \LeanLink{LTIntRelease/Chapter05/Section07/Definitions.lean\#L19}{readMatrix}, \LeanLink{LTIntRelease/Chapter05/Section07/Definitions.lean\#L51}{MetricModel} \LeanRow{517}{and 2 more}}%
+\LeanDef{518}{definition}{\LeanLink{LTIntRelease/Chapter05/Section07/Definitions.lean\#L25}{metricA}, \LeanLink{LTIntRelease/Chapter05/Section07/Definitions.lean\#L30}{metricB}, \LeanLink{LTIntRelease/Chapter05/Section07/Definitions.lean\#L36}{symCoords} \LeanRow{518}{and 4 more}}%
+\LeanDef{519}{theorem}{\LeanLink{LTIntRelease/Chapter05/Section07.lean\#L28}{constraint\_\allowbreak{}count}}%
+\LeanDef{521}{theorem, with a note}{\LeanLink{LTIntRelease/Chapter05/Section07.lean\#L124}{information\_\allowbreak{}about\_\allowbreak{}metric}}%
+\LeanDef{523}{theorem, with a note}{\LeanLink{LTIntRelease/Chapter05/Section07.lean\#L254}{local\_\allowbreak{}acquisition}}%
+\LeanDef{524}{theorem}{\LeanLink{LTIntRelease/Chapter05/Section07.lean\#L346}{natural\_\allowbreak{}contrast\_\allowbreak{}coverage}}%
+\LeanDef{525}{theorem}{\LeanLink{LTIntRelease/Chapter05/Section07.lean\#L406}{mixed\_\allowbreak{}contrast\_\allowbreak{}identifiability}}%
+\LeanDef{526}{theorem}{\LeanLink{LTIntRelease/Chapter05/Section07.lean\#L476}{joint\_\allowbreak{}donor\_\allowbreak{}contrast}}%
+\LeanDef{527}{theorem}{\LeanLink{LTIntRelease/Chapter05/Section07.lean\#L562}{joint\_\allowbreak{}compensation}}%
+\LeanDef{528}{theorem}{\LeanLink{LTIntRelease/Chapter05/Section07.lean\#L595}{donor\_\allowbreak{}remainders}}%
+\LeanDef{529}{definition}{\LeanLink{LTIntRelease/Chapter05/Section08/Lemmas/Tangent.lean\#L30}{AccurateAt}, \LeanLink{LTIntRelease/Chapter05/Section03/Definitions.lean\#L111}{IsObservationHierarchy}}%
+\LeanDef{530}{theorem}{\LeanLink{LTIntRelease/Chapter05/Section08.lean\#L21}{tangent\_\allowbreak{}directions}}%
+\LeanDef{532}{definition}{\LeanLink{LTIntRelease/Chapter05/Section08/Lemmas/Network.lean\#L19}{TwoPrefixes}, \LeanLink{LTIntRelease/Chapter05/Section08/Lemmas/Network.lean\#L57}{CausalNet}, \LeanLink{LTIntRelease/Chapter05/Section08/Lemmas/Network.lean\#L78}{stateRem} \LeanRow{532}{and 4 more}}%
+\LeanDef{533}{theorem}{\LeanLink{LTIntRelease/Chapter05/Section08.lean\#L50}{two\_\allowbreak{}computations}}%
+\LeanDef{534}{theorem}{\LeanLink{LTIntRelease/Chapter05/Section08.lean\#L81}{exact\_\allowbreak{}coincidence}}%
+\LeanDef{535}{theorem}{\LeanLink{LTIntRelease/Chapter05/Section08.lean\#L107}{external\_\allowbreak{}criterion}}%
+\LeanDef{536}{theorem}{\LeanLink{LTIntRelease/Chapter05/Section08.lean\#L128}{coincidence\_\allowbreak{}of\_\allowbreak{}states}}%
+\LeanDef{538}{theorem}{\LeanLink{LTIntRelease/Chapter05/Section08.lean\#L155}{local\_\allowbreak{}set\_\allowbreak{}of\_\allowbreak{}optima}}%
+\LeanDef{539}{theorem}{\LeanLink{LTIntRelease/Chapter05/Section08.lean\#L200}{two\_\allowbreak{}basins}}%
+\LeanDef{540}{definition}{\LeanLink{LTIntRelease/Chapter05/Section08/Lemmas/Cyclic.lean\#L44}{target}, \LeanLink{LTIntRelease/Chapter05/Section08/Lemmas/Cyclic.lean\#L49}{gammaCoef}, \LeanLink{LTIntRelease/Chapter05/Section08/Lemmas/Cyclic.lean\#L31}{classSpace}, \LeanLink{LTIntRelease/Chapter05/Section08/Lemmas/Cyclic.lean\#L80}{softmax\_\allowbreak{}target}}%
+\LeanDef{541}{theorem}{\LeanLink{LTIntRelease/Chapter05/Section08.lean\#L263}{removal\_\allowbreak{}cost\_\allowbreak{}and\_\allowbreak{}sign}}%
+\LeanDef{542}{definition}{\LeanLink{LTIntRelease/Chapter05/Section09/Definitions.lean\#L52}{text}, \LeanLink{LTIntRelease/Chapter05/Section09/Definitions.lean\#L61}{weight}, \LeanLink{LTIntRelease/Chapter05/Section09/Definitions.lean\#L71}{IsLanguage}}%
+\LeanDef{543}{theorem}{\LeanLink{LTIntRelease/Chapter05/Section09.lean\#L18}{two\_\allowbreak{}predictive\_\allowbreak{}contrasts}}%
+\LeanDef{544}{definition}{\LeanLink{LTIntRelease/Chapter05/Section09/Definitions.lean\#L120}{halfDiff}, \LeanLink{LTIntRelease/Chapter05/Section09/Definitions.lean\#L123}{coeffOf}, \LeanLink{LTIntRelease/Chapter05/Section09/Definitions.lean\#L126}{removed} \LeanRow{544}{and 3 more}}%
+\LeanDef{545}{theorem}{\LeanLink{LTIntRelease/Chapter05/Section09.lean\#L43}{variation\_\allowbreak{}within\_\allowbreak{}classes}}%
+\LeanDef{547}{theorem}{\LeanLink{LTIntRelease/Chapter05/Section09.lean\#L98}{summation\_\allowbreak{}over\_\allowbreak{}ports}}%
+\LeanDef{548}{theorem}{\LeanLink{LTIntRelease/Chapter05/Section09.lean\#L109}{use\_\allowbreak{}under\_\allowbreak{}bounded\_\allowbreak{}sensitivity}}%
+\LeanDef{550}{theorem}{\LeanLink{LTIntRelease/Chapter05/Section09.lean\#L153}{finite\_\allowbreak{}time\_\allowbreak{}attainment}, \LeanLink{LTIntRelease/Chapter05/Section09.lean\#L270}{finite\_\allowbreak{}time\_\allowbreak{}attainment\_\allowbreak{}profile}}%
+\LeanDef{552}{theorem, with a note}{\LeanLink{LTIntRelease/Chapter05/Section09.lean\#L333}{equal\_\allowbreak{}scales\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}paths}}%
+\LeanDef{553}{definition}{\LeanLink{LTIntRelease/Chapter05/Section09/Lemmas/Reading.lean\#L685}{RectTable}, \LeanLink{LTIntRelease/Chapter05/Section09/Lemmas/Profile.lean\#L32}{RectPrefixes}}%
+\LeanDef{554}{theorem}{\LeanLink{LTIntRelease/Chapter05/Section09.lean\#L421}{share\_\allowbreak{}of\_\allowbreak{}direct\_\allowbreak{}reading}}%
+\LeanDef{555}{theorem, with a note}{\LeanLink{LTIntRelease/Chapter05/Section09.lean\#L461}{finite\_\allowbreak{}acquisition\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}code}}%
+\LeanDef{556}{theorem}{\LeanLink{LTIntRelease/Chapter05/Section09.lean\#L656}{any\_\allowbreak{}number\_\allowbreak{}of\_\allowbreak{}classes}}%
+\LeanDef{559}{definition}{\LeanLink{LTIntRelease/Chapter06/Section01/Definitions.lean\#L36}{Boundary}, \LeanLink{LTIntRelease/Chapter06/Section01/Definitions.lean\#L57}{sensitivity}}%
+\LeanDef{560}{definition}{\LeanLink{LTIntRelease/Chapter06/Section01/Definitions.lean\#L61}{undertraining}}%
+\LeanDef{561}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section01.lean\#L19}{summation\_\allowbreak{}over\_\allowbreak{}continuations}}%
+\LeanDef{562}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section01.lean\#L31}{contribution\_\allowbreak{}of\_\allowbreak{}repetitions}}%
+\LeanDef{563}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section01.lean\#L66}{linear\_\allowbreak{}logits}}%
+\LeanDef{567}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section01.lean\#L98}{enlargement\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}resource}}%
+\LeanDef{569}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section01.lean\#L147}{competition\_\allowbreak{}in\_\allowbreak{}natural\_\allowbreak{}training}}%
+\LeanDef{570}{definition}{\LeanLink{LTIntRelease/Chapter06/Section02/Definitions.lean\#L36}{Element}}%
+\LeanDef{573}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section02.lean\#L20}{gradient\_\allowbreak{}with\_\allowbreak{}respect\_\allowbreak{}to\_\allowbreak{}an\_\allowbreak{}element}}%
+\LeanDef{574}{definition}{\LeanLink{LTIntRelease/Chapter06/Section02/Definitions.lean\#L97}{M}, \LeanLink{LTIntRelease/Chapter06/Section02/Definitions.lean\#L101}{Sees}}%
+\LeanDef{575}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section02.lean\#L55}{first\_\allowbreak{}variation\_\allowbreak{}of\_\allowbreak{}a\_\allowbreak{}switched\_\allowbreak{}off\_\allowbreak{}element}}%
+\LeanDef{576}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section02.lean\#L76}{switching\_\allowbreak{}on\_\allowbreak{}in\_\allowbreak{}one\_\allowbreak{}step}}%
+\LeanDef{577}{definition}{\LeanLink{LTIntRelease/Chapter06/Section02/Definitions.lean\#L118}{Trainable}}%
+\LeanDef{579}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section02.lean\#L122}{visibility\_\allowbreak{}criterion}}%
+\LeanDef{580}{definition}{\LeanLink{LTIntRelease/Chapter06/Section02/Definitions.lean\#L122}{Deficit}}%
+\LeanDef{581}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section02.lean\#L199}{switched\_\allowbreak{}off\_\allowbreak{}trainable\_\allowbreak{}element\_\allowbreak{}improves}, \LeanLink{LTIntRelease/Chapter06/Section02.lean\#L211}{redundant\_\allowbreak{}group\_\allowbreak{}is\_\allowbreak{}not\_\allowbreak{}trainable}, \LeanLink{LTIntRelease/Chapter06/Section02.lean\#L244}{visible\_\allowbreak{}undertraining\_\allowbreak{}gap}}%
+\LeanDef{582}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section02.lean\#L266}{no\_\allowbreak{}switched\_\allowbreak{}off\_\allowbreak{}trainable\_\allowbreak{}element\_\allowbreak{}at\_\allowbreak{}a\_\allowbreak{}local\_\allowbreak{}minimum}}%
+\LeanDef{585}{definition}{\LeanLink{LTIntRelease/Chapter06/Section03/Definitions.lean\#L16}{LabeledSample}}%
+\LeanDef{587}{definition}{\LeanLink{LTIntRelease/Chapter06/Section03/Definitions.lean\#L69}{Reads}}%
+\LeanDef{588}{definition}{\LeanLink{LTIntRelease/Chapter06/Section03/Definitions.lean\#L75}{contribMatrix}, \LeanLink{LTIntRelease/Chapter06/Section03/Definitions.lean\#L79}{contribSetting}}%
+\LeanDef{589}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section03.lean\#L29}{gradient\_\allowbreak{}contributions\_\allowbreak{}and\_\allowbreak{}their\_\allowbreak{}balance}}%
+\LeanDef{590}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section03.lean\#L197}{mean\_\allowbreak{}prediction\_\allowbreak{}by\_\allowbreak{}value}}%
+\LeanDef{593}{definition}{\LeanLink{LTIntRelease/Chapter06/Section03/Definitions.lean\#L103}{FreeCoordinate}}%
+\LeanDef{594}{theorem, with a note}{\LeanLink{LTIntRelease/Chapter06/Section03.lean\#L239}{width\_\allowbreak{}of\_\allowbreak{}a\_\allowbreak{}two\_\allowbreak{}factor\_\allowbreak{}interface}}%
+\LeanDef{595}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section03.lean\#L287}{acquisition\_\allowbreak{}saving\_\allowbreak{}for\_\allowbreak{}a\_\allowbreak{}ready\_\allowbreak{}made\_\allowbreak{}representation}}%
+\LeanDef{597}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section03.lean\#L341}{quantitative\_\allowbreak{}gradient\_\allowbreak{}contributions}}%
+\LeanDef{598}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section03.lean\#L401}{accessible\_\allowbreak{}acquisition\_\allowbreak{}of\_\allowbreak{}a\_\allowbreak{}natural\_\allowbreak{}labeled\_\allowbreak{}sample}}%
+\LeanDef{599}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section03.lean\#L456}{acquisition\_\allowbreak{}under\_\allowbreak{}a\_\allowbreak{}lower\_\allowbreak{}bound\_\allowbreak{}on\_\allowbreak{}the\_\allowbreak{}adjoint\_\allowbreak{}jacobian}}%
+\LeanDef{600}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section03.lean\#L511}{elimination\_\allowbreak{}of\_\allowbreak{}accessible\_\allowbreak{}functional\_\allowbreak{}variability}}%
+\LeanDef{601}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section03.lean\#L574}{forced\_\allowbreak{}remainder\_\allowbreak{}under\_\allowbreak{}preservation\_\allowbreak{}of\_\allowbreak{}readings}}%
+\LeanDef{602}{definition}{\LeanLink{LTIntRelease/Chapter06/Section04/Definitions.lean\#L75}{Contrasts}, \LeanLink{LTIntRelease/Chapter06/Section04/Definitions.lean\#L87}{Difference}, \LeanLink{LTIntRelease/Chapter06/Section04/Definitions.lean\#L96}{mass} \LeanRow{602}{and 9 more}}%
+\LeanDef{604}{definition}{\LeanLink{LTIntRelease/Chapter06/Section04/Definitions.lean\#L142}{EventGraph}, \LeanLink{LTIntRelease/Chapter06/Section04/Definitions.lean\#L153}{eval}, \LeanLink{LTIntRelease/Chapter06/Section04/Definitions.lean\#L159}{Path} \LeanRow{604}{and 2 more}}%
+\LeanDef{605}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section04.lean\#L23}{first\_\allowbreak{}formation}}%
+\LeanDef{607}{definition}{\LeanLink{LTIntRelease/Chapter06/Section04/Definitions.lean\#L196}{EarlyBoundary}}%
+\LeanDef{608}{definition}{\LeanLink{LTIntRelease/Chapter06/Section04/Definitions.lean\#L179}{record}, \LeanLink{LTIntRelease/Chapter06/Section04/Definitions.lean\#L184}{residual}, \LeanLink{LTIntRelease/Chapter06/Section04/Definitions.lean\#L187}{substituted} \LeanRow{608}{and 4 more}}%
+\LeanDef{610}{definition}{\LeanLink{LTIntRelease/Chapter06/Section04/Definitions.lean\#L229}{accessibility}}%
+\LeanDef{612}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section04.lean\#L91}{new\_\allowbreak{}direction}}%
+\LeanDef{613}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section04.lean\#L168}{row\_\allowbreak{}space\_\allowbreak{}rotation}}%
+\LeanDef{615}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section04.lean\#L217}{upstream\_\allowbreak{}signal}}%
+\LeanDef{616}{definition}{\LeanLink{LTIntRelease/Chapter06/Section05/Definitions.lean\#L17}{response}, \LeanLink{LTIntRelease/Chapter06/Section05/Definitions.lean\#L21}{natural}, \LeanLink{LTIntRelease/Chapter06/Section05/Definitions.lean\#L27}{recipientMean} \LeanRow{616}{and 2 more}}%
+\LeanDef{617}{definition}{\LeanLink{LTIntRelease/Chapter06/Section05/Definitions.lean\#L44}{rho}, \LeanLink{LTIntRelease/Chapter06/Section05/Definitions.lean\#L47}{rhoBar}, \LeanLink{LTIntRelease/Chapter06/Section05/Definitions.lean\#L50}{rhoHat} \LeanRow{617}{and 4 more}}%
+\LeanDef{618}{definition}{\LeanLink{LTIntRelease/Chapter06/Section05/Definitions.lean\#L67}{direction}, \LeanLink{LTIntRelease/Chapter06/Section05/Definitions.lean\#L70}{participation}, \LeanLink{LTIntRelease/Chapter06/Section05/Definitions.lean\#L73}{valueParticipation}}%
+\LeanDef{619}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section05.lean\#L19}{sign\_\allowbreak{}of\_\allowbreak{}participation}}%
+\LeanDef{620}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section05.lean\#L46}{bypass}}%
+\LeanDef{621}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section05.lean\#L92}{decomposition\_\allowbreak{}and\_\allowbreak{}test}}%
+\LeanDef{622}{definition}{\LeanLink{LTIntRelease/Chapter06/Section06/Definitions.lean\#L24}{portResponse}, \LeanLink{LTIntRelease/Chapter06/Section06/Definitions.lean\#L27}{groupResponse}, \LeanLink{LTIntRelease/Chapter06/Section06/Definitions.lean\#L33}{Reads}, \LeanLink{LTIntRelease/Chapter06/Section06/Definitions.lean\#L50}{FirstConnection}}%
+\LeanDef{623}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section06.lean\#L20}{reading\_\allowbreak{}in\_\allowbreak{}natural\_\allowbreak{}act}}%
+\LeanDef{624}{theorem, with a note}{\LeanLink{LTIntRelease/Chapter06/Section06.lean\#L37}{test\_\allowbreak{}by\_\allowbreak{}two\_\allowbreak{}boundaries}}%
+\LeanDef{625}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section06.lean\#L115}{use\_\allowbreak{}on\_\allowbreak{}live\_\allowbreak{}boundary}}%
+\LeanDef{626}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section06.lean\#L208}{first\_\allowbreak{}connection}}%
+\LeanDef{627}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section06.lean\#L219}{formation\_\allowbreak{}from\_\allowbreak{}value}}%
+\LeanDef{629}{definition}{\LeanLink{LTIntRelease/Chapter06/Section06/Definitions.lean\#L65}{AffineInterface}, \LeanLink{LTIntRelease/Chapter06/Section06/Definitions.lean\#L80}{logits}, \LeanLink{LTIntRelease/Chapter06/Section06/Definitions.lean\#L83}{excessRisk} \LeanRow{629}{and 7 more}}%
+\LeanDef{630}{theorem, with a note}{\LeanLink{LTIntRelease/Chapter06/Section06.lean\#L268}{saturation\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}width}}%
+\LeanDef{631}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section06.lean\#L343}{tangent\_\allowbreak{}acquisition}}%
+\LeanDef{632}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section06.lean\#L416}{saturation\_\allowbreak{}under\_\allowbreak{}accessible\_\allowbreak{}signal}}%
+\LeanDef{633}{theorem, with a note}{\LeanLink{LTIntRelease/Chapter06/Section06.lean\#L477}{invariance\_\allowbreak{}under\_\allowbreak{}nonzero\_\allowbreak{}deficit}}%
+\LeanDef{634}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section06.lean\#L557}{unbalanced\_\allowbreak{}weights}}%
+\LeanDef{635}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section06.lean\#L639}{nonlinear\_\allowbreak{}reader}}%
+\LeanDef{636}{definition}{\LeanLink{LTIntRelease/Chapter06/Section07/Definitions.lean\#L76}{residualOutside}, \LeanLink{LTIntRelease/Chapter06/Section07/Definitions.lean\#L81}{classWeight}, \LeanLink{LTIntRelease/Chapter06/Section07/Definitions.lean\#L84}{classLaw} \LeanRow{636}{and 4 more}}%
+\LeanDef{637}{definition}{\LeanLink{LTIntRelease/Chapter06/Section07/Definitions.lean\#L53}{LipOn}, \LeanLink{LTIntRelease/Chapter06/Section07/Definitions.lean\#L65}{affineBudgets}, \LeanLink{LTIntRelease/Chapter06/Section07/Definitions.lean\#L71}{nonaffinity}}%
+\LeanDef{639}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section07.lean\#L26}{recognition\_\allowbreak{}after\_\allowbreak{}deletion}}%
+\LeanDef{640}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section07.lean\#L48}{nonaffinity\_\allowbreak{}le\_\allowbreak{}curvature}}%
+\LeanDef{641}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section07.lean\#L62}{uniform\_\allowbreak{}estimate}}%
+\LeanDef{642}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section07.lean\#L108}{preserved\_\allowbreak{}moments}}%
+\LeanDef{643}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section07.lean\#L154}{no\_\allowbreak{}continuation\_\allowbreak{}distinguishes}}%
+\LeanDef{644}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section07.lean\#L191}{estimate\_\allowbreak{}by\_\allowbreak{}directions}}%
+\LeanDef{645}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section07.lean\#L218}{shifted\_\allowbreak{}reference\_\allowbreak{}point}}%
+\LeanDef{646}{definition}{\LeanLink{LTIntRelease/Chapter06/Section07/Definitions.lean\#L104}{mixedState}, \LeanLink{LTIntRelease/Chapter06/Section07/Definitions.lean\#L107}{recordRegion}, \LeanLink{LTIntRelease/Chapter06/Section07/Definitions.lean\#L111}{pairNorm}, \LeanLink{LTIntRelease/Chapter06/Section07/Definitions.lean\#L115}{individualError}}%
+\LeanDef{647}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section07.lean\#L226}{common\_\allowbreak{}affine\_\allowbreak{}approximation}}%
+\LeanDef{648}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section07.lean\#L255}{tangent\_\allowbreak{}approximation}}%
+\LeanDef{649}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section07.lean\#L289}{individual\_\allowbreak{}substitution}}%
+\LeanDef{650}{definition}{\LeanLink{LTIntRelease/Chapter06/Section08/Definitions.lean\#L230}{PortPrice}}%
+\LeanDef{652}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section08.lean\#L28}{price\_\allowbreak{}of\_\allowbreak{}residual\_\allowbreak{}path}}%
+\LeanDef{653}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section08.lean\#L62}{two\_\allowbreak{}independent\_\allowbreak{}roles}}%
+\LeanDef{654}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section08.lean\#L108}{payment\_\allowbreak{}for\_\allowbreak{}two\_\allowbreak{}ways\_\allowbreak{}of\_\allowbreak{}reading}}%
+\LeanDef{655}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section08.lean\#L199}{natural\_\allowbreak{}donor\_\allowbreak{}comparison}}%
+\LeanDef{656}{definition}{\LeanLink{LTIntRelease/Chapter06/Section08/Definitions.lean\#L338}{AttainsMinimum}}%
+\LeanDef{657}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section08.lean\#L247}{comparison\_\allowbreak{}of\_\allowbreak{}complete\_\allowbreak{}computations}}%
+\LeanDef{658}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section08.lean\#L273}{linear\_\allowbreak{}accessibility}}%
+\LeanDef{660}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section08.lean\#L308}{free\_\allowbreak{}coordinates}}%
+\LeanDef{661}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section08.lean\#L353}{sufficient\_\allowbreak{}reserve}}%
+\LeanDef{662}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section08.lean\#L423}{exact\_\allowbreak{}substitution\_\allowbreak{}at\_\allowbreak{}minimum}}%
+\LeanDef{663}{definition}{\LeanLink{LTIntRelease/Chapter06/Section08/Definitions.lean\#L64}{JointPrice}}%
+\LeanDef{664}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section08.lean\#L469}{joint\_\allowbreak{}economic\_\allowbreak{}gap}}%
+\LeanDef{665}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section08.lean\#L506}{budget\_\allowbreak{}without\_\allowbreak{}neutral\_\allowbreak{}deletion}}%
+\LeanDef{666}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section08.lean\#L594}{spectral\_\allowbreak{}budget}}%
+\LeanDef{667}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section08.lean\#L635}{assembly\_\allowbreak{}from\_\allowbreak{}donors}}%
+\LeanDef{668}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section09.lean\#L25}{two\_\allowbreak{}signs\_\allowbreak{}for\_\allowbreak{}one\_\allowbreak{}law}}%
+\LeanDef{669}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section09.lean\#L226}{detection\_\allowbreak{}of\_\allowbreak{}dependence}}%
+\LeanDef{671}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section09.lean\#L287}{exact\_\allowbreak{}update\_\allowbreak{}of\_\allowbreak{}an\_\allowbreak{}affine\_\allowbreak{}reader}}%
+\LeanDef{672}{theorem}{\LeanLink{LTIntRelease/Chapter06/Section09.lean\#L340}{accumulated\_\allowbreak{}term\_\allowbreak{}on\_\allowbreak{}a\_\allowbreak{}late\_\allowbreak{}interval}}%
+\LeanDef{679}{theorem}{\LeanLink{LTIntRelease/Chapter07/Section01.lean\#L18}{information\_\allowbreak{}criterion}}%
+\LeanDef{680}{theorem}{\LeanLink{LTIntRelease/Chapter07/Section01.lean\#L53}{refinement\_\allowbreak{}by\_\allowbreak{}the\_\allowbreak{}continuation\_\allowbreak{}law}}%
+\LeanDef{681}{theorem}{\LeanLink{LTIntRelease/Chapter07/Section01.lean\#L79}{joint\_\allowbreak{}masses\_\allowbreak{}and\_\allowbreak{}contrasts}}%
+\LeanDef{682}{theorem}{\LeanLink{LTIntRelease/Chapter07/Section01.lean\#L89}{change\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}upper\_\allowbreak{}observation}}%
+\LeanDef{684}{theorem, with a note}{\LeanLink{LTIntRelease/Chapter07/Section01.lean\#L102}{stable\_\allowbreak{}reconstruction}}%
+\LeanDef{685}{theorem}{\LeanLink{LTIntRelease/Chapter07/Section02.lean\#L24}{replay\_\allowbreak{}on\_\allowbreak{}the\_\allowbreak{}complete\_\allowbreak{}marked\_\allowbreak{}boundary}}%
+\LeanDef{690}{theorem}{\LeanLink{LTIntRelease/Chapter07/Section02.lean\#L57}{transfer\_\allowbreak{}of\_\allowbreak{}a\_\allowbreak{}donor\_\allowbreak{}record}}%
+\LeanDef{692}{theorem}{\LeanLink{LTIntRelease/Chapter07/Section02.lean\#L154}{correspondence\_\allowbreak{}of\_\allowbreak{}classes\_\allowbreak{}and\_\allowbreak{}responses}}%
+\LeanDef{694}{theorem}{\LeanLink{LTIntRelease/Chapter07/Section02.lean\#L254}{invariant\_\allowbreak{}part\_\allowbreak{}of\_\allowbreak{}a\_\allowbreak{}finite\_\allowbreak{}table}}%
+\LeanDef{695}{theorem, with a note}{\LeanLink{LTIntRelease/Chapter07/Section02.lean\#L309}{sufficiency\_\allowbreak{}and\_\allowbreak{}informational\_\allowbreak{}roles}}%
+\LeanDef{697}{theorem}{\LeanLink{LTIntRelease/Chapter07/Section02.lean\#L372}{uniqueness\_\allowbreak{}of\_\allowbreak{}a\_\allowbreak{}traced\_\allowbreak{}record}}%
+\LeanDef{700}{theorem}{\LeanLink{LTIntRelease/Chapter07/Section02.lean\#L384}{directed\_\allowbreak{}joint\_\allowbreak{}causal\_\allowbreak{}contrast}}%
+\LeanDef{701}{theorem}{\LeanLink{LTIntRelease/Chapter07/Section02.lean\#L459}{comparison\_\allowbreak{}of\_\allowbreak{}mixed\_\allowbreak{}and\_\allowbreak{}natural\_\allowbreak{}law}}%
+\LeanDef{702}{definition}{\LeanLink{LTIntRelease/Chapter07/Core/Localization.lean\#L14}{mix}, \LeanLink{LTIntRelease/Chapter07/Core/Localization.lean\#L101}{Proper}, \LeanLink{LTIntRelease/Chapter07/Core/Localization.lean\#L82}{Row} \LeanRow{702}{and 3 more}}%
+\LeanDef{704}{definition}{\LeanLink{LTIntRelease/Chapter07/Core/Localization.lean\#L14}{mix}, \LeanLink{LTIntRelease/Chapter07/Core/Localization.lean\#L101}{Proper}, \LeanLink{LTIntRelease/Chapter07/Core/Localization.lean\#L82}{Row} \LeanRow{704}{and 3 more}}%
+\LeanDef{706}{theorem}{\LeanLink{LTIntRelease/Chapter07/Section03.lean\#L21}{exact\_\allowbreak{}selection}}%
+\LeanDef{708}{theorem}{\LeanLink{LTIntRelease/Chapter07/Section03.lean\#L60}{consistent\_\allowbreak{}overlapping\_\allowbreak{}mixing}}%
+\LeanDef{709}{theorem}{\LeanLink{LTIntRelease/Chapter07/Section03.lean\#L103}{probabilistic\_\allowbreak{}natural\_\allowbreak{}closure}}%
+\LeanDef{711}{theorem}{\LeanLink{LTIntRelease/Chapter07/Section03.lean\#L197}{finite\_\allowbreak{}certificate}}%
+\LeanDef{712}{definition}{\LeanLink{LTIntRelease/Chapter07/Section04/Definitions.lean\#L19}{WorkingSetup}}%
+\LeanDef{713}{definition}{\LeanLink{LTIntRelease/Chapter07/Section04/Definitions.lean\#L27}{layers}}%
+\LeanDef{714}{theorem}{\LeanLink{LTIntRelease/Chapter07/Section04.lean\#L18}{finest\_\allowbreak{}common\_\allowbreak{}partition}}%
+\LeanDef{716}{definition}{\LeanLink{LTIntRelease/Chapter07/Section04/Definitions.lean\#L30}{localCost}, \LeanLink{LTIntRelease/Chapter07/Section04/Definitions.lean\#L34}{leastWork}}%
+\LeanDef{717}{theorem}{\LeanLink{LTIntRelease/Chapter07/Section04.lean\#L68}{restoration\_\allowbreak{}of\_\allowbreak{}closed\_\allowbreak{}parts}}%
+\LeanDef{718}{theorem}{\LeanLink{LTIntRelease/Chapter07/Section04.lean\#L76}{existence\_\allowbreak{}of\_\allowbreak{}proper\_\allowbreak{}group}}%
+\LeanDef{719}{theorem}{\LeanLink{LTIntRelease/Chapter07/Section04.lean\#L100}{bounds\_\allowbreak{}on\_\allowbreak{}minimal\_\allowbreak{}size}}%
+\LeanDef{720}{theorem}{\LeanLink{LTIntRelease/Chapter07/Section04.lean\#L136}{restricted\_\allowbreak{}catalog}, \LeanLink{LTIntRelease/Chapter07/Section04.lean\#L158}{rectangular\_\allowbreak{}case}}%
+\LeanDef{722}{theorem}{\LeanLink{LTIntRelease/Chapter07/Section04.lean\#L193}{exact\_\allowbreak{}solution\_\allowbreak{}through\_\allowbreak{}forbidden\_\allowbreak{}sets}}%
+\LeanDef{723}{theorem}{\LeanLink{LTIntRelease/Chapter07/Section04.lean\#L286}{witness\_\allowbreak{}at\_\allowbreak{}intermediate\_\allowbreak{}boundary}}%
+\LeanDef{724}{theorem}{\LeanLink{LTIntRelease/Chapter07/Section04.lean\#L316}{limit\_\allowbreak{}of\_\allowbreak{}inference}}%
+\LeanDef{725}{theorem}{\LeanLink{LTIntRelease/Chapter07/Section05.lean\#L16}{sharpness\_\allowbreak{}of\_\allowbreak{}local\_\allowbreak{}cost\_\allowbreak{}bounds}}%
+\LeanDef{727}{theorem}{\LeanLink{LTIntRelease/Chapter07/Section05.lean\#L80}{realization\_\allowbreak{}by\_\allowbreak{}a\_\allowbreak{}causal\_\allowbreak{}block}}%
+\LeanDef{729}{definition}{\LeanLink{LTIntRelease/Chapter07/Section06/Definitions.lean\#L12}{Census}}%
+\LeanDef{731}{definition}{\LeanLink{LTIntRelease/Chapter07/Section06/Definitions.lean\#L32}{TrialFamily}}%
+\LeanDef{732}{theorem}{\LeanLink{LTIntRelease/Chapter07/Section06.lean\#L22}{accounting\_\allowbreak{}and\_\allowbreak{}completeness}}%
+\LeanDef{733}{theorem}{\LeanLink{LTIntRelease/Chapter07/Section06.lean\#L67}{monotonicity\_\allowbreak{}under\_\allowbreak{}refinement}}%
+\LeanDef{736}{theorem}{\LeanLink{LTIntRelease/Chapter07/Section06.lean\#L93}{incomplete\_\allowbreak{}information}}%
+\LeanDef{737}{theorem}{\LeanLink{LTIntRelease/Chapter07/Section06.lean\#L112}{stability\_\allowbreak{}of\_\allowbreak{}recognition}, \LeanLink{LTIntRelease/Chapter07/Section06.lean\#L129}{transfer\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}experiment}}%
+\LeanDef{738}{theorem}{\LeanLink{LTIntRelease/Chapter07/Section06.lean\#L165}{bound\_\allowbreak{}on\_\allowbreak{}attainable\_\allowbreak{}states}}%
+\LeanDef{739}{definition}{\LeanLink{LTIntRelease/Chapter08/Section01/Definitions.lean\#L15}{LanguageAlgebra}}%
+\LeanDef{741}{theorem}{\LeanLink{LTIntRelease/Chapter08/Section01.lean\#L19}{first\_\allowbreak{}map}}%
+\LeanDef{742}{definition}{\LeanLink{LTIntRelease/Chapter08/Section01/Definitions.lean\#L67}{strictApply}, \LeanLink{LTIntRelease/Chapter08/Section01/Definitions.lean\#L74}{JointHistory}, \LeanLink{LTIntRelease/Chapter08/Section01/Definitions.lean\#L97}{State} \LeanRow{742}{and 3 more}}%
+\LeanDef{743}{theorem}{\LeanLink{LTIntRelease/Chapter08/Section01.lean\#L71}{joint\_\allowbreak{}composition}}%
+\LeanDef{746}{definition}{\LeanLink{LTIntRelease/Chapter08/Section02/Definitions.lean\#L39}{excessRisk}}%
+\LeanDef{747}{theorem}{\LeanLink{LTIntRelease/Chapter08/Section02.lean\#L19}{observable\_\allowbreak{}correspondence}}%
+\LeanDef{748}{theorem}{\LeanLink{LTIntRelease/Chapter08/Section02.lean\#L98}{distinguishability\_\allowbreak{}at\_\allowbreak{}nonzero\_\allowbreak{}risk}}%
+\LeanDef{749}{definition}{\LeanLink{LTIntRelease/Chapter08/Section03/Definitions.lean\#L18}{SiteRepresentation}, \LeanLink{LTIntRelease/Chapter08/Section03/Definitions.lean\#L35}{SiteSystem}, \LeanLink{LTIntRelease/Chapter08/Section03/Definitions.lean\#L43}{Covered} \LeanRow{749}{and 6 more}}%
+\LeanDef{750}{theorem}{\LeanLink{LTIntRelease/Chapter08/Section03.lean\#L19}{second\_\allowbreak{}map\_\allowbreak{}correct}}%
+\LeanDef{752}{theorem}{\LeanLink{LTIntRelease/Chapter08/Section03.lean\#L41}{internal\_\allowbreak{}homomorphism}}%
+\LeanDef{753}{theorem}{\LeanLink{LTIntRelease/Chapter08/Section03.lean\#L85}{composition\_\allowbreak{}of\_\allowbreak{}two\_\allowbreak{}maps}}%
+\LeanDef{754}{theorem}{\LeanLink{LTIntRelease/Chapter08/Section03.lean\#L106}{controlled\_\allowbreak{}response}}%
+\LeanDef{756}{theorem}{\LeanLink{LTIntRelease/Chapter08/Section03.lean\#L119}{economic\_\allowbreak{}output\_\allowbreak{}trial}}%
+\LeanDef{757}{theorem}{\LeanLink{LTIntRelease/Chapter08/Section03.lean\#L151}{exact\_\allowbreak{}correspondence\_\allowbreak{}of\_\allowbreak{}actions}}%
+\LeanDef{758}{theorem}{\LeanLink{LTIntRelease/Chapter08/Section04.lean\#L18}{full\_\allowbreak{}signature\_\allowbreak{}witness}}%
+\LeanDef{759}{theorem}{\LeanLink{LTIntRelease/Chapter08/Section04.lean\#L60}{mass\_\allowbreak{}error\_\allowbreak{}accumulation}}%
+\LeanDef{760}{theorem}{\LeanLink{LTIntRelease/Chapter08/Section05.lean\#L15}{autoregressive\_\allowbreak{}correspondence}}%
+\LeanDef{761}{theorem}{\LeanLink{LTIntRelease/Chapter08/Section05.lean\#L161}{availability\_\allowbreak{}of\_\allowbreak{}continuations}}%
+\LeanDef{762}{theorem}{\LeanLink{LTIntRelease/Chapter08/Section05.lean\#L198}{calibrated\_\allowbreak{}transitions}}%
+\LeanDef{763}{definition}{\LeanLink{LTIntRelease/Chapter08/Section06/Definitions.lean\#L15}{TrialCatalog}}%
+\LeanDef{764}{definition}{\LeanLink{LTIntRelease/Chapter08/Section06/Definitions.lean\#L65}{discrepancy}}%
+\LeanDef{765}{definition}{\LeanLink{LTIntRelease/Chapter08/Section06/Definitions.lean\#L120}{defect}}%
+\LeanDef{767}{theorem}{\LeanLink{LTIntRelease/Chapter08/Section06.lean\#L30}{estimates\_\allowbreak{}by\_\allowbreak{}histories}}%
+\LeanDef{768}{definition}{\LeanLink{LTIntRelease/Chapter08/Section06/Definitions.lean\#L167}{defect}}%
+\LeanDef{770}{theorem}{\LeanLink{LTIntRelease/Chapter08/Section06.lean\#L71}{signature\_\allowbreak{}error\_\allowbreak{}by\_\allowbreak{}risk}}%
+\LeanDef{771}{definition}{\LeanLink{LTIntRelease/Chapter08/Section07/Definitions.lean\#L63}{saving}}%
+\LeanDef{772}{theorem}{\LeanLink{LTIntRelease/Chapter08/Section07.lean\#L23}{contrast\_\allowbreak{}of\_\allowbreak{}contributions}}%
+\LeanDef{773}{definition}{\LeanLink{LTIntRelease/Chapter08/Section08/Definitions.lean\#L92}{naturalPart}, \LeanLink{LTIntRelease/Chapter08/Section08/Definitions.lean\#L95}{residualPart}}%
+\LeanDef{774}{theorem}{\LeanLink{LTIntRelease/Chapter08/Section08.lean\#L27}{natural\_\allowbreak{}part\_\allowbreak{}of\_\allowbreak{}defect}}%
+\LeanDef{775}{theorem}{\LeanLink{LTIntRelease/Chapter08/Section08.lean\#L42}{defect\_\allowbreak{}along\_\allowbreak{}trajectory}}%
+\LeanDef{776}{theorem}{\LeanLink{LTIntRelease/Chapter08/Section08.lean\#L121}{sensitivity\_\allowbreak{}under\_\allowbreak{}several\_\allowbreak{}uses}}%
+\LeanDef{777}{theorem}{\LeanLink{LTIntRelease/Chapter08/Section09.lean\#L16}{training\_\allowbreak{}under\_\allowbreak{}acquisition\_\allowbreak{}cost}}%
+\LeanDef{778}{theorem}{\LeanLink{LTIntRelease/Chapter08/Section09.lean\#L97}{progress\_\allowbreak{}iff\_\allowbreak{}gradient}}%
+\LeanDef{780}{theorem}{\LeanLink{LTIntRelease/Chapter08/Section10.lean\#L19}{probabilistic\_\allowbreak{}decrease}}%
+\LeanDef{782}{theorem}{\LeanLink{LTIntRelease/Chapter08/Section10.lean\#L146}{direct\_\allowbreak{}mosaic\_\allowbreak{}contract}}%
+\LeanDef{783}{theorem}{\LeanLink{LTIntRelease/Chapter08/Section10.lean\#L183}{functional\_\allowbreak{}error\_\allowbreak{}bound}}%
+\LeanDef{784}{theorem}{\LeanLink{LTIntRelease/Chapter08/Section10.lean\#L213}{summary\_\allowbreak{}bound\_\allowbreak{}by\_\allowbreak{}groups}}%
+\LeanDef{785}{theorem}{\LeanLink{LTIntRelease/Chapter08/Section10.lean\#L332}{chain\_\allowbreak{}total\_\allowbreak{}variation}}%
+\LeanDef{787}{theorem}{\LeanLink{LTIntRelease/Chapter08/Section10.lean\#L347}{exact\_\allowbreak{}discrete\_\allowbreak{}factor}}%
+\LeanDef{788}{theorem}{\LeanLink{LTIntRelease/Chapter08/Section11.lean\#L26}{differential\_\allowbreak{}condition}}%
+\LeanDef{789}{theorem}{\LeanLink{LTIntRelease/Chapter08/Section11.lean\#L98}{limiting\_\allowbreak{}defect}}%
+\LeanDef{790}{theorem}{\LeanLink{LTIntRelease/Chapter08/Section11.lean\#L119}{directed\_\allowbreak{}contract}}%
+\LeanDef{792}{theorem}{\LeanLink{LTIntRelease/Chapter08/Section11.lean\#L178}{rank\_\allowbreak{}restriction}}%
+\LeanDef{793}{theorem, with a note}{\LeanLink{LTIntRelease/Chapter08/Section12.lean\#L25}{saving\_\allowbreak{}does\_\allowbreak{}not\_\allowbreak{}determine\_\allowbreak{}trajectory}}%
+\LeanDef{794}{definition}{\LeanLink{LTIntRelease/Chapter08/Section13/Definitions.lean\#L165}{IsAccommodationHomomorphism}}%
+\LeanDef{798}{theorem}{\LeanLink{LTIntRelease/Chapter08/Section13.lean\#L23}{functional\_\allowbreak{}defect\_\allowbreak{}along\_\allowbreak{}training}}%
+\LeanDef{799}{definition}{\LeanLink{LTIntRelease/Chapter08/Section14/Definitions.lean\#L28}{RouteChange}}%
+\LeanDef{800}{definition}{\LeanLink{LTIntRelease/Chapter08/Section14/Definitions.lean\#L110}{AccommodationConditions}}%
+\LeanDef{801}{theorem}{\LeanLink{LTIntRelease/Chapter08/Section14.lean\#L34}{accommodative\_\allowbreak{}homomorphism}}%
+\LeanDef{802}{theorem}{\LeanLink{LTIntRelease/Chapter08/Section14.lean\#L165}{stably\_\allowbreak{}positive\_\allowbreak{}saving}}%
+\LeanDef{803}{theorem}{\LeanLink{LTIntRelease/Chapter08/Section14.lean\#L236}{sufficient\_\allowbreak{}criteria}}%
+\LeanDef{804}{theorem}{\LeanLink{LTIntRelease/Chapter08/Section14.lean\#L304}{target\_\allowbreak{}on\_\allowbreak{}stop\_\allowbreak{}symbol}}%
+\LeanDef{805}{theorem}{\LeanLink{LTIntRelease/AppendixA/Section01.lean\#L14}{uniform\_\allowbreak{}composition}}%
+\LeanDef{806}{theorem}{\LeanLink{LTIntRelease/AppendixA/Section01.lean\#L62}{finite\_\allowbreak{}position\_\allowbreak{}token\_\allowbreak{}selectors}}%
+\LeanDef{807}{theorem}{\LeanLink{LTIntRelease/AppendixA/Section01.lean\#L106}{separation\_\allowbreak{}of\_\allowbreak{}a\_\allowbreak{}finite\_\allowbreak{}domain}}%
+\LeanDef{808}{theorem}{\LeanLink{LTIntRelease/AppendixA/Section01.lean\#L144}{scalar\_\allowbreak{}separation\_\allowbreak{}of\_\allowbreak{}a\_\allowbreak{}finite\_\allowbreak{}set}}%
+\LeanDef{810}{theorem, with a note}{\LeanLink{LTIntRelease/AppendixC/Section02.lean\#L39}{coefficient\_\allowbreak{}image\_\allowbreak{}of\_\allowbreak{}causal\_\allowbreak{}mixing}}%
+\LeanDef{811}{theorem}{\LeanLink{LTIntRelease/AppendixC/Section02.lean\#L100}{completeness\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}causal\_\allowbreak{}coefficient\_\allowbreak{}space}}%
+\LeanDef{812}{theorem}{\LeanLink{LTIntRelease/AppendixC/Section08.lean\#L12}{reduction\_\allowbreak{}of\_\allowbreak{}vertices}}%
+\LeanDef{814}{theorem}{\LeanLink{LTIntRelease/AppendixF/Section03.lean\#L26}{different\_\allowbreak{}visit\_\allowbreak{}frequencies}}%
+\LeanDef{815}{theorem}{\LeanLink{LTIntRelease/AppendixG/Section01.lean\#L15}{writing\_\allowbreak{}on\_\allowbreak{}a\_\allowbreak{}finite\_\allowbreak{}set}}%
+\LeanDef{816}{theorem}{\LeanLink{LTIntRelease/AppendixG/Section01.lean\#L33}{rank\_\allowbreak{}on\_\allowbreak{}natural\_\allowbreak{}prefixes}}%
+\LeanDef{817}{theorem}{\LeanLink{LTIntRelease/AppendixG/Section01.lean\#L70}{nontrivial\_\allowbreak{}minor}}%
+\LeanDef{819}{theorem}{\LeanLink{LTIntRelease/AppendixG/Section02.lean\#L21}{finite\_\allowbreak{}chain\_\allowbreak{}of\_\allowbreak{}operators}}%
+\LeanDef{820}{theorem}{\LeanLink{LTIntRelease/AppendixG/Section03.lean\#L17}{residual\_\allowbreak{}observation}}%
+\LeanDef{823}{theorem}{\LeanLink{LTIntRelease/AppendixG/Section03.lean\#L44}{ambiguity\_\allowbreak{}of\_\allowbreak{}normalization}}%
+\LeanDef{824}{theorem}{\LeanLink{LTIntRelease/AppendixG/Section03.lean\#L59}{continuation\_\allowbreak{}and\_\allowbreak{}type}}%
+\LeanDef{825}{theorem}{\LeanLink{LTIntRelease/AppendixG/Section03.lean\#L76}{simultaneous\_\allowbreak{}protection}}%
+\LeanDef{826}{theorem}{\LeanLink{LTIntRelease/AppendixG/Section03.lean\#L94}{recognition\_\allowbreak{}by\_\allowbreak{}tests}}%
+\LeanDef{827}{theorem, with a note}{\LeanLink{LTIntRelease/AppendixG/Section03.lean\#L114}{preservation\_\allowbreak{}of\_\allowbreak{}recognition}}%
+\LeanDef{828}{theorem}{\LeanLink{LTIntRelease/AppendixG/Section03.lean\#L145}{step\_\allowbreak{}of\_\allowbreak{}divergence}}%
+\LeanDef{829}{theorem}{\LeanLink{LTIntRelease/AppendixG/Section03.lean\#L175}{first\_\allowbreak{}access\_\allowbreak{}to\_\allowbreak{}old\_\allowbreak{}memory}}%
+\LeanDef{830}{theorem}{\LeanLink{LTIntRelease/AppendixG/Section04.lean\#L19}{group\_\allowbreak{}intervention}}%
+\LeanDef{831}{theorem}{\LeanLink{LTIntRelease/AppendixG/Section04.lean\#L51}{reading\_\allowbreak{}accuracy\_\allowbreak{}forces\_\allowbreak{}rank}}%
+\LeanDef{833}{theorem}{\LeanLink{LTIntRelease/AppendixG/Section04.lean\#L79}{information\_\allowbreak{}about\_\allowbreak{}the\_\allowbreak{}role}}%
+\LeanDef{834}{theorem}{\LeanLink{LTIntRelease/AppendixG/Section04.lean\#L110}{exact\_\allowbreak{}lower\_\allowbreak{}bound\_\allowbreak{}for\_\allowbreak{}known\_\allowbreak{}distances}}%
+\LeanDef{835}{theorem}{\LeanLink{LTIntRelease/AppendixG/Section04.lean\#L140}{recovery\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}joint\_\allowbreak{}distribution}}%
+\LeanDef{837}{theorem}{\LeanLink{LTIntRelease/AppendixG/Section04.lean\#L177}{cost\_\allowbreak{}of\_\allowbreak{}substitution}}%
+\LeanDef{838}{definition}{\LeanLink{LTIntRelease/AppendixG/Section05/Lemmas.lean\#L23}{entropyBits}, \LeanLink{LTIntRelease/AppendixG/Section05/Lemmas.lean\#L26}{OneRole}, \LeanLink{LTIntRelease/AppendixG/Section05/Lemmas.lean\#L34}{PortCode}, \LeanLink{LTIntRelease/AppendixG/Section05/Lemmas.lean\#L120}{twoBlockNLL}}%
+\LeanDef{839}{theorem}{\LeanLink{LTIntRelease/AppendixG/Section05.lean\#L18}{transmitted\_\allowbreak{}across\_\allowbreak{}the\_\allowbreak{}boundary}}%
+\LeanDef{840}{theorem}{\LeanLink{LTIntRelease/AppendixG/Section05.lean\#L59}{price\_\allowbreak{}of\_\allowbreak{}separate\_\allowbreak{}responses}}%
+\LeanDef{841}{theorem}{\LeanLink{LTIntRelease/AppendixG/Section05.lean\#L112}{joint\_\allowbreak{}distinction}}%
+\LeanDef{842}{theorem}{\LeanLink{LTIntRelease/AppendixG/Section05.lean\#L146}{queries\_\allowbreak{}to\_\allowbreak{}distinguish}}%
+\LeanDef{843}{theorem}{\LeanLink{LTIntRelease/AppendixG/Section05.lean\#L191}{merging\_\allowbreak{}of\_\allowbreak{}addresses}}%
+\LeanDef{844}{theorem}{\LeanLink{LTIntRelease/AppendixG/Section05.lean\#L222}{two\_\allowbreak{}attention\_\allowbreak{}blocks}}%
+\LeanDef{845}{theorem}{\LeanLink{LTIntRelease/AppendixG/Section05.lean\#L266}{training\_\allowbreak{}in\_\allowbreak{}a\_\allowbreak{}finite\_\allowbreak{}class\_\allowbreak{}of\_\allowbreak{}trees}}%
+\LeanDef{846}{theorem}{\LeanLink{LTIntRelease/AppendixH/Section01.lean\#L16}{algebraic\_\allowbreak{}selection\_\allowbreak{}formulas}}%
+\LeanDef{847}{definition}{\LeanLink{LTIntRelease/AppendixH/Section02/Definitions.lean\#L16}{cacheMeasure}, \LeanLink{LTIntRelease/AppendixH/Section02/Definitions.lean\#L19}{valueMeasure}, \LeanLink{LTIntRelease/AppendixH/Section02/Definitions.lean\#L22}{cacheD} \LeanRow{847}{and 2 more}}%
+\LeanDef{848}{theorem, with a note}{\LeanLink{LTIntRelease/AppendixH/Section02.lean\#L18}{identification\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}measures}}%
+\LeanDef{849}{theorem, with a note}{\LeanLink{LTIntRelease/AppendixH/Section03.lean\#L14}{differences\_\allowbreak{}of\_\allowbreak{}normalized\_\allowbreak{}reads}}%
+\LeanDef{850}{theorem, with a note}{\LeanLink{LTIntRelease/AppendixH/Section03.lean\#L85}{transfer\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}estimate\_\allowbreak{}to\_\allowbreak{}the\_\allowbreak{}contrast}}%
+\LeanDef{851}{theorem}{\LeanLink{LTIntRelease/AppendixH/Section04.lean\#L17}{preservation\_\allowbreak{}of\_\allowbreak{}separate\_\allowbreak{}roles}}%

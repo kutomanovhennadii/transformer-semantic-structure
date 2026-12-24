@@ -1,5 +1,6 @@
 /- Shared formal support for the paper results.
-Related numbered paper statements: 46, 47, 48. -/
+In the paper: Section 1.5.
+Related paper statements: Definition 72, Definition 73, Theorem 75. -/
 import Mathlib
 import LTIntRelease.Support.LTabs.A09.Operations
 
@@ -29,7 +30,8 @@ theorem config_subset (π : E ≃ E') (S T : Finset E) :
     configEquiv π S ⊆ configEquiv π T ↔ S ⊆ T :=
   Finset.map_subset_map
 
-/- Paper statements 46 (partial), 47 (full). -/
+/- Paper: Definition 72 "Configuration and observation" (Section 1.5);
+   Definition 73 "Minimal cardinality of a satisfying configuration" (Section 1.5). -/
 /-- Observations only have values on admissible configurations. -/
 def goodConfigs (D : Set (Finset E)) (v : D → V) (Q : V → Prop) :
     Set (Finset E) := {S | ∃ h : S ∈ D, Q (v ⟨S,h⟩)}
@@ -37,16 +39,16 @@ def goodConfigs (D : Set (Finset E)) (v : D → V) (Q : V → Prop) :
 def goodCards (D : Set (Finset E)) (v : D → V) (Q : V → Prop) : Set ℕ :=
   Finset.card '' goodConfigs D v Q
 
-/- Paper statement 47 (full). -/
+/- Paper: Definition 73 "Minimal cardinality of a satisfying configuration" (Section 1.5). -/
 /-- Empty set of attainable cardinalities has infimum top, not zero. -/
 noncomputable def minCard (D : Set (Finset E)) (v : D → V) (Q : V → Prop) :
     WithTop ℕ := sInf ((fun n : ℕ => (n : WithTop ℕ)) '' goodCards D v Q)
 
-/- Paper statement 47 (full). -/
+/- Paper: Definition 73 "Minimal cardinality of a satisfying configuration" (Section 1.5). -/
 def cardMinimal (A : Set (Finset E)) (S : Finset E) : Prop :=
   S ∈ A ∧ ∀ T ∈ A, S.card ≤ T.card
 
-/- Paper statement 47 (full). -/
+/- Paper: Definition 73 "Minimal cardinality of a satisfying configuration" (Section 1.5). -/
 def inclusionMinimal (A : Set (Finset E)) (S : Finset E) : Prop :=
   S ∈ A ∧ ∀ T ∈ A, T ⊆ S → T = S
 
@@ -65,7 +67,7 @@ theorem good_transport (π : E ≃ E') (D : Set (Finset E))
   · rintro ⟨h,hq⟩
     exact ⟨(hd S).2 h,(hv S h).2 hq⟩
 
-/- Paper statement 48 (full). -/
+/- Paper: Theorem 75 "Invariance of the configuration characteristic" (Section 1.5). -/
 theorem card_sets_transport (π : E ≃ E') (A : Set (Finset E))
     (A' : Set (Finset E')) (h : ∀ S, configEquiv π S ∈ A' ↔ S ∈ A) :
     Finset.card '' A' = Finset.card '' A := by
@@ -77,7 +79,7 @@ theorem card_sets_transport (π : E ≃ E') (A : Set (Finset E))
   · rintro ⟨S,hS,rfl⟩
     exact ⟨configEquiv π S,(h S).2 hS,config_card π S⟩
 
-/- Paper statement 48 (full). -/
+/- Paper: Theorem 75 "Invariance of the configuration characteristic" (Section 1.5). -/
 theorem minCard_transport (π : E ≃ E') (D : Set (Finset E))
     (D' : Set (Finset E')) (v : D → V) (v' : D' → V')
     (Q : V → Prop) (Q' : V' → Prop)
@@ -86,7 +88,7 @@ theorem minCard_transport (π : E ≃ E') (D : Set (Finset E))
   unfold minCard goodCards
   rw [card_sets_transport π _ _ h]
 
-/- Paper statement 48 (full). -/
+/- Paper: Theorem 75 "Invariance of the configuration characteristic" (Section 1.5). -/
 theorem cardMinimal_transport (π : E ≃ E') (A : Set (Finset E))
     (A' : Set (Finset E')) (h : ∀ S, configEquiv π S ∈ A' ↔ S ∈ A)
     (S : Finset E) :
@@ -102,7 +104,7 @@ theorem cardMinimal_transport (π : E ≃ E') (A : Set (Finset E))
     obtain ⟨U,rfl⟩ := (configEquiv π).surjective T
     simpa using hmin U ((h U).1 ht)
 
-/- Paper statement 48 (full). -/
+/- Paper: Theorem 75 "Invariance of the configuration characteristic" (Section 1.5). -/
 theorem inclusionMinimal_transport (π : E ≃ E') (A : Set (Finset E))
     (A' : Set (Finset E')) (h : ∀ S, configEquiv π S ∈ A' ↔ S ∈ A)
     (S : Finset E) :
@@ -119,7 +121,7 @@ theorem inclusionMinimal_transport (π : E ≃ E') (A : Set (Finset E))
     obtain ⟨U,rfl⟩ := (configEquiv π).surjective T
     exact congrArg (configEquiv π) (hmin U ((h U).1 ht) ((config_subset π U S).1 hts))
 
-/- Paper statement 48 (full). -/
+/- Paper: Theorem 75 "Invariance of the configuration characteristic" (Section 1.5). -/
 def cardFiberEquiv (π : E ≃ E') (A : Set (Finset E))
     (A' : Set (Finset E')) (h : ∀ S, configEquiv π S ∈ A' ↔ S ∈ A) (k : ℕ) :
     {S : Finset E // S ∈ A ∧ S.card = k} ≃
@@ -133,7 +135,7 @@ def cardFiberEquiv (π : E ≃ E') (A : Set (Finset E))
   left_inv S := by apply Subtype.ext; exact (configEquiv π).symm_apply_apply S.1
   right_inv T := by apply Subtype.ext; exact (configEquiv π).apply_symm_apply T.1
 
-/- Paper statement 48 (full). -/
+/- Paper: Theorem 75 "Invariance of the configuration characteristic" (Section 1.5). -/
 theorem config_observation (π : E ≃ E') (D : Set (Finset E)) (D' : Set (Finset E'))
     (v : D → V) (v' : D' → V') (c : V → V')
     (hd : ∀ S, configEquiv π S ∈ D' ↔ S ∈ D)

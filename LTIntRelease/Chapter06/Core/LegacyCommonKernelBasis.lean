@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 380. -/
+In the paper: Section 6.8.
+Related paper statements: Proposition 660. -/
 import LTIntRelease.Chapter06.Core.LegacyResourceC1Bridge
 
 import Mathlib.Analysis.InnerProductSpace.PiL2
@@ -69,7 +70,7 @@ theorem resource_kernel_columns_orthonormal (A : Matrix O V ℝ) :
 def resourceKernelSelect {n r : ℕ} (h : r≤n) : Matrix (Fin n) (Fin r) ℝ :=
   fun i j=>if i=Fin.castLE h j then 1 else 0
 
-/- Paper statement 380 (partial). -/
+/- Paper: Proposition 660 "Free coordinates of an actual channel" (Section 6.8). -/
 theorem resource_kernel_select_orthonormal {n r : ℕ} (h : r≤n) :
     (resourceKernelSelect h).transpose*resourceKernelSelect h=1 := by
   classical
@@ -88,7 +89,7 @@ theorem resource_kernel_select_orthonormal {n r : ℕ} (h : r≤n) :
 -- Instantiate the exact physical replacement of packet 190 from
 -- the independent dimension condition, rather than assuming U,C.
 
-/- Paper statement 380 (partial). -/
+/- Paper: Proposition 660 "Free coordinates of an actual channel" (Section 6.8). -/
 theorem resource_full_kernel_replacement (A : Matrix O V ℝ) (r : ℕ)
     (hr : r≤Module.finrank ℝ (resourceFullReadKernel A)) :
     ∃ (P : Matrix V V ℝ) (E : Matrix V (Fin r) ℝ),

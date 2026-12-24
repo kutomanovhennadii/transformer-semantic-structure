@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 301, 371, 401. -/
+In the paper: Sections 5.7, 6.7, 7.2.
+Related paper statements: Proposition 528, Theorem 649, Proposition 701. -/
 import LTIntRelease.Chapter06.Core.ActualMomentSubstitution
 
 namespace LTIntRelease.LTInt.P05
@@ -17,9 +18,9 @@ def substitutionPsi (nu : C→ℝ) (G : S→D→C→H)
     (target : S→C→H) (s : S) (d : D) : ℝ :=
   ∑ c,nu c*‖G s d c-target s c‖^2
 
--- The same actual continuation and B6 membership are required, for
+-- The same actual continuation and membership in the declared domain are required, for
 -- every donor class, recipient residual and context.
-/- Paper statement 371 (partial). -/
+/- Paper: Theorem 649 "Substitution for an individual recipient" (Section 6.7). -/
 theorem actual_substitution_loss_laws {sigma : X→S}
     (M : MarkedMix (C:=C) (E:=E) (H:=H) sigma)
     (mu : X→ℝ) (nu : C→ℝ) (R : X→D)
@@ -160,7 +161,7 @@ theorem jointRMS_triangle (p : S→ℝ) (m : S→D→D→ℝ) (nu : C→ℝ)
   simp_rw [weightedL2_add]
   exact weightedRMS_triangle _ _ _
 
-/- Paper statement 301 (partial). -/
+/- Paper: Proposition 528 "Functional equivalence of donor remainders" (Section 5.7). -/
 def couplingSquaredCost {p q : D→ℝ}
     (k : FiniteCoupling p q) (e : D→E) : ℝ :=
   ∑ i,∑ j,k.mass i j*dist (e i) (e j)^2
@@ -216,9 +217,9 @@ theorem jointRMS_lipschitz (p : S→ℝ) (q r : S→D→ℝ) (nu : C→ℝ)
     rw [mul_pow,Real.sq_sqrt ha,Real.sq_sqrt hb0]
   nlinarith [hs,he,jointRMS_nonneg p (fun s=>(k s).mass) nu F]
 
--- P3 with any exact coupling family. Optimal W2 is derived separately
+-- The substitution bound with any exact coupling family. Optimal W2 is derived separately
 -- from the infimum over these actual nonnegative marginal couplings.
-/- Paper statement 401 (partial). -/
+/- Paper: Proposition 701 "Comparison of the mixed and the natural law" (Section 7.2). -/
 theorem substitution_coupled_bound (p : S→ℝ) (q r : S→D→ℝ)
     (nu : C→ℝ) (hp : ∀ s,0≤p s) (hq : ∀ s d,0≤q s d)
     (hr : ∀ s d,0≤r s d) (hn : ∀ c,0≤nu c)

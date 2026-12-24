@@ -1,5 +1,6 @@
 /- Language and semantic patterns.
-Related numbered paper statements: 73, 74, 98, 209. -/
+In the paper: Sections 2.3, 2.8, 4.3.
+Related paper statements: Theorem 114, Theorem 115, Lemma 155, Theorem 349. -/
 import Mathlib
 
 namespace LTIntRelease.LTInt.P01
@@ -10,13 +11,13 @@ def relComp {A : Type u} {B : Type v} {C : Type w}
     (R : A → B → Prop) (S : B → C → Prop) : A → C → Prop :=
   fun a c => ∃ b, R a b ∧ S b c
 
-/- Paper statement 98 (full). -/
+/- Paper: Lemma 155 "Composition of relations" (Section 2.8). -/
 theorem relComp_intro {A : Type u} {B : Type v} {C : Type w}
     {R : A → B → Prop} {S : B → C → Prop} {a : A} {b : B} {c : C}
     (hR : R a b) (hS : S b c) : relComp R S a c :=
   ⟨b,hR,hS⟩
 
-/- Paper statement 98 (full). -/
+/- Paper: Lemma 155 "Composition of relations" (Section 2.8). -/
 theorem relComp_assoc {A : Type u} {B : Type v} {C : Type w}
     {D : Type z} (R : A → B → Prop) (S : B → C → Prop) (T : C → D → Prop) :
     relComp (relComp R S) T = relComp R (relComp S T) := by
@@ -63,7 +64,7 @@ def joinOut {I : Type w} (scope : I → Set V)
 -- Exact equivalence to a single global assignment on the union; no values
 -- outside the union and no nonemptiness assumption for unrelated types.
 
-/- Paper statement 73 (full). -/
+/- Paper: Theorem 114 "Exact projection of a relational block" (Section 2.3). -/
 theorem joinOut_global_iff {I : Type w} (scope : I → Set V)
     (R : ∀ i, Set (Assignment A (scope i))) {O : Set V}
     (hO : O ⊆ UnionScope scope) (y : Assignment A O) :
@@ -95,7 +96,9 @@ theorem joinOut_global_iff {I : Type w} (scope : I → Set V)
     · intro i v hi ho
       exact congrFun hY ⟨v,ho⟩
 
-/- Paper statements 73 (full), 74 (full), 209 (partial). -/
+/- Paper: Theorem 114 "Exact projection of a relational block" (Section 2.3);
+   Theorem 115 "Sufficiency of the interface and repeated encapsulation" (Section 2.3);
+   Theorem 349 "Coherence of contextual factors" (Section 4.3). -/
 theorem project_join_interfaces {I : Type w} (scope : I → Set V)
     (R : ∀ i, Set (Assignment A (scope i))) (O : Set V) :
     joinOut A scope R O =
@@ -132,13 +135,13 @@ theorem project_join_interfaces {I : Type w} (scope : I → Set V)
       have hi' : v ∈ Interface scope O i := ⟨hi,Or.inl ho⟩
       exact (congrFun (hx i) ⟨v,hi'⟩).trans (hY i v hi' ho)
 
-/- Paper statement 74 (full). -/
+/- Paper: Theorem 115 "Sufficiency of the interface and repeated encapsulation" (Section 2.3). -/
 theorem interface_context_invariant {X Y : Type*} {P Q : Set X}
     (h : P = Q) (R : X → Y → Prop) :
     {y | ∃ x ∈ P, R x y} = {y | ∃ x ∈ Q, R x y} := by
   rw [h]
 
-/- Paper statement 74 (full). -/
+/- Paper: Theorem 115 "Sufficiency of the interface and repeated encapsulation" (Section 2.3). -/
 theorem interface_test_complete {X : Type*} (P Q : Set X) :
     (∀ u : X, (∃ x ∈ P, x = u) ↔ (∃ x ∈ Q, x = u)) ↔ P = Q := by
   constructor
@@ -156,7 +159,7 @@ theorem interface_test_complete {X : Type*} (P Q : Set X) :
     intro u
     rfl
 
-/- Paper statement 74 (full). -/
+/- Paper: Theorem 115 "Sufficiency of the interface and repeated encapsulation" (Section 2.3). -/
 theorem repeated_encapsulation {X : Type*} (R : Nat → Set X) (n : Nat)
     (h : ∀ i < n, R i = R (i+1)) : R 0 = R n := by
   induction n with

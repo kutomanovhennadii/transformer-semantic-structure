@@ -7,7 +7,7 @@ open Classical Hardy
 noncomputable section
 
 -- The following is a certificate interface, NOT a transformer definition.
--- Its fields must be proved for the actual architecture by the shared S5-R bridge.
+-- Its fields must be proved for the actual architecture in the bridge modules.
 abbrev Logits (A B : Type*) := (ℕ→A)→ℕ→B→ℝ
 def Edit {A : Type*} (s t : ℕ→A) (j : ℕ) : Prop :=
   ∀ k,k ≠ j→s k=t k

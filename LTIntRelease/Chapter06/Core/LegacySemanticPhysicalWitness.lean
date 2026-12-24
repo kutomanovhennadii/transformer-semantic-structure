@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 385, 463, 464. -/
+In the paper: Section 6.9; Appendix G.1.
+Related paper statements: Theorem 668, Lemma 816, Proposition 817. -/
 import LTIntRelease.Chapter06.Core.LegacySemanticSmoothInterpolation
 
 import LTIntRelease.Support.Literature.ModernDenseHeads
@@ -37,7 +38,7 @@ def semanticValueMoment {X : Type*} [Fintype X] {r : ℕ}
     (mu : X→ℝ) (h v : X→Fin r→ℝ) : Matrix (Fin r) (Fin r) ℝ :=
   fun i j=>∑ x,mu x*h x j*v x i
 
-/- Paper statement 463 (partial). -/
+/- Paper: Lemma 816 "Rank on natural prefixes" (Appendix G.1). -/
 theorem semantic_value_orthonormal_minor {X : Type*} [Fintype X] {r : ℕ}
     (mu : X→ℝ) (h v : X→Fin r→ℝ) (s : ℝ)
     (hh : ∀ i j,∑ x,mu x*h x i*h x j=if i=j then 1 else 0)
@@ -50,7 +51,8 @@ theorem semantic_value_orthonormal_minor {X : Type*} [Fintype X] {r : ℕ}
     _=s*(∑ x,mu x*h x i*h x j) := by rw [Finset.mul_sum]; apply Finset.sum_congr rfl; intros; ring
     _=_ := by rw [hh]; simp [Matrix.one_apply]
 
-/- Paper statements 385 (partial), 464 (partial). -/
+/- Paper: Theorem 668 "Two signs for one law" (Section 6.9);
+   Proposition 817 "What a nontrivial minor gives" (Appendix G.1). -/
 theorem semantic_value_minor_nonzero {X : Type*} [Fintype X] {r : ℕ}
     (mu : X→ℝ) (h v : X→Fin r→ℝ) (s : ℝ) (hs : s≠0)
     (hh : ∀ i j,∑ x,mu x*h x i*h x j=if i=j then 1 else 0)
@@ -62,7 +64,7 @@ theorem semantic_value_minor_nonzero {X : Type*} [Fintype X] {r : ℕ}
 -- In a full centered class space, the basis cannot vanish at a
 -- positive-mass class when another class has positive mass.
 
-/- Paper statement 385 (partial). -/
+/- Paper: Theorem 668 "Two signs for one law" (Section 6.9). -/
 theorem semantic_centered_class_nonzero {S : Type*} [Fintype S]
     [DecidableEq S] (p : S→ℝ) (hp : ∑ s,p s=1) (s : S)
     (hs : p s<1) :
@@ -79,7 +81,7 @@ theorem semantic_centered_class_nonzero {S : Type*} [Fintype S]
 -- Exact signs of the original declared group, with the same
 -- natural contrast in both parameter witnesses.
 
-/- Paper statement 385 (partial). -/
+/- Paper: Theorem 668 "Two signs for one law" (Section 6.9). -/
 theorem semantic_opposite_group_reactions {E : Type*}
     [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     (q : E) (hq : 0<‖q‖) :

@@ -1,12 +1,13 @@
 /- Shared formal support for the paper results.
-Related numbered paper statements: 18, 19, 21. -/
+In the paper: Section 1.3.
+Related paper statements: Definition 27, Definition 29, Theorem 33. -/
 import Mathlib
 
 namespace LTIntRelease.LTabs.A08
 section Actions
 variable {P Y Z : Type*}
 
-/- Paper statement 18 (partial). -/
+/- Paper: Definition 27 "Observation and symmetry" (Section 1.3). -/
 def Preserves (F : P → Y) (g : P ≃ P) : Prop := ∀ p, F (g p) = F p
 
 theorem preserves_id (F : P → Y) : Preserves F (Equiv.refl P) := fun _ => rfl
@@ -22,7 +23,7 @@ theorem preserves_symm (F : P → Y) (g : P ≃ P)
   intro p
   simpa using (hg (g.symm p)).symm
 
-/- Paper statement 19 (partial). -/
+/- Paper: Definition 29 "Orbit, stabilizer, and fiber of the observation" (Section 1.3). -/
 def observationRel (F : P → Y) (p q : P) : Prop := F p = F q
 
 theorem observation_equivalence (F : P → Y) : Equivalence (observationRel F) :=
@@ -57,13 +58,13 @@ theorem factor_on_range (F : P → Y) (B : P → Z)
 
 variable {G : Type*} [Group G] [MulAction G P]
 
-/- Paper statement 18 (partial). -/
+/- Paper: Definition 27 "Observation and symmetry" (Section 1.3). -/
 def Invariant (F : P → Y) : Prop := ∀ (g : G) p, F (g • p) = F p
 
-/- Paper statement 19 (partial). -/
+/- Paper: Definition 29 "Orbit, stabilizer, and fiber of the observation" (Section 1.3). -/
 def orbitRel (p q : P) : Prop := ∃ g : G, g • p = q
 
-/- Paper statement 19 (partial). -/
+/- Paper: Definition 29 "Orbit, stabilizer, and fiber of the observation" (Section 1.3). -/
 theorem orbit_equivalence : Equivalence (orbitRel (G:=G) (P:=P)) := by
   refine ⟨?_, ?_, ?_⟩
   · intro p
@@ -73,13 +74,14 @@ theorem orbit_equivalence : Equivalence (orbitRel (G:=G) (P:=P)) := by
   · rintro p q r ⟨g, rfl⟩ ⟨h, rfl⟩
     exact ⟨h*g, mul_smul h g p⟩
 
-/- Paper statements 19 (partial), 21 (partial). -/
+/- Paper: Definition 29 "Orbit, stabilizer, and fiber of the observation" (Section 1.3);
+   Theorem 33 "Exact and infinitesimal neutrality" (Section 1.3). -/
 theorem orbit_in_fiber (F : P → Y) (hF : Invariant (G:=G) F)
     {p q : P} (h : orbitRel (G:=G) p q) : F p = F q := by
   obtain ⟨g, rfl⟩ := h
   exact (hF g p).symm
 
-/- Paper statement 19 (partial). -/
+/- Paper: Definition 29 "Orbit, stabilizer, and fiber of the observation" (Section 1.3). -/
 theorem same_orbit_iff_stabilizes (p : P) (g h : G) :
     g • p = h • p ↔ (h⁻¹*g) • p = p := by
   constructor
@@ -90,11 +92,11 @@ theorem same_orbit_iff_stabilizes (p : P) (g h : G) :
     have he' := congrArg (fun x : P => h • x) he
     simpa using he'
 
-/- Paper statement 19 (partial). -/
+/- Paper: Definition 29 "Orbit, stabilizer, and fiber of the observation" (Section 1.3). -/
 theorem stabilizer_mul (p : P) (g h : G) (hg : g • p = p) (hh : h • p = p) :
     (g*h) • p = p := by rw [mul_smul, hh, hg]
 
-/- Paper statement 19 (partial). -/
+/- Paper: Definition 29 "Orbit, stabilizer, and fiber of the observation" (Section 1.3). -/
 theorem stabilizer_inv (p : P) (g : G) (hg : g • p = p) :
     g⁻¹ • p = p := by
   calc

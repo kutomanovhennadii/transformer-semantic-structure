@@ -1,5 +1,7 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 376, 377, 378, 382, 393, 434. -/
+In the paper: Sections 6.8, 7.2, 8.3.
+Related paper statements: Lemma 655, Definition 656, Lemma 657, Corollary 662, Proposition 690,
+  Lemma 756. -/
 import LTIntRelease.Chapter06.Core.ActualPortResource
 import LTIntRelease.Chapter06.Core.ResourceConsequences
 
@@ -13,17 +15,18 @@ variable {Theta F R : Type*} [Preorder R]
 
 -- Preserve the complete declared mastered function and all other
 -- independently accounted resources. The target price is separate.
-/- Paper statement 377 (full). -/
+/- Paper: Definition 656 "Cost minimum" (Section 6.8). -/
 def economicCompetitor (allowed : Theta→Prop) (mastered : Theta→F)
     (other : Theta→R) (theta phi : Theta) : Prop :=
   allowed phi ∧ mastered phi=mastered theta ∧ other phi≤other theta
 
-/- Paper statement 377 (full). -/
+/- Paper: Definition 656 "Cost minimum" (Section 6.8). -/
 def economicNoStrictImprovement (allowed : Theta→Prop) (mastered : Theta→F)
     (other : Theta→R) (cost : Theta→ℝ) (theta : Theta) : Prop :=
   ∀ phi,economicCompetitor allowed mastered other theta phi→cost theta≤cost phi
 
-/- Paper statements 377 (full), 378 (full). -/
+/- Paper: Definition 656 "Cost minimum" (Section 6.8);
+   Lemma 657 "Comparison of complete ways of computing" (Section 6.8). -/
 theorem economic_reuse_exchange (allowed : Theta→Prop) (mastered : Theta→F)
     (other : Theta→R) (cost : Theta→ℝ) (theta phi : Theta)
     (read extra : ℝ)
@@ -33,7 +36,7 @@ theorem economic_reuse_exchange (allowed : Theta→Prop) (mastered : Theta→F)
     cost theta≤read+extra :=
   (hi phi hc).trans hnew
 
-/- Paper statement 377 (full). -/
+/- Paper: Definition 656 "Cost minimum" (Section 6.8). -/
 theorem economic_equal_cost_not_strict (allowed : Theta→Prop) (mastered : Theta→F)
     (other : Theta→R) (cost : Theta→ℝ) (theta phi : Theta)
     (hi : economicNoStrictImprovement allowed mastered other cost theta)
@@ -42,7 +45,10 @@ theorem economic_equal_cost_not_strict (allowed : Theta→Prop) (mastered : Thet
     cost phi=cost theta :=
   le_antisymm hnew (hi phi hc)
 
-/- Paper statements 377 (full), 382 (partial), 393 (partial), 434 (partial). -/
+/- Paper: Definition 656 "Cost minimum" (Section 6.8);
+   Corollary 662 "Exact substitution at the cost minimum" (Section 6.8);
+   Proposition 690 "Transfer of a donor record" (Section 7.2);
+   Lemma 756 "Economic condition for the output trial" (Section 8.3). -/
 theorem economic_attained_inf_price (allowed : Theta→Prop) (mastered : Theta→F)
     (other : Theta→R) (cost : Theta→ℝ) (theta : Theta) (a : ℝ)
     (hi : economicNoStrictImprovement allowed mastered other cost theta)
@@ -84,7 +90,8 @@ theorem natural_donor_pair_bound (D : X→Set (I→K))
 -- arguments, reader parameters and all contexts. For each y the
 -- function G y is the restriction of that reader; the next theorem
 -- binds it explicitly to ONE function on the full admissible domain.
-/- Paper statements 376 (partial), 393 (partial). -/
+/- Paper: Lemma 655 "Comparison with a natural donor" (Section 6.8);
+   Proposition 690 "Transfer of a donor record" (Section 7.2). -/
 theorem natural_donor_same_reader_bound (D : Set ((I→K)×(I→K)))
     (G : D→H) (J R : I→X→K) (L : I→ℝ) (x y : X)
     (hx : (donorResidualTuple J y,donorResidualTuple R x)∈D)
@@ -105,7 +112,8 @@ theorem natural_donor_same_reader_bound (D : Set ((I→K)×(I→K)))
 def donorResidualBudget (mu : X→ℝ) (L : I→ℝ) (R : I→X→K) : ℝ :=
   ∑ i,L i*weightedRMS mu (R i)
 
-/- Paper statements 376 (partial), 393 (partial). -/
+/- Paper: Lemma 655 "Comparison with a natural donor" (Section 6.8);
+   Proposition 690 "Transfer of a donor record" (Section 7.2). -/
 theorem natural_donor_rms_bound (mu : X→ℝ) (hmu : ∀ x,0≤ mu x)
     (hm : ∑ x,mu x=1) (L : I→ℝ) (hL : ∀ i,0≤L i)
     (R : I→X→K) (hc : ∀ i,weightedMean mu (R i)=0)
@@ -126,7 +134,8 @@ theorem natural_donor_rms_bound (mu : X→ℝ) (hmu : ∀ x,0≤ mu x)
   rw [Finset.mul_sum]
   exact H'.trans_eq (Finset.sum_congr rfl (fun i _=>by ring))
 
-/- Paper statements 376 (partial), 393 (partial). -/
+/- Paper: Lemma 655 "Comparison with a natural donor" (Section 6.8);
+   Proposition 690 "Transfer of a donor record" (Section 7.2). -/
 theorem natural_donor_compatible_pair_bound (mu : X→ℝ) (hmu : ∀ x,0< mu x)
     (L : I→ℝ) (hL : ∀ i,0≤L i) (R : I→X→K) (x y : X)
     (s t : H) (hpair : ‖s-t‖≤∑ i,L i*‖R i x-R i y‖) :
@@ -143,7 +152,9 @@ theorem natural_donor_compatible_pair_bound (mu : X→ℝ) (hmu : ∀ x,0< mu x)
     ((norm_sub_le _ _).trans (add_le_add hx hy)) (hL i)
   exact h.trans_eq (by rw [div_eq_mul_inv,div_eq_mul_inv]; ring)
 
-/- Paper statements 376 (partial), 382 (partial), 393 (partial). -/
+/- Paper: Lemma 655 "Comparison with a natural donor" (Section 6.8);
+   Corollary 662 "Exact substitution at the cost minimum" (Section 6.8);
+   Proposition 690 "Transfer of a donor record" (Section 7.2). -/
 theorem natural_donor_economic_rms (mu : X→ℝ) (L : I→ℝ)
     (R : I→X→K) (a b rho err : ℝ) (hrho : rho<1)
     (ha : a≤b+rho*donorResidualBudget mu L R)
@@ -152,7 +163,9 @@ theorem natural_donor_economic_rms (mu : X→ℝ) (L : I→ℝ)
   herr.trans (mul_le_mul_of_nonneg_left
     (resource_slack a b (donorResidualBudget mu L R) rho hrho ha) (Real.sqrt_nonneg 2))
 
-/- Paper statements 382 (partial), 393 (partial), 434 (partial). -/
+/- Paper: Corollary 662 "Exact substitution at the cost minimum" (Section 6.8);
+   Proposition 690 "Transfer of a donor record" (Section 7.2);
+   Lemma 756 "Economic condition for the output trial" (Section 8.3). -/
 theorem natural_donor_ideal_exact (mu : X→ℝ) (hmu : ∀ x,0< mu x)
     (L : I→ℝ) (hL : ∀ i,0≤L i) (R : I→X→K) (a b rho : ℝ)
     (hrho : rho<1) (ha : a≤b+rho*donorResidualBudget mu L R)

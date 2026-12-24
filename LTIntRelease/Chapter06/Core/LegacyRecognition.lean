@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 323, 473, 474. -/
+In the paper: Section 6.1; Appendix G.3.
+Related paper statements: Lemma 562, Proposition 826, Corollary 827. -/
 import LTIntRelease.Chapter06.Core.LegacyRead
 
 namespace LTIntRelease.LTInt.P05
@@ -32,7 +33,7 @@ theorem phase_cell_cylinder (Y : Ω→List A) (w : Ω) (t : ℕ)
   rw [List.prefix_iff_eq_take,List.length_take,min_eq_left ht]
   simp [eq_comm]
 
-/- Paper statement 323 (partial). -/
+/- Paper: Lemma 562 "Contribution of repetitions" (Section 6.1). -/
 theorem cylinder_type_mass (mu : Ω→ℝ) (Y : Ω→List A) (pt : Ω→S)
     (p : S) (x : List A) :
     ∑ w∈cyl Y x ∩ typeEvent pt p,mu w=typeMass mu Y pt x p := by
@@ -41,7 +42,7 @@ theorem cylinder_type_mass (mu : Ω→ℝ) (Y : Ω→List A) (pt : Ω→S)
   ext w
   simp [typeEvent]
 
-/- Paper statement 473 (partial). -/
+/- Paper: Proposition 826 "Recognition by tests" (Appendix G.3). -/
 theorem actual_phase_posterior (mu : Ω→ℝ) (Y : Ω→List A) (pt : Ω→S)
     (p : S) (w : Ω) (t : ℕ) (ht : t≤(Y w).length) :
     postAt mu Y (typeEvent pt p) t w=postType mu Y pt ((Y w).take t) p := by
@@ -51,7 +52,8 @@ theorem actual_phase_posterior (mu : Ω→ℝ) (Y : Ω→List A) (pt : Ω→S)
 def phaseRecognized (Cs : S→Set (J→ℝ)) (E : J→ℝ) (p : S) : Prop :=
   ∀ q,q≠p→Metric.infDist E (Cs p)<Metric.infDist E (Cs q)
 
-/- Paper statements 473 (partial), 474 (full). -/
+/- Paper: Proposition 826 "Recognition by tests" (Appendix G.3);
+   Corollary 827 "Preservation of recognition" (Appendix G.3). -/
 theorem actual_phase_type_margin (mu : Ω→ℝ) (Y : Ω→List A) (pt : Ω→S)
     (hmu : ∀ w,0≤ mu w) (Bt : J→Finset Ω) (x : List A)
     (hx : 0<cylP mu Y x) (Cs : S→Set (J→ℝ)) (p : S)
@@ -71,7 +73,7 @@ theorem actual_phase_type_margin (mu : Ω→ℝ) (Y : Ω→List A) (pt : Ω→S)
 
 open scoped Classical in
 
-/- Paper statement 474 (full). -/
+/- Paper: Corollary 827 "Preservation of recognition" (Appendix G.3). -/
 theorem stable_observed_type
     (mu : Ω→ℝ) (Y : Ω→List A) (pt : Ω→S) (hmu : ∀ w,0≤ mu w)
     (p : S) (x : List A) (hx : 0<cylP mu Y x)

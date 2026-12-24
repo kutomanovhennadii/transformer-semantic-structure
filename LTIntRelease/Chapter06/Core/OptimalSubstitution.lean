@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 301, 371. -/
+In the paper: Sections 5.7, 6.7.
+Related paper statements: Proposition 528, Theorem 649. -/
 import LTIntRelease.Chapter06.Core.CoupledSubstitution
 
 namespace LTIntRelease.LTInt.P05
@@ -11,7 +12,7 @@ section W2
 variable {D E S : Type*} [Fintype D] [Fintype S] [PseudoMetricSpace E]
 
 -- Infimum of the squared physical transportation cost, not W1².
-/- Paper statement 301 (partial). -/
+/- Paper: Proposition 528 "Functional equivalence of donor remainders" (Section 5.7). -/
 def finiteW2Sq (q r : D→ℝ) (e : D→E) : ℝ :=
   sInf (Set.range (fun k : FiniteCoupling q r=>couplingSquaredCost k e))
 
@@ -22,7 +23,7 @@ theorem finiteW2Sq_nonneg (q r : D→ℝ) (e : D→E)
   · rintro a ⟨k,rfl⟩
     exact couplingSquaredCost_nonneg k e
 
-/- Paper statement 301 (partial). -/
+/- Paper: Proposition 528 "Functional equivalence of donor remainders" (Section 5.7). -/
 theorem finiteW2Sq_le_cost (q r : D→ℝ) (e : D→E)
     (k : FiniteCoupling q r) : finiteW2Sq q r e≤couplingSquaredCost k e := by
   apply csInf_le
@@ -205,10 +206,10 @@ theorem actual_substitution_norms {sigma : X→S}
     rw [lawRMS_sq _ _ _ hp (fun _=>hr) hn]
     simp [weightedMean,substitutionPsi,smul_eq_mul,F,p,R]
 
--- Exact P3 on the physical residual image, with natural and donor
+-- Exact substitution bound on the physical residual image, with natural and donor
 -- laws from the same model. The Lipschitz hypothesis on the larger
--- declared domain of P3 implies the displayed finite endpoint condition.
-/- Paper statement 371 (partial). -/
+-- declared domain of the bound implies the displayed finite endpoint condition.
+/- Paper: Theorem 649 "Substitution for an individual recipient" (Section 6.7). -/
 theorem actual_P3_W2 {sigma : X→S}
     (M : MarkedMix (C:=C) (E:=E) (H:=H) sigma)
     (mu : X→ℝ) (nu : C→ℝ) (target : S→C→H)

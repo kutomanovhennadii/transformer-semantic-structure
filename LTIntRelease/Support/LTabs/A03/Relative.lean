@@ -1,5 +1,6 @@
 /- Shared formal support for the paper results.
-Related numbered paper statements: 4. -/
+In the paper: Section 1.2.
+Related paper statements: Definition 11. -/
 import LTIntRelease.Support.LTabs.A03.Position
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 import Mathlib.Analysis.SpecialFunctions.Exponential
@@ -11,14 +12,14 @@ noncomputable section
 
 abbrev RMat (d : ℕ) := Matrix (Fin d) (Fin d) ℝ
 
-/- Paper statement 4 (partial). -/
+/- Paper: Definition 11 "Positional interface" (Section 1.2). -/
 def RelativeAction {G : Type*} [AddGroup G] {d : ℕ} (R : G → RMat d) : Prop :=
   R 0 = 1 ∧ ∀ x y, (R x)ᵀ * R y = R (y-x)
 
 def OrthogonalMat {d : ℕ} (A : RMat d) : Prop :=
   Aᵀ * A = 1 ∧ A * Aᵀ = 1
 
-/- Paper statement 4 (partial). -/
+/- Paper: Definition 11 "Positional interface" (Section 1.2). -/
 theorem relative_orthogonal {G : Type*} [AddCommGroup G] {d : ℕ}
     (R : G → RMat d) (h : RelativeAction R) (x : G) :
     OrthogonalMat (R x) := by

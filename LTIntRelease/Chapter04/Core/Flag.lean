@@ -1,5 +1,6 @@
 /- Operational factorization and semantic capacity.
-Related numbered paper statements: 161, 162, 186. -/
+In the paper: Sections 3.4, 3.6.
+Related paper statements: Proposition 258, Proposition 261, Corollary 295. -/
 import LTIntRelease.Chapter04.Core.Core
 
 namespace LTIntRelease.LTInt.P03
@@ -9,7 +10,7 @@ open Module
 variable {V H : Type*} [AddCommGroup V] [Module ℝ V]
   [FiniteDimensional ℝ V] [AddCommGroup H] [Module ℝ H]
 
-/- Paper statement 162 (partial). -/
+/- Paper: Proposition 261 "Complete invariants of general channel actions" (Section 3.4). -/
 theorem equal_range_transport (F G : V →ₗ[ℝ] H)
     (h : LinearMap.range F = LinearMap.range G) :
     ∃ e : V ≃ₗ[ℝ] V, ∀ v, G v = F (e v) := by
@@ -110,7 +111,7 @@ def flag (D : Submodule ℝ H) (F : ℕ → V →ₗ[ℝ] H) : ℕ → Submodule
   | 0 => D
   | n+1 => flag D F n ⊔ LinearMap.range (F n)
 
-/- Paper statement 186 (partial). -/
+/- Paper: Corollary 295 "Limit of a broad bijective comparison" (Section 3.6). -/
 theorem flag_iff_steps (D : Submodule ℝ H) (F G : ℕ → V →ₗ[ℝ] H) (n : ℕ) :
     (∀ i ≤ n, flag D F i = flag D G i) ↔
       (∀ i < n, ∃ e : V ≃ₗ[ℝ] V, ∀ v, G i v-F i (e v) ∈ flag D F i) := by
@@ -134,7 +135,7 @@ theorem flag_iff_steps (D : Submodule ℝ H) (F G : ℕ → V →ₗ[ℝ] H) (n 
       rw [← hprev]
       exact hs
 
-/- Paper statement 161 (partial). -/
+/- Paper: Proposition 258 "Relative system of prefix quotients" (Section 3.4). -/
 theorem relative_flag_transport (U V U' V' D : Submodule ℝ H)
     (hu : U = U') (hv : V = V') :
     (U ⊔ V).map D.mkQ = (U' ⊔ V').map D.mkQ := by rw [hu,hv]

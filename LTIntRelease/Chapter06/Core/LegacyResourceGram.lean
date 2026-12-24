@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 373, 379. -/
+In the paper: Section 6.8.
+Related paper statements: Theorem 652, Proposition 658. -/
 import LTIntRelease.Chapter06.Core.LegacyGeneralResource
 
 import LTIntRelease.Chapter06.Core.LegacyLinearResource
@@ -21,11 +22,11 @@ variable {H V T : Type*}
   [AddCommGroup V] [Module ℝ V]
   [AddCommGroup T] [Module ℝ T]
 
--- T164b: the reader is on the actual mixed code. An ambient
+-- The reader is on the actual mixed code. An ambient
 -- continuation is available, but its physical realizability is a
 -- separate slot contract.
 
-/- Paper statement 373 (partial). -/
+/- Paper: Theorem 652 "Price of the residual path" (Section 6.8). -/
 theorem residual_quotient_reader_iff (D : H→ₗ[ℝ] V) (A : H→ₗ[ℝ] T)
     (R : Submodule ℝ V) :
     (∃ L : V→ₗ[ℝ] T,L.comp D=A ∧ ∀ r∈R,L r=0) ↔
@@ -45,13 +46,13 @@ theorem residual_quotient_reader_iff (D : H→ₗ[ℝ] V) (A : H→ₗ[ℝ] T)
     · intro r hr
       simp [show R.mkQ r=0 by simpa using hr]
 
-/- Paper statement 373 (partial). -/
+/- Paper: Theorem 652 "Price of the residual path" (Section 6.8). -/
 theorem residual_quotient_kernel_iff (D : H→ₗ[ℝ] V) (R : Submodule ℝ V) (x : H) :
     x∈(LinearMap.ker (R.mkQ.comp D)) ↔ D x∈R := by
   change R.mkQ (D x)=0 ↔ _
   simp
 
-/- Paper statement 379 (partial). -/
+/- Paper: Proposition 658 "Linear accessibility of the record" (Section 6.8). -/
 theorem residual_quotient_full_rank [FiniteDimensional ℝ H] [FiniteDimensional ℝ V]
     (D : H→ₗ[ℝ] V) (R : Submodule ℝ V) :
     (∃ L : V→ₗ[ℝ] H,L.comp D=LinearMap.id ∧ ∀ r∈R,L r=0) ↔
@@ -71,7 +72,7 @@ theorem residual_quotient_full_rank [FiniteDimensional ℝ H] [FiniteDimensional
 -- On a mixed domain which contains small multiples of each
 -- independent direction, collision already forbids a nonlinear reader.
 
-/- Paper statement 373 (partial). -/
+/- Paper: Theorem 652 "Price of the residual path" (Section 6.8). -/
 theorem residual_nonlinear_collision_necessity
     (D : H→ₗ[ℝ] V) (A : H→ₗ[ℝ] T) (R : Submodule ℝ V)
     (domH : Set H) (domR : Set V) (G : V→T)

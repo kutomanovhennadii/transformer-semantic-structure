@@ -1,5 +1,6 @@
 /- Semantic invariants and carriers.
-Related numbered paper statements: 402, 407, 408, 409, 410. -/
+In the paper: Sections 7.3, 7.4.
+Related paper statements: Definition 704, Definition 712, Lemma 714, Definition 716, Theorem 718. -/
 import LTIntRelease.Chapter07.Core.Localization
 
 namespace LTIntRelease.LTInt.P06
@@ -8,35 +9,40 @@ variable {I : Type*} [Fintype I] [DecidableEq I] {V : I → Type*}
 
 variable {K : Type*}
 
-/- Paper statement 407 (partial). -/
+/- Paper: Definition 712 "Working group" (Section 7.4). -/
 def ClosedMask (D : K → Set (∀ i, V i)) (g : Finset I) : Prop :=
   ∀ k u v, u ∈ D k → v ∈ D k → mix g u v ∈ D k
 
-/- Paper statements 407 (partial), 408 (full). -/
+/- Paper: Definition 712 "Working group" (Section 7.4);
+   Lemma 714 "The finest common partition" (Section 7.4). -/
 theorem closed_empty (D : K → Set (∀ i, V i)) : ClosedMask D ∅ := by
   intro k u v hu hv
   simpa using hv
 
-/- Paper statements 407 (partial), 408 (full). -/
+/- Paper: Definition 712 "Working group" (Section 7.4);
+   Lemma 714 "The finest common partition" (Section 7.4). -/
 theorem closed_univ (D : K → Set (∀ i, V i)) : ClosedMask D Finset.univ := by
   intro k u v hu hv
   simpa [mix_univ] using hu
 
-/- Paper statements 407 (partial), 408 (full). -/
+/- Paper: Definition 712 "Working group" (Section 7.4);
+   Lemma 714 "The finest common partition" (Section 7.4). -/
 theorem closed_compl {D : K → Set (∀ i, V i)} {g : Finset I}
     (h : ClosedMask D g) : ClosedMask D (Finset.univ \ g) := by
   intro k u v hu hv
   rw [mix_compl]
   exact h k v u hv hu
 
-/- Paper statements 407 (partial), 408 (full). -/
+/- Paper: Definition 712 "Working group" (Section 7.4);
+   Lemma 714 "The finest common partition" (Section 7.4). -/
 theorem closed_inter {D : K → Set (∀ i, V i)} {g h : Finset I}
     (hg : ClosedMask D g) (hh : ClosedMask D h) : ClosedMask D (g ∩ h) := by
   intro k u v hu hv
   rw [mix_inter]
   exact hh k _ _ (hg k u v hu hv) hv
 
-/- Paper statements 407 (partial), 408 (full). -/
+/- Paper: Definition 712 "Working group" (Section 7.4);
+   Lemma 714 "The finest common partition" (Section 7.4). -/
 theorem closed_union {D : K → Set (∀ i, V i)} {g h : Finset I}
     (hg : ClosedMask D g) (hh : ClosedMask D h) : ClosedMask D (g ∪ h) := by
   intro k u v hu hv
@@ -104,7 +110,7 @@ theorem atom_equal_of_mem {D : K → Set (∀ i, V i)} {i j : I}
   exact ⟨fun q => inseparable_trans (inseparable_symm e) q,
     fun q => inseparable_trans e q⟩
 
-/- Paper statement 407 (partial). -/
+/- Paper: Definition 712 "Working group" (Section 7.4). -/
 theorem atom_disjoint_or_equal (D : K → Set (∀ i, V i)) (i j : I) :
     Disjoint (atom D i) (atom D j) ∨ atom D i = atom D j := by
   classical
@@ -118,7 +124,8 @@ theorem atom_disjoint_or_equal (D : K → Set (∀ i, V i)) (i j : I) :
     exact (atom_equal_of_mem (Finset.mem_inter.mp hl).1).trans
       (atom_equal_of_mem (Finset.mem_inter.mp hl).2).symm
 
-/- Paper statements 407 (partial), 408 (full). -/
+/- Paper: Definition 712 "Working group" (Section 7.4);
+   Lemma 714 "The finest common partition" (Section 7.4). -/
 theorem atom_closed (D : K → Set (∀ i, V i)) (i : I) :
     ClosedMask D (atom D i) := by
   classical
@@ -150,7 +157,8 @@ theorem closed_contains_atom {D : K → Set (∀ i, V i)} {g : Finset I}
   intro j hj
   exact ((mem_atom D i j).mp hj g hg).mp hi
 
-/- Paper statements 407 (partial), 408 (full). -/
+/- Paper: Definition 712 "Working group" (Section 7.4);
+   Lemma 714 "The finest common partition" (Section 7.4). -/
 theorem closed_atom_minimal {D : K → Set (∀ i, V i)} {i : I} {g : Finset I}
     (hg : ClosedMask D g) (hs : g ⊆ atom D i) (hn : g.Nonempty) :
     g = atom D i := by
@@ -160,7 +168,8 @@ theorem closed_atom_minimal {D : K → Set (∀ i, V i)} {i : I} {g : Finset I}
   rw [he]
   exact closed_contains_atom hg hj
 
-/- Paper statements 407 (partial), 408 (full). -/
+/- Paper: Definition 712 "Working group" (Section 7.4);
+   Lemma 714 "The finest common partition" (Section 7.4). -/
 theorem closed_iff_union_atoms (D : K → Set (∀ i, V i)) (g : Finset I) :
     ClosedMask D g ↔ ∀ i ∈ g, atom D i ⊆ g := by
   classical
@@ -180,7 +189,8 @@ theorem closed_iff_union_atoms (D : K → Set (∀ i, V i)) (g : Finset I) :
 
 -- Product over the distinct atoms: one witness for each i suffices.
 
-/- Paper statements 407 (partial), 408 (full). -/
+/- Paper: Definition 712 "Working group" (Section 7.4);
+   Lemma 714 "The finest common partition" (Section 7.4). -/
 theorem atom_product (D : K → Set (∀ i, V i)) (k : K)
     (hn : (D k).Nonempty) (z : ∀ i, V i) :
     z ∈ D k ↔ ∀ i, ∃ u ∈ D k, ∀ j ∈ atom D i, u j = z j := by
@@ -214,7 +224,7 @@ theorem atom_product (D : K → Set (∀ i, V i)) (k : K)
 
 variable {B T : Type*}
 
-/- Paper statement 402 (partial). -/
+/- Paper: Definition 704 "Profile of a trial" (Section 7.3). -/
 structure Profile (I : Type*) (V : I → Type*) (K B T : Type*) where
   ctx : K → B
   donor : K → (∀ i, V i)
@@ -225,7 +235,7 @@ def Profile.rows (p : Profile I V K B T) : Set (Row I V B T) :=
   {r | ∃ k v, v ∈ p.recipients k ∧
     r = ⟨p.ctx k,p.donor k,v,p.target k⟩}
 
-/- Paper statement 407 (partial). -/
+/- Paper: Definition 712 "Working group" (Section 7.4). -/
 def Profile.augmented (p : Profile I V K B T) : Profile I V K B T :=
   {p with recipients := fun k => insert (p.donor k) (p.recipients k)}
 
@@ -243,7 +253,7 @@ theorem profile_work_iff (p : Profile I V K B T)
     obtain ⟨k,v,hv,rfl⟩ := hr
     exact hw k v hv
 
-/- Paper statement 407 (partial). -/
+/- Paper: Definition 712 "Working group" (Section 7.4). -/
 theorem augment_control_iff (p : Profile I V K B T)
     (F : B → (∀ i, V i) → Option T) (Δ : Set (Finset I)) (g : Finset I)
     (hc : ∀ k, F (p.ctx k) (p.donor k) = some (p.target k)) :
@@ -260,7 +270,7 @@ theorem augment_control_iff (p : Profile I V K B T)
       simpa [Profile.augmented] using hc k
     · exact h' k v he
 
-/- Paper statement 410 (full). -/
+/- Paper: Theorem 718 "Existence criterion for a proper group" (Section 7.4). -/
 theorem work_add_closed (p : Profile I V K B T)
     (F : B → (∀ i, V i) → Option T) (Δ : Set (Finset I)) (g A : Finset I)
     (ha : ∀ k, p.donor k ∈ p.recipients k)
@@ -272,7 +282,7 @@ theorem work_add_closed (p : Profile I V K B T)
   rw [mix_union]
   exact hw.2 k _ (hA k _ _ (ha k) hv)
 
-/- Paper statement 409 (full). -/
+/- Paper: Definition 716 "Local solutions and cost" (Section 7.4). -/
 def LocalWorks (p : Profile I V K B T)
     (F : B → (∀ i, V i) → Option T) (Δ : Set (Finset I))
     (A S : Finset I) : Prop :=
@@ -311,7 +321,7 @@ theorem local_extends_work (p : Profile I V K B T)
   · intro i hi
     simp [mix,hi]
 
-/- Paper statement 410 (full). -/
+/- Paper: Theorem 718 "Existence criterion for a proper group" (Section 7.4). -/
 theorem local_iff_projection (p : Profile I V K B T)
     (F : B → (∀ i, V i) → Option T) (Δ : Set (Finset I)) (A S : Finset I)
     (ha : ∀ k, p.donor k ∈ p.recipients k)
@@ -329,7 +339,7 @@ theorem local_iff_projection (p : Profile I V K B T)
   · rintro ⟨g,hg,rfl⟩
     exact work_project_local p F Δ g A hg
 
-/- Paper statement 410 (full). -/
+/- Paper: Theorem 718 "Existence criterion for a proper group" (Section 7.4). -/
 theorem proper_work_iff_atom_reduction (p : Profile I V K B T)
     (F : B → (∀ i, V i) → Option T) (Δ : Set (Finset I))
     (ha : ∀ k, p.donor k ∈ p.recipients k)

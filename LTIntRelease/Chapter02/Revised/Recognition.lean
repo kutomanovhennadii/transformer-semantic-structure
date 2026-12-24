@@ -1,5 +1,8 @@
 /- Language and semantic patterns.
-Related numbered paper statements: 103, 120, 121, 122, 123, 124, 128, 130, 131, 471, 472, 473. -/
+In the paper: Sections 2.9, 2.12, 2.13; Appendix G.3.
+Related paper statements: Definition 165, Definition 187, Remark 189, Theorem 190, Theorem 191,
+  Proposition 192, Definition 196, Definition 199, Lemma 200, Lemma 824, Lemma 825,
+  Proposition 826. -/
 import LTIntRelease.Chapter02.Revised.Law
 
 /-!
@@ -26,44 +29,52 @@ variable {Ω Sym Ty As : Type*} [Fintype Ω] [DecidableEq Ω] [DecidableEq Sym] 
   [DecidableEq As]
 variable (μ : Ω → ℝ) (Y : Ω → List Sym) (pt : Ω → Ty) (ra : Ω → As)
 
-/- Paper statements 103 (partial), 120 (partial). -/
+/- Paper: Definition 165 "Joint distribution" (Section 2.9);
+   Definition 187 "Posterior distribution" (Section 2.12). -/
 /-- Residual mass `M_x(p,a)`. -/
 def resMass (x : List Sym) (p : Ty) (a : As) : ℝ :=
   ∑ ω ∈ (cyl Y x).filter (fun ω => pt ω = p ∧ ra ω = a), μ ω
 
-/- Paper statements 120 (partial), 121 (partial), 130 (partial). -/
+/- Paper: Definition 187 "Posterior distribution" (Section 2.12);
+   Remark 189 "Recognition and filling" (Section 2.12);
+   Definition 199 "Variants of a level of the hierarchy" (Section 2.13). -/
 /-- Possible types `Π(x)`. -/
 def possTypes (x : List Sym) : Set Ty := {p | ∃ a, 0 < resMass μ Y pt ra x p a}
 
-/- Paper statements 120 (partial), 121 (partial). -/
+/- Paper: Definition 187 "Posterior distribution" (Section 2.12);
+   Remark 189 "Recognition and filling" (Section 2.12). -/
 /-- Still admissible fillings `A_p(x)`. -/
 def admFill (x : List Sym) (p : Ty) : Set As := {a | 0 < resMass μ Y pt ra x p a}
 
-/- Paper statements 120 (partial), 128 (partial). -/
+/- Paper: Definition 187 "Posterior distribution" (Section 2.12);
+   Definition 196 "Semantic hierarchy and embedding multiplicity" (Section 2.13). -/
 /-- Mass of the type `p` in the cylinder `x`. -/
 def typeMass (x : List Sym) (p : Ty) : ℝ := ∑ ω ∈ (cyl Y x).filter (fun ω => pt ω = p), μ ω
 
-/- Paper statements 120 (partial), 121 (partial), 130 (partial). -/
+/- Paper: Definition 187 "Posterior distribution" (Section 2.12);
+   Remark 189 "Recognition and filling" (Section 2.12);
+   Definition 199 "Variants of a level of the hierarchy" (Section 2.13). -/
 /-- Posterior probability of the type `r_x(p)`. -/
 def postType (x : List Sym) (p : Ty) : ℝ := typeMass μ Y pt x p / cylP μ Y x
 
-/- Paper statements 120 (partial), 121 (partial). -/
+/- Paper: Definition 187 "Posterior distribution" (Section 2.12);
+   Remark 189 "Recognition and filling" (Section 2.12). -/
 /-- Conditional law given the type `μ^p_x(E)`. -/
 def condLaw (x : List Sym) (p : Ty) (E : Finset Ω) : ℝ :=
   (∑ ω ∈ (cyl Y x ∩ E).filter (fun ω => pt ω = p), μ ω) / typeMass μ Y pt x p
 
-/- Paper statement 103 (partial). -/
+/- Paper: Definition 165 "Joint distribution" (Section 2.9). -/
 /-- Conditional probability of an event given a prefix `P(E | Ω_x)`. -/
 def condP (x : List Sym) (E : Finset Ω) : ℝ := (∑ ω ∈ cyl Y x ∩ E, μ ω) / cylP μ Y x
 
-/- Paper statement 120 (partial). -/
+/- Paper: Definition 187 "Posterior distribution" (Section 2.12). -/
 /-- Support of a feature `g` at a prefix `x`: the values with positive residual mass.
 The feature `g = h ∘ pt` gives the coarse type, the feature `ω ↦ [s(ω)]` the content class. -/
 def featSupp {Z : Type*} [DecidableEq Z] (g : Ω → Z) (x : List Sym) : Set Z :=
   {z | 0 < ∑ ω ∈ (cyl Y x).filter (fun ω => g ω = z), μ ω}
 
 omit [DecidableEq Ω] in
-/- Paper statement 120 (partial). -/
+/- Paper: Definition 187 "Posterior distribution" (Section 2.12). -/
 /-- `r_x(p) = (1/P(x)) Σ_a M_x(p,a)`, as in the paper. -/
 theorem typeMass_eq_sum (x : List Sym) (p : Ty) :
     typeMass μ Y pt x p = ∑ a ∈ univ.image ra, resMass μ Y pt ra x p a := by
@@ -74,7 +85,7 @@ theorem typeMass_eq_sum (x : List Sym) (p : Ty) :
   rw [Finset.filter_filter]
 
 omit [DecidableEq Ω] in
-/- Paper statement 122 (partial). -/
+/- Paper: Theorem 190 "Posterior distribution" (Section 2.12). -/
 theorem cyl_append_subset (x y : List Sym) : cyl Y (x ++ y) ⊆ cyl Y x := by
   intro ω hω
   simp only [cyl, mem_filter, mem_univ, true_and] at hω ⊢
@@ -83,14 +94,16 @@ theorem cyl_append_subset (x y : List Sym) : cyl Y (x ++ y) ⊆ cyl Y x := by
 variable {μ}
 
 omit [DecidableEq Ω] in
-/- Paper statements 122 (partial), 471 (full). -/
+/- Paper: Theorem 190 "Posterior distribution" (Section 2.12);
+   Lemma 824 "Continuation and type" (Appendix G.3). -/
 theorem resMass_mono (hμ : ∀ ω, 0 ≤ μ ω) (x y : List Sym) (p : Ty) (a : As) :
     resMass μ Y pt ra (x ++ y) p a ≤ resMass μ Y pt ra x p a :=
   Finset.sum_le_sum_of_subset_of_nonneg (filter_subset_filter _ (cyl_append_subset Y x y))
     (fun ω _ _ => hμ ω)
 
 omit [DecidableEq Ω] in
-/- Paper statements 122 (partial), 131 (partial). -/
+/- Paper: Theorem 190 "Posterior distribution" (Section 2.12);
+   Lemma 200 "Narrowing of variants" (Section 2.13). -/
 /-- Item 1: the possible types do not expand. -/
 theorem possTypes_mono (hμ : ∀ ω, 0 ≤ μ ω) (x y : List Sym) :
     possTypes μ Y pt ra (x ++ y) ⊆ possTypes μ Y pt ra x := by
@@ -98,14 +111,14 @@ theorem possTypes_mono (hμ : ∀ ω, 0 ≤ μ ω) (x y : List Sym) :
   exact ⟨a, lt_of_lt_of_le ha (resMass_mono Y pt ra hμ x y p a)⟩
 
 omit [DecidableEq Ω] in
-/- Paper statement 122 (partial). -/
+/- Paper: Theorem 190 "Posterior distribution" (Section 2.12). -/
 /-- Item 1: the admissible fillings do not expand. -/
 theorem admFill_mono (hμ : ∀ ω, 0 ≤ μ ω) (x y : List Sym) (p : Ty) :
     admFill μ Y pt ra (x ++ y) p ⊆ admFill μ Y pt ra x p := fun a ha =>
   lt_of_lt_of_le ha (resMass_mono Y pt ra hμ x y p a)
 
 omit [DecidableEq Ω] in
-/- Paper statement 122 (partial). -/
+/- Paper: Theorem 190 "Posterior distribution" (Section 2.12). -/
 /-- Item 1: the support of any feature, in particular of the coarse type and of the content
 class, does not expand. -/
 theorem featSupp_mono (hμ : ∀ ω, 0 ≤ μ ω) {Z : Type*} [DecidableEq Z] (g : Ω → Z)
@@ -124,7 +137,8 @@ theorem possTypes_nonempty (hμ : ∀ ω, 0 ≤ μ ω) {x : List Sym} (hx : 0 < 
   exact Finset.single_le_sum (fun ω' _ => hμ ω') (mem_filter.mpr ⟨hω, rfl, rfl⟩)
 
 omit [DecidableEq Ω] in
-/- Paper statements 122 (partial), 471 (full). -/
+/- Paper: Theorem 190 "Posterior distribution" (Section 2.12);
+   Lemma 824 "Continuation and type" (Appendix G.3). -/
 /-- Item 1: an exactly recognized type is preserved on all continuations
 of positive mass. -/
 theorem exact_type_persists (hμ : ∀ ω, 0 ≤ μ ω) {x y : List Sym} {p : Ty}
@@ -139,7 +153,8 @@ theorem exact_type_persists (hμ : ∀ ω, 0 ≤ μ ω) {x y : List Sym} {p : Ty
   rw [← hqp]
   exact hq
 
-/- Paper statements 121 (partial), 122 (partial). -/
+/- Paper: Remark 189 "Recognition and filling" (Section 2.12);
+   Theorem 190 "Posterior distribution" (Section 2.12). -/
 /-- Item 1: the set of fillings can strictly decrease. Example: two
 realizations with texts `[0,0]` and `[0,1]`, one type and a filling equal to the last symbol. -/
 theorem admFill_strict_example :
@@ -176,7 +191,8 @@ theorem condTerm (hμ : ∀ ω, 0 ≤ μ ω) (x : List Sym) (p : Ty) (E : Finset
     simp
   · rw [div_mul_div_comm, mul_comm (typeMass μ Y pt x p), mul_div_mul_right _ _ h0]
 
-/- Paper statements 122 (partial), 471 (full). -/
+/- Paper: Theorem 190 "Posterior distribution" (Section 2.12);
+   Lemma 824 "Continuation and type" (Appendix G.3). -/
 /-- Item 2: the law of the future is a mixture over types. -/
 theorem future_mixture (hμ : ∀ ω, 0 ≤ μ ω) (x : List Sym) (E : Finset Ω) :
     condP μ Y x E = ∑ p ∈ univ.image pt, postType μ Y pt x p * condLaw μ Y pt x p E := by
@@ -186,7 +202,7 @@ theorem future_mixture (hμ : ∀ ω, 0 ≤ μ ω) (x : List Sym) (E : Finset Ω
   congr 1
   exact (Finset.sum_fiberwise_of_maps_to (fun ω _ => mem_image_of_mem pt (mem_univ ω)) μ).symm
 
-/- Paper statement 122 (partial). -/
+/- Paper: Theorem 190 "Posterior distribution" (Section 2.12). -/
 /-- Item 3: refinement is the restriction of the conditional measure to `Ω_{xy}` with normalization. -/
 theorem refine_restrict (hμ : ∀ ω, 0 ≤ μ ω) (x y : List Sym) (E : Finset Ω)
     (hxy : 0 < cylP μ Y (x ++ y)) :
@@ -221,7 +237,8 @@ theorem refine_condLaw (hμ : ∀ ω, 0 ≤ μ ω) (x y : List Sym) (p : Ty) (E 
   · rw [div_div_div_cancel_right₀ h0]
     rfl
 
-/- Paper statements 122 (partial), 131 (partial). -/
+/- Paper: Theorem 190 "Posterior distribution" (Section 2.12);
+   Lemma 200 "Narrowing of variants" (Section 2.13). -/
 /-- Item 3: Bayes' formula for the posterior probability of a type. -/
 theorem refine_bayes (hμ : ∀ ω, 0 ≤ μ ω) (x y : List Sym) (p : Ty)
     (hxy : 0 < cylP μ Y (x ++ y)) :
@@ -258,7 +275,8 @@ theorem mix_bound {m mp m' e ep e' : ℝ} (hm : 0 < m) (hm_eq : m = mp + m') (he
     · rw [div_le_one hm, he, hm_eq, hep, ← hmp]
       linarith
 
-/- Paper statements 122 (partial), 471 (full). -/
+/- Paper: Theorem 190 "Posterior distribution" (Section 2.12);
+   Lemma 824 "Continuation and type" (Appendix G.3). -/
 /-- Item 4: `|P(E | Ω_x) − μ^p_x(E)| ≤ 1 − r_x(p)` for every event `E`;
 hence for `r_x(p) ≥ 1 − ε` the total variation of the laws of the future is at most `ε`. -/
 theorem future_close (hμ : ∀ ω, 0 ≤ μ ω) (x : List Sym) (p : Ty) (E : Finset Ω)
@@ -293,7 +311,8 @@ theorem tests_dist (hμ : ∀ ω, 0 ≤ μ ω) {J : Type*} [Fintype J] (Bt : J �
   rw [Real.dist_eq]
   exact future_close Y pt hμ x p (Bt j) hx
 
-/- Paper statements 124 (full), 473 (partial). -/
+/- Paper: Proposition 192 "Geometry of type tests" (Section 2.12);
+   Proposition 826 "Recognition by tests" (Appendix G.3). -/
 /-- Item 1: `dist_∞(E_x, C_p) ≤ ε`. Convexity, compactness and the embedding
 `C_p ⊆ [0,1]^d` are not needed for this item. -/
 theorem type_tests_close (hμ : ∀ ω, 0 ≤ μ ω) {J : Type*} [Fintype J] (Bt : J → Finset Ω)
@@ -304,7 +323,8 @@ theorem type_tests_close (hμ : ∀ ω, 0 ≤ μ ω) {J : Type*} [Fintype J] (Bt
   have h1 := tests_dist Y pt hμ Bt x hx p
   exact (Metric.infDist_le_dist_of_mem hp).trans (by linarith)
 
-/- Paper statements 124 (full), 473 (partial). -/
+/- Paper: Proposition 192 "Geometry of type tests" (Section 2.12);
+   Proposition 826 "Recognition by tests" (Appendix G.3). -/
 /-- Item 2: if `‖E − E_x‖_∞ ≤ η` and `2(ε + η) < γ`, the type `p` is the unique
 minimum of the distance `q ↦ dist_∞(E, C_q)`. Only nonemptiness of the sets `C_q` is needed. -/
 theorem type_tests_unique (hμ : ∀ ω, 0 ≤ μ ω) {J : Type*} [Fintype J] (Bt : J → Finset Ω)
@@ -389,7 +409,7 @@ theorem cell_sum (μ f : Ω → ℝ) (obs : T → Ω → Z) (hμ : ∀ ω, 0 ≤
     simp
   · field_simp
 
-/- Paper statement 472 (full). -/
+/- Paper: Lemma 825 "Simultaneous protection up to the horizon" (Appendix G.3). -/
 /-- Doob's maximal inequality for a nonnegative martingale of conditional means over
 successively refined partitions. No sign condition on `δ` is needed: for `δ ≤ 0` the left-hand side is nonpositive. -/
 theorem doob_maximal (μ f : Ω → ℝ) (obs : ℕ → Ω → Z) (hμ : ∀ ω, 0 ≤ μ ω) (hf : ∀ ω, 0 ≤ f ω)
@@ -480,7 +500,8 @@ theorem prefObs_refine :
 
 variable {μ}
 
-/- Paper statements 123 (full), 472 (full). -/
+/- Paper: Theorem 191 "Stability of early recognition" (Section 2.12);
+   Lemma 825 "Simultaneous protection up to the horizon" (Appendix G.3). -/
 /-- If `r_k = μ(B | Ω_x) ≥ 1 − ε`, then the probability of at least one drop
 of the posterior probability to `1 − δ` on the interval `[k, N]` is at most `ε/δ`. It suffices that `δ > 0`. -/
 theorem early_recognition_stable (hμ : ∀ ω, 0 ≤ μ ω) (B : Finset Ω) (x : List Sym)

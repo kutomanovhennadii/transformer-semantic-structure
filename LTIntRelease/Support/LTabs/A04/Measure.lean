@@ -1,5 +1,6 @@
 /- Shared formal support for the paper results.
-Related numbered paper statements: 6. -/
+In the paper: Section 1.2.
+Related paper statements: Proposition 16. -/
 import LTIntRelease.Support.LTabs.A04.Core
 import LTIntRelease.Support.Literature.Measures
 
@@ -13,7 +14,7 @@ variable {I Y Z F : Type*} [DecidableEq I]
   [MeasurableSpace Z] [MeasurableSingletonClass Z]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
-/- Paper statement 6 (partial). -/
+/- Paper: Proposition 16 "Measure representation" (Section 1.2). -/
 /-- The measure is supported on the declared, position-labelled atoms.
     Nonnegative real masses are converted to ENNReal before constructing it. -/
 def atomic (J : Finset I) (p : I → Y) (a : I → ℝ) : Measure Y :=
@@ -30,7 +31,7 @@ theorem atomic_integrable (J : Finset I) (p : I → Y) (a : I → ℝ)
     rw [atomic,Finset.sum_insert hj]
     exact hs.add_measure ih
 
-/- Paper statement 6 (partial). -/
+/- Paper: Proposition 16 "Measure representation" (Section 1.2). -/
 theorem atomic_integral (J : Finset I) (p : I → Y) (a : I → ℝ)
     (ha : ∀ j ∈ J,0 ≤ a j) (v : Y → F) :
     (∫ y, v y ∂atomic J p a)=avg J a (fun j => v (p j)) := by
@@ -58,7 +59,7 @@ theorem atomic_univ (J : Finset I) (p : I → Y) (a : I → ℝ)
   rw [h,← ENNReal.ofReal_sum_of_nonneg (fun j hj => ha.1 j hj),← mass,ha.2]
   simp
 
-/- Paper statement 6 (partial). -/
+/- Paper: Proposition 16 "Measure representation" (Section 1.2). -/
 theorem atomic_singleton (J : Finset I) (p : I → Y) (a : I → ℝ)
     (hp : Function.Injective p) (j : I) (hj : j ∈ J) :
     atomic J p a {p j}=ENNReal.ofReal (a j) := by
@@ -97,7 +98,7 @@ theorem atomic_restrict (J : Finset I) (p : I → Y) (a : I → ℝ)
     simp [Measure.smul_apply,Measure.dirac_apply,Set.indicator_apply,Set.mem_inter_iff,h]
   · simp [Measure.smul_apply,Measure.dirac_apply,h]
 
-/- Paper statement 6 (partial). -/
+/- Paper: Proposition 16 "Measure representation" (Section 1.2). -/
 theorem normalized_atom_integral (J : Finset I) (hJ : J.Nonempty)
     (p : I → Y) (w : I → ℝ) (hw : ∀ j ∈ J,0<w j)
     (v : Y → F) :

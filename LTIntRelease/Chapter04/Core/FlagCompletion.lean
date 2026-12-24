@@ -1,5 +1,6 @@
 /- Operational factorization and semantic capacity.
-Related numbered paper statements: 153, 154, 162, 164. -/
+In the paper: Sections 3.2, 3.4.
+Related paper statements: Definition 244, Theorem 246, Proposition 261, Theorem 266. -/
 import LTIntRelease.Chapter04.Core.Flag
 import LTIntRelease.Chapter04.Core.JointExtension
 import LTIntRelease.Chapter04.Core.FunctionalCompletion
@@ -19,7 +20,7 @@ def dependentFlag (D : Submodule ℝ H) (F : ∀ i, V i →ₗ[ℝ] H) :
   | 0 => D
   | i+1 => dependentFlag D F i ⊔ LinearMap.range (F i)
 
-/- Paper statement 154 (partial). -/
+/- Paper: Theorem 246 "Completeness of the linear and affine flags" (Section 3.2). -/
 theorem dependentFlag_iff_steps (D : Submodule ℝ H)
     (F G : ∀ i, V i →ₗ[ℝ] H) (N : ℕ) :
     (∀ i ≤ N, dependentFlag D F i = dependentFlag D G i) ↔
@@ -134,7 +135,8 @@ private theorem extend_prefix_transport
     change d.symm (e u+corr 0,vmap 0) = _
     simp
 
-/- Paper statements 154 (partial), 164 (partial). -/
+/- Paper: Theorem 246 "Completeness of the linear and affine flags" (Section 3.2);
+   Theorem 266 "Joint channel-positional classification" (Section 3.4). -/
 /-- Complete coherent prefix transport, including heterogeneous block dimensions.
     The coefficient-side triangular equivalences preserve every earlier embedding;
     dualizing in the fixed coordinate spaces gives the causal state-side map.
@@ -188,7 +190,7 @@ theorem triangular_transport_complete
     · rintro z ⟨u,rfl⟩
       exact ⟨e i u,(he i hi u).symm⟩
 
-/- Paper statement 164 (partial). -/
+/- Paper: Theorem 266 "Joint channel-positional classification" (Section 3.4). -/
 /-- The same channel map acts on the whole table. Scalar positional mixing
     is the one-dimensional specialization of the coherent coefficient transport. -/
 theorem shared_channel_position_complete
@@ -227,8 +229,6 @@ theorem shared_channel_position_complete
       ⟨e,hE,he,hp⟩⟩
 
 
--- Insert inside FlagCompletion.lean namespace / noncomputable section.
--- Additional import: Mathlib.LinearAlgebra.Dual.Defs
 -- Instantiation for finite-dimensional spaces uses Module.IsReflexive.
 
 def stateDualTransport {E : Type*} [AddCommGroup E] [Module ℝ E]
@@ -275,7 +275,8 @@ theorem stateDualTransport_agrees {E O : Type*}
   change φ (stateDualTransport e (x a))=φ (y a)
   rw [stateDualTransport_pairing,← h]
 
-/- Paper statements 154 (partial), 162 (partial). -/
+/- Paper: Theorem 246 "Completeness of the linear and affine flags" (Section 3.2);
+   Proposition 261 "Complete invariants of general channel actions" (Section 3.4). -/
 /-- Keeping the constant coefficient fixed makes a linear map of augmented
     states a genuine affine equivalence of their state spaces. -/
 theorem augmented_transport_affine {E : Type*} [AddCommGroup E] [Module ℝ E]
@@ -317,7 +318,7 @@ theorem augmented_transport_affine {E : Type*} [AddCommGroup E] [Module ℝ E]
   change (C (1,x)).2=(C (0,x)).2+(C (1,0)).2
   rw [show ((1,x) : ℝ×E)=(0,x)+(1,0) from by simp,map_add] <;> rfl
 
--- Append to FlagCompletion.lean after F2 bridges.
+-- Evaluations on fixed labels.
 -- These definitions are canonical evaluations on fixed labels, not a new model.
 
 def coefficientTable {E O : Type*} [AddCommGroup E] [Module ℝ E]
@@ -385,7 +386,8 @@ theorem prefixCoefficientDecomp_inclusion {E E' B : Type*}
   change φ (d z).1+0=φ (d z).1
   abel
 
-/- Paper statements 153 (partial), 154 (partial). -/
+/- Paper: Definition 244 "Function spaces and the distinguishability relation" (Section 3.2);
+   Theorem 246 "Completeness of the linear and affine flags" (Section 3.2). -/
 /-- Exact range of the table evaluation in any finite coordinate system:
     the functional span of its coordinate functions. -/
 theorem coefficientTable_range_eq_span {O J : Type*} [Fintype J]
@@ -425,7 +427,7 @@ theorem coefficientTable_range_eq_span {O J : Type*} [Fintype J]
         map_smul' := by intro c a; rfl }
     exact ⟨φ,rfl⟩
 
-/- Paper statement 154 (partial). -/
+/- Paper: Theorem 246 "Completeness of the linear and affine flags" (Section 3.2). -/
 /-- Full state-side theorem for typed prefixes and shared label restrictions.
     The prefix maps are the actual product projections. Every earlier chosen
     block is reused at all later labels (including pooled lengths). -/
@@ -508,7 +510,7 @@ theorem state_table_causal_complete
     · rintro z ⟨φ,rfl⟩
       exact ⟨(C i).dualMap φ,(he φ).symm⟩
 
-/- Paper statement 154 (partial). -/
+/- Paper: Theorem 246 "Completeness of the linear and affine flags" (Section 3.2). -/
 /-- Preservation of the constant augmented coordinate propagates through the
     actual prefix projection chain. Together with augmented_transport_affine
     this yields the affine branch without a second independent construction. -/
@@ -529,7 +531,8 @@ theorem augmented_prefix_preserves_constant
     rw [hc i (by omega),ih (by omega)]
 
 
-/- Paper statements 153 (partial), 154 (partial). -/
+/- Paper: Definition 244 "Function spaces and the distinguishability relation" (Section 3.2);
+   Theorem 246 "Completeness of the linear and affine flags" (Section 3.2). -/
 /-- Evaluation of all linear functionals on the augmented state (1,x)
     is exactly the original affine span, not an additional invariant. -/
 theorem affineAugmented_range_eq {O J : Type*} [Fintype J] (x : O → J → ℝ) :

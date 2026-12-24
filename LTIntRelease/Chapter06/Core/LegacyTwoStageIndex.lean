@@ -1,5 +1,6 @@
 /- Formation and reuse of semantic structures.
-Related numbered paper statements: 491. -/
+In the paper: Appendix G.5.
+Related paper statements: Proposition 844. -/
 import LTIntRelease.Chapter06.Core.LegacyIndexAttention
 
 import Mathlib.Data.Nat.Log
@@ -201,7 +202,7 @@ theorem second_stage_score_gap (L : IndexReadLayout I n)
 -- Quantitative numerical witness for actual ordinary tokens. The
 -- only dependence on B is the natural table-token property htable.
 
-/- Paper statement 491 (partial). -/
+/- Paper: Proposition 844 "Two attention blocks" (Appendix G.5). -/
 theorem actual_two_stage_index_read (L : IndexReadLayout I n)
     (tok : I→IndexToken n) (B : IndexBits n) (u v : Fin n)
     (hu : tok L.first=.name (.a u)) (hv : tok L.second=.base (.inr v))

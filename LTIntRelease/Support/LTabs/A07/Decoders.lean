@@ -1,5 +1,6 @@
 /- Shared formal support for the paper results.
-Related numbered paper statements: 57. -/
+In the paper: Section 1.6.
+Related paper statements: Definition 84. -/
 import LTIntRelease.Support.LTabs.A07.Affine
 
 open Set Filter
@@ -99,7 +100,7 @@ theorem cosine_margin {X A : Type*} [NormedAddCommGroup X] [InnerProductSpace �
   unfold margin
   rw [cosine_identity e h a hh (he a),cosine_identity e h b hh (he b),inner_sub_left,sub_div]
 
-/- Paper statement 57 (full). -/
+/- Paper: Definition 84 "Softmax with temperature" (Section 1.6). -/
 def softmaxT {A : Type*} [Fintype A] (z : A → ℝ) (tau : ℝ) (a : A) : ℝ :=
   Real.exp (z a/tau) / ∑ b, Real.exp (z b/tau)
 

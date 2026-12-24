@@ -1,29 +1,8 @@
-/- Semantic invariants and carriers. See the README for exact paper-number references. -/
-import LTIntRelease.Chapter02.Core.Observation
-import LTIntRelease.Chapter04.Core.OperationalFactor
-import LTIntRelease.Chapter04.Core.OperationalTransfer
-import LTIntRelease.Chapter05.Core.CausalUse
-import LTIntRelease.Chapter06.Core.ActualReuse
-import LTIntRelease.Chapter06.Core.ConditionalUse
-import LTIntRelease.Chapter06.Core.CoupledSubstitution
-import LTIntRelease.Chapter06.Core.DirectionalProjection
-import LTIntRelease.Chapter06.Core.FiniteTransport
-import LTIntRelease.Chapter06.Core.FullClassQBridge
-import LTIntRelease.Chapter06.Core.GroupConditionalUse
-import LTIntRelease.Chapter06.Core.LegacyAnalyticNull
-import LTIntRelease.Chapter06.Core.LegacyNaturalEconomicSwap
-import LTIntRelease.Chapter06.Core.MarkedSuffixAssembly
-import LTIntRelease.Chapter06.Core.PhysicalKernel
-import LTIntRelease.Chapter07.Core.AtomicLocalization
-import LTIntRelease.Chapter07.Core.CacheFactor
-import LTIntRelease.Chapter07.Core.CacheIdentification
-import LTIntRelease.Chapter07.Core.CatalogueBridges
-import LTIntRelease.Chapter07.Core.Counting
-import LTIntRelease.Chapter07.Core.DuplicateWitness
-import LTIntRelease.Chapter07.Core.ExactReduction
-import LTIntRelease.Chapter07.Core.Localization
-import LTIntRelease.Chapter07.Core.PhysicalWitness
-import LTIntRelease.Chapter07.Core.Reduction
-import LTIntRelease.Chapter07.Core.Regressions
-import LTIntRelease.Chapter07.Core.SemanticInterface
-import LTIntRelease.Chapter07.Core.Specializations
+/- Chapter 7 of the paper. The numbered statements are in the files `Chapter07/SectionNN.lean`,
+one file for each section of the paper with formalized statements; the helper lemmas are in the folders `Chapter07/SectionNN`. -/
+import LTIntRelease.Chapter07.Section01
+import LTIntRelease.Chapter07.Section02
+import LTIntRelease.Chapter07.Section03
+import LTIntRelease.Chapter07.Section04
+import LTIntRelease.Chapter07.Section05
+import LTIntRelease.Chapter07.Section06
