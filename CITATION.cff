@@ -6,8 +6,8 @@ authors:
   - given-names: Hennadii
     family-names: Kutomanov
     affiliation: "Independent researcher"
-version: 1.1.0
-date-released: "2026-12-24"
+version: 1.1.1
+date-released: "2026-12-26"
 doi: "10.5281/zenodo.25426083"
 license: MIT
 repository-code: "https://github.com/kutomanovhennadii/transformer-semantic-structure"
@@ -18,5 +18,5 @@ preferred-citation:
     - given-names: Hennadii
       family-names: Kutomanov
       affiliation: "Independent researcher"
-  journal: "arXiv preprint (identifier to be added)"
+  journal: "arXiv preprint arXiv:2612.41131"
   year: 2026

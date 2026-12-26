@@ -1,4 +1,4 @@
-\begin{thebibliography}{331}
+\begin{thebibliography}{332}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -9,6 +9,7 @@
 Atticus Geiger, Hanson Lu, Thomas Icard, and Christopher Potts.
 \newblock Causal abstractions of neural networks.
 \newblock In \emph{Advances in Neural Information Processing Systems}, volume~34, 2021.
+\newblock \doi{10.48550/arXiv.2106.02997}.
 \newblock \href{https://arxiv.org/abs/2106.02997}{arXiv:2106.02997}.
 
 \bibitem[Lindsey et~al.(2025)Lindsey, Gurnee, Ameisen, Chen, Pearce, Turner, Citro, Abrahams, Carter, Hosmer, Marcus, Sklar, Templeton, Bricken, McDougall, Cunningham, Henighan, Jermyn, Jones, Persic, Qi, Thompson, Zimmerman, Rivoire, Conerly, Olah, and Batson]{pci-lindsey2025biology}
@@ -65,6 +66,7 @@ Atticus Geiger, Duligur Ibeling, Amir Zur, Maheep Chaudhary, Sonakshi Chauhan, J
 Itamar Hadad, Guy Katz, and Shahaf Bassan.
 \newblock Formal mechanistic interpretability: Automated circuit discovery with provable guarantees.
 \newblock In \emph{International Conference on Learning Representations}, 2026.
+\newblock \doi{10.48550/arXiv.2602.16823}.
 \newblock arXiv:2602.16823v1.
 
 \bibitem[An and Du(2026)]{p07-an2026}
@@ -138,6 +140,7 @@ Adam Shai, Loren Amdahl-Culleton, Casper~L. Christensen, Henry~R. Bigelow, Ferna
 Jacob Andreas.
 \newblock Measuring compositionality in representation learning.
 \newblock In \emph{International Conference on Learning Representations}, 2019.
+\newblock \doi{10.48550/arXiv.1902.07181}.
 \newblock \url{https://arxiv.org/abs/1902.07181}.
 
 \bibitem[Wang et~al.(2026)Wang, Minegishi, Zhang, Cao, and Matsuo]{c5-wang}
@@ -177,6 +180,7 @@ David Sprunger and Shin-ya Katsumata.
 Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan~N. Gomez, {\L}ukasz Kaiser, and Illia Polosukhin.
 \newblock Attention is all you need.
 \newblock In \emph{Advances in Neural Information Processing Systems 30}, 2017.
+\newblock \doi{10.48550/arXiv.1706.03762}.
 \newblock \url{https://arxiv.org/abs/1706.03762}.
 
 \bibitem[Shaw et~al.(2018)Shaw, Uszkoreit, and Vaswani]{p00-shaw2018relative}
@@ -199,6 +203,7 @@ Jianlin Su, Murtadha Ahmed, Yu~Lu, Shengfeng Pan, Wen Bo, and Yunfeng Liu.
 Ofir Press, Noah~A. Smith, and Mike Lewis.
 \newblock Train short, test long: Attention with linear biases enables input length extrapolation.
 \newblock In \emph{International Conference on Learning Representations}, 2022.
+\newblock \doi{10.48550/arXiv.2108.12409}.
 \newblock URL \url{https://arxiv.org/abs/2108.12409}.
 \newblock arXiv:2108.12409.
 
@@ -253,6 +258,7 @@ Noam Shazeer.
 Ruibin Xiong, Yunchang Yang, Di~He, Kai Zheng, Shuxin Zheng, Chen Xing, Huishuai Zhang, Yanyan Lan, Liwei Wang, and Tie-Yan Liu.
 \newblock On layer normalization in the transformer architecture.
 \newblock In \emph{International Conference on Machine Learning}, 2020.
+\newblock \doi{10.48550/arXiv.2002.04745}.
 \newblock URL \url{https://arxiv.org/abs/2002.04745}.
 \newblock arXiv:2002.04745.
 
@@ -281,12 +287,14 @@ Marco~Antonio Armenta and Pierre-Marc Jodoin.
 Saleh Ashkboos, Maximilian~L. Croci, Marcelo~Gennari do~Nascimento, Torsten Hoefler, and James Hensman.
 \newblock {SliceGPT}: Compress large language models by deleting rows and columns.
 \newblock In \emph{The Twelfth International Conference on Learning Representations (ICLR)}, 2024.
+\newblock \doi{10.48550/arXiv.2401.15024}.
 \newblock \url{https://arxiv.org/abs/2401.15024}.
 
 \bibitem[Tran et~al.(2025)Tran, Vo, {An Nguyen The}, {Tho Tran Huu}, Nguyen-Nhat, Tran, Pham, and Nguyen]{p00-tran2025equivariant}
 Viet-Hoang Tran, Thieu~N. Vo, {An Nguyen The}, {Tho Tran Huu}, Minh-Khoi Nguyen-Nhat, Thanh Tran, Duy-Tung Pham, and Tan~M. Nguyen.
 \newblock Equivariant neural functional networks for transformers.
 \newblock In \emph{International Conference on Learning Representations}, 2025.
+\newblock \doi{10.48550/arXiv.2410.04209}.
 \newblock URL \url{https://arxiv.org/abs/2410.04209v2}.
 \newblock arXiv:2410.04209v2.
 
@@ -325,6 +333,7 @@ Matthias Hein and Maksym Andriushchenko.
 Andrey Malinin and Mark Gales.
 \newblock Uncertainty estimation in autoregressive structured prediction.
 \newblock In \emph{International Conference on Learning Representations}, 2021.
+\newblock \doi{10.48550/arXiv.2002.07650}.
 \newblock URL \url{https://arxiv.org/abs/2002.07650v5}.
 \newblock arXiv:2002.07650v5.
 
@@ -365,6 +374,7 @@ Lijia Yu, Xiao-Shan Gao, and Lijun Zhang.
 Tokio Kajitsuka and Issei Sato.
 \newblock On the optimal memorization capacity of transformers.
 \newblock In \emph{International Conference on Learning Representations (ICLR)}, 2025.
+\newblock \doi{10.48550/arXiv.2409.17677}.
 \newblock URL \url{https://arxiv.org/abs/2409.17677}.
 \newblock arXiv:2409.17677v2.
 
@@ -564,6 +574,7 @@ Frederick Jelinek and John~D. Lafferty.
 Rens Bod.
 \newblock A computational model of language performance: {Data Oriented Parsing}.
 \newblock In \emph{COLING 1992}, 1992.
+\newblock \doi{10.3115/992383.992386}.
 \newblock URL \url{https://aclanthology.org/C92-3126/}.
 
 \bibitem[Kapatsinski(2023)]{ltint-ladder-kapatsinski2023}
@@ -742,6 +753,7 @@ Gabriel Garcia.
 I.~M. Gel'fand and V.~A. Ponomarev.
 \newblock Remarks on the classification of a pair of commuting linear transformations in a finite-dimensional space.
 \newblock \emph{Functional Analysis and Its Applications}, 3:\penalty0 325--326, 1969.
+\newblock \doi{10.1007/BF01076321}.
 
 \bibitem[Belitskii and Sergeichuk(2003)]{p03-belitskii2003}
 Genrich~R. Belitskii and Vladimir~V. Sergeichuk.
@@ -1141,6 +1153,7 @@ David~P. Woodruff.
 Minghua Lin and Gord Sinnamon.
 \newblock The generalized wielandt inequality in inner product spaces.
 \newblock \emph{Eurasian Mathematical Journal}, 3\penalty0 (1):\penalty0 72--85, 2012.
+\newblock \doi{10.48550/arXiv.1201.6294}.
 \newblock URL \url{https://arxiv.org/abs/1201.6294}.
 
 \bibitem[Zahm et~al.(2020)Zahm, Constantine, Prieur, and Marzouk]{p03b-zahm2020}
@@ -1476,6 +1489,7 @@ Xiusi Li, S{\'e}kou-Oumar Kaba, and Siamak Ravanbakhsh.
 Maxime M{\'e}loux, Fran{\c c}ois Portet, Silviu Maniu, and Maxime Peyrard.
 \newblock Everything, everywhere, all at once: Is mechanistic interpretability identifiable?
 \newblock In \emph{International Conference on Learning Representations}, 2025.
+\newblock \doi{10.48550/arXiv.2502.20914}.
 \newblock Author order as in full conference paper and arXiv v1.
 
 \bibitem[Gneiting and Raftery(2007)]{ltint-training-gneiting2007}
@@ -1540,6 +1554,7 @@ Jochen Br{\"o}cker.
 Alexandre Perez-Lebel, Marine Le~Morvan, and Ga{\"e}l Varoquaux.
 \newblock Beyond calibration: Estimating the grouping loss of modern neural networks.
 \newblock In \emph{ICLR}, 2023.
+\newblock \doi{10.48550/arXiv.2210.16315}.
 \newblock \url{https://arxiv.org/abs/2210.16315}.
 
 \bibitem[Charpentier and {Fernandes Machado}(2026)]{c4-charpentier}
@@ -1569,6 +1584,7 @@ Noam Slonim and Naftali Tishby.
 Atticus Geiger, Zhengxuan Wu, Christopher Potts, Thomas Icard, and Noah~D. Goodman.
 \newblock Finding alignments between interpretable causal variables and distributed neural representations.
 \newblock In \emph{Conference on Causal Learning and Reasoning}, volume 236 of \emph{PMLR}, 2024.
+\newblock \doi{10.48550/arXiv.2303.02536}.
 \newblock \href{https://arxiv.org/abs/2303.02536}{arXiv:2303.02536}.
 
 \bibitem[Eckart and Young(1936)]{c4-ey}
@@ -1581,6 +1597,7 @@ Carl Eckart and Gale Young.
 Zhilin Yang, Zihang Dai, Ruslan Salakhutdinov, and William~W. Cohen.
 \newblock Breaking the softmax bottleneck: A high-rank {RNN} language model.
 \newblock In \emph{ICLR}, 2018.
+\newblock \doi{10.48550/arXiv.1711.03953}.
 \newblock \url{https://arxiv.org/abs/1711.03953}.
 
 \bibitem[Duvenaud et~al.(2016)Duvenaud, Maclaurin, and Adams]{c4-duvenaud}
@@ -1593,6 +1610,7 @@ David Duvenaud, Dougal Maclaurin, and Ryan~P. Adams.
 Ricky T.~Q. Chen, Yulia Rubanova, Jesse Bettencourt, and David Duvenaud.
 \newblock Neural ordinary differential equations.
 \newblock In \emph{Advances in Neural Information Processing Systems}, volume~31, 2018.
+\newblock \doi{10.48550/arXiv.1806.07366}.
 \newblock \url{https://arxiv.org/abs/1806.07366}.
 
 \bibitem[Riegler et~al.(2018)Riegler, Koliander, and B{\"o}lcskei]{c4-riegler}
@@ -1630,18 +1648,21 @@ Wilson Wu, John~X. Morris, and Lionel Levine.
 Mark Rofin, Jalal Naghiyev, and Michael Hahn.
 \newblock Understanding the emergence of seemingly useless features in next-token predictors.
 \newblock In \emph{International Conference on Learning Representations}, 2026.
+\newblock \doi{10.48550/arXiv.2603.14087}.
 \newblock \href{https://arxiv.org/abs/2603.14087}{arXiv:2603.14087}.
 
 \bibitem[Jacot et~al.(2018)Jacot, Gabriel, and Hongler]{ltint-alg-jacot2018}
 Arthur Jacot, Franck Gabriel, and Cl{\'e}ment Hongler.
 \newblock Neural tangent kernel: Convergence and generalization in neural networks.
 \newblock In \emph{Advances in Neural Information Processing Systems}, volume~31, 2018.
+\newblock \doi{10.48550/arXiv.1806.07572}.
 \newblock URL \url{https://arxiv.org/abs/1806.07572}.
 
 \bibitem[Yu et~al.(2020)Yu, Kumar, Gupta, Levine, Hausman, and Finn]{ltint-alg-yu2020}
 Tianhe Yu, Saurabh Kumar, Abhishek Gupta, Sergey Levine, Karol Hausman, and Chelsea Finn.
 \newblock Gradient surgery for multi-task learning.
 \newblock In \emph{Advances in Neural Information Processing Systems}, volume~33, 2020.
+\newblock \doi{10.48550/arXiv.2001.06782}.
 \newblock URL \url{https://arxiv.org/abs/2001.06782}.
 
 \bibitem[Fukumizu et~al.(2019)Fukumizu, Yamaguchi, Mototake, and Tanaka]{c5-fukumizu}
@@ -1697,6 +1718,7 @@ Thomas McGrath, Matthew Rahtz, J{\'a}nos Kram{\'a}r, Vladimir Mikulik, and Shane
 Cody Rushing and Neel Nanda.
 \newblock Explorations of self-repair in language models.
 \newblock In \emph{International Conference on Machine Learning}, 2024.
+\newblock \doi{10.48550/arXiv.2402.15390}.
 \newblock \href{https://arxiv.org/abs/2402.15390}{arXiv:2402.15390}.
 
 \bibitem[Vandereycken(2013)]{ltint-alg-vandereycken2013}
@@ -1721,6 +1743,7 @@ Victor~M. Panaretos and Yoav Zemel.
 Tianqi Chen, Ian Goodfellow, and Jonathon Shlens.
 \newblock {Net2Net}: Accelerating learning via knowledge transfer.
 \newblock In \emph{International Conference on Learning Representations}, 2016.
+\newblock \doi{10.48550/arXiv.1511.05641}.
 \newblock \href{https://arxiv.org/abs/1511.05641}{arXiv:1511.05641}.
 
 \bibitem[Gesmundo and Maile(2023)]{c5-gesmundo}
@@ -1799,12 +1822,14 @@ Raymond Reiter.
 Chiyuan Zhang, Samy Bengio, Moritz Hardt, Benjamin Recht, and Oriol Vinyals.
 \newblock Understanding deep learning requires rethinking generalization.
 \newblock In \emph{International Conference on Learning Representations}, 2017.
+\newblock \doi{10.48550/arXiv.1611.03530}.
 \newblock arXiv:1611.03530.
 
 \bibitem[Kajitsuka and Sato(2024)]{p06-kajitsuka2024}
 Tokio Kajitsuka and Issei Sato.
 \newblock Are transformers with one layer self-attention using low-rank weight matrices universal approximators?
 \newblock In \emph{International Conference on Learning Representations}, 2024.
+\newblock \doi{10.48550/arXiv.2307.14023}.
 \newblock arXiv:2307.14023.
 
 \bibitem[Li et~al.(2026)]{p06-li2026}
@@ -1841,6 +1866,7 @@ Zixuan Wang, Eshaan Nichani, Alberto Bietti, Alex Damian, Daniel Hsu, Jason~D. L
 Gail Weiss, Yoav Goldberg, and Eran Yahav.
 \newblock Thinking like transformers.
 \newblock In \emph{Proceedings of the 38th International Conference on Machine Learning}, volume 139 of \emph{Proceedings of Machine Learning Research}, pages 11080--11090, 2021.
+\newblock \doi{10.48550/arXiv.2106.06981}.
 \newblock Appendix~B.1 cited from \url{https://arxiv.org/abs/2106.06981v2}.
 
 \bibitem[Hayakawa and Sato(2025)]{p07-hayakawa2025}
@@ -1918,6 +1944,12 @@ Brenden~M. Lake and Marco Baroni.
 \newblock \emph{Nature}, 623:\penalty0 115--121, 2023.
 \newblock \doi{10.1038/s41586-023-06668-3}.
 \newblock \url{https://doi.org/10.1038/s41586-023-06668-3}.
+
+\bibitem[Kutomanov(2026)]{ltint-software}
+Hennadii Kutomanov.
+\newblock How transformers learn the semantic structure of language: Compositionality and invariants of internal representations.
+\newblock Zenodo, 2026.
+\newblock Software: {Lean}~4 formalization and sources of the paper. All versions: \url{https://doi.org/10.5281/zenodo.25426083}.
 
 \bibitem[Lindvall(1992)]{p01-lindvall1992}
 Torgny Lindvall.

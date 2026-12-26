@@ -18,7 +18,7 @@ statement of the paper, the Lean declarations that formalize it and the extent o
 
 - Paper (PDF): [paper/how-transformers-learn-semantic-structure.pdf](paper/how-transformers-learn-semantic-structure.pdf)
 - Archive of all versions: [doi.org/10.5281/zenodo.25426083](https://doi.org/10.5281/zenodo.25426083)
-- arXiv: identifier to be added
+- arXiv: [2612.41131](https://arxiv.org/abs/2612.41131)
 - Related open project of the author: [Instruction Capacity](https://github.com/kutomanovhennadii/instruction-capacity),
   a measurement bench for the instruction-following capacity of language models.
 
@@ -36,6 +36,7 @@ The paper and the Lean code follow each other.
 ## Repository layout
 
 - `paper/src/` holds the LaTeX sources of the paper and the bibliography file `.bbl`.
+- `paper/src/figures/make_figures.py` is the Python program that draws the five figures of the paper.
 - `paper/how-transformers-learn-semantic-structure.pdf` is the compiled paper.
 - `LTIntRelease/`, `LTIntRelease.lean`, `PaperIndex.lean`, `lakefile.toml`, `lean-toolchain` and
   `lake-manifest.json` form the Lean 4 project.
@@ -45,6 +46,8 @@ The paper and the Lean code follow each other.
 
 ## Versions
 
+- **1.1.1.** The program that draws the figures is added. The reference list of the paper cites the archive of
+  this repository, and DOIs are added to 26 references. The statements, the proofs and the Lean code are unchanged.
 - **1.1.0.** The exposition of the paper is rewritten and its statements are numbered anew. The Lean code now
   proves 393 of the 420 results of the paper, one file for each section; the other 27 are known mathematics and
   numerical examples.
@@ -71,6 +74,15 @@ no axioms of its own.
 The directory `paper/src` contains the sources and the `.bbl` file. Run `pdflatex` three times on
 `main.tex` in that directory.
 
+The figures are already in `paper/src/figures`. To draw them again, install matplotlib and run
+
+```
+python paper/src/figures/make_figures.py --out figures-new --font-dir PATH_TO_CM_UNICODE
+```
+
+`PATH_TO_CM_UNICODE` is the folder with the CMU Serif fonts (the package `cm-unicode` of TeX Live). With these
+fonts and matplotlib 3.11.2 the program gives the published files exactly.
+
 ## License
 
 The code is released under the MIT license (`LICENSE`). The text of the paper is released under the
@@ -87,7 +99,7 @@ See `CITATION.cff`. In BibTeX:
             Compositionality and Invariants of Internal Representations},
   year   = {2026},
   doi    = {10.5281/zenodo.25426083},
-  note   = {arXiv preprint, identifier to be added},
+  note   = {arXiv:2612.41131},
   url    = {https://github.com/kutomanovhennadii/transformer-semantic-structure}
 }
 ```
