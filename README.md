@@ -1,5 +1,7 @@
 # How Transformers Learn the Semantic Structure of Language: Compositionality and Invariants of Internal Representations
 
+[![Paperlane Lean: builds](https://pragyaangaur.dev/paperlane/lean/kutomanovhennadii/transformer-semantic-structure.svg)](https://pragyaangaur.dev/paperlane/lean/kutomanovhennadii/transformer-semantic-structure.html)
+
 Hennadii Kutomanov, independent researcher.
 
 The paper establishes conditions under which a causal transformer, trained to predict the next token,
