@@ -502,8 +502,11 @@ import LTIntRelease
 -- Lemma 451. Gradient as a sum over repetitions
 #print axioms LTIntRelease.LTInt.Ch5.gradient_over_repetitions
 
--- Lemma 452. Decrease of the risk under gradient descent
+-- Lemma 452. Decrease of the risk and directedness of training
 #print axioms LTIntRelease.LTInt.Ch5.risk_decrease
+#print axioms LTIntRelease.LTInt.Ch5.gradient_descent_directed
+#print axioms LTIntRelease.LTInt.Ch5.minibatch_descent_directed
+#print axioms LTIntRelease.LTInt.Ch5.adamw_directed
 
 -- Lemma 455. Refinement of the model distribution
 #print axioms LTIntRelease.LTInt.Ch5.refinement_of_model_distribution
@@ -717,6 +720,7 @@ import LTIntRelease
 
 -- Proposition 599. Acquisition under a lower bound on the adjoint Jacobian
 #print axioms LTIntRelease.LTInt.Ch6.acquisition_under_a_lower_bound_on_the_adjoint_jacobian
+#print axioms LTIntRelease.LTInt.Ch6.acquisition_in_the_metric_of_the_step
 
 -- Proposition 600. Elimination of accessible functional variability
 #print axioms LTIntRelease.LTInt.Ch6.elimination_of_accessible_functional_variability
@@ -1020,7 +1024,7 @@ import LTIntRelease
 -- Lemma 776. Sensitivity under several uses
 #print axioms LTIntRelease.LTInt.Ch8.sensitivity_under_several_uses
 
--- Theorem 777. Gradient training under a comparison of the cost of acquisition
+-- Theorem 777. Training under a comparison of the cost of acquisition
 #print axioms LTIntRelease.LTInt.Ch8.training_under_acquisition_cost
 
 -- Lemma 778. Progress condition through the gradient
@@ -1064,6 +1068,8 @@ import LTIntRelease
 
 -- Theorem 801. Accommodative homomorphism
 #print axioms LTIntRelease.LTInt.Ch8.accommodative_homomorphism
+#print axioms LTIntRelease.LTInt.Ch8.accommodative_homomorphism_of_steps
+#print axioms LTIntRelease.LTInt.Ch8.accommodation_finite_training
 
 -- Lemma 802. Stably positive saving
 #print axioms LTIntRelease.LTInt.Ch8.stably_positive_saving

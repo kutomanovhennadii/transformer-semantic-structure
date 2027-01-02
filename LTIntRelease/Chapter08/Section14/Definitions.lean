@@ -2,6 +2,7 @@
 import LTIntRelease.Chapter08.Section11
 import LTIntRelease.Chapter08.Section13
 import LTIntRelease.Chapter08.Core.Asymptotic
+import LTIntRelease.Chapter05.Section01.Directed
 
 namespace LTIntRelease.LTInt.Ch8
 open Finset P04 Ch5 Filter Topology
@@ -10,10 +11,11 @@ universe u v w x y z s r
 
 /-! ### Definition 799. Data of the theorem on accommodation
 
-The language is `A : LanguageAlgebra Q`, the expected risk is `L.R` for `L : PredictionSetting`,
-the catalog fixed before training is `C : TrialCatalog`, the trajectory is `θ`, `W t h` are the
-admissible ways of executing the history `h` at the step `t`, so that `(W t h).saving` is
-`G_t(h)`; the defect is `X.defect (θ t)`, and `S_t` is `savingError X W θ t`. The acts of a
+The language is `A : LanguageAlgebra Q`, the model is `L : PredictionSetting`, the catalog fixed
+before training is `C : TrialCatalog`, the trajectory `θ` is that of an arbitrary training method, which
+enters only through its steps `θ t - θ (t + 1)` (Definition 450), `W t h` are the admissible ways of executing the
+history `h` at the step `t`, so that `(W t h).saving` is `G_t(h)`; the defect is `X.defect (θ t)`,
+and `S_t` is `savingError X W θ t`. The acts of a
 history and its actually reached states are given by `P : TracedExecution A X θ`, and the declared
 domain by `K : P.DeclaredCovering`. -/
 
@@ -104,12 +106,40 @@ structure SeparatingUse (q : Q) (i : P.Site q) (c c' : A.SemClass q) where
 
 end TracedExecution
 
-/-- Definition 800. Conditions of accommodation. `K` is the declared domain, `W` gives the ways of
-execution, `η` is the training step, `t₀` is the step from which the training is consistent, `χ`,
-`ε` and `M` are the constants of the consistency, and `j` bounds the steps of change of route. -/
-structure AccommodationConditions (L : PredictionSetting Ω Tok E) (P : TracedExecution A X θ)
-    (K : P.DeclaredCovering) (W : ℕ → C.History → ExecutionWays.{r}) (η χ M : ℝ) (t₀ : ℕ)
-    (ε j : ℕ → ℝ) where
+/-- The conditions on the actual steps that the proof of Theorem 801 uses. The method enters only
+through its steps `θ t - θ (t + 1)`. `a t` is the rate of the training at the step `t`, `t₀` is the step from
+which the conditions hold, `e` is the systematic violation, `ν` is the noise, and `j` bounds the steps of
+change of route. Item 4 of Definition 800 implies them (`AccommodationConditions.toSteps`). -/
+structure StepConditions (X : CatalogExecution C E) (W : ℕ → C.History → ExecutionWays.{r})
+    (θ : ℕ → E) (a : ℕ → ℝ) (M : ℝ) (t₀ : ℕ) (e ν j : ℕ → ℝ) where
+  Route : Type z
+  route : E → Route
+  /-- the sum of the squared lengths of the steps is finite. -/
+  energy : Summable (fun t => ‖θ (t + 1) - θ t‖ ^ 2)
+  rate_nonneg : ∀ t, 0 ≤ a t
+  M_nonneg : 0 ≤ M
+  e_nonneg : ∀ t, 0 ≤ e t
+  e_summable : Summable e
+  /-- the sum of the series of the noise, which need not converge absolutely. -/
+  noiseSum : ℝ
+  noise_tendsto : Tendsto (fun n => ∑ t ∈ range n, ν t) atTop (𝓝 noiseSum)
+  j_nonneg : ∀ t, 0 ≤ j t
+  j_summable : Summable j
+  differentiable : ∀ t, t₀ ≤ t → ¬ RouteChange route θ t →
+    ∀ z ∈ segment ℝ (θ t) (θ (t + 1)), DifferentiableAt ℝ (fun z => ‖X.Y z‖ ^ 2) z
+  lipschitz : ∀ t, t₀ ≤ t → ¬ RouteChange route θ t →
+    ∀ z ∈ segment ℝ (θ t) (θ (t + 1)), ∀ z' ∈ segment ℝ (θ t) (θ (t + 1)),
+      ‖gradient (fun z => ‖X.Y z‖ ^ 2) z - gradient (fun z => ‖X.Y z‖ ^ 2) z'‖ ≤ M * ‖z - z'‖
+  /-- each step decreases the defect to the first order by at least `a_t S_t` up to `e_t + ν_t`. -/
+  directed : ∀ t, t₀ ≤ t → ¬ RouteChange route θ t →
+    a t * savingError X W θ t - e t - ν t ≤
+      inner (gradient (fun z => ‖X.Y z‖ ^ 2) (θ t)) (θ t - θ (t + 1))
+  changed : ∀ t, t₀ ≤ t → RouteChange route θ t →
+    X.defect (θ (t + 1)) ≤ X.defect (θ t) - a t * savingError X W θ t + j t + ν t
+
+/-- Definition 800, items 1-3. The conditions on the catalog of trials and on the internal
+representations. `K` is the declared domain. -/
+structure CatalogConditions (P : TracedExecution A X θ) (K : P.DeclaredCovering) where
   -- 1. coverage of operations
   /-- the result of each act is verified: it is needed after the act. -/
   result_live : ∀ h, ∀ i < (P.history h).length,
@@ -141,39 +171,103 @@ structure AccommodationConditions (L : PredictionSetting Ω Tok E) (P : TracedEx
   -- 3. separation of values
   separating : ∀ q i, ∀ c ∈ K.compared q i, ∀ c' ∈ K.compared q i, c ≠ c' →
     Nonempty (P.SeparatingUse q i c c')
-  -- 4. consistency of training
+
+/-- The conditions on the catalog together with the conditions on the actual steps of a training on the
+expected risk of `L`. -/
+structure StepAccommodation (L : PredictionSetting Ω Tok E) (P : TracedExecution A X θ)
+    (K : P.DeclaredCovering) (W : ℕ → C.History → ExecutionWays.{r}) (a : ℕ → ℝ) (M : ℝ) (t₀ : ℕ)
+    (e ν j : ℕ → ℝ) extends StepConditions X W θ a M t₀ e ν j, CatalogConditions P K where
+  training : L.Training θ
+
+/-- Definition 800, item 4. Consistency of the risk and of the defect along a directed training. The
+step of the training is `P_t ∇R(θ_t) + λ_t θ_t + ξ_t + n_t` (Definition 450). The direction
+`P_t ∇R(θ_t) + λ_t θ_t` decreases the defect to the first order by at least `a_t S_t` up to `e_t`; the series of
+the noise `ν_t = -⟨∇D(θ_t), ξ_t⟩` converges, and the deviations `n_t` are summable with the weights
+`‖∇D(θ_t)‖`. -/
+structure ConsistentTraining (L : PredictionSetting Ω Tok E) (X : CatalogExecution C E)
+    (W : ℕ → C.History → ExecutionWays.{r}) (θ : ℕ → E) (Pm : ℕ → E →L[ℝ] E) (lam : ℕ → ℝ)
+    (ξ n : ℕ → E) (a : ℕ → ℝ) (M : ℝ) (t₀ : ℕ) (e ν j : ℕ → ℝ) where
+  directed : L.DirectedTraining θ Pm lam ξ n
   Route : Type z
   route : E → Route
-  Λ : ℝ
-  training : L.SmoothTraining η Λ θ
-  χ_pos : 0 < χ
+  rate_nonneg : ∀ t, 0 ≤ a t
   M_nonneg : 0 ≤ M
-  ε_nonneg : ∀ t, 0 ≤ ε t
-  ε_summable : Summable ε
-  j_nonneg : ∀ t, 0 ≤ j t
-  j_summable : Summable j
+  e_nonneg : ∀ t, 0 ≤ e t
+  e_summable : Summable e
   differentiable : ∀ t, t₀ ≤ t → ¬ RouteChange route θ t →
     ∀ z ∈ segment ℝ (θ t) (θ (t + 1)), DifferentiableAt ℝ (fun z => ‖X.Y z‖ ^ 2) z
   lipschitz : ∀ t, t₀ ≤ t → ¬ RouteChange route θ t →
     ∀ z ∈ segment ℝ (θ t) (θ (t + 1)), ∀ z' ∈ segment ℝ (θ t) (θ (t + 1)),
       ‖gradient (fun z => ‖X.Y z‖ ^ 2) z - gradient (fun z => ‖X.Y z‖ ^ 2) z'‖ ≤ M * ‖z - z'‖
   consistent : ∀ t, t₀ ≤ t → ¬ RouteChange route θ t →
-    χ * savingError X W θ t - ε t ≤
-      inner (gradient (fun z => ‖X.Y z‖ ^ 2) (θ t)) (gradient L.R (θ t))
+    a t * savingError X W θ t - e t ≤
+      inner (gradient (fun z => ‖X.Y z‖ ^ 2) (θ t)) (Pm t (gradient L.R (θ t)) + lam t • θ t)
+  noise : ∀ t, t₀ ≤ t → ¬ RouteChange route θ t →
+    ν t = -(inner (gradient (fun z => ‖X.Y z‖ ^ 2) (θ t)) (ξ t) : ℝ)
+  /-- the sum of the series of the noise, which need not converge absolutely. -/
+  noiseSum : ℝ
+  noise_tendsto : Tendsto (fun n => ∑ t ∈ range n, ν t) atTop (𝓝 noiseSum)
+  deviations : Summable (fun t => ‖gradient (fun z => ‖X.Y z‖ ^ 2) (θ t)‖ * ‖n t‖)
+  j_nonneg : ∀ t, 0 ≤ j t
+  j_summable : Summable j
   changed : ∀ t, t₀ ≤ t → RouteChange route θ t →
-    X.defect (θ (t + 1)) ≤ X.defect (θ t) - η * χ * savingError X W θ t + j t
+    X.defect (θ (t + 1)) ≤ X.defect (θ t) - a t * savingError X W θ t + j t + ν t
+
+/-- Definition 800. Conditions of accommodation. `K` is the declared domain, `W` gives the ways of
+execution; items 1-3 are the conditions on the catalog, item 4 is the consistency of a directed
+training. -/
+structure AccommodationConditions (L : PredictionSetting Ω Tok E) (P : TracedExecution A X θ)
+    (K : P.DeclaredCovering) (W : ℕ → C.History → ExecutionWays.{r}) (Pm : ℕ → E →L[ℝ] E)
+    (lam : ℕ → ℝ) (ξ n : ℕ → E) (a : ℕ → ℝ) (M : ℝ) (t₀ : ℕ) (e ν j : ℕ → ℝ) extends
+    ConsistentTraining L X W θ Pm lam ξ n a M t₀ e ν j, CatalogConditions P K
+
+/-- `ε_t + ‖∇D(θ_t)‖ ‖n_t‖`: the systematic violation at the actual step. -/
+def stepViolation (X : CatalogExecution C E) (θ : ℕ → E) (n : ℕ → E) (e : ℕ → ℝ) (t : ℕ) : ℝ :=
+  e t + ‖gradient (fun z => ‖X.Y z‖ ^ 2) (θ t)‖ * ‖n t‖
+
+/-- The conditions of accommodation imply the conditions on the actual steps. -/
+def AccommodationConditions.toSteps {L : PredictionSetting Ω Tok E} {P : TracedExecution A X θ}
+    {K : P.DeclaredCovering} {W : ℕ → C.History → ExecutionWays.{r}} {Pm : ℕ → E →L[ℝ] E}
+    {lam : ℕ → ℝ} {ξ n : ℕ → E} {a : ℕ → ℝ} {M : ℝ} {t₀ : ℕ} {e ν j : ℕ → ℝ}
+    (H : AccommodationConditions L P K W Pm lam ξ n a M t₀ e ν j) :
+    StepAccommodation L P K W a M t₀ (stepViolation X θ n e) ν j :=
+  { toStepConditions :=
+      { Route := H.Route
+        route := H.route
+        energy := H.directed.energy
+        rate_nonneg := H.rate_nonneg
+        M_nonneg := H.M_nonneg
+        e_nonneg := fun t => add_nonneg (H.e_nonneg t) (mul_nonneg (norm_nonneg _) (norm_nonneg _))
+        e_summable := H.e_summable.add H.deviations
+        noiseSum := H.noiseSum
+        noise_tendsto := H.noise_tendsto
+        j_nonneg := H.j_nonneg
+        j_summable := H.j_summable
+        differentiable := H.differentiable
+        lipschitz := H.lipschitz
+        directed := fun t ht hR => by
+          have h1 := H.consistent t ht hR
+          have h2 := H.noise t ht hR
+          have h3 := neg_le_of_abs_le (abs_real_inner_le_norm
+            (gradient (fun z => ‖X.Y z‖ ^ 2) (θ t)) (n t))
+          rw [H.directed.step t, inner_add_right, inner_add_right]
+          unfold stepViolation
+          linarith
+        changed := H.changed }
+    toCatalogConditions := H.toCatalogConditions
+    training := H.directed.toTraining }
 
 open Classical in
-/-- `r_t`: `η ε_t + (M η²/2) ‖∇R(θ_t)‖²` for the steps without a change of route and `j_t` for the
+/-- `r_t`: `e_t + (M/2) ‖θ_{t+1} - θ_t‖²` for the steps without a change of route and `j_t` for the
 steps of change of route. -/
-def accommodationRemainder (L : PredictionSetting Ω Tok E) (θ : ℕ → E) {Route : Type z}
-    (route : E → Route) (η M : ℝ) (ε j : ℕ → ℝ) (t : ℕ) : ℝ :=
-  if RouteChange route θ t then j t
-  else η * ε t + M * η ^ 2 / 2 * ‖gradient L.R (θ t)‖ ^ 2
+def accommodationRemainder (θ : ℕ → E) {Route : Type z} (route : E → Route) (M : ℝ) (e j : ℕ → ℝ)
+    (t : ℕ) : ℝ :=
+  if RouteChange route θ t then j t else e t + M / 2 * ‖θ (t + 1) - θ t‖ ^ 2
 
-/-- `D̂_t = D_t + Σ_{k ≥ t} r_k`. -/
-def defectBound (X : CatalogExecution C E) (θ : ℕ → E) (ρ : ℕ → ℝ) (t : ℕ) : ℝ :=
-  X.defect (θ t) + ∑' k, ρ (t + k)
+/-- `D̂_t = D_t + Σ_{k ≥ t} r_k + Σ_{k ≥ t} ν_k`; the last tail is written through the sum `N` of
+the series of the noise. -/
+def defectBound (X : CatalogExecution C E) (θ : ℕ → E) (ρ ν : ℕ → ℝ) (N : ℝ) (t : ℕ) : ℝ :=
+  X.defect (θ t) + ∑' k, ρ (t + k) + (N - ∑ k ∈ range t, ν k)
 
 end Data
 

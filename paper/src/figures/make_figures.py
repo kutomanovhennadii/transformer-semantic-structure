@@ -503,7 +503,7 @@ def fig5():
     cx0, cw = 5.35, 0.93
     box(ax, 5.2, 3.0, 1.08, 1.75, fc="white", ec=ACC, lw=1.0)
     txt(ax, 5.74, 4.5, "conditions of\naccommodation\nand", size=FS_S)
-    txt(ax, 5.74, 3.95, r"$\sum_t\min_h G_t(h)=\infty$", size=FS_S)
+    txt(ax, 5.74, 3.95, r"$\sum_t a_t\min_h G_t(h)=\infty$", size=FS_S)
     txt(ax, 5.74, 3.62, "imply", size=FS_S)
     txt(ax, 5.74, 3.3, r"$d_{t,q}\to 0$" + "\n" + r"$D_t\to 0$", size=FS_S, color=ACC)
     txt(ax, 0.02, 2.55, "homomorphism defect $D_t=1-\\mathcal{C}_t$; for $d_{t,q}=0$ the diagram commutes (internal homomorphism)",

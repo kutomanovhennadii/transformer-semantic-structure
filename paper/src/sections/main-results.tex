@@ -1,28 +1,12 @@
 \section*{Main results}
 
-We construct two transformers of the same architecture with identical weights
-in the lower layers. For each beginning of a text under consideration, both models
-predict the distribution of the next token exactly. In the constructed example,
-a fixed projection of the logit table singles out a nonzero contrast.
-Let us remove one and the same component of the internal
-representation in both models and continue the computation, keeping the weights of each model.
-In the first model the contrast disappears, and in the second it doubles.
-
-The possibility of different responses to an intervention when the observations coincide
-is known from the theory of causal models~\cite{c5-khanzadeh}. In our
-example, both models attain the global minimum of the cross-entropy.
-In a neighborhood of each of the two solutions there is an open
-region of initial conditions from which gradient descent with a sufficiently
-small constant step size converges to the exact solution with the same sign
-of the intervention effect~(Theorem~\ref{c5:t153}).
-
-This observation determines the formulation of the problem. Which properties of the internal
-organization of a transformer can be derived from the structure of the language, the conditions
-of training, and the attained accuracy of prediction?
+Which properties of the internal organization of a transformer can be derived
+from the structure of the language, the conditions of training, and the attained
+accuracy of prediction?
 
 \paragraph*{Two homomorphisms.}
 We describe the language and the computation of the transformer independently of each other.
-The mathematical model of the causal transformer in Chapter 1 is based
+The mathematical model of the causal transformer in Chapter~\ref{ltint:p00:section} is based
 on the apparatus developed by the author in a parallel study
 of the abstract transformer; the definitions and results needed for the present
 work are presented here. For the causal transformer, we
@@ -46,9 +30,10 @@ of Theorem~\ref{ltint:p07:g2-03} the trained network reproduces the semantic
 classes and the operations on them in its reactions.
 
 The second homomorphism maps semantic classes to classes of their
-internal realizations. On the verified domain, the operations on
-realizations are given by actual computational segments of the
-transformer with verified reads and transfer of writes.
+internal realizations. On the verified domain, an operation on
+realizations is carried out by an actual computational segment of the
+transformer. The segment reads its arguments, forms the result, and passes
+it on to the next operation; both the reading and the transfer are verified.
 To establish this correspondence, one needs to determine
 which properties of representations are preserved under recoding, which
 of them are available to computational operators, and which serve as carriers
@@ -75,15 +60,16 @@ diagrams cannot be separated by a continuous invariant with values
 in a Hausdorff space.
 
 \paragraph*{Classification of accessible invariants.}
-For the same twelve families and eight kinds of computational operations,
-we find exact criteria by which one can determine which invariants
-are recoverable from the result of the operation~(Theorem~\ref{p03b:b2-5}).
-In the notation of this theorem, where $I$ is the classifier of a family,
-and $R$ is the observation of the result of an actual operator, the general
-criterion on the declared domain is $\mathcal A(I)\cap\mathcal A(R)$.
+For each of the eight kinds of computational operations, we find a necessary
+and sufficient condition under which two different states give the same
+result~(Proposition~\ref{p03b:b2-4}). For example, for a fixed query, the softmax
+attention weights remain unchanged if and only if the changes of all keys have
+the same inner product with this query. Together with the classification of the
+twelve families, these conditions determine which invariants are recoverable from
+the result of the operation~(Theorem~\ref{p03b:b2-5}).
 Tables~\ref{pci:tab:operator-matrix-1} and~\ref{pci:tab:operator-matrix-2}
-in the main text of the chapter systematize the conditional specializations of the criterion
-for each pair of a family and a contract. Their technical foundations are given
+in the main text of the chapter systematize these conditions for each pair of
+a family and a kind of operation. Their technical foundations are given
 in Appendix~\ref{p03b:operator-matrix}.
 Several operators may
 jointly preserve a distinction that is inaccessible to each of them separately.
@@ -163,8 +149,19 @@ How does such a correspondence take shape in the course of training?
 In~\cite{p07-an2026}, the homomorphism error is measured by means of
 an auxiliary trainable operator, and the effect of including it
 in the objective function is studied. We estimate how the accuracy of composition changes
-in the actual computations of the transformer when gradient descent
-minimizes the error of next-token prediction.
+in the actual computations of the transformer when it is trained
+for next-token prediction.
+
+Suppose that the intermediate result has already been learned and that the second
+operation is trained from zero. It can read the ready result or compute the answer
+anew from the original words. The gradient flow converges to an exact prediction,
+and the share of direct computation in it is found
+explicitly~(Theorem~\ref{c4:t120}). In the cyclic
+task~(Definition~\ref{c4:r-cyclic}) with $k$ semantic classes, each expressed in $k$
+ways, this share equals $\kappa^2/(kd^2+\kappa^2)$, where $d$ is the contrast of the
+record of the intermediate result and $\kappa$ is the scale of the direct
+path~(Corollary~\ref{c4:t122}). The more expressions have the same meaning, the
+smaller the part of the answer that the network computes bypassing the ready result.
 
 The cost of executing an operation and the cost of learning it play
 different roles. For an already formed feature, we establish
@@ -173,6 +170,23 @@ weights than learning the whole computation anew~(Proposition~\ref{c5:rr-C}).
 Even if it is cheaper to read a ready value than to compute
 it again, the error of transmitting this value may persist
 in the limit of training as well~(Proposition~\ref{ltint:p07:asym-64}).
+
+When, then, does training for prediction also decrease the homomorphism
+defect? Suppose that the prediction can always be improved appreciably
+by a small change of the weights, and that the part of the defect that
+does not enter the prediction error changes with the weights not too
+fast. Suppose, finally, that each training step decreases the risk at
+least in proportion to the square of its length. Then training
+converges to a trained configuration, and an explicit upper bound on
+the defect holds along the whole trajectory. If at the start the
+defect consists mainly of the prediction error, then by the end of
+training it becomes strictly smaller than at the
+start~(Theorem~\ref{ltint:p07:asym-60}). The consistency of the
+gradients of the prediction error and of the defect is not among the
+conditions of this theorem. When different uses of a semantic unit rely
+on parameter directions that overlap little, the bound becomes stronger
+as the number of such uses grows~(Lemma~\ref{ltint:p07:overlap},
+Remark~\ref{ltint:p07:progress-check}).
 
 We establish under what conditions a change of weights directed
 at reducing the prediction error also contributes to reducing the
@@ -191,11 +205,28 @@ we establish how an asymptotically exact correspondence
 between operations on meanings and actions on their internal representations
 arises in the course of training.
 
-If training is consistent with the decrease of the homomorphism defect,
-and the saving from reuse that is minimal over the fixed catalog
-has an infinite sum over the training steps, then the homomorphism
-defect admits a nonincreasing upper bound tending
-to zero. The saving may decrease in the course of training.
+The theorem applies to directed training~(Definition~\ref{p04:o2}): each step
+goes along the gradient of the risk multiplied by a step matrix, with possible
+weight decay, sampling noise, and summable deviations. Such are full gradient
+descent, descent on mini-batches, and also Adam and AdamW with the gradient of
+the expected risk~(Lemma~\ref{p04:o4}). The main
+condition of the theorem is the consistency of training: to first order, the
+direction in which the risk decreases also decreases the defect, that is,
+$\langle\nabla D(\theta_t),P_t\nabla R(\theta_t)+\lambda_t\theta_t\rangle\geq
+a_tS_t-\varepsilon_t$. Here $D$ is the homomorphism defect, $R$ is the expected
+risk, $\theta_t$ are the weights after $t$ steps, $P_t$ is the step matrix,
+$\lambda_t$ is the weight decay, $S_t$ is the error of the catalog weighted by
+the saving, $a_t\geq0$ is the training rate, and the corrections
+$\varepsilon_t\geq0$ have a finite sum. If
+this condition holds and the saving from reuse that is minimal over the fixed
+catalog, weighted by the training rate, has an infinite sum over the training
+steps, then the homomorphism defect tends to zero. The saving may decrease in
+the course of training. If it stays bounded away from zero and the rate is
+constant, then without noise the bound on the defect consists of a
+geometrically decreasing term and the contribution of the summable
+corrections~(Corollary~\ref{ltint:p07:asym-63}).
+Sufficient criteria for this consistency are given by
+Lemma~\ref{ltint:p07:consistency-sufficient}.
 Under the conditions stated in the theorem for the verification of internal operations
 and the separation of semantic classes, this conclusion extends
 to each link of the computation, including the transfer of the result of one

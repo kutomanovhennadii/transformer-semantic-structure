@@ -78,20 +78,40 @@ For each configuration $\theta\in\Theta$ the following equalities hold.
 \end{proof}
 The weights $P(x)$ do not form a normalized distribution over all prefixes. For the risk per symbol both quantities $R$ and $\Delta_{\mathrm{lang}}$ are divided by $\mathbb E_P|y|$. The lower bound $R_B$ need not be attainable by the given profile. The risk on the natural language differs from the normalized diagnostic risks in the coverage measure.
 
-Now we define how the risk changes the parameters. To separate the properties of the training objective from the randomness of the sample, we consider descent along the exact gradient of the expected risk.
+Now we define how the risk changes the parameters. The architecture of the transformer is specified by properties of its operators, not by concrete formulas. Training is specified in the same way: the statements involve only properties of its steps. Therefore what is proved for one training method need not be proved anew for another.
 
 \begin{definition}[Training]\label{p04:o2}
-In the mathematical model under consideration, \emph{training} means full gradient descent on the expected risk:
+\emph{Training} on the expected risk $R$ is a sequence of parameters $\theta_0,\theta_1,\ldots$ in the admissible domain $\Theta$ produced by a \emph{training method}, that is, by a rule that determines each step from the preceding course of training. Here
+\begin{itemize}
+\item $\theta_t$~--- the parameters after $t$ training steps;
+\item $\theta_t-\theta_{t+1}$~--- the training step with number $t$.
+\end{itemize}
+Training \emph{sufficiently decreases the risk} with constant $\eta>0$ if at each step
 \[
- \theta_{t+1}=\theta_t-\eta\nabla R(\theta_t),\qquad \eta>0.
+ R(\theta_{t+1})\le R(\theta_t)-\frac{1}{2\eta}
+ \|\theta_{t+1}-\theta_t\|^2 .
+\]
+\emph{Full gradient descent} with step $\eta>0$ is training for which
+\[
+ \theta_{t+1}=\theta_t-\eta\nabla R(\theta_t).
+\]
+Training is called \emph{directed} if the sum of the squared lengths of its steps is finite and each step has the form
+\[
+ \theta_t-\theta_{t+1}=P_t\nabla R(\theta_t)+\lambda_t\theta_t+\xi_t+\varrho_t,
+ \qquad \sum_t\|\varrho_t\|<\infty .
 \]
 Here
 \begin{itemize}
-\item $\theta_t$~--- the parameters after $t$ training steps;
-\item $\eta$~--- the step size.
+\item $P_t$~--- the \emph{step matrix}, symmetric and positive semidefinite;
+\item $\lambda_t\ge0$~--- the weight decay coefficient;
+\item $\xi_t$~--- the sampling noise, that is, a random deviation whose mean given the past is zero;
+\item $\varrho_t$~--- the remaining deviations of the step.
 \end{itemize}
-The iterates remain in the admissible domain $\Theta$.
+Full gradient descent, gradient descent on mini-batches, and also Adam~\cite{ltint-kingma2015} and AdamW~\cite{ltint-loshchilov2019} with the gradient of the expected risk are directed training. The conditions on the step for each of these methods are given in Item~4 of Lemma~\ref{p04:o4}.
 \end{definition}
+A training method enters the statements below only through the steps $\theta_t-\theta_{t+1}$. Each statement names the properties of the steps that it needs. Directedness means that the step goes along the gradient of the risk multiplied by the step matrix. Such a matrix changes the scale of individual directions but does not reverse the motion: $\langle\nabla R,P_t\nabla R\rangle\ge0$. Directedness concerns only the method and by itself says nothing about the internal representations of the model.
+
+Full gradient descent serves as the main example, since it separates the properties of the training objective from the randomness of the sample. The condition of sufficient decrease of the risk, together with the estimate of the gradient by the length of the step that appears in Lemma~\ref{p04:o4}, is close to conditions H1 and H2 of the general theory of descent methods~\cite[Sec.~2.3]{ltint-attouch2013}.
 
 The gradient of the risk inherits its decomposition. Each occurrence of a prefix in the language adds its own summand to the gradient, so frequent prefixes influence the parameters more strongly.
 
@@ -111,37 +131,69 @@ Let $\theta\in\Theta$ be a fixed configuration.
 \begin{proof}
 \textit{Item~1.} We differentiate the finite sum in the definition of the risk and in Lemma~\ref{p04:risk-prefix}. \textit{Items~2 and~3} follow from the linearity of expectation and Definition~\ref{p01:ya1}.
 \end{proof}
-Each repetition of a prefix contributes a summand of the training signal. Unbiasedness in Item~2 refers to a fixed parameter, and not to a parameter that already depends on the given corpus.
+Each repetition of a prefix contributes a summand of the training signal. Unbiasedness in Item~2 refers to a fixed parameter, not to a parameter that already depends on the given corpus.
 
-For a sufficiently small step the risk decreases at every training step. The sum of the squared gradients is then finite; Chapter~\ref{sec:ltint-homomorphism} uses this property.
+If training sufficiently decreases the risk, then the sum of the squared lengths of its steps is finite; Chapter~\ref{sec:ltint-homomorphism} uses this property. Full gradient descent has it for a sufficiently small step.
 
-\begin{lemma}[Decrease of the risk under gradient descent]\label{p04:o4}
-Let $\nabla R$ be Lipschitz with constant $\Lambda>0$ on a convex set containing the segments of the steps, and let the step be constant with $0<\eta\le1/\Lambda$. Then the following statements hold.
+\begin{lemma}[Decrease of the risk and directedness of training]\label{p04:o4}
+The following statements hold.
 \begin{enumerate}
-\item At each step
+\item If training sufficiently decreases the risk with constant $\eta$, then the sum of the squared lengths of the steps is bounded:
+\[
+ \sum_{t\ge0}\|\theta_{t+1}-\theta_t\|^2
+ \le2\eta(R(\theta_0)-R_B).
+\]
+\item Suppose, in addition, that the gradient is estimated by the length of the step: $\eta\|\nabla R(\theta_t)\|\le c_\nabla\|\theta_{t+1}-\theta_t\|$ with a constant $c_\nabla>0$. Then
+\[
+ \sum_{t\ge0}\|\nabla R(\theta_t)\|^2
+ \le\frac{2c_\nabla^2(R(\theta_0)-R_B)}{\eta},
+\]
+the gradient tends to zero, and every limit point inside $\Theta$ is stationary.
+\item Let $\nabla R$ be Lipschitz with constant $\Lambda>0$ on a convex set containing the segments of the steps, and let $0<\eta\le1/\Lambda$. Then full gradient descent with step $\eta$ satisfies the conditions of Items~1 and~2 with the same constant $\eta$ and with $c_\nabla=1$. At each of its steps
 \[
  R(\theta_{t+1})\le R(\theta_t)-\frac{\eta}{2}
  \|\nabla R(\theta_t)\|^2.
 \]
-\item The sum of the squared gradients is bounded:
+\item Under the same condition on $\nabla R$, the following methods are directed training.
+\begin{itemize}
+\item Full gradient descent with step $0<\eta\le1/\Lambda$. Here $P_t=\eta I$, and $\lambda_t$, $\xi_t$, and $\varrho_t$ are zero.
+\item Gradient descent on mini-batches with steps $\eta_t\ge0$, if the sum of the squared lengths of its steps is finite. Here $P_t=\eta_tI$, and $\xi_t$ is the deviation of the gradient of the mini-batch from $\nabla R(\theta_t)$, multiplied by $\eta_t$.
+\item Adam and AdamW, whose step in each coordinate $i$ equals
 \[
- \sum_{t\ge0}\|\nabla R(\theta_t)\|^2
- \le\frac{2(R(\theta_0)-R_B)}{\eta}.
+ \eta_t\Bigl(\frac{\widehat m_{t,i}}{\sqrt{\widehat v_{t,i}}+\epsilon}+\lambda\theta_{t,i}\Bigr).
 \]
-\item The gradient tends to zero, and every limit point inside $\Theta$ is stationary.
+Here $\widehat m_t$ and $\widehat v_t$ are the bias-corrected moving averages of the gradient of the risk and of its elementwise square with coefficients $0\le\beta_1<1$ and $0<\beta_2<1$, and $\epsilon>0$. For Adam $\lambda=0$; for AdamW $\lambda>0$. It is required that $\beta_1^2<\beta_2$, $\eta_t\ge0$, $\sum_t\eta_t^2<\infty$, and $\eta_t\lambda\le1$. The matrix $P_t$ is diagonal with the entries $\eta_t/(\sqrt{\widehat v_{t,i}}+\epsilon)$, $\lambda_t=\eta_t\lambda$, and $\xi_t=0$.
+\end{itemize}
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-\textit{Item~1.} The standard descent lemma \cite[Sec.~2, Eq.~(4)]{ltint-training-karimi2016} gives, for $g=\nabla R(\theta)$,
+\textit{Item~1} is obtained by summing the inequality of Definition~\ref{p04:o2} and using $R\ge R_B$.
+
+\textit{Item~2.} By the condition, $\|\nabla R(\theta_t)\|^2\le(c_\nabla/\eta)^2\|\theta_{t+1}-\theta_t\|^2$, and the estimate follows from Item~1. From the convergence of the series it follows that its nonnegative summands tend to zero. The continuity of the gradient gives the stationarity of the limit point.
+
+\textit{Item~3.} The standard descent lemma \cite[Sec.~2, Eq.~(4)]{ltint-training-karimi2016} gives, for $g=\nabla R(\theta)$,
 \[
  R(\theta-\eta g)\le R(\theta)-\eta\|g\|^2+
  \frac{\Lambda\eta^2}{2}\|g\|^2.
 \]
-It remains to substitute the constraint on the step.
+Substituting the constraint on the step, we obtain the stated inequality. The length of the step equals $\eta\|g\|$, so the subtracted term $\frac{\eta}{2}\|g\|^2$ equals the squared length of the step divided by $2\eta$.
 
-\textit{Item~2} is obtained by summing Item~1 and using $R\ge R_B$.
+\textit{Item~4.} For full gradient descent the statement follows from Items~1 and~3, and for mini-batches from the unbiasedness of the gradient (Lemma~\ref{p04:o3}, Item~2). Consider Adam and AdamW. By the Cauchy inequality, for any gradients
+\[
+ \frac{|\widehat m_{t,i}|}{\sqrt{\widehat v_{t,i}}+\epsilon}\le C,\qquad
+ C=\Bigl((1-\beta_2)\bigl(1-\beta_1^2/\beta_2\bigr)\Bigr)^{-1/2}.
+\]
+The number $\lambda\theta_{t+1,i}$ is a convex combination of $\lambda\theta_{t,i}$ and of a number not exceeding $C$ in absolute value, with the weights $1-\eta_t\lambda$ and $\eta_t\lambda$. Therefore $|\lambda\theta_{t,i}|\le\max(|\lambda\theta_{0,i}|,C)$ for all $t$. Consequently, the length of the step is at most a constant multiple of $\eta_t$, and the sum of the squared lengths of the steps is finite.
 
-\textit{Item~3.} From the convergence of the series it follows that its nonnegative summands tend to zero. The continuity of the gradient gives the stationarity of the limit point.
+Put $\varrho_t=P_t(\widehat m_t-\nabla R(\theta_t))$ and
+\[
+ V_{t,i}=\sum_{s\le t}\beta_1^{t-s}\,|\nabla_iR(\theta_s)-\nabla_iR(\theta_t)| .
+\]
+The weights of the moving average are at most $\beta_1^{t-s}$, hence $|\widehat m_{t,i}-\nabla_iR(\theta_t)|\le V_{t,i}$. By the Lipschitz property of the gradient
+\[
+ V_{t+1,i}\le\beta_1\Bigl(V_{t,i}+\frac{\Lambda}{1-\beta_1}\|\theta_{t+1}-\theta_t\|\Bigr),
+\]
+and the finiteness of the sum of the squared lengths of the steps implies $\sum_tV_{t,i}^2<\infty$. Finally, $|\varrho_{t,i}|\le\eta_tV_{t,i}/\epsilon\le(\eta_t^2+V_{t,i}^2)/(2\epsilon)$, and the series $\sum_t\|\varrho_t\|$ converges.
 \end{proof}
 The existence of a limit, the local minimality of a limit point, and the monotonicity of each separate error do not follow from this lemma. The Polyak--\L{}ojasiewicz condition is not required for the stated estimate.
 
@@ -150,7 +202,7 @@ A trained transformer is a model that further training no longer changes and tha
 \begin{definition}[Trained transformer]\label{p04:o5}
 A \emph{trained transformer} is a configuration $\theta_*$ of a fixed profile on the given language that satisfies two conditions.
 \begin{enumerate}
-\item Gradient descent has stopped at it, including in the limit.
+\item Training has stopped at it, including in the limit.
 \item It is a local minimum of the expected risk:
 \[
  R(\theta)\ge R(\theta_*)\qquad
@@ -158,7 +210,7 @@ A \emph{trained transformer} is a configuration $\theta_*$ of a fixed profile on
 \]
 \end{enumerate}
 \end{definition}
-Since the domain $\Theta$ is open, $\nabla R(\theta_*)=0$. Local minimality is part of the definition: the stopping of the descent by itself does not prove it. Small error and global optimality are not assumed.
+Since the domain $\Theta$ is open, $\nabla R(\theta_*)=0$. Local minimality is part of the definition: the stopping of training by itself does not prove it. This condition does not depend on the training method, since it concerns only the risk and the configuration itself. Small error and global optimality are not assumed.
 
 Results are known on the avoidance of strict saddle points under additional conditions \cite{ltint-training-lee2016} and on local minima and plateaus of multilayer perceptrons \cite{ltint-training-fukumizu2000}. They do not imply universal convergence of an arbitrary transformer to a minimum. A perfectly trained transformer under a resource deficit will be considered separately.
 

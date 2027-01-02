@@ -65,7 +65,7 @@ def logitTable (L : PredictionSetting Ω A E) (logit : E → L.Ξ → A → ℝ)
   (WithLp.equiv 2 _).symm (fun x => (WithLp.equiv 2 _).symm
     (fun a => Real.sqrt (L.P x.1) * logit θ x a))
 
-/-- The differentials along the trajectory `θ` of full gradient descent: `Aₜ = DZ`, `Uₜ = DY` at
+/-- The differentials along the training trajectory `θ`: `Aₜ = DZ`, `Uₜ = DY` at
 the step `t`, a fixed linear map `T` from the space of weighted trials to the space of natural
 errors, and the smoothness of the segments of the steps. `I` is the set of the steps under
 consideration, whose segments are smooth; at the other steps the route changes. -/
@@ -86,6 +86,17 @@ structure TrialGeometry (L : PredictionSetting Ω A E) {C : TrialCatalog.{u}}
   smooth : ∀ t ∈ I, ∀ z ∈ segment ℝ (θ t) (θ (t + 1)), DifferentiableAt ℝ (fun z => ‖X.Y z‖ ^ 2) z
   lipschitz : ∀ t ∈ I, ∀ z ∈ segment ℝ (θ t) (θ (t + 1)), ∀ z' ∈ segment ℝ (θ t) (θ (t + 1)),
     ‖gradient (fun z => ‖X.Y z‖ ^ 2) z - gradient (fun z => ‖X.Y z‖ ^ 2) z'‖ ≤ M * ‖z - z'‖
+
+/-- The step of the training method in its own metric: at the steps `t ∈ I`
+`θ_t - θ_{t+1} = P_t ∇R(θ_t) + n_t`, where `P_t = Q_t* Q_t` is the step matrix and `n_t` is the remaining
+part of the step; the sum of the squared lengths of the steps is finite. For full gradient descent
+`P_t = η` and `n_t = 0` (`descent_step_metric` in `Section11/Lemmas.lean`). -/
+structure StepMetric (L : PredictionSetting Ω A E) (θ : ℕ → E) (I : Set ℕ) (Q : ℕ → E →L[ℝ] E)
+    (n : ℕ → E) : Prop where
+  training : L.Training θ
+  energy : Summable (fun t => ‖θ (t + 1) - θ t‖ ^ 2)
+  step : ∀ t ∈ I, θ t - θ (t + 1) =
+    ContinuousLinearMap.adjoint (Q t) (Q t (gradient L.R (θ t))) + n t
 
 /-- `Σ_h G(h) ‖u_h‖²`, where `u_h` is the weighted block of the history `h`. -/
 def weightedBlocks {C : TrialCatalog.{u}} {Θ : Type v} {X : CatalogExecution C Θ}
@@ -161,17 +172,18 @@ def TrialGeometry.contractMap (g : TrialGeometry L X θ I) (t : ℕ) : X.Space �
 def TrialGeometry.remainder (g : TrialGeometry L X θ I) (t : ℕ) : E :=
   adjoint (g.Az t) (naturalError L (θ t) - g.T (X.Y (θ t)))
 
-/-- The conditions of the directed contract at `u = Y_t` for the steps `t ∈ I`. -/
-structure DirectedContract (g : TrialGeometry L X θ I) (W : ℕ → C.History → ExecutionWays.{w})
-    (c m : ℝ) (b : ℕ → ℝ) : Prop where
+/-- The conditions of the directed contract at `u = Y_t` for the steps `t ∈ I`, in the metric of the
+step `‖v‖_t = ‖Q_t v‖`. -/
+structure DirectedContract (g : TrialGeometry L X θ I) (Q : ℕ → E →L[ℝ] E) (n : ℕ → E)
+    (W : ℕ → C.History → ExecutionWays.{w}) (c m : ℝ) (b : ℕ → ℝ) : Prop where
   c_pos : 0 < c
   m_pos : 0 < m
-  consistent : ∀ t ∈ I, c * ‖adjoint (g.U t) (X.Y (θ t))‖ ^ 2 ≤
-    inner (adjoint (g.U t) (X.Y (θ t))) (g.contractMap t (X.Y (θ t)))
+  consistent : ∀ t ∈ I, c * ‖Q t (adjoint (g.U t) (X.Y (θ t)))‖ ^ 2 ≤
+    inner (Q t (adjoint (g.U t) (X.Y (θ t)))) (Q t (g.contractMap t (X.Y (θ t))))
   changeable : ∀ t ∈ I, m * weightedBlocks (fun h => (W t h).saving) (X.Y (θ t)) ≤
-    ‖adjoint (g.U t) (X.Y (θ t))‖ ^ 2
-  scalar : ∀ t ∈ I, |(inner (adjoint (g.U t) (X.Y (θ t))) (g.remainder t) : ℝ)| ≤
-    b t * ‖adjoint (g.U t) (X.Y (θ t))‖
+    ‖Q t (adjoint (g.U t) (X.Y (θ t)))‖ ^ 2
+  scalar : ∀ t ∈ I, |(inner (Q t (adjoint (g.U t) (X.Y (θ t)))) (Q t (g.remainder t)) : ℝ) +
+    inner (adjoint (g.U t) (X.Y (θ t))) (n t)| ≤ b t * ‖Q t (adjoint (g.U t) (X.Y (θ t)))‖
   summable : Summable (fun t => b t ^ 2)
 
 /-- The blocks of the softmax Hessian `diag(q_x) - q_x q_xᵀ` on the natural tables. -/

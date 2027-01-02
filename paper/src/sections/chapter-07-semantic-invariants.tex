@@ -10,13 +10,13 @@ The chapter is organized as follows. In Subsection~\ref{p06:content} the semanti
 
 In this subsection the semantic content and the observations are fixed independently of the parameters of the transformer, and are then compared with what the transformer actually reads. Definition~\ref{ltint:p06:g6-01} introduces the external signature, Definition~\ref{ltint:p06:interface} the complete live interface, and Definition~\ref{ltint:p06:use} the use and the row of a constructor; the remark that follows recalls the equality relation of values and the algebra of functions (Definition~\ref{p03b:d-observation}), in the language of which the criteria of the chapter are written, and introduces their notation. Proposition~\ref{ltint:p06:g6-02} gives the information criterion on the complete boundary, and Proposition~\ref{ltint:p06:g6-03} gives its refinement by the continuation law. Corollary~\ref{ltint:p06:g6-04}, Lemma~\ref{ltint:p06:g6-05} and Corollary~\ref{ltint:p06:reconstruction} transfer these conclusions to joint masses, contrasts and joint probability measures.
 
-The physical data are taken at the complete live boundary of Definition~\ref{ltint:p00:boundary}, and for probabilistic continuations the joint measure of Theorem~\ref{ltint:p00:f14} is used. The independent semantic signature is specified by the language, and not by the computational profile.
+The physical data are taken at the complete live boundary of Definition~\ref{ltint:p00:boundary}, and for probabilistic continuations the joint measure of Theorem~\ref{ltint:p00:f14} is used. The independent semantic signature is specified by the language, not by the computational profile.
 
 A semantic unit is formed and reused inside the transformer (Chapter~\ref{c5:chapter}). To verify which unit an internal value carries, we need a label that is specified without reference to the model. Such a label is the external signature: it assigns to each manifestation a column of linguistic observations from which the class of its content is recovered.
 
 \begin{definition}[External signature]
 \label{ltint:p06:g6-01}
-In accordance with Definition~\ref{p01:d16}, a semantic unit is a pair $(q,[s])$. Let $D$ be a finite domain of attained manifestations (Definition~\ref{p01:d02}) of a single type $q$ with labeling, let $x\in D$, and let $\mathcal K_q$ be a sufficient system of contexts (Definition~\ref{p01:d15}) fixed before the choice of the parameters $\theta$. The \emph{external signature} of the manifestation $x$ is
+In accordance with Definition~\ref{p01:unit}, a semantic unit is a pair $(q,[s])$. Let $D$ be a finite domain of attained manifestations (Definition~\ref{p01:d02}) of a single type $q$ with labeling, let $x\in D$, and let $\mathcal K_q$ be a sufficient system of contexts (Definition~\ref{p01:d15}) fixed before the choice of the parameters $\theta$. The \emph{external signature} of the manifestation $x$ is
 \[
  P(x)=P_q(s(x)).
 \]
@@ -25,7 +25,7 @@ Here
 \item $s(x)$ is the content of the manifestation $x$;
 \item $P_q$ is the column of linguistic observations over the contexts from $\mathcal K_q$ (the signature of Definition~\ref{p01:d16}) with labels of type and of definedness; equality of columns is equivalent to equality of classes.
 \end{itemize}
-In the case of ambiguity, the declared joint object is taken, including the links between alternatives and their relative masses. For each context observed through the continuation law (Definition~\ref{p01:d18}), one and the same readout of this law is fixed for the language and for the model (Definition~\ref{c5:target}). When the complete law is required, the readout is the identity.
+In the case of ambiguity, the declared joint object is taken, including the links between alternatives and their relative masses. For each context observed through the continuation law (Definition~\ref{p01:d18}), the same readout of this law is fixed for the language and for the model (Definition~\ref{c5:target}). When the complete law is required, the readout is the identity.
 \end{definition}
 
 \begin{example}
@@ -52,7 +52,7 @@ For several experiments, a tuple over $b$ with explicit domains of definedness i
 Suppose the boundary passes after the attention layer of some block, before the addition in the residual connection. Then the complete live interface contains the outputs of the heads of this layer and the input of the block that is still needed by the residual connection. When text is generated with a cache of keys and values, the cache also belongs to the interface. An interface composed only of the outputs of the heads is incomplete: the path through the residual connection bypasses it.
 \end{example}
 
-The value $S(x)$ of Definition~\ref{c5:target} may fail to distinguish all classes of $P$. The passage from it to the complete signature requires a separate check. The system of observations is preserved even when a single trace is selected. The layer, the address and the number of physical copies do not change the type. For a random continuation, the laws are compared, or a common fixed source of randomness if it is part of the contract. The horizon and the depth are determined by linguistic continuations (Proposition~\ref{p01:t22}).
+The value $S(x)$ of Definition~\ref{c5:target} may fail to distinguish all classes of $P$. The passage from it to the complete signature requires a separate check. The system of observations remains the same even when a single trace is selected. The type does not depend on the layer, the address, or the number of physical copies. For a random continuation, the laws are compared, or a common fixed source of randomness if it is part of the contract. The horizon and the depth are determined by linguistic continuations (Proposition~\ref{p01:t22}).
 
 The trials of this chapter and of the next compare the response of the model with the law of the language on individual presentations of expressions. These presentations and the tuples of classes of arguments of constructors receive names.
 
@@ -80,13 +80,13 @@ Let $R$ be computed from $Z$, and let $Y=G(R)$ with the remaining arguments fixe
 \begin{enumerate}
 \item For exact learning $Y=P$ on $D$, the inclusions
 \[
- K_Z\subseteq K_R\subseteq K_P.
+ K_Z\subseteq K_R\subseteq K_P
 \]
 are necessary.
 \item The condition $K_R\subseteq K_P$ is necessary and sufficient for the existence of a unique consistent map from the image of $R$ onto the attained image of $P$.
 \item For an accessible sufficient intermediate carrier $I$ (Definition~\ref{p03b:d-carrier}), the inclusions
 \[
- K_R\subseteq K_I\subseteq K_P.
+ K_R\subseteq K_I\subseteq K_P
 \]
 are necessary and sufficient.
 \end{enumerate}
@@ -109,7 +109,7 @@ Let $z$ be an attained live state with residual horizon $h$, let the probability
 \begin{enumerate}
 \item The equality
 \begin{equation}\label{p06:conditional}
- Q_{U_a(z)}(w)=\frac{Q_z(aw)}{Q_z(a)}.
+ Q_{U_a(z)}(w)=\frac{Q_z(aw)}{Q_z(a)}
 \end{equation}
 holds.
 \item If the signature contains the required prefix events, the update is correct on the classes from horizon $h$ to $h-1$.
@@ -187,7 +187,7 @@ Here
 This is Proposition~\ref{p01:t38} applied to the measure $R_s$ and the signature $P_s$.
 \end{proof}
 
-If necessary, orthogonal projection onto the simplex preserves both bounds. This is a mathematical interpretation of the observations, and not an additional physical decoder. If the observations do not separate the hidden distinctions, only the observable factor remains. We do not replace the joint measure by the product of the marginals and do not require the model to choose a unique hidden interpretation.
+If necessary, orthogonal projection onto the simplex preserves both bounds. This is a mathematical interpretation of the observations, not an additional physical decoder. If the observations do not separate the hidden distinctions, only the observable factor remains. We do not replace the joint measure by the product of the marginals and do not require the model to choose a unique hidden interpretation.
 
 \subsection{Actual reading and the invariant carrier}
 \label{p06:carrier}
@@ -204,7 +204,7 @@ Replay of the entire natural or the entire modified sequence of values on the co
 In the topological order, the marked node receives the recorded value, and every other node receives the former set of values of its parents. For a mixed choice some of the parents may change; the lemma does not assert that a mixed trace coincides with the original one.
 \end{proof}
 
-If all the varied prefix--suffix paths pass through the outputs of attention, it suffices to mark them. In the general profile, the domain of consistent interventions of Subsection~\ref{p03b:b6} also includes memory, routing and bypass paths. Causal alignment and the replacement of internal variables are considered in~\cite{p03b-geiger2025,c5-makelov}; here a complete actual interface is required, and not merely external decodability.
+If all the varied prefix--suffix paths pass through the outputs of attention, it suffices to mark them. In the general profile, the domain of consistent interventions of Subsection~\ref{p03b:b6} also includes memory, routing and bypass paths. Causal alignment and the replacement of internal variables are considered in~\cite{p03b-geiger2025,c5-makelov}; here a complete actual interface is required, not merely external decodability.
 
 The record of a value at the boundary may contain, besides the value itself, an admixture of the form of the expression. The projection of a record singles out the part of it that is a function of the value: the record is projected onto a given space of functions of the value.
 
@@ -249,15 +249,15 @@ where
 \end{itemize}
 \end{definition}
 
-If $j_H>\varepsilon_{\rm tr}$, the removal has changed the value of at least one port of the complete live boundary: with unchanged ports the answer would not change (Lemma~\ref{ltint:p06:g6-06}), and the participation would not exceed the defect of the transport. For admissible subsets of events, we mix the removed and the natural outputs. The empty group gives zero contrast, and the full group gives $j_H$. If the full set also covers the necessary informational distinctions, finiteness gives an inclusion-minimal group with both properties. It may be the full one; monotonicity is not required. This is a group-level sufficient conclusion about the use of a distinction (the condition $j_U>0$ of Definition~\ref{c4:e115-e228-e236-45-1-}), and not the strengthened condition $j_U>a_U/2$ of the same definition.
+If $j_H>\varepsilon_{\rm tr}$, the removal has changed the value of at least one port of the complete live boundary: with unchanged ports the answer would not change (Lemma~\ref{ltint:p06:g6-06}), and the participation would not exceed the defect of the transport. For admissible subsets of events, we mix the removed and the natural outputs. The empty group gives zero contrast, and the full group gives $j_H$. If the full set also covers the necessary informational distinctions, finiteness gives an inclusion-minimal group with both properties. It may be the full one; monotonicity is not required. This is a group-level sufficient conclusion about the use of a distinction (the condition $j_U>0$ of Definition~\ref{c4:e115-e228-e236-45-1-}), not the strengthened condition $j_U>a_U/2$ of the same definition.
 
 \begin{remark}[Domain of witnesses of learning]
 \label{ltint:p06:g6-09}
 In the smooth learnable profile of Theorem~\ref{c4:t170}, for $\Delta_1,\Delta_2<0.0010$ and $C_{\rm cut}<1.20$, the threshold
 \[
- j>0.9-\sqrt{1.20^2-0.9^2}>0.106.
+ j>0.9-\sqrt{1.20^2-0.9^2}>0.106
 \]
-is attained. This is an attainment in finite time, and not a conclusion about a local minimum or exact exchange.
+is attained. This is an attainment in finite time, not a conclusion about a local minimum or exact exchange.
 
 Consider a separate sign experiment from the proof of finite attainability (Subsubsection~\ref{c4:finite}). From $|a_0b+\kappa c_0-1|<0.02$ and $|\kappa c_0|<0.04$ it follows that $a_0b>0.94$. For $h'=a_0\chi'$ we have
 \[
@@ -383,7 +383,7 @@ with coincidence of the domains. Conversely, under such an equality and an ident
 We have $J(x)-J(y)=D_H(h(x)-h(y))$. Full column rank is sufficient; for the attained differences only the stated kernel criterion is necessary. A change of the orthonormal basis $h\mapsto Oh$ replaces $D_H$ by $D_HO^{\mathsf T}$. Under an invertible affine change $Z\mapsto AZ+b$, centering gives $J'=AJ$. If the readings at the complete boundary were unchanged, the answer would not change by Lemma~\ref{ltint:p06:g6-06}, and the removal contrast would be zero. Informational sufficiency and positive participation may be provided by different ports; the minimal group may be the full one.
 \end{proof}
 
-This is an application of earlier results, and not a universal statement about a local carrier. The witnesses of Remark~\ref{ltint:p06:g6-09} establish their own thresholds, and not the learning of the whole law. Physical extractability of the projection from a state with a residual does not follow from its full rank.
+This is an application of earlier results, not a universal statement about a local carrier. The witnesses of Remark~\ref{ltint:p06:g6-09} establish their own thresholds, not the learning of the whole law. Physical extractability of the projection from a state with a residual does not follow from its full rank.
 
 \subsubsection{Selection of invariants relative to the content}
 \label{p06:classification}
@@ -395,6 +395,7 @@ A \emph{semantic invariant} is a feature $u$ that is accessible through $R$ (Def
 \[
  \mathcal V\cap\mathcal A(R)\cap\mathcal A(P).
 \]
+A semantic invariant is called \emph{sufficient} if the signature $P$ can be recovered from its value (Definition~\ref{p03b:d-carrier}), that is, if it distinguishes all $P$-classes. This is a separate requirement: a semantic invariant by itself may take the same value on different meanings.
 \end{definition}
 
 For a finite table and a linear space of features, this set is computed explicitly.
@@ -418,7 +419,7 @@ On a finite table, let $B$ be the matrix of basis columns of the features, and l
 \textit{Item~4.} Constancy with respect to each relation is equivalent to constancy along chains of their union. The indicators of the components form a basis. For a restricted class of functions we take the corresponding intersection. For a joint classifier we first construct the tuple (the intersection of kernels) and then join the relations.
 \end{proof}
 
-For a linked action, the complete invariant of the diagram is used, and not independent orbits of the separate parts.
+For a linked action, the complete invariant of the diagram is used rather than independent orbits of the separate parts.
 
 Sufficiency of a system of features means that the signature is recovered from it. The following proposition gives a criterion of sufficiency and divides the components of the features into four roles according to their contribution to distinguishing pairs with different signatures.
 
@@ -451,7 +452,7 @@ For a fixed catalog of jointly accessible components, we denote by $\Delta_P$ th
 
 \textit{Item~3.} A cover of the distinguishing pairs is the same criterion of sufficiency.
 
-\textit{Item~4.} If one component covers everything, a minimal mixed cover cannot contain it; in a minimal cover each participant separates at least one required pair. This gives the disjoint cases. Monotonicity refers to the cover, and not to physical interventions. For a finite table of linear features with basis $B$, a nonzero difference of rows on each required pair is sufficient: the coefficients that do not separate a pair form a proper hyperplane, and a finite union of them does not fill the whole space.
+\textit{Item~4.} If one component covers everything, a minimal mixed cover cannot contain it; in a minimal cover each participant separates at least one required pair. This gives the disjoint cases. Monotonicity refers to the cover, not to physical interventions. For a finite table of linear features with basis $B$, a nonzero difference of rows on each required pair is sufficient: the coefficients that do not separate a pair form a proper hyperplane, and a finite union of them does not fill the whole space.
 \end{proof}
 
 If the catalog is insufficient, the uncovered pairs are noted first; if $P$ is constant, there is nothing to distinguish.
@@ -490,7 +491,7 @@ Denote by $J_{i,\zeta}(s)$ the verified record of the class $s$ at the site $i$ 
 Here
 \begin{itemize}
 \item $z_{\rm mix}$ is the mixed input tuple after the substitution;
-\item $J^{\rm act}$ is a previously specified physical readout of the output group, and not a decoding from the response.
+\item $J^{\rm act}$ is a previously specified physical readout of the output group, not a decoding from the response.
 \end{itemize}
 The undefinedness of the constructor is checked separately; a physical failure is not equal to $\bot$. For entire blocks this is the trial of Subsection~\ref{p06:trials}, with the output of $F$ together with the readout. For a component substitution, its own admissible domain is preserved.
 
@@ -512,7 +513,7 @@ Consider two admissible donor replacements of previously formed groups with the 
 \[
  \|d-d^{\rm lang}\|\leq e_t+e_s,\quad
  \|d\|\geq\gamma-e_t-e_s,\quad
- \langle d,d^{\rm lang}\rangle\geq\gamma(\gamma-e_t-e_s).
+ \langle d,d^{\rm lang}\rangle\geq\gamma(\gamma-e_t-e_s)
 \]
 hold.
 \item For $e_t+e_s<\gamma$, the causal participation of the changed collection in the required direction is established.
@@ -533,7 +534,7 @@ Here
 The inequalities of Item~1 follow from the triangle inequality and the Cauchy--Schwarz inequality, and Item~2 follows from the last of them. The estimate of Item~3 is Markov's inequality on the event $\|d-d^{\rm lang}\|^2\geq\gamma^2$.
 \end{proof}
 
-The conclusion concerns the joint reading, and not the necessity of each copy. It does not replace the verification of physical admissibility and of origin. Conditional relevance from Chapter~\ref{c4:chapter} gives an independent basis for such a contrast, but does not itself certify the causal substitution.
+The conclusion concerns the joint reading, not the necessity of each copy. It does not replace the verification of physical admissibility and of origin. Conditional relevance from Chapter~\ref{c4:chapter} gives an independent basis for such a contrast, but does not itself certify the causal substitution.
 
 Mixed trials can be estimated through natural supports if the mixed measure can be coupled with a natural one and a bound on the difference of responses is known on each pair.
 
@@ -556,7 +557,7 @@ For an observable probabilistic law, $D_N\leq2L_N$ holds for the corresponding n
 
 Admissibility and transport of interventions are specified by Definitions~\ref{ltint:p00:f11} and~\ref{ltint:p00:f12}, and the transport of a joint law by Theorem~\ref{ltint:p00:src:a09:thm:joint}. Here the conditions of physical trials and of semantic equivalence are added to them. Definition~\ref{ltint:p06:mixing} introduces the mixing of port vectors and proper groups, Definition~\ref{ltint:p06:g6-21} the profile of a trial, and Definition~\ref{ltint:p06:preconditions} its preconditions. Theorem~\ref{ltint:p06:g6-22} gives an exact finite criterion for selecting proper groups. Then we consider the joint support of donors (Remark~\ref{ltint:p06:donor-support}), consistent overlapping mixing (Theorem~\ref{p06:alg-F1}), probabilistic natural closure (Proposition~\ref{p06:alg-E13}) and the finite certificate of a mandatory profile (Proposition~\ref{p06:alg-G11}).
 
-We now separate the conditions of applicability from the localization problem itself. The trials are conducted for physical ports, and not for arbitrary coordinates of decoded meaning. In a trial, some blocks are taken from the donor and the others from the recipient, and the answer is compared with a previously specified target. The following definition specifies this operation.
+We now separate the conditions of applicability from the localization problem itself. The trials are conducted for physical ports, not for arbitrary coordinates of decoded meaning. In a trial, some blocks are taken from the donor and the others from the recipient, and the answer is compared with a previously specified target. The following definition specifies this operation.
 
 \begin{definition}[Mixing and a proper group]
 \label{ltint:p06:mixing}
@@ -648,7 +649,7 @@ On a fixed type, let $\nu_{s,u},\nu_{t,u}$ be the conditional laws of the comple
 \end{equation}
 Here $\operatorname{TV}$ is the total variation distance. This is the diagonal common mass of the maximal coupling. Additional admissibility constraints may reduce it; then the maximum equals the maximal flow between the actual donor and receiving rows with the given masses and admissible edges. When $B$ is equal, a joint admissible replacement gives the natural complete input of the donor.
 
-For a free choice of a donor of the required class, a natural support for each recipient with fixed common data exists if and only if $\operatorname{supp}\nu_{t,u}\subseteq\operatorname{supp}\nu_{s,u}$ and there is an allowed pair with coinciding $B$ for each recipient. When all pairs coinciding in $B$ are accessible, the condition on the supports is sufficient; for both directions of change, equality of the supports is required, and not equality of the distributions. This is not preservation of a prescribed marginal of donors. For a fixed measure $\lambda(s,t,u)$ of pairs of classes and contexts, the maximal common mass without additional constraints equals $1-\mathbb E_\lambda\operatorname{TV}(\nu_{s,u},\nu_{t,u})$. This is a cover by natural coincidences, and not a bound on all successful substitutions.
+For a free choice of a donor of the required class, a natural support for each recipient with fixed common data exists if and only if $\operatorname{supp}\nu_{t,u}\subseteq\operatorname{supp}\nu_{s,u}$ and there is an allowed pair with coinciding $B$ for each recipient. When all pairs coinciding in $B$ are accessible, the condition on the supports is sufficient; for both directions of change, equality of the supports is required rather than equality of the distributions. This is not preservation of a prescribed marginal of donors. For a fixed measure $\lambda(s,t,u)$ of pairs of classes and contexts, the maximal common mass without additional constraints equals $1-\mathbb E_\lambda\operatorname{TV}(\nu_{s,u},\nu_{t,u})$. This is a cover by natural coincidences, not a bound on all successful substitutions.
 
 When an already admissible group is extended to $A'$, the remaining data $B'$ are a projection of $B$. Then TV and $I(S;B'|U)$ do not increase, and the necessary share of $I(S;Y|B',U)$ does not decrease under the same sufficiency condition as in Chapter~\ref{c4:chapter}. The cost of execution need not decrease. On a comparable admissible mass with marginals bounded by $c_d,c_r$ multiples of the natural measure, the squared error of the pairwise contrast does not exceed $4(c_d+c_r)L_N$, and the error of the mixed answer under exact natural coincidence does not exceed $2c_dL_N$. For fixed mandatory pairs they cannot be replaced by an optimal coupling.
 \end{remark}
@@ -669,7 +670,7 @@ Here
 The proof is given in Appendix~\ref{p06:alg-coverage-proof}.
 \end{proof}
 
-If the support is given by a product of nonnegative factors $\prod_\alpha\psi_\alpha(x|_{V_\alpha})$, it suffices that each factor be covered by a single consistent domain $B_j$ with a positive donor value, or be checked on the glued assignment. This is not independence of the marginals; a single hidden parse does not guarantee the required joint probabilistic law of the text. Hidden labeling does not become a physical argument. If each subsequent actual act preserves the same contract, then by induction the entire history has natural supports. The next act uses the actually obtained result, and not a new reference representation.
+If the support is given by a product of nonnegative factors $\prod_\alpha\psi_\alpha(x|_{V_\alpha})$, it suffices that each factor be covered by a single consistent domain $B_j$ with a positive donor value, or be checked on the glued assignment. This is not independence of the marginals; a single hidden parse does not guarantee the required joint probabilistic law of the text. Hidden labeling does not become a physical argument. If each subsequent actual act preserves the same contract, then by induction the entire history has natural supports. The next act uses the actually obtained result, not a new reference representation.
 
 When the mixed complete states are only close to the natural ones in law, the error of the mixed answer can be estimated through the error of the natural one and a measure of the discrepancy of the laws.
 
@@ -691,13 +692,13 @@ On the coupling pairs with coinciding states, a fixed action or its conditional 
 A coupling does not create a physical operation.
 
 \begin{remark}[Protocol for assembling common data]
-For an actual protocol for assembling the common data $U_0$ and the already formed groups $A_i$, it suffices to use their joint natural conditional law $P(U_0|s)\prod_iP(A_i|s,U_0,A_{<i})$ and one and the same verified assembly function. If the actual protocol uses independent conditional marginals, then
+For an actual protocol for assembling the common data $U_0$ and the already formed groups $A_i$, it suffices to use their joint natural conditional law $P(U_0|s)\prod_iP(A_i|s,U_0,A_{<i})$ and the same verified assembly function. If the actual protocol uses independent conditional marginals, then
 \begin{equation}\label{p06:alg-E14}
  {\rm TC}=\mathbb E_{s,U_0} D_{\rm KL}\!\left(P_{A_1,\ldots,A_k|s,U_0}\,\middle\|\,\prod_iP_{A_i|s,U_0}\right)
  =\sum_i I(A_i;A_{<i}|S,U_0),\qquad
  \delta\leq\sqrt{{\rm TC}/2}
 \end{equation}
-when the marginal $(s,U_0)$ coincides, by the chain rule for KL, Pinsker's inequality and the contraction of TV. Here ${\rm TC}$ is the total correlation of the groups for fixed $s,U_0$. The inadmissible mass is accounted for separately, and is not removed by renormalization. For an exact natural law, the diagonal coupling gives $B_{\rm act}=0$ precisely for this coupling, and not for an arbitrary prescribed pair.
+when the marginal $(s,U_0)$ coincides, by the chain rule for KL, Pinsker's inequality and the contraction of TV. Here ${\rm TC}$ is the total correlation of the groups for fixed $s,U_0$. The inadmissible mass is accounted for separately, and is not removed by renormalization. For an exact natural law, the diagonal coupling gives $B_{\rm act}=0$ precisely for this coupling, not for an arbitrary prescribed pair.
 \end{remark}
 
 For each mandatory row, the natural states of the required format (Definition~\ref{p03b:alg-joint}) can be listed in advance. Then the groups whose mixing coincides with one of them are specified by explicit intervals.
@@ -720,7 +721,7 @@ If a proper group is required, $0<|g|<|I|$ is retained.
 This is a direct coordinatewise check: outside $g$ the value equals $v_i$, inside it equals $a_i$. Item~2 follows from Item~1.
 \end{proof}
 
-All the former $C,\Delta$ and mandatory rows are unchanged. For nonzero tolerances, the exact equalities of coordinates cannot be replaced by thresholds without a separate physical estimate. For the complete signature, the corresponding certificates are intersected, with a separate check of compatibility of the physical groups and transitions. An empty family means the absence of precisely such a natural certificate, and not the impossibility of a functional reading. Other, already proved bounds of the complete reader are possible. At a later complete boundary, one checks the actually computed mixed state or an operator-proved factor preserved by the subsequent action; the interval formula for the original $g$ is not automatically transferred there. For recursive use, an actual lift of the next action is required, and not a substitution of a reference output.
+All the former $C,\Delta$ and mandatory rows are unchanged. For nonzero tolerances, the exact equalities of coordinates cannot be replaced by thresholds without a separate physical estimate. For the complete signature, the corresponding certificates are intersected, with a separate check of compatibility of the physical groups and transitions. An empty family means the absence of precisely such a natural certificate, not the impossibility of a functional reading. Other, already proved bounds of the complete reader are possible. At a later complete boundary, one checks the actually computed mixed state or an operator-proved factor preserved by the subsequent action; the interval formula for the original $g$ is not automatically transferred there. For recursive use, an actual lift of the next action is required rather than a substitution of a reference output.
 
 \subsection{Existence criterion and exact size of a group}
 \label{p06:minimal}
@@ -900,7 +901,7 @@ For each $S\in L_A$, $S\ne A$, we introduce a \emph{vertex} $(A,S)$ of weight $|
 \textit{Item~3.} The restriction $C$ is applied to the resulting group at the end.
 \end{proof}
 
-The description of a hereditary family by minimal nonfaces is standard~\cite{p06-ehrenborg2006}. Here heredity is proved for the restoration of entire atoms, and not of separate ports. If all atoms are singletons and there is no restriction $C$, the working property is monotone, and formula~\eqref{p06:exact-min} means that the minimal working group consists of the ports that have no reduction vertices, together with the smallest set of ports intersecting every minimal nonface. The classical duality of minimal conflicts and minimal covers was established by Reiter~\cite[Theorem~4.4, Corollary~4.5]{g10-reiter1987}. For a monotone predicate of circuit faithfulness, the corresponding duality with the smallest cover of blocking sets is given in~\cite[Proposition~7]{p06-hadad2026}. In our general case, heredity is established for entire atoms; inside a non-singleton atom monotonicity may fail. When constructing the prohibitions for $W$, it suffices to use the rows where the recipient coincides with the donor outside the union of the affected atoms: any original recipient can be replaced by such a one by~\eqref{p06:closed} without changing the mixed input. All the $\Delta$ are checked separately. An arbitrary $C$ may violate heredity; in the worst case the number of prohibitions is large. The formula does not assert polynomial complexity.
+The description of a hereditary family by minimal nonfaces is standard~\cite{p06-ehrenborg2006}. Here heredity is proved for the restoration of entire atoms, not of separate ports. If all atoms are singletons and there is no restriction $C$, the working property is monotone, and formula~\eqref{p06:exact-min} means that the minimal working group consists of the ports that have no reduction vertices, together with the smallest set of ports intersecting every minimal nonface. The classical duality of minimal conflicts and minimal covers was established by Reiter~\cite[Theorem~4.4, Corollary~4.5]{g10-reiter1987}. For a monotone predicate of circuit faithfulness, the corresponding duality with the smallest cover of blocking sets is given in~\cite[Proposition~7]{p06-hadad2026}. In our general case, heredity is established for entire atoms; inside a non-singleton atom monotonicity may fail. When constructing the prohibitions for $W$, it suffices to use the rows where the recipient coincides with the donor outside the union of the affected atoms: any original recipient can be replaced by such a one by~\eqref{p06:closed} without changing the mixed input. All the $\Delta$ are checked separately. An arbitrary $C$ may violate heredity; in the worst case the number of prohibitions is large. The formula does not assert polynomial complexity. For multilayer perceptrons, the related problem of a set of bounded size whose patching preserves the response is NP-complete already for one given input and a finite set of substitutions \cite[Problem~6]{p06-adolfi2025}. No efficient general procedure should be expected for problems of this kind.
 
 \subsubsection{Guarantee from natural traces}
 The trials require knowing the answer on mixed inputs. Below we indicate the conditions under which this answer follows from natural traces, and the limit of such an inference.
@@ -917,7 +918,7 @@ Let a proper group $g$ cover $\Delta$ and satisfy the original tolerances. In th
 By induction from $W$ to the output, equal arguments give equal descendants; in the case of an equivalence its preservation is applied. The answer of the natural trace is known by natural exactness. The witness and the relation are specified before the modified output is checked; otherwise the criterion would repeat the very equality being sought.
 \end{proof}
 
-If the preserved donor values cover all the variable paths, the unchanged arguments coincide and the target is the donor's, the natural donor serves as a witness. The absence of bypass paths is established structurally, and not by a zero gradient on natural inputs. For a single role with fixed $b$, it suffices that the natural relation $R_b$ be closed under mixing by $g$, that is,
+If the preserved donor values cover all the variable paths, the unchanged arguments coincide and the target is the donor's, the natural donor serves as a witness. The absence of bypass paths is established structurally, not by a zero gradient on natural inputs. For a single role with fixed $b$, it suffices that the natural relation $R_b$ be closed under mixing by $g$, that is,
 \[
  R_b=\operatorname{pr}_g R_b\times\operatorname{pr}_{I\setminus g}R_b .
 \]
@@ -999,7 +1000,7 @@ For each fixed $m$ and each family $\mathcal K$ of Theorem~\ref{ltint:p06:g6-30}
 For each role, two heads write the same value on different physical ports. The fully connected transformation realizes the table on all sign tuples, including the tuples attained by substitutions. The details of the construction are given in Appendix~\ref{p06:joint-realization-proof}.
 \end{proof}
 
-Finite ReLU interpolation is known~\cite{p06-zhang2017,p06-kajitsuka2024}. Here, in addition, independent physical addresses, actual heads, the complete boundary and a single reader of all substitutions are explicitly specified. The width of the hidden layer of the FFN in the construction equals $2^{2m}$; this is a sufficient size, and not a claim of its minimality. The choice of $\mathcal K$ changes only the continuation. We do not assert that the weights are reached by training, typicality, a cost minimum, a fixed width as $m$ grows, or transfer to other normalizations.
+Finite ReLU interpolation is known~\cite{p06-zhang2017,p06-kajitsuka2024}. Here, in addition, independent physical addresses, actual heads, the complete boundary and a single reader of all substitutions are explicitly specified. The width of the hidden layer of the FFN in the construction equals $2^{2m}$; this is a sufficient size, not a claim of its minimality. The choice of $\mathcal K$ changes only the continuation. We do not assert that the weights are reached by training, typicality, a cost minimum, a fixed width as $m$ grows, or transfer to other normalizations.
 
 \begin{remark}[Physical calibration as a stronger special contract]
 On a declared finite cover, let there be for each joint label at most $k$ natural contexts with weights not below $w_{\min}>0$. For the expected risk on the sample $L_Z$, the discrepancy of the complete probabilistic signature is at most $B_0\sqrt{L_Z}$, $B_0=\sqrt{2k/w_{\min}}$.
@@ -1016,11 +1017,11 @@ where
 \item $\Delta_i>0$ is an independent gap of the signature.
 \end{itemize}
 
-The inverse separation can be proved if on the admissible segment the differential differs by $\epsilon<\sigma$ from one linear map with lower bound $\sigma$; then $\gamma_i=\sigma-\epsilon$. A lower singular estimate at each point alone is not sufficient. If the actual admissible donor blocks are closed by Theorem~\ref{p06:alg-F1}, the invariance of natural physical representations extends to actual mixed histories. On a fixed catalog, the old physical defect is bounded by $C_1 L_Z+C_2\sum_i\delta_i^2$, given established positive separation constants, actual formation, transport, definedness and correct failures. In this way the old route to an exact physical homomorphism is preserved. The general functional route does not require this physical invariance, but retains the causal conditions.
+The inverse separation can be proved if on the admissible segment the differential differs by $\epsilon<\sigma$ from one linear map with lower bound $\sigma$; then $\gamma_i=\sigma-\epsilon$. A lower singular estimate at each point alone is not sufficient. If the actual admissible donor blocks are closed by Theorem~\ref{p06:alg-F1}, the invariance of natural physical representations extends to actual mixed histories. On a fixed catalog, the defect of the physical representations is bounded by $C_1 L_Z+C_2\sum_i\delta_i^2$, given established positive separation constants, actual formation, transport, definedness and correct failures. Under these conditions, the exact physical homomorphism is obtained through the invariance of the representations themselves. The general functional route does not require this physical invariance, but retains the causal conditions.
 \end{remark}
 
 \paragraph{What is passed on to the next chapter.}
-For each essential operand and constructor, we check all the mandatory rows of the profile, its actual origin and the preservation of the other data. On naturally covered rows,~\eqref{p06:alg-C6} applies; on contrast-covered rows, the bounds of Chapter~\ref{c4:chapter}; under an established joint price contract,~\eqref{c5:alg-I11-eq}. If the sum of the errors of two rows is smaller than their independent gap, Proposition~\ref{p06:alg-A8} gives a causal contrast without requiring the elimination of copies. For a positive minimal weight and gap, a sufficient bound on the complete functional defect singles out the correct discrete classes, and when the defect vanishes, the joint laws are approximated. An actual lift from each representative and the absence of mandatory failures are necessary separately. No certificate follows from a positive saving in execution alone. The old invariant physical localization and its exact count are preserved in the former domain.
+For each essential operand and constructor, we check all the mandatory rows of the profile, its actual origin and the preservation of the other data. On naturally covered rows,~\eqref{p06:alg-C6} applies; on contrast-covered rows, the bounds of Chapter~\ref{c4:chapter}; under an established joint price contract,~\eqref{c5:alg-I11-eq}. If the sum of the errors of two rows is smaller than their independent gap, Proposition~\ref{p06:alg-A8} gives a causal contrast without requiring the elimination of copies. For a positive minimal weight and gap, a sufficient bound on the complete functional defect singles out the correct discrete classes, and when the defect vanishes, the joint laws are approximated. An actual lift from each representative and the absence of mandatory failures are necessary separately. No certificate follows from a positive saving in execution alone. The invariant physical localization and its exact count hold where the conditions of physical calibration from the preceding remark are satisfied.
 
 \subsection{Count of semantic units at the complete live boundary}
 \label{p06:count}
@@ -1033,7 +1034,7 @@ The natural list collects all pairs of a type and a class of content that the la
 \label{ltint:p06:natural-list}
 For each natural site $i$ on $\zeta$, a domain $D_i$ and a label
 \[
- \lambda_i(y)=(q_i,[s_i(y)]),\qquad y\in D_i.
+ \lambda_i(y)=(q_i,[s_i(y)]),\qquad y\in D_i
 \]
 are specified independently of the trials. The natural correspondence is established by Proposition~\ref{ltint:p06:g6-11}; for a previously formed record, its history is checked separately. For a sample $E\subseteq D$ we define the \emph{natural list} $S_\zeta(E)$ as the union of all distinct $\lambda_i(y)$ for $y\in E\cap D_i$. Denote by $S_{\rm var}(E)$ the same union over the \emph{variable} sites, that is, over the sites having at least two classes on the whole of $D_i$.
 \end{definition}
@@ -1088,9 +1089,9 @@ hold.
 \textit{Items~3 and~4} follow from Theorems~\ref{ltint:p06:g6-22}, \ref{ltint:p06:g6-24} and~\ref{ltint:p06:g6-27}.
 \end{proof}
 
-The quantity $|S_{\rm var}(E)|$ gives the number of linguistic pairs at variable sites, while $N_\zeta(k,E;\mathcal P)$ counts only the pairs with a confirmed carrier within the budget. A separate count of physical realizations would preserve the distinction between sites and groups of ports that transmit one and the same pair. It is precisely these distinctions that are eliminated in the computation of $N_\zeta(k,E;\mathcal P)$.
+The quantity $|S_{\rm var}(E)|$ gives the number of linguistic pairs at variable sites, while $N_\zeta(k,E;\mathcal P)$ counts only the pairs with a confirmed carrier within the budget. A separate count of physical realizations would preserve the distinction between sites and groups of ports that transmit the same pair. It is precisely these distinctions that are eliminated in the computation of $N_\zeta(k,E;\mathcal P)$.
 
-The formulas are an accounting after the localization problems have been solved, and not a proof of unconditional completeness. In the regime of the local criterion, it suffices that on each required trace, at least at one site and in one profile, there be an atom $A$ with $S\subsetneq A$ covering all $d\subseteq A$ from $\Delta$, and that for the restricted rows the natural witness condition of Proposition~\ref{ltint:p06:g6-28} hold. Joint reductions then need not be checked. For $n=1$ there are no proper nonempty groups; an unchangeable source does not itself distinguish two classes. The natural list is retained separately in this case.
+The formulas are an accounting after the localization problems have been solved, not a proof of unconditional completeness. In the regime of the local criterion, it suffices that on each required trace, at least at one site and in one profile, there be an atom $A$ with $S\subsetneq A$ covering all $d\subseteq A$ from $\Delta$, and that for the restricted rows the natural witness condition of Proposition~\ref{ltint:p06:g6-28} hold. Joint reductions then need not be checked. For $n=1$ there are no proper nonempty groups; an unchangeable source does not itself distinguish two classes. The natural list is retained separately in this case.
 
 The count depends on how the profiles are divided into parts. If a profile is replaced by several narrower profiles while all the donors are retained, then the costs do not increase and the count does not decrease.
 
@@ -1149,11 +1150,11 @@ An error on a mandatory admissible row or an uncovered informational distinction
 \textit{Item~2} follows from the commutation of blockwise bijections with mixing under the corresponding permutation of the group. All the conditions~\eqref{p06:trial} and~\eqref{p06:closed} are transported, and the cardinality of the group is preserved.
 \end{proof}
 
-The first item concerns the recognition of a class, and not the exact law. Mixing distinct physical ports without transfer of the experiment may change the cost.
+The first item concerns the recognition of a class, not the exact law. Mixing distinct physical ports without transfer of the experiment may change the cost.
 
 \subsubsection{Transition to Chapter~\ref{sec:ltint-homomorphism}}
 \label{ltint:p06:g6-36}
-Chapter~\ref{sec:ltint-homomorphism} on the homomorphism uses the results of this chapter as follows. The first map of Definition~\ref{p01:d16} assigns to a parse the semantic pair $(q,[d_q(c)])$. The second, behavioral correspondence is established by Proposition~\ref{ltint:p06:g6-11}. For the internal homomorphism of Chapter~\ref{sec:ltint-homomorphism} on actually formed records, Corollary~\ref{ltint:p06:g6-19} gives a map into the traced record at a concrete boundary under its own conditions. Definition~\ref{ltint:p06:g6-20} separately specifies the trials of the output and of the transport. Behavioral equality does not prove their success; the count does not choose a single encoding for all operations.
+Chapter~\ref{sec:ltint-homomorphism} on the homomorphism uses the results of this chapter as follows. The first map assigns to a parse the semantic pair $(q,[d_q(c)])$ (Definition~\ref{p01:unit}). The second, behavioral correspondence is established by Proposition~\ref{ltint:p06:g6-11}. For the internal homomorphism of Chapter~\ref{sec:ltint-homomorphism} on actually formed records, Corollary~\ref{ltint:p06:g6-19} gives a map into the traced record at a concrete boundary under its own conditions. Definition~\ref{ltint:p06:g6-20} separately specifies the trials of the output and of the transport. Behavioral equality does not prove their success; the count does not choose a single encoding for all operations.
 
 For the whole signature, it remains to check the inputs and outputs of each constructor, the typing, the compatibility of encodings under actual transmission and the closure of admissible histories. Records $s$ and $-s$ at different sites can be made consistent only under actual transmission with correct reading; the existence of a numerical bijection is insufficient. For sequential composition, the admissibility of each subsequent intervention on the attained mixed states is checked. If the exactness of the substitution is derived from the minimum of costs, the conditions of Theorem~\ref{c5:t167} and Corollary~\ref{p07:t06b} are retained. The refinement by the continuation law~\eqref{p06:conditional} is transferred without repeating the proof.
 
@@ -1172,4 +1173,4 @@ Here $Z_\zeta(D')$ is the set of complete states at the boundary $\zeta$ for inp
 The tuple $(P_i(y))_i$ factors through the complete state $Z_\zeta$ by Proposition~\ref{ltint:p06:g6-02}.
 \end{proof}
 
-The left-hand side can be replaced by a product of separate cardinalities only when all combinations are attainable. This is a surjection onto the attained tuples, and not an estimate of the number of parameters. In Theorem~\ref{p03b:b7-factor} on extraction on the whole domain, with consistent labels and complete observation with separate domains of answers, the number of components equals the number of distinguishable labels. In Example~\ref{p03b:b7-example}, for $1/8\le\eta<1/4$ one component and two messages of an error-free code remain. These quantities refer to the answers, whereas formulas~\eqref{p06:count-budget}--\eqref{p06:count-all} additionally require actual transmission.
+The left-hand side can be replaced by a product of separate cardinalities only when all combinations are attainable. This is a surjection onto the attained tuples, not an estimate of the number of parameters. In Theorem~\ref{p03b:b7-factor} on extraction on the whole domain, with consistent labels and complete observation with separate domains of answers, the number of components equals the number of distinguishable labels. In Proposition~\ref{p03b:b7-example}, for $1/8\le\eta<1/4$ one component and two messages of an error-free code remain. These quantities refer to the answers, whereas formulas~\eqref{p06:count-budget}--\eqref{p06:count-all} additionally require actual transmission.

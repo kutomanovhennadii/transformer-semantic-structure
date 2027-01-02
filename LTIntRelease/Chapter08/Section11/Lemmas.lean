@@ -221,36 +221,6 @@ theorem TrialGeometry.gradient_eq (g : TrialGeometry L X θ I) (t : ℕ) (ht : t
     gradient L.R (θ t) = adjoint (g.Az t) (naturalError L (θ t)) := by
   exact gradeq_main L g.logit g.softmax (g.Az t) (θ t) hθ (g.hAz t ht)
 
-/-- The descent lemma for the squared norm of the discrepancy along one step. -/
-theorem diffcond_descent_abs {E₁ V : Type*} [NormedAddCommGroup E₁] [InnerProductSpace ℝ E₁]
-    [CompleteSpace E₁] [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V]
-    (Y : E₁ → V) (U : E₁ →L[ℝ] V) (x gv : E₁) (η M : ℝ) (hη : 0 < η) (hM : 0 ≤ M)
-    (hU : HasFDerivAt Y U x)
-    (hsm : ∀ z ∈ segment ℝ x (x - η • gv), DifferentiableAt ℝ (fun z => ‖Y z‖ ^ 2) z)
-    (hlip : ∀ z ∈ segment ℝ x (x - η • gv), ∀ z' ∈ segment ℝ x (x - η • gv),
-      ‖gradient (fun z => ‖Y z‖ ^ 2) z - gradient (fun z => ‖Y z‖ ^ 2) z'‖ ≤ M * ‖z - z'‖) :
-    ‖Y (x - η • gv)‖ ^ 2 ≤ ‖Y x‖ ^ 2 -
-      η * @inner ℝ E₁ _ ((2 : ℝ) • (ContinuousLinearMap.adjoint U) (Y x)) gv +
-        M / 2 * η ^ 2 * ‖gv‖ ^ 2 := by
-  have hpt : ∀ s ∈ Set.Icc (0 : ℝ) η, x - s • gv ∈ segment ℝ x (x - η • gv) := by
-    intro s hs
-    rw [segment_eq_image']
-    refine ⟨s / η, ⟨div_nonneg hs.1 hη.le, (div_le_one hη).mpr hs.2⟩, ?_⟩
-    dsimp only
-    have h1 : x - η • gv - x = -(η • gv) := by abel
-    rw [h1, smul_neg, smul_smul, div_mul_cancel₀ s hη.ne']
-    abel
-  have hxm : x ∈ segment ℝ x (x - η • gv) := left_mem_segment ℝ _ _
-  have hg0 : gradient (fun z => ‖Y z‖ ^ 2) x =
-      (2 : ℝ) • (ContinuousLinearMap.adjoint U) (Y x) :=
-    (P07.Asymptotic.testing_gradient Y U x hU).gradient
-  have key := P07.Asymptotic.directional_descent (fun z => ‖Y z‖ ^ 2)
-    (gradient (fun z => ‖Y z‖ ^ 2)) x gv η M hη hM
-    (fun s hs => (hsm _ (hpt s hs)).hasGradientAt)
-    (fun s hs => hlip _ (hpt s hs) _ hxm)
-  rw [hg0] at key
-  exact key
-
 /-- The saving at execution is nonnegative. -/
 theorem diffcond_saving_nonneg (W₁ : ExecutionWays.{w}) : 0 ≤ W₁.saving := by
   unfold ExecutionWays.saving
@@ -710,39 +680,6 @@ theorem contract_scalar_abs {E₁ G₁ : Type*} [NormedAddCommGroup E₁] [Inner
         mul_le_mul_of_nonneg_left h2 (sq_nonneg d)
     _ = _ := by ring
 
-/-- The arithmetic of the directed estimate of one step. -/
-theorem contract_growth_arith (c m S b n I1 I2 ip η Mg gn D D' : ℝ) (hη : 0 < η) (hc : 0 < c)
-    (hco : m * S ≤ n ^ 2) (hcons : c * n ^ 2 ≤ I1) (h2 : -(b * n) ≤ I2)
-    (hip : ip = 2 * I1 + 2 * I2) (hdesc : D' ≤ D - η * ip + Mg / 2 * η ^ 2 * gn ^ 2) :
-    D' - D ≤ -(η * c * m * S) + η * b ^ 2 / c + Mg * η ^ 2 / 2 * gn ^ 2 := by
-  have hsq : 0 ≤ (c * n - b) ^ 2 / c := by positivity
-  have hid : (c * n - b) ^ 2 / c = c * n ^ 2 - 2 * b * n + b ^ 2 / c := by
-    field_simp
-    ring
-  have h3 : c * (m * S) ≤ c * n ^ 2 := mul_le_mul_of_nonneg_left hco hc.le
-  have hal : c * m * S - b ^ 2 / c ≤ ip := by nlinarith
-  have h4 := mul_le_mul_of_nonneg_left hal hη.le
-  have h5 : η * (b ^ 2 / c) = η * b ^ 2 / c := by ring
-  nlinarith
-
-/-- The weighted blocks of the vector of discrepancies are the weighted error of the catalog. -/
-theorem contract_wb_Y {C₁ : TrialCatalog.{u}} {Θ : Type v} (X₁ : CatalogExecution C₁ Θ)
-    (G : C₁.History → ℝ) (θ₁ : Θ) :
-    weightedBlocks G (X₁.Y θ₁) = ∑ h, C₁.μ h * G h * X₁.e θ₁ h := by
-  unfold weightedBlocks
-  refine Finset.sum_congr rfl fun h _ => ?_
-  have hh : ∑ j, ‖(X₁.Y θ₁) ⟨h, j⟩‖ ^ 2 = C₁.μ h * X₁.e θ₁ h := by
-    unfold CatalogExecution.e
-    rw [Finset.mul_sum]
-    refine Finset.sum_congr rfl fun j _ => ?_
-    have hw : 0 ≤ C₁.weight ⟨h, j⟩ := (mul_pos (C₁.μ_pos h) (C₁.lam_pos h j)).le
-    simp only [CatalogExecution.Y, WithLp.equiv_symm_pi_apply, norm_smul, mul_pow,
-      Real.norm_eq_abs, sq_abs, Real.sq_sqrt hw]
-    simp only [TrialCatalog.weight]
-    ring
-  rw [hh]
-  ring
-
 /-- A scaled isometry on a vector scales its squared norm. -/
 theorem contract_norm_sq_of_inner {F₁ G₁ : Type*} [NormedAddCommGroup F₁] [InnerProductSpace ℝ F₁]
     [NormedAddCommGroup G₁] [InnerProductSpace ℝ G₁] (Lc : G₁ →L[ℝ] F₁) (d : ℝ) (v : G₁)
@@ -963,93 +900,181 @@ theorem contract_blockError_mem (L₁ : PredictionSetting Ω A E) (Z : Set L₁.
   rw [contract_blockError_eq]
   exact contract_restrict_mem L₁ Z _ (contract_naturalError_rowsum L₁ θ₁ hθ₁)
 
+/-- The gradient of the defect `D = ‖Y‖²` is `2 U* Y`. -/
+theorem metric_gradient_D (g : TrialGeometry L X θ I) (t : ℕ) (ht : t ∈ I) :
+    gradient (fun z => ‖X.Y z‖ ^ 2) (θ t) = (2 : ℝ) • adjoint (g.U t) (X.Y (θ t)) := by
+  haveI : CompleteSpace E := FiniteDimensional.complete ℝ E
+  exact (P07.Asymptotic.testing_gradient X.Y (g.U t) (θ t) (g.hU t ht)).gradient
+
+/-- The gradient of the risk is `C Y + e`. -/
+theorem metric_gradient_R (g : TrialGeometry L X θ I) (t : ℕ) (ht : t ∈ I) (hθ : θ t ∈ L.Θ) :
+    gradient L.R (θ t) = g.contractMap t (X.Y (θ t)) + g.remainder t := by
+  rw [g.gradient_eq t ht hθ]
+  show adjoint (g.Az t) (naturalError L (θ t)) =
+    adjoint (g.Az t) (g.T (X.Y (θ t))) + adjoint (g.Az t) (naturalError L (θ t) - g.T (X.Y (θ t)))
+  rw [← map_add, add_sub_cancel]
+
+/-- The adjoint of `T* A - U` is `C - U*`. -/
+theorem metric_adjoint_sub (g : TrialGeometry L X θ I) (t : ℕ) (u : X.Space) :
+    adjoint ((adjoint g.T).comp (g.Az t) - g.U t) u = g.contractMap t u - adjoint (g.U t) u := by
+  rw [map_sub, ContinuousLinearMap.sub_apply, ContinuousLinearMap.adjoint_comp,
+    ContinuousLinearMap.adjoint_adjoint]
+  try rfl
+
+/-- A vector close to `u` has the inner product with `u` bounded from below. -/
+theorem metric_inner_lower {F : Type*} [NormedAddCommGroup F]
+    [InnerProductSpace ℝ F] (u p : F) (ρ : ℝ) (hρ : ‖p - u‖ ≤ ρ * ‖u‖) :
+    (1 - ρ) * ‖u‖ ^ 2 ≤ @inner ℝ F _ u p := by
+  have h1 : @inner ℝ F _ u p = ‖u‖ ^ 2 + @inner ℝ F _ u (p - u) := by
+    rw [inner_sub_right, real_inner_self_eq_norm_sq]; ring
+  have h2 := abs_real_inner_le_norm u (p - u)
+  have h3 := neg_abs_le (@inner ℝ F _ u (p - u))
+  have h4 : ‖u‖ * ‖p - u‖ ≤ ‖u‖ * (ρ * ‖u‖) := mul_le_mul_of_nonneg_left hρ (norm_nonneg u)
+  nlinarith
+
+/-- The core estimate in the metric of the step: `P = Q* Q`, the step is `P (p + e) + n`. -/
+theorem metric_core {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    [CompleteSpace F] (Q : F →L[ℝ] F) (v p e n : F) (κ b m S : ℝ) (hκ : 0 < κ)
+    (hp : κ * ‖Q v‖ ^ 2 ≤ @inner ℝ F _ (Q v) (Q p))
+    (he : |@inner ℝ F _ (Q v) (Q e) + @inner ℝ F _ v n| ≤ b * ‖Q v‖) (hS : m * S ≤ ‖Q v‖ ^ 2) :
+    κ * m * S - b ^ 2 / κ ≤ @inner ℝ F _ ((2 : ℝ) • v) (adjoint Q (Q (p + e)) + n) := by
+  rw [real_inner_smul_left, inner_add_right, ContinuousLinearMap.adjoint_inner_right, map_add,
+    inner_add_right]
+  have hAM : 2 * b * ‖Q v‖ ≤ κ * ‖Q v‖ ^ 2 + b ^ 2 / κ := by
+    have h : κ * ‖Q v‖ ^ 2 + b ^ 2 / κ - 2 * b * ‖Q v‖ = (κ * ‖Q v‖ - b) ^ 2 / κ := by
+      field_simp
+      ring
+    have : 0 ≤ (κ * ‖Q v‖ - b) ^ 2 / κ := by positivity
+    linarith
+  have h1 := neg_abs_le (@inner ℝ F _ (Q v) (Q e) + @inner ℝ F _ v n)
+  have h2 := mul_le_mul_of_nonneg_left hS hκ.le
+  nlinarith
+
+/-- The step decreases the defect to the first order: the estimate of the inner product of the
+gradient of the defect and of the step. -/
+theorem metric_directed (g : TrialGeometry L X θ I) {Q : ℕ → E →L[ℝ] E} {n : ℕ → E} (t : ℕ)
+    (ht : t ∈ I) (hΘ : θ t ∈ L.Θ)
+    (hstep : θ t - θ (t + 1) = adjoint (Q t) (Q t (gradient L.R (θ t))) + n t)
+    (W : ℕ → C.History → ExecutionWays.{w}) (κ b m : ℝ) (hκ : 0 < κ)
+    (hcons : κ * ‖Q t (adjoint (g.U t) (X.Y (θ t)))‖ ^ 2 ≤
+      inner (Q t (adjoint (g.U t) (X.Y (θ t)))) (Q t (g.contractMap t (X.Y (θ t)))))
+    (hrest : |(inner (Q t (adjoint (g.U t) (X.Y (θ t)))) (Q t (g.remainder t)) : ℝ) +
+      inner (adjoint (g.U t) (X.Y (θ t))) (n t)| ≤ b * ‖Q t (adjoint (g.U t) (X.Y (θ t)))‖)
+    (hS : m * weightedBlocks (fun h => (W t h).saving) (X.Y (θ t)) ≤
+      ‖Q t (adjoint (g.U t) (X.Y (θ t)))‖ ^ 2) :
+    κ * m * savingError X W θ t - b ^ 2 / κ ≤
+      inner (gradient (fun z => ‖X.Y z‖ ^ 2) (θ t)) (θ t - θ (t + 1)) := by
+  haveI : CompleteSpace E := FiniteDimensional.complete ℝ E
+  rw [metric_gradient_D g t ht, hstep, metric_gradient_R g t ht hΘ]
+  rw [diffcond_wb_Y] at hS
+  exact metric_core (Q t) _ _ _ _ κ b m _ hκ hcons hrest hS
+
+/-- The descent lemma for the defect along one step of an arbitrary method. -/
+theorem metric_descent (g : TrialGeometry L X θ I) (t : ℕ) (ht : t ∈ I) :
+    X.defect (θ (t + 1)) ≤ X.defect (θ t) -
+      inner (gradient (fun z => ‖X.Y z‖ ^ 2) (θ t)) (θ t - θ (t + 1)) +
+        g.M / 2 * ‖θ (t + 1) - θ t‖ ^ 2 := by
+  haveI : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have hstep : θ (t + 1) = θ t - (1 : ℝ) • (θ t - θ (t + 1)) := by rw [one_smul, sub_sub_cancel]
+  have hsm := g.smooth t ht
+  have hlip := g.lipschitz t ht
+  rw [hstep] at hsm hlip
+  have hdesc := contract_descent_abs X.Y (g.U t) (θ t) (θ t - θ (t + 1)) 1 g.M one_pos g.M_nonneg
+    (g.hU t ht) hsm hlip
+  rw [← hstep, norm_sub_rev (θ t), ← metric_gradient_D g t ht] at hdesc
+  rw [(X.defect_eq_norm_sq (θ (t + 1))).1, (X.defect_eq_norm_sq (θ t)).1]
+  linarith
+
+/-- The change of the defect at one step of an arbitrary method. -/
+theorem metric_step (g : TrialGeometry L X θ I) {Q : ℕ → E →L[ℝ] E} {n : ℕ → E}
+    (hθ : StepMetric L θ I Q n) (t : ℕ) (ht : t ∈ I)
+    (W : ℕ → C.History → ExecutionWays.{w}) (κ b m : ℝ) (hκ : 0 < κ)
+    (hcons : κ * ‖Q t (adjoint (g.U t) (X.Y (θ t)))‖ ^ 2 ≤
+      inner (Q t (adjoint (g.U t) (X.Y (θ t)))) (Q t (g.contractMap t (X.Y (θ t)))))
+    (hrest : |(inner (Q t (adjoint (g.U t) (X.Y (θ t)))) (Q t (g.remainder t)) : ℝ) +
+      inner (adjoint (g.U t) (X.Y (θ t))) (n t)| ≤ b * ‖Q t (adjoint (g.U t) (X.Y (θ t)))‖)
+    (hS : m * weightedBlocks (fun h => (W t h).saving) (X.Y (θ t)) ≤
+      ‖Q t (adjoint (g.U t) (X.Y (θ t)))‖ ^ 2) :
+    X.defect (θ (t + 1)) - X.defect (θ t) ≤ -(κ * m * savingError X W θ t) + b ^ 2 / κ +
+      g.M / 2 * ‖θ (t + 1) - θ t‖ ^ 2 := by
+  have h1 := metric_directed g t ht (hθ.training.mem t) (hθ.step t ht) W κ b m hκ hcons hrest hS
+  have h2 := metric_descent g t ht
+  linarith
+
+/-- The remainder of the directed estimate is nonnegative and summable. -/
+theorem metric_remainder (g : TrialGeometry L X θ I) {Q : ℕ → E →L[ℝ] E} {n : ℕ → E}
+    (hθ : StepMetric L θ I Q n) (κ : ℝ) (hκ : 0 < κ) (b : ℕ → ℝ)
+    (hb : Summable (fun t => b t ^ 2)) :
+    (∀ t, 0 ≤ b t ^ 2 / κ + g.M / 2 * ‖θ (t + 1) - θ t‖ ^ 2) ∧
+      Summable (fun t => b t ^ 2 / κ + g.M / 2 * ‖θ (t + 1) - θ t‖ ^ 2) :=
+  ⟨fun t => add_nonneg (div_nonneg (sq_nonneg _) hκ.le)
+    (mul_nonneg (div_nonneg g.M_nonneg (by norm_num)) (sq_nonneg _)),
+    (hb.div_const κ).add (hθ.energy.mul_left (g.M / 2))⟩
+
+/-- Full gradient descent in the metric of the step: `Q_t = √η` and `n_t = 0`; the squared norm in
+this metric is `η ‖v‖²`. -/
+theorem descent_step_metric (L₁ : PredictionSetting Ω A E) (η Λ : ℝ) (θ₁ : ℕ → E)
+    (h : L₁.SmoothTraining η Λ θ₁) :
+    StepMetric L₁ θ₁ Set.univ (fun _ => Real.sqrt η • ContinuousLinearMap.id ℝ E) (fun _ => 0) ∧
+      ∀ v : E, ‖(Real.sqrt η • ContinuousLinearMap.id ℝ E) v‖ ^ 2 = η * ‖v‖ ^ 2 := by
+  haveI : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have hη : 0 < η := h.step_pos
+  have hs : Real.sqrt η * Real.sqrt η = η := Real.mul_self_sqrt hη.le
+  obtain ⟨h1, h2⟩ := risk_decrease L₁ η θ₁
+  refine ⟨⟨⟨h.mem⟩, (h1 (h2 Λ h).2.1).1.1, fun t _ => ?_⟩, fun v => ?_⟩
+  · refine ext_inner_right ℝ fun v => ?_
+    rw [add_zero, ContinuousLinearMap.adjoint_inner_left, h.step t]
+    simp only [ContinuousLinearMap.smul_apply, ContinuousLinearMap.id_apply, sub_sub_cancel,
+      real_inner_smul_left, real_inner_smul_right]
+    rw [← mul_assoc, hs]
+  · rw [ContinuousLinearMap.smul_apply, ContinuousLinearMap.id_apply, norm_smul, mul_pow,
+      Real.norm_eq_abs, sq_abs, Real.sq_sqrt hη.le]
+
 /-- Part 1 of Proposition 790: the change of the defect and the directed estimate. -/
 theorem contract_part1 (g : TrialGeometry L X θ I) :
-    ∀ (η Λ : ℝ) (_ : L.SmoothTraining η Λ θ) (W : ℕ → C.History → ExecutionWays.{w})
-      (c m : ℝ) (b : ℕ → ℝ), DirectedContract g W c m b →
-      (∀ t ∈ I, X.defect (θ (t + 1)) - X.defect (θ t) ≤ -(η * c * m * savingError X W θ t) +
-        η * b t ^ 2 / c + g.M * η ^ 2 / 2 * ‖gradient L.R (θ t)‖ ^ 2) ∧
-      ∀ (t₀ : ℕ) (j : ℕ → ℝ), RouteLosses X W θ I t₀ (η * c * m) j →
+    ∀ (Q : ℕ → E →L[ℝ] E) (n : ℕ → E), StepMetric L θ I Q n →
+      ∀ (W : ℕ → C.History → ExecutionWays.{w}) (c m : ℝ) (b : ℕ → ℝ),
+      DirectedContract g Q n W c m b →
+      (∀ t ∈ I, X.defect (θ (t + 1)) - X.defect (θ t) ≤ -(c * m * savingError X W θ t) +
+        b t ^ 2 / c + g.M / 2 * ‖θ (t + 1) - θ t‖ ^ 2) ∧
+      ∀ (t₀ : ℕ) (j : ℕ → ℝ), RouteLosses X W θ I t₀ (c * m) j →
         let W' := fun t => W (t + t₀)
         let θ' := fun t => θ (t + t₀)
-        let r := fun t => routedRemainder I (fun t => η * b t ^ 2 / c +
-          g.M * η ^ 2 / 2 * ‖gradient L.R (θ t)‖ ^ 2) j (t + t₀)
-        DirectedDecrease X W' θ' (η * c * m) r ∧ LimitingConclusions X W' θ' (η * c * m) r := by
-  intro η Λ hθ W c m b hC
-  have hη : 0 < η := hθ.step_pos
+        let r := fun t => routedRemainder I (fun t => b t ^ 2 / c +
+          g.M / 2 * ‖θ (t + 1) - θ t‖ ^ 2) j (t + t₀)
+        DirectedDecrease X W' θ' (c * m) r ∧ LimitingConclusions X W' θ' (c * m) r := by
+  intro Q n hθ W c m b hC
   have hc : 0 < c := hC.c_pos
-  have hM : 0 ≤ g.M := g.M_nonneg
-  have hsum : Summable (fun t => ‖gradient L.R (θ t)‖ ^ 2) :=
-    (risk_decrease L η Λ θ hθ).2.1.1
-  have hmain : ∀ t ∈ I, X.defect (θ (t + 1)) - X.defect (θ t) ≤
-      -(η * c * m * savingError X W θ t) + η * b t ^ 2 / c +
-        g.M * η ^ 2 / 2 * ‖gradient L.R (θ t)‖ ^ 2 := by
-    intro t ht
-    have hstep : θ (t + 1) = θ t - η • gradient L.R (θ t) := hθ.step t
-    have hge := TrialGeometry.gradient_eq g t ht (hθ.mem t)
-    have hdesc := contract_descent_abs X.Y (g.U t) (θ t) (gradient L.R (θ t)) η g.M hη hM
-      (g.hU t ht) (by rw [← hstep]; exact g.smooth t ht)
-      (by rw [← hstep]; exact g.lipschitz t ht)
-    rw [← hstep] at hdesc
-    have hco : m * savingError X W θ t ≤ ‖adjoint (g.U t) (X.Y (θ t))‖ ^ 2 := by
-      have := hC.changeable t ht
-      rwa [contract_wb_Y] at this
-    have hdec : gradient L.R (θ t) = g.contractMap t (X.Y (θ t)) + g.remainder t := by
-      rw [hge]
-      unfold TrialGeometry.contractMap TrialGeometry.remainder
-      simp only [ContinuousLinearMap.comp_apply]
-      rw [← map_add]
-      congr 1
-      abel
-    have hip : @inner ℝ E _ ((2 : ℝ) • adjoint (g.U t) (X.Y (θ t))) (gradient L.R (θ t)) =
-        2 * @inner ℝ E _ (adjoint (g.U t) (X.Y (θ t))) (g.contractMap t (X.Y (θ t))) +
-          2 * @inner ℝ E _ (adjoint (g.U t) (X.Y (θ t))) (g.remainder t) := by
-      rw [hdec, real_inner_smul_left, inner_add_right]
-      ring
-    have h2 : -(b t * ‖adjoint (g.U t) (X.Y (θ t))‖) ≤
-        @inner ℝ E _ (adjoint (g.U t) (X.Y (θ t))) (g.remainder t) :=
-      (abs_le.mp (hC.scalar t ht)).1
-    have e1 : X.defect (θ (t + 1)) = ‖X.Y (θ (t + 1))‖ ^ 2 :=
-      (CatalogExecution.defect_eq_norm_sq X (θ (t + 1))).1
-    have e0 : X.defect (θ t) = ‖X.Y (θ t)‖ ^ 2 := (CatalogExecution.defect_eq_norm_sq X (θ t)).1
-    rw [e1, e0]
-    exact contract_growth_arith c m (savingError X W θ t) (b t)
-      ‖adjoint (g.U t) (X.Y (θ t))‖
-      (@inner ℝ E _ (adjoint (g.U t) (X.Y (θ t))) (g.contractMap t (X.Y (θ t))))
-      (@inner ℝ E _ (adjoint (g.U t) (X.Y (θ t))) (g.remainder t))
-      (@inner ℝ E _ ((2 : ℝ) • adjoint (g.U t) (X.Y (θ t))) (gradient L.R (θ t)))
-      η g.M ‖gradient L.R (θ t)‖ (‖X.Y (θ t)‖ ^ 2) (‖X.Y (θ (t + 1))‖ ^ 2) hη hc hco
-      (hC.consistent t ht) h2 hip hdesc
+  have hmain := fun t ht => metric_step g hθ t ht W c (b t) m hc (hC.consistent t ht)
+    (hC.scalar t ht) (hC.changeable t ht)
+  obtain ⟨hr0, hrs⟩ := metric_remainder g hθ c hc b hC.summable
   refine ⟨hmain, fun t₀ j hj => ?_⟩
   intro W' θ' r
-  have hD : DirectedDecrease X W' θ' (η * c * m) r := by
-    refine directed_of_routes X W θ I t₀ (η * c * m) _ j (mul_pos (mul_pos hη hc) hC.m_pos)
-      (fun t => ?_) (((hC.summable.mul_left η).div_const c).add
-        (hsum.mul_left (g.M * η ^ 2 / 2))) (fun t ht => ?_) hj
-    · exact add_nonneg (div_nonneg (mul_nonneg hη.le (sq_nonneg _)) hc.le)
-        (mul_nonneg (div_nonneg (mul_nonneg hM (sq_nonneg η)) (by norm_num)) (sq_nonneg _))
-    · have := hmain t ht
-      have e1 : X.complement (θ (t + 1)) = 1 - X.defect (θ (t + 1)) := by
-        unfold CatalogExecution.defect; ring
-      have e0 : X.complement (θ t) = 1 - X.defect (θ t) := by
-        unfold CatalogExecution.defect; ring
-      rw [e1, e0]
-      linarith
+  have hD : DirectedDecrease X W' θ' (c * m) r := by
+    refine directed_of_routes X W θ I t₀ (c * m) _ j (mul_pos hc hC.m_pos) hr0 hrs
+      (fun t ht => ?_) hj
+    have := hmain t ht
+    have e1 : X.complement (θ (t + 1)) = 1 - X.defect (θ (t + 1)) := by
+      unfold CatalogExecution.defect; ring
+    have e0 : X.complement (θ t) = 1 - X.defect (θ t) := by
+      unfold CatalogExecution.defect; ring
+    rw [e1, e0]
+    linarith
   exact ⟨hD, limiting_defect_trajectory X W' θ' _ r hD⟩
 
-/-- Part 2 of Proposition 790: closeness to a positively scaled map. -/
+/-- Part 2 of Proposition 790: closeness to a positively scaled map in the metric of the step. -/
 theorem contract_part2 (g : TrialGeometry L X θ I) :
-    ∀ (t : ℕ) (u : X.Space) (lam δ : ℝ), 0 ≤ δ → δ < lam →
-      ‖adjoint (g.U t) u - lam • g.contractMap t u‖ ≤ δ * ‖g.contractMap t u‖ →
-      (lam - δ) / (lam + δ) ^ 2 * ‖adjoint (g.U t) u‖ ^ 2 ≤
-          inner (adjoint (g.U t) u) (g.contractMap t u) ∧
-        ∀ (G : C.History → ℝ) (m₀ : ℝ), m₀ * weightedBlocks G u ≤ ‖g.contractMap t u‖ ^ 2 →
-          (lam - δ) ^ 2 * m₀ * weightedBlocks G u ≤ ‖adjoint (g.U t) u‖ ^ 2 := by
-  intro t u lam δ hδ hlt hclose
-  obtain ⟨h1, h2⟩ := contract_close_abs (adjoint (g.U t) u) (g.contractMap t u) lam δ hδ hlt
-    hclose
+    ∀ (Q : E →L[ℝ] E) (t : ℕ) (u : X.Space) (lam δ : ℝ), 0 ≤ δ → δ < lam →
+      ‖Q (adjoint (g.U t) u) - lam • Q (g.contractMap t u)‖ ≤ δ * ‖Q (g.contractMap t u)‖ →
+      (lam - δ) / (lam + δ) ^ 2 * ‖Q (adjoint (g.U t) u)‖ ^ 2 ≤
+          inner (Q (adjoint (g.U t) u)) (Q (g.contractMap t u)) ∧
+        ∀ (G : C.History → ℝ) (m₀ : ℝ), m₀ * weightedBlocks G u ≤ ‖Q (g.contractMap t u)‖ ^ 2 →
+          (lam - δ) ^ 2 * m₀ * weightedBlocks G u ≤ ‖Q (adjoint (g.U t) u)‖ ^ 2 := by
+  intro Q t u lam δ hδ hlt hclose
+  obtain ⟨h1, h2⟩ := contract_close_abs (Q (adjoint (g.U t) u)) (Q (g.contractMap t u)) lam δ hδ
+    hlt hclose
   refine ⟨h1, fun G m₀ hm₀ => ?_⟩
-  have h3 : ((lam - δ) * ‖g.contractMap t u‖) ^ 2 ≤ ‖adjoint (g.U t) u‖ ^ 2 :=
+  have h3 : ((lam - δ) * ‖Q (g.contractMap t u)‖) ^ 2 ≤ ‖Q (adjoint (g.U t) u)‖ ^ 2 :=
     pow_le_pow_left₀ (mul_nonneg (by linarith) (norm_nonneg _)) h2 2
   have h4 := mul_le_mul_of_nonneg_left hm₀ (sq_nonneg (lam - δ))
   nlinarith
@@ -1091,42 +1116,58 @@ theorem contract_con (g : TrialGeometry L X θ I) (t : ℕ) (Z : Set L.Ξ)
   unfold TrialGeometry.contractMap
   simp [hT v hv]
 
+/-- The adjoint of `A Q*` is `Q A*`. -/
+theorem contract_metric_adjoint (g : TrialGeometry L X θ I) (Q : E →L[ℝ] E) (t : ℕ)
+    (v : NaturalSpace L) :
+    adjoint ((g.Az t).comp (adjoint Q)) v = Q (adjoint (g.Az t) v) := by
+  rw [ContinuousLinearMap.adjoint_comp, ContinuousLinearMap.adjoint_adjoint]
+  rfl
+
 /-- The closeness on a natural block to a positive multiple of the contraction map. -/
-theorem contract_scaled_part (g : TrialGeometry L X θ I) (t : ℕ) (hΘ : θ t ∈ L.Θ) (Z : Set L.Ξ)
+theorem contract_scaled_part (g : TrialGeometry L X θ I) (Q : E →L[ℝ] E) (t : ℕ)
+    (hΘ : θ t ∈ L.Θ) (Z : Set L.Ξ)
     (Lc : NaturalSpace L →L[ℝ] X.Space) (d μ M σ Λ : ℝ) (hσ : 0 < σ)
     (hform : ∀ v ∈ centeredBlock L Z,
       adjoint (g.U t) (Lc v) = d ^ 2 • adjoint (g.Az t) (softmaxHessian L (θ t) v))
     (hcon : ∀ v ∈ centeredBlock L Z, g.contractMap t (Lc v) = adjoint (g.Az t) v)
     (hq : ∀ v ∈ centeredBlock L Z, μ * ‖v‖ ^ 2 ≤ inner (softmaxHessian L (θ t) v) v ∧
       inner (softmaxHessian L (θ t) v) v ≤ M * ‖v‖ ^ 2)
-    (hA : ∀ v ∈ centeredBlock L Z, σ * ‖v‖ ≤ ‖adjoint (g.Az t) v‖ ∧
-      ‖adjoint (g.Az t) v‖ ≤ Λ * ‖v‖) :
+    (hA : ∀ v ∈ centeredBlock L Z, σ * ‖v‖ ≤ ‖Q (adjoint (g.Az t) v)‖ ∧
+      ‖Q (adjoint (g.Az t) v)‖ ≤ Λ * ‖v‖) :
     ∀ v ∈ centeredBlock L Z,
-      ‖adjoint (g.U t) (Lc v) - (d ^ 2 * (μ + M) / 2) • g.contractMap t (Lc v)‖ ≤
-        d ^ 2 * (Λ / σ) * (M - μ) / 2 * ‖g.contractMap t (Lc v)‖ := by
+      ‖Q (adjoint (g.U t) (Lc v)) - (d ^ 2 * (μ + M) / 2) • Q (g.contractMap t (Lc v))‖ ≤
+        d ^ 2 * (Λ / σ) * (M - μ) / 2 * ‖Q (g.contractMap t (Lc v))‖ := by
+  haveI : CompleteSpace E := FiniteDimensional.complete ℝ E
   intro v hv
-  rw [hcon v hv, hform v hv]
-  exact contract_scaled_abs (g.Az t) (centeredBlock L Z) (softmaxHessian L (θ t)) d μ M σ Λ
-    hσ (contract_hess_mem L Z (θ t) hΘ)
-    (fun v _ w _ => contract_hess_symm L (θ t) v w) hq hA v hv
+  rw [hcon v hv, hform v hv, map_smul]
+  have key := contract_scaled_abs ((g.Az t).comp (adjoint Q)) (centeredBlock L Z)
+    (softmaxHessian L (θ t)) d μ M σ Λ hσ (contract_hess_mem L Z (θ t) hΘ)
+    (fun v _ w _ => contract_hess_symm L (θ t) v w) hq
+    (fun v hv => by rw [contract_metric_adjoint]; exact hA v hv) v hv
+  simp only [contract_metric_adjoint] at key
+  exact key
 
 /-- The lower bound on a natural block. -/
-theorem contract_lower_part (g : TrialGeometry L X θ I) (t : ℕ) (hΘ : θ t ∈ L.Θ) (Z : Set L.Ξ)
+theorem contract_lower_part (g : TrialGeometry L X θ I) (Q : E →L[ℝ] E) (t : ℕ)
+    (hΘ : θ t ∈ L.Θ) (Z : Set L.Ξ)
     (Lc : NaturalSpace L →L[ℝ] X.Space) (d μ σ : ℝ) (hμ : 0 < μ) (hσ : 0 < σ)
     (hL : ∀ v ∈ centeredBlock L Z, ∀ v' ∈ centeredBlock L Z,
       (inner (Lc v) (Lc v') : ℝ) = d ^ 2 * inner v v')
     (hform : ∀ v ∈ centeredBlock L Z,
       adjoint (g.U t) (Lc v) = d ^ 2 • adjoint (g.Az t) (softmaxHessian L (θ t) v))
     (hq : ∀ v ∈ centeredBlock L Z, μ * ‖v‖ ^ 2 ≤ inner (softmaxHessian L (θ t) v) v)
-    (hA : ∀ v ∈ centeredBlock L Z, σ * ‖v‖ ≤ ‖adjoint (g.Az t) v‖) :
+    (hA : ∀ v ∈ centeredBlock L Z, σ * ‖v‖ ≤ ‖Q (adjoint (g.Az t) v)‖) :
     ∀ (G : C.History → ℝ) (Gmax : ℝ), 0 < Gmax → (∀ h, 0 ≤ G h ∧ G h ≤ Gmax) →
       ∀ v ∈ centeredBlock L Z,
         d ^ 2 * σ ^ 2 * μ ^ 2 / Gmax * weightedBlocks G (Lc v) ≤
-          ‖adjoint (g.U t) (Lc v)‖ ^ 2 := by
+          ‖Q (adjoint (g.U t) (Lc v))‖ ^ 2 := by
+  haveI : CompleteSpace E := FiniteDimensional.complete ℝ E
   intro G Gmax hGmax hG v hv
-  have hlow := contract_lower_abs (g.Az t) (centeredBlock L Z) (softmaxHessian L (θ t)) d μ σ
-    hμ hσ (contract_hess_mem L Z (θ t) hΘ) hq hA v hv
-  rw [hform v hv]
+  have hlow := contract_lower_abs ((g.Az t).comp (adjoint Q)) (centeredBlock L Z)
+    (softmaxHessian L (θ t)) d μ σ hμ hσ (contract_hess_mem L Z (θ t) hΘ) hq
+    (fun v hv => by rw [contract_metric_adjoint]; exact hA v hv) v hv
+  rw [contract_metric_adjoint] at hlow
+  rw [hform v hv, map_smul]
   have hwb := contract_wb_le G Gmax hG (Lc v)
   have hnorm : ‖Lc v‖ ^ 2 = d ^ 2 * ‖v‖ ^ 2 :=
     contract_norm_sq_of_inner Lc d v (hL v hv v hv)
@@ -1138,22 +1179,24 @@ theorem contract_lower_part (g : TrialGeometry L X θ I) (t : ℕ) (hΘ : θ t �
     field_simp
     ring
   have h3 : (d ^ 2 * σ * μ * ‖v‖) ^ 2 ≤
-      ‖d ^ 2 • adjoint (g.Az t) (softmaxHessian L (θ t) v)‖ ^ 2 :=
+      ‖d ^ 2 • Q (adjoint (g.Az t) (softmaxHessian L (θ t) v))‖ ^ 2 :=
     pow_le_pow_left₀ (by positivity) hlow 2
   linarith
 
 /-- The scalar estimate of the remainder against the adjoint of the differential. -/
-theorem contract_scalar_part (g : TrialGeometry L X θ I) (t : ℕ) (hΘ : θ t ∈ L.Θ) (Z : Set L.Ξ)
+theorem contract_scalar_part (g : TrialGeometry L X θ I) (Q : E →L[ℝ] E) (t : ℕ)
+    (hΘ : θ t ∈ L.Θ) (Z : Set L.Ξ)
     (Lc : NaturalSpace L →L[ℝ] X.Space) (d σ : ℝ) (hσ : 0 < σ)
     (hY : ∀ᶠ z in 𝓝 (θ t), X.Y z = Lc (blockError L Z z))
     (hT : ∀ v ∈ centeredBlock L Z, g.T (Lc v) = v)
     (hform : ∀ v ∈ centeredBlock L Z,
       adjoint (g.U t) (Lc v) = d ^ 2 • adjoint (g.Az t) (softmaxHessian L (θ t) v))
-    (hA : ∀ v ∈ centeredBlock L Z, σ * ‖v‖ ≤ ‖adjoint (g.Az t) v‖) (bt : ℝ)
-    (hP : ‖(centeredBlock L Z).orthogonalProjection (g.Az t (adjoint (g.Az t)
-      (naturalError L (θ t) - blockError L Z (θ t))))‖ ≤ σ * bt) :
-    |(inner (adjoint (g.U t) (X.Y (θ t))) (g.remainder t) : ℝ)| ≤
-      bt * ‖adjoint (g.U t) (X.Y (θ t))‖ := by
+    (hA : ∀ v ∈ centeredBlock L Z, σ * ‖v‖ ≤ ‖Q (adjoint (g.Az t) v)‖) (bt : ℝ)
+    (hP : ‖(centeredBlock L Z).orthogonalProjection (g.Az t (adjoint Q (Q (adjoint (g.Az t)
+      (naturalError L (θ t) - blockError L Z (θ t))))))‖ ≤ σ * bt) :
+    |(inner (Q (adjoint (g.U t) (X.Y (θ t)))) (Q (g.remainder t)) : ℝ)| ≤
+      bt * ‖Q (adjoint (g.U t) (X.Y (θ t)))‖ := by
+  haveI : CompleteSpace E := FiniteDimensional.complete ℝ E
   have hY0 : X.Y (θ t) = Lc (blockError L Z (θ t)) := hY.self_of_nhds
   have hv0 := contract_blockError_mem L Z (θ t) hΘ
   have hTY : g.T (X.Y (θ t)) = blockError L Z (θ t) := by rw [hY0]; exact hT _ hv0
@@ -1161,9 +1204,14 @@ theorem contract_scalar_part (g : TrialGeometry L X θ I) (t : ℕ) (hΘ : θ t 
       adjoint (g.Az t) (naturalError L (θ t) - blockError L Z (θ t)) := by
     unfold TrialGeometry.remainder
     rw [hTY]
-  rw [hY0, hform _ hv0, hrem]
-  exact contract_scalar_abs (g.Az t) (centeredBlock L Z) d σ bt hσ _ _
-    (contract_hess_mem L Z (θ t) hΘ _ hv0) (hA _ (contract_hess_mem L Z (θ t) hΘ _ hv0)) hP
+  rw [hY0, hform _ hv0, hrem, map_smul]
+  have key := contract_scalar_abs ((g.Az t).comp (adjoint Q)) (centeredBlock L Z) d σ bt hσ
+    (softmaxHessian L (θ t) (blockError L Z (θ t)))
+    (naturalError L (θ t) - blockError L Z (θ t)) (contract_hess_mem L Z (θ t) hΘ _ hv0)
+    (by rw [contract_metric_adjoint]; exact hA _ (contract_hess_mem L Z (θ t) hΘ _ hv0))
+    (by rw [contract_metric_adjoint]; exact hP)
+  simp only [contract_metric_adjoint] at key
+  exact key
 
 /-! ### Lemma 792. Rank restriction -/
 
@@ -1171,48 +1219,48 @@ theorem contract_scalar_part (g : TrialGeometry L X θ I) (t : ℕ) (hΘ : θ t 
 theorem rank_lower_abs {E₁ F₁ G₁ : Type*} [NormedAddCommGroup E₁] [InnerProductSpace ℝ E₁]
     [CompleteSpace E₁] [NormedAddCommGroup F₁] [InnerProductSpace ℝ F₁] [CompleteSpace F₁]
     [NormedAddCommGroup G₁] [InnerProductSpace ℝ G₁] [CompleteSpace G₁]
-    (A₁ : E₁ →L[ℝ] G₁) (T₁ : F₁ →L[ℝ] G₁) (U₁ : E₁ →L[ℝ] F₁) (ρ m g₀ w : ℝ) (hρ1 : ρ < 1)
-    (hm : 0 < m) (hg : 0 < g₀) (u : F₁)
-    (hB : ‖ContinuousLinearMap.adjoint ((ContinuousLinearMap.adjoint T₁).comp A₁ - U₁) u‖ ≤
-      ρ * ‖ContinuousLinearMap.adjoint U₁ u‖)
-    (hU : m * w ≤ ‖ContinuousLinearMap.adjoint U₁ u‖ ^ 2) (hw : g₀ * ‖u‖ ^ 2 ≤ w) :
-    (1 - ρ) * Real.sqrt (m * g₀) * ‖u‖ ≤ ‖ContinuousLinearMap.adjoint A₁ (T₁ u)‖ := by
+    (Q : E₁ →L[ℝ] E₁) (A₁ : E₁ →L[ℝ] G₁) (T₁ : F₁ →L[ℝ] G₁) (U₁ : E₁ →L[ℝ] F₁) (ρ m g₀ w : ℝ)
+    (hρ1 : ρ < 1) (hm : 0 < m) (hg : 0 < g₀) (u : F₁)
+    (hB : ‖Q (ContinuousLinearMap.adjoint ((ContinuousLinearMap.adjoint T₁).comp A₁ - U₁) u)‖ ≤
+      ρ * ‖Q (ContinuousLinearMap.adjoint U₁ u)‖)
+    (hU : m * w ≤ ‖Q (ContinuousLinearMap.adjoint U₁ u)‖ ^ 2) (hw : g₀ * ‖u‖ ^ 2 ≤ w) :
+    (1 - ρ) * Real.sqrt (m * g₀) * ‖u‖ ≤ ‖Q (ContinuousLinearMap.adjoint A₁ (T₁ u))‖ := by
   have hdec : ContinuousLinearMap.adjoint ((ContinuousLinearMap.adjoint T₁).comp A₁ - U₁) u =
       ContinuousLinearMap.adjoint A₁ (T₁ u) - ContinuousLinearMap.adjoint U₁ u := by
     rw [map_sub, ContinuousLinearMap.adjoint_comp]
     simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.comp_apply,
       ContinuousLinearMap.adjoint_adjoint]
-  rw [hdec] at hB
-  have h1 := norm_sub_norm_le (ContinuousLinearMap.adjoint U₁ u)
-    (ContinuousLinearMap.adjoint A₁ (T₁ u))
+  rw [hdec, map_sub] at hB
+  have h1 := norm_sub_norm_le (Q (ContinuousLinearMap.adjoint U₁ u))
+    (Q (ContinuousLinearMap.adjoint A₁ (T₁ u)))
   rw [norm_sub_rev] at h1
-  have hs : Real.sqrt (m * g₀) * ‖u‖ ≤ ‖ContinuousLinearMap.adjoint U₁ u‖ := by
+  have hs : Real.sqrt (m * g₀) * ‖u‖ ≤ ‖Q (ContinuousLinearMap.adjoint U₁ u)‖ := by
     by_contra hlt
     push_neg at hlt
     have hsq := Real.mul_self_sqrt (mul_pos hm hg).le
     have h2 := mul_self_lt_mul_self (norm_nonneg _) hlt
     have h3 : m * (g₀ * ‖u‖ ^ 2) ≤ m * w := mul_le_mul_of_nonneg_left hw hm.le
     nlinarith [sq_nonneg ‖u‖]
-  have h4 : (1 - ρ) * ‖ContinuousLinearMap.adjoint U₁ u‖ ≤
-      ‖ContinuousLinearMap.adjoint A₁ (T₁ u)‖ := by
+  have h4 : (1 - ρ) * ‖Q (ContinuousLinearMap.adjoint U₁ u)‖ ≤
+      ‖Q (ContinuousLinearMap.adjoint A₁ (T₁ u))‖ := by
     nlinarith
   have h5 : 0 ≤ 1 - ρ := by linarith
   calc (1 - ρ) * Real.sqrt (m * g₀) * ‖u‖ = (1 - ρ) * (Real.sqrt (m * g₀) * ‖u‖) := by ring
-    _ ≤ (1 - ρ) * ‖ContinuousLinearMap.adjoint U₁ u‖ := mul_le_mul_of_nonneg_left hs h5
+    _ ≤ (1 - ρ) * ‖Q (ContinuousLinearMap.adjoint U₁ u)‖ := mul_le_mul_of_nonneg_left hs h5
     _ ≤ _ := h4
 
 /-- The dimension count and the trivial intersection with the kernel of `T`. -/
 theorem rank_dim_abs {E₁ F₁ G₁ : Type*} [NormedAddCommGroup E₁] [InnerProductSpace ℝ E₁]
     [FiniteDimensional ℝ E₁] [NormedAddCommGroup F₁] [NormedSpace ℝ F₁]
     [NormedAddCommGroup G₁] [InnerProductSpace ℝ G₁] [FiniteDimensional ℝ G₁]
-    (A₁ : E₁ →L[ℝ] G₁) (T₁ : F₁ →L[ℝ] G₁) (Ep : Submodule ℝ F₁) (κ : ℝ) (hκ : 0 < κ)
-    (hlow : ∀ u ∈ Ep, κ * ‖u‖ ≤ ‖ContinuousLinearMap.adjoint A₁ (T₁ u)‖) :
+    (Q : E₁ →L[ℝ] E₁) (A₁ : E₁ →L[ℝ] G₁) (T₁ : F₁ →L[ℝ] G₁) (Ep : Submodule ℝ F₁) (κ : ℝ)
+    (hκ : 0 < κ) (hlow : ∀ u ∈ Ep, κ * ‖u‖ ≤ ‖Q (ContinuousLinearMap.adjoint A₁ (T₁ u))‖) :
     Module.finrank ℝ Ep ≤ Module.finrank ℝ (LinearMap.range A₁.toLinearMap) ∧
       Ep ⊓ LinearMap.ker T₁.toLinearMap = ⊥ := by
   have hzero : ∀ u ∈ Ep, ContinuousLinearMap.adjoint A₁ (T₁ u) = 0 → u = 0 := by
     intro u hu h0
     have := hlow u hu
-    rw [h0, norm_zero] at this
+    rw [h0, map_zero, norm_zero] at this
     have hn : ‖u‖ ≤ 0 := by
       by_contra hlt
       push_neg at hlt

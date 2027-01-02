@@ -41,8 +41,8 @@ theorem natural_part_of_defect {L : PredictionSetting Ω A E} {U : SemanticHiera
 /-- Proposition 775. Estimate of the defect along the trajectory. -/
 theorem defect_along_trajectory {L : PredictionSetting Ω A E} {U : SemanticHierarchy Ω}
     {C : TrialCatalog.{u}}
-    {X : CatalogExecution C E} (N : NaturalReading L U X) (η Λ : ℝ) (θ : ℕ → E)
-    (hθ : L.SmoothTraining η Λ θ) (b j : ℕ → ℝ) (hb : ∀ t, 0 ≤ b t) (hj : ∀ t, 0 ≤ j t) :
+    {X : CatalogExecution C E} (N : NaturalReading L U X) (η : ℝ) (θ : ℕ → E)
+    (hθ : L.SufficientDecrease η θ) (b j : ℕ → ℝ) (hb : ∀ t, 0 ≤ b t) (hj : ∀ t, 0 ≤ j t) :
     -- on a smooth segment it suffices that `‖DV‖ ≤ b_t` and `j_t = 0`
     (∀ t, (∀ z ∈ segment ℝ (θ t) (θ (t + 1)), ∃ D : E →L[ℝ] X.Space,
         HasFDerivAt N.residualPart D z ∧ ‖D‖ ≤ b t) →
@@ -64,18 +64,12 @@ theorem defect_along_trajectory {L : PredictionSetting Ω A E} {U : SemanticHier
       (fun z hz => (hD1 z hz).hasFDerivWithinAt) hD2 (left_mem_segment ℝ _ _)
       (right_mem_segment ℝ _ _)
   · have hη := hθ.step_pos
-    have hdec := (risk_decrease L η Λ θ hθ).1
     have hd2 : ∀ t, ‖θ (t + 1) - θ t‖ ^ 2 ≤ 2 * η * (L.excess (θ t) - L.excess (θ (t + 1))) := by
       intro t
-      have e : θ (t + 1) - θ t = -(η • gradient L.R (θ t)) := by rw [hθ.step t]; abel
-      have h1 := hdec t
-      have h3 : ‖θ (t + 1) - θ t‖ ^ 2 = η ^ 2 * ‖gradient L.R (θ t)‖ ^ 2 := by
-        rw [e, norm_neg, norm_smul, Real.norm_eq_abs, abs_of_pos hη, mul_pow]
-      have h2 : 0 ≤ L.R (θ t) - η / 2 * ‖gradient L.R (θ t)‖ ^ 2 - L.R (θ (t + 1)) := by
-        linarith
+      have h1 := hθ.decrease t
       unfold PredictionSetting.excess
-      rw [h3]
-      nlinarith [mul_nonneg hη.le h2]
+      rw [← div_le_iff₀' (by positivity : 0 < 2 * η)]
+      linarith
     have hsumd : ∑ t ∈ Ico l T, ‖θ (t + 1) - θ t‖ ^ 2 ≤
         2 * η * (L.excess (θ l) - L.excess (θ T)) := by
       calc _ ≤ ∑ t ∈ Ico l T, 2 * η * (L.excess (θ t) - L.excess (θ (t + 1))) :=

@@ -29,11 +29,19 @@ In algebraic semantics, the principle of compositionality is expressed by
 a homomorphism between the algebra of the construction of expressions and the algebra of
 their meanings. Partial operations make it possible to take into account
 which combinations of arguments are admissible~\cite{kracht2006}.
+The view of the assignment of meanings as a homomorphism goes back
+to Montague~\cite{ltint-montague1970}.
 To determine which contents may be regarded as one meaning,
 we trace their further use. If two contents
 of the same type are interchangeable in all the contexts under consideration
 while preserving admissibility and the result, they belong to the same
 class. Together with the type, this class determines a semantic unit.
+A similar identification of interchangeable expressions was introduced by
+Hodges~\cite{ltint-hodges2001}. The existence and uniqueness of the
+corresponding extension of meanings to the whole language are presented
+by Werning~\cite[Definition~5, Theorem~17]{ltint-werning2004}. Here
+a many-sorted partial version of this construction with declared
+observations is used.
 The first homomorphism assigns such a unit to each admissible parse
 of an expression, and to each rule for constructing an expression ---
 the corresponding operation on the meanings of its parts.
@@ -53,18 +61,35 @@ and networks with one hidden layer and ReLU activation, they showed how
 the character of this reuse depends on whether the network learns the
 tasks simultaneously or sequentially~\cite{p07-lippl2024}.
 
+The acquisition of hierarchical structure has also been studied analytically.
+Saxe, McClelland, and Ganguli showed for deep linear networks
+that broad semantic distinctions are learned first and finer ones
+later~\cite{ltint-saxe2019}. Cagnetta and Wyart determined how, in
+next-token prediction, the hidden levels of a probabilistic context-free
+grammar are recovered~\cite{ltint-cagnetta2024}, and Parley et al.
+related the possibility of learning to parse to the local statistics
+of the language~\cite{ltint-parley2026}. Allen-Zhu and Li
+found in the hidden states of trained transformers almost complete
+information about the nodes of the parse tree~\cite[Results~4--5]{ltint-allenzhu2023}.
+These works concern syntactic and categorical hierarchies.
+We consider operations on meanings.
+
 For a one-layer attention model with a linear output head,
 Li et al., under stated assumptions, derived how gradient
 descent on the logarithmic loss separates tokens into groups with
 different priorities and distributes probabilities within
 a group~\cite[Theorem~2]{pci-li2024mechanics}.
-This is one example of how the structure of the training data
+Marion et al. proved that, in a problem of regression on a single token,
+projected gradient descent on the population risk recovers the correct
+directions of attention, up to a common sign, for almost all initial
+conditions on an invariant manifold~\cite[Theorem~5]{ltint-marion2025}.
+These examples show how the structure of the training data
 determines the limiting computation. Here we pose a different question:
 under what conditions does a learned relation become suitable for
 actual reuse in new semantic operations
 of a multilayer system.
 
-One and the same linguistic pattern may enter into many patterns
+The same linguistic pattern may enter into many patterns
 of higher order. If the network can already recognize it, for
 a new use it sometimes suffices to learn to pass the ready
 value to the next operation. This may require a smaller
@@ -80,6 +105,16 @@ cancel each other. Thus arises a question central to the economics of
 learning. Under what conditions does a link that is advantageous in executing
 the computation also have an advantage in the process of learning it?
 
+For gated deep linear networks an answer was obtained by Saxe, Sodhani,
+and Lewallen. Computational pathways shared by more input--output
+routes are learned faster, and gradient flow is biased toward
+shared representations~\cite[Sec.~4.2]{ltint-saxe2022}.
+We compute what share of the answer the gradient flow leaves to direct
+computation once the intermediate result has been learned
+(Theorem~\ref{c4:t120}, Corollary~\ref{c4:t122}), and we show that on a finite
+language a link between operations is attainable in training only for the
+prediction of the next token (Theorems~\ref{c4:t119} and~\ref{c4:t121}).
+
 Observations of trained models show that reuse
 does indeed occur. Merullo, Eickhoff, and Pavlick
 compared the circuits by which the GPT-2 model solves two different tasks
@@ -90,8 +125,8 @@ much later than the memorization of the training examples, by the fact that the 
 circuit is more efficient than the memorizing one: it gives the same output at a smaller
 parameter norm. In their setting, this advantage is realized through
 weight regularization~\cite{pci-varma2023efficiency}. In our
-setting there is no regularization, and training proceeds by full gradient
-descent on the expected risk. The cost of reading a previously
+setting regularization is not required: training may be driven by the expected
+risk alone. The cost of reading a previously
 formed value is compared with the cost of recomputing it,
 and the conditions under which this difference determines the course of training
 are formulated explicitly.
@@ -119,7 +154,7 @@ transformer manifests itself.
 Let us return to the story about the meeting. Suppose it is not yet clear from the text
 who opened the meeting and who closed it. Each of these actions
 could with equal probability have been performed by the chairman or by his deputy.
-What is the probability that one and the same person opened and closed the meeting?
+What is the probability that the same person opened and closed the meeting?
 
 It may equal both one and zero. The same probabilities
 for each role taken separately admit two extreme situations. In the first,
@@ -145,7 +180,7 @@ depends on the original ambiguity of the text.
 What corresponds to this algebra inside a transformer? Already in simple
 models of neural networks, the representations of different features may
 overlap~\cite{p06-elhage2022}. In a transformer, several
-network elements may jointly perform one operation, and one and the same
+network elements may jointly perform one operation, and the same
 element may take part in different operations. To single out
 a \emph{functional ensemble}, we establish how and under what
 conditions these elements take part in performing a common function,
@@ -182,10 +217,24 @@ In our classification, what is essential is not orthogonality in itself,
 but the accessibility of an invariant to an actual computation, including under
 joint use of dependent semantic parts.
 
-Jacob Andreas proposed to assess the compositionality of learned
+What can be recovered from observations, and up to what transformation, is studied
+by the theory of identifiability. In nonlinear independent component analysis with
+an observed auxiliary variable, the sufficient statistics of the latent variables
+are determined up to an invertible linear transformation and a
+shift~\cite[Theorem~1]{ltint-khemakhem2020}. The parameters of a hidden Markov
+model with a known finite number of states are determined by the law of three
+consecutive observations up to a relabeling of the states if the transition matrix
+has full rank and the laws of the observations are linearly
+independent~\cite[Theorem~2.1]{ltint-gassiat2013}. There, a probabilistic model is
+recovered from data. Here, the parameters of the network are known, and the question
+is which distinctions of its internal states are preserved under recoding and
+accessible to its operators.
+
+Jacob Andreas, following Montague, calls a model compositional if it is
+a homomorphism from inputs to representations. He proposed to assess the compositionality of learned
 representations by how accurately one can recover
 the representation of a whole by successively combining the representations of the parts
-along a parse tree~\cite{ltint-andreas2019}. An and Du measure
+along a parse tree~\cite[Sec.~3]{ltint-andreas2019}. An and Du measure
 the composition error with an auxiliary trainable operator and study
 training with the composition error added to the cross-entropy~
 \cite[Secs.~3.2 and~3.4.1]{p07-an2026}. Wang et al., on
@@ -195,12 +244,28 @@ when read at the next step. In this setting they also
 assess additional conditions of training on hidden states~
 \cite[Sec.~6.1, App.~E.3]{c5-wang}.
 
+In simpler settings, exact conditions under which representations preserve
+operations are also known. Li proved that compositional generalization
+is equivalent to two requirements: the computation graph is aligned with the
+structure of the task, and the representations of its parts are unambiguous and
+contain nothing superfluous~\cite[Theorem~1]{ltint-li2025compositional}. For a model
+that recovers the table of a finite quasigroup, Huh, Horesh, and Jeong showed that
+the common lower bound of parameter sensitivity is attained only on operations
+isotopic to group operations; the representation is then an injective
+homomorphism~\cite[Theorems~9--10, Lemma~13]{ltint-huh2025}. For binary
+concepts and linear readouts trained by gradient descent, Uselis,
+Dittadi, and Oh derived from stable compositional generalization a decomposition of
+the representation into a sum of orthogonal contributions of the parts, and proved
+that such a decomposition is sufficient~\cite[Propositions~1, 4]{ltint-uselis2026}.
+In our setting, the correspondence is established for the actual operations of the
+transformer, including partial ones, and for the transfer of values between them.
+
 Pruthi et al. show on tasks of sequential
 composition that coincidence of finite maps and differences in
 the coverage of modules by training and test examples can substantially
 distort the estimate of generalization~\cite[Secs.~3.1--3.2, 5]{pci-pruthi2026equivalence}.
 Therefore an identical prediction does not in itself indicate
-that two sequences are realized in one and the same
+that two sequences are realized in the same
 way. We separately verify the reading, the transfer, and the joint
 actions of the internal operators; these requirements are included in
 the conditions of our result on composition.
@@ -209,7 +274,7 @@ For our trials, the initial semantic operations are set by the language.
 Substitutions from the theory of causal abstraction make it possible to verify
 how the transformer's own computational segment reads the
 transferred write and forms the result~\cite[Sec.~2.5]{p03b-geiger2025}. The error of these
-operations we estimate along gradient training
+operations we estimate along training
 on next-token prediction.
 
 The first homomorphism is set by the language. The second, relating semantic
@@ -225,13 +290,14 @@ continue to change.
 
 The idea of a family of maps that preserve operations ever more accurately
 is known in the theory of operator algebras under the name of asymptotic
-homomorphism~\cite[p.~210, Definition~4.1.3]{p07-shtern2007}.
+homomorphism. This notion was introduced by Connes and Higson~\cite{ltint-conneshigson1990};
+the definition is given in the survey of Shtern~\cite[p.~208, Definition~4.1.1]{p07-shtern2007}.
 In our case, such a correspondence further requires that in the limit
 the semantic distinctions, the admissibility of operations, the shared roles,
 and the actual transfer of values be preserved.
 
 Thus the recurrence of linguistic patterns has two sides.
-In language, it allows one and the same meaning to enter into many
+In language, it allows the same meaning to enter into many
 more complex constructions. In training, each such use
 may influence how the network recognizes this meaning and passes it
 on. When, in the course of this restructuring, the joint actions

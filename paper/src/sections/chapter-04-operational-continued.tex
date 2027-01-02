@@ -2,7 +2,7 @@
 
 In which cases can the value of a feature at an intermediate boundary be learned from the output of a transformer? The answer depends on which inputs may occur. The subsection considers two cases. In the first, one must find all distinctions that are preserved on the entire given domain of inputs. In the second, the source is allowed to choose the inputs, and one must determine how many messages it can transmit without error.
 
-First, the observation of the output at a given boundary and the recoverable function of a label are introduced (Definitions~\ref{p03b:b7-domain} and~\ref{p03b:b7-recover}). Theorem~\ref{p03b:b7-factor} describes all recoverable functions through the components of the overlap graph of responses, and Corollary~\ref{p03b:b7-rank} counts the independent features. Then an error-free code is defined (Definition~\ref{p03b:b7-source}), and Proposition~\ref{p03b:b7-code} finds the largest number of messages. Proposition~\ref{p03b:b7-precision} relates both quantities to the precision of the observation. In Proposition~\ref{p03b:b7-example} one and the same transformer transmits two messages, although on the entire domain no nonconstant feature of the family under consideration can be recovered.
+First, the observation of the output at a given boundary and the recoverable function of a label are introduced (Definitions~\ref{p03b:b7-domain} and~\ref{p03b:b7-recover}). Theorem~\ref{p03b:b7-factor} describes all recoverable functions through the components of the overlap graph of responses, and Corollary~\ref{p03b:b7-rank} counts the independent features. Then an error-free code is defined (Definition~\ref{p03b:b7-source}), and Proposition~\ref{p03b:b7-code} finds the largest number of messages. Proposition~\ref{p03b:b7-precision} relates both quantities to the precision of the observation. In Proposition~\ref{p03b:b7-example} the same transformer transmits two messages, although on the entire domain no nonconstant feature of the family under consideration can be recovered.
 
 A feature is computed at an intermediate boundary, while only the output is observed. Between them lies the entire remaining part of the computation. Therefore one must specify which cases are possible, what is transmitted through the boundary, and which responses are considered admissible if the output is known inexactly.
 
@@ -28,13 +28,13 @@ The set $U(a)$ consists of all responses that the label $a$ can give. For a sing
 
 The completeness of the boundary is needed already to define $F_c$. For a fixed continuation, the arguments of each subsequent node of the computation are either given on the boundary, or obtained in preceding nodes, or fixed. By induction this determines the entire output. When two transformers are connected, the actual transformation of data at their junction is also part of the computation. The domain of naturally attainable states and the domain of permitted interventions are specified separately, as in Subsection~\ref{p03b:b6}.
 
-The tolerance on the observation applies to the entire vector $R(x)$, and not to each of its coordinates separately. The following example shows why this is important.
+The tolerance on the observation applies to the entire vector $R(x)$, not to each of its coordinates separately. The following example shows why this is important.
 
 \begin{example}
 Let the observation consist of two binary outputs, let the label $a$ admit the responses $00$ and $11$, and let the label $b$ admit the responses $01$ and $10$. The sets $U(a)=\{00,11\}$ and $U(b)=\{01,10\}$ do not intersect, so the label is recovered from the pair of outputs. At the same time, each coordinate separately takes both values for both labels. If the joint observations are replaced by all combinations of admissible coordinates, this distinction disappears.
 \end{example}
 
-A feature of the boundary is a function of the label. It is recovered from the output if one and the same rule gives its value for every admissible response.
+A feature of the boundary is a function of the label. It is recovered from the output if the same rule gives its value for every admissible response.
 
 \begin{definition}[Recoverable function]\label{p03b:b7-recover}
 In the setting of Definition~\ref{p03b:b7-domain}, a function $f$ on the set of labels $A$ is called \emph{recoverable} if there exists a single rule $d$ on the union of all $U(a)$ such that
@@ -206,7 +206,7 @@ The labels are adjacent precisely when $\delta(a,b)\le 2\eta$.
 
 If the sets $U(a)$ are known only approximately, their outer estimates add possible edges and give lower bounds on $q$ and $m$. Inner estimates give upper bounds while keeping the same set of labels.
 
-In Theorem~\ref{p03b:b5-1} the gap gives a sufficient guarantee. Here all points of the ball are admissible, so tangency already rules out distinguishability. For binary systematic codes, a similar restriction on pairs with different values of the function is introduced by Lenz et al.~\cite[Definition~1]{b7-lenz}. For a linear target function in a network code, Wei et al.~\cite[Theorem~III.1]{b7-wei} recover the value from the unique compatible class. For an arbitrary target function in a linear network code, Zhou and Fu~\cite[Definition~3, Theorem~IV.1]{b7-zhou} measure the distance by the minimal number of link errors. In our case the distance is measured directly at the output.
+In Theorem~\ref{p03b:b5-1} the gap gives a sufficient guarantee. Here all points of the ball are admissible, so tangency already rules out distinguishability. The distance is measured directly at the output.
 
 \begin{remark}[Comparison of complete live boundaries]\label{p03b:b7-cuts}
 Boundaries can be compared on the same cases under consistent observations. If labels, responses and permitted sets correspond to each other bijectively, preserving the membership $y\in U(a)$, then the graphs are isomorphic and both numbers coincide.

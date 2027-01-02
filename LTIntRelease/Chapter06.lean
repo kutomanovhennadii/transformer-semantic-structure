@@ -3,6 +3,7 @@ one file for each section of the paper with formalized statements; the helper le
 import LTIntRelease.Chapter06.Section01
 import LTIntRelease.Chapter06.Section02
 import LTIntRelease.Chapter06.Section03
+import LTIntRelease.Chapter06.Section03.MetricStep
 import LTIntRelease.Chapter06.Section04
 import LTIntRelease.Chapter06.Section05
 import LTIntRelease.Chapter06.Section06

@@ -4,11 +4,9 @@ This work establishes under what conditions semantic actions and their
 compositions acquire a correspondence in the actual computations of a
 transformer. The strength of this approach is that
 semantic distinctions are specified independently of the model, and the correspondence is
-verified through reading, formation, and the actual transfer of values,
-and not through the accuracy of the external prediction or the presence of a decoder. The main
-theorem relates such a correspondence to the ordinary objective function of
-next-token prediction under full gradient descent on the
-expected risk. The conclusion of asymptotic exactness refers to
+verified through reading, formation, and the actual transfer of values, not through the accuracy of the external prediction or the presence of a decoder. The main
+theorem relates such a correspondence to training for next-token prediction
+by any directed method, including gradient descent, Adam, and AdamW. The conclusion of asymptotic exactness refers to
 a finite, previously fixed catalog with positive weights,
 provided that all the conditions of the theorem hold, including the consistency of
 training, an infinite sum of the saving over the training steps, coverage,
@@ -30,8 +28,7 @@ acquired in the course of training, did it use to connect
 these premises with one another? How did the new judgment arise, and how did it
 itself become a premise of further reasoning?
 
-To answer these questions, it will be necessary to trace how one
-and the same knowledge manifests itself in the computations when processing different
+To answer these questions, it will be necessary to trace how the same knowledge manifests itself in the computations when processing different
 texts. It remains to determine to what extent the totality of such
 observations makes it possible to recover the relations formed in the course of training.
 In this we see one of the initial problems of a mathematical theory of the
@@ -52,7 +49,7 @@ Applying the conclusion to new continuations requires verifying that
 their reached states belong to the domain under consideration.
 
 If a violation of this regularity can be localized, it will be possible
-to distinguish the causes of errors of a transformer. One and the same
+to distinguish the causes of errors of a transformer. The same
 erroneous answer may arise for different reasons. The network may have
 lost an essential distinction between premises already when reading
 the text. It may also have preserved this distinction but, in the inference,
@@ -63,8 +60,7 @@ the same parts of the network participate.
 
 The semantic structure of language also gives a common basis for comparing
 models of different architectures. If two models, under the conditions of
-Theorem~\ref{p07:alg-A10}, exactly reproduce all the operations of one
-and the same algebra of semantic actions and their compositions, then through the language
+Theorem~\ref{p07:alg-A10}, exactly reproduce all the operations of the same algebra of semantic actions and their compositions, then through the language
 one can establish an isomorphism between the algebras of actions of functional
 ensembles of these models on the corresponding classes of states.
 Such a comparison is carried out by the domains of definition
@@ -81,7 +77,7 @@ For cognitive science, one of the central questions is
 how the ability to understand new combinations of familiar
 elements arises~\cite{ltint-fodor1988,ltint-lake2023}. The study of the
 accommodation of a transformer makes it possible to relate this question to the economics of
-learning. One and the same content may occur thousands of times
+learning. The same content may occur thousands of times
 as part of a few stable expressions or equally often enter
 into a multitude of different semantic constructions. What diversity of
 uses ensures, for a given architecture, a stable

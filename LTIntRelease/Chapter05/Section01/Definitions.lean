@@ -70,16 +70,26 @@ def excessOver (θ : E) (x : List A) : ℝ := open Classical in
 
 /-! ### Definition 450. Training -/
 
-/-- Definition 450. Training: full gradient descent on the expected risk with the step `η`; the
-iterates remain in the admissible domain. -/
-structure Training (η : ℝ) (θ : ℕ → E) : Prop where
-  step_pos : 0 < η
+/-- Definition 450. Training: the sequence of the parameters produced by a training method. The
+method enters only through its steps `θ t - θ (t + 1)`; the iterates remain in the admissible
+domain. -/
+structure Training (θ : ℕ → E) : Prop where
   mem : ∀ t, θ t ∈ L.Θ
+
+/-- Definition 450. Sufficient decrease of the risk with the constant `η`: at each step the risk
+falls by at least the squared length of the step divided by `2η`. -/
+structure SufficientDecrease (η : ℝ) (θ : ℕ → E) : Prop extends L.Training θ where
+  step_pos : 0 < η
+  decrease : ∀ t, L.R (θ (t + 1)) ≤ L.R (θ t) - ‖θ (t + 1) - θ t‖ ^ 2 / (2 * η)
+
+/-- Definition 450. Full gradient descent on the expected risk with the step `η`. -/
+structure GradientDescent (η : ℝ) (θ : ℕ → E) : Prop extends L.Training θ where
+  step_pos : 0 < η
   step : ∀ t, θ (t + 1) = θ t - η • gradient L.R (θ t)
 
-/-- The conditions of Lemma 452: the gradient of the risk is Lipschitz with the constant `Λ` on
+/-- The conditions of item 3 of Lemma 452: the gradient of the risk is Lipschitz with the constant `Λ` on
 a convex set containing the segments of the steps, and `0 < η ≤ 1/Λ`. -/
-structure SmoothTraining (η Λ : ℝ) (θ : ℕ → E) : Prop extends L.Training η θ where
+structure SmoothTraining (η Λ : ℝ) (θ : ℕ → E) : Prop extends L.GradientDescent η θ where
   Λ_pos : 0 < Λ
   step_le : η ≤ 1 / Λ
   lipschitz : ∃ D : Set E, Convex ℝ D ∧ D ⊆ L.Θ ∧ (∀ t, segment ℝ (θ t) (θ (t + 1)) ⊆ D) ∧
@@ -87,11 +97,11 @@ structure SmoothTraining (η Λ : ℝ) (θ : ℕ → E) : Prop extends L.Trainin
 
 /-! ### Definition 453. Trained transformer -/
 
-/-- Definition 453. A trained transformer: a configuration at which gradient descent has
-stopped, including in the limit, and which is a local minimum of the expected risk. -/
-structure IsTrained (η : ℝ) (θ' : E) : Prop where
+/-- Definition 453. A trained transformer: a configuration at which training has stopped, including
+in the limit, and which is a local minimum of the expected risk. -/
+structure IsTrained (θ' : E) : Prop where
   mem : θ' ∈ L.Θ
-  stopped : ∃ θ : ℕ → E, L.Training η θ ∧ Tendsto θ atTop (𝓝 θ')
+  stopped : ∃ θ : ℕ → E, L.Training θ ∧ Tendsto θ atTop (𝓝 θ')
   local_min : IsLocalMin L.R θ'
 
 end PredictionSetting

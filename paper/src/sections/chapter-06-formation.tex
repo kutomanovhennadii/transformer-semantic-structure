@@ -10,15 +10,9 @@ For fixed parameters, Subsection~\ref{c5:birth} finds the event in which a diffe
 \subsection{From Text Continuation to the State of the Prefix}
 \label{c5:signal}
 
-In the theorem on the hierarchy of recognition
-\ifcsname r@p04:ladder-L\endcsname
-(\ref{p04:ladder-L})%
-\else
-of Chapter~\ref{c4:chapter}%
-\fi
-\ the closeness of continuation laws makes it possible to compare
+In Theorem~\ref{p04:ladder-L} on the hierarchy of recognition, the closeness of continuation laws makes it possible to compare
 the probabilities of upper units. Here we are interested in how errors at different
-levels are transmitted to one and the same lower computation.
+levels are transmitted to the same lower computation.
 
 First, the risk and the final state are introduced (Definition~\ref{c5:s4-1-2}); then the continuation of the computation from the complete live boundary and the sensitivity of the risk (Definition~\ref{c5:s4-3-4}), and undertraining (Definition~\ref{c5:undertrained}). Lemma~\ref{c5:propagation} shows that the sensitivity of an early state is the sum of the errors of all later positions, and Lemma~\ref{c5:t-4-6} decomposes these errors by realizations of the language and by values of a semantic unit. At the end of the subsection the cost of acquisition and natural training are introduced (Definitions~\ref{c5:learning-cost} and~\ref{c5:natural}); Propositions~\ref{c5:alg-C7}, \ref{c5:rr-A} and~\ref{c5:alg-C9} describe the joint resource of the parameters and the competition of parts of the language for a common training step.
 
@@ -105,7 +99,7 @@ The vector $g(\xi;\theta)\in\mathbb R^d$ is called the
 \emph{undertraining vector of the prefix}~$\xi$. The prefix is \emph{undertrained} if
 $g(\xi;\theta)\ne0$.
 
-The \emph{predictive class} of the language is a class of prefixes from $\Xi$ with one and the same predictive factor (Definition~\ref{p01:d25}), and the \emph{manifestations} of the class are the prefixes that belong to it. The predictive class of the language is \emph{undertrained} if
+The \emph{predictive class} of the language is a class of prefixes from $\Xi$ with the same predictive factor (Definition~\ref{p01:d25}), and the \emph{manifestations} of the class are the prefixes that belong to it. The predictive class of the language is \emph{undertrained} if
 it has an undertrained manifestation.
 \end{definition}
 
@@ -189,11 +183,10 @@ normalized exponentials. We apply this identity to the two losses.
 \end{proof}
 
 The mass of repetitions multiplies the error vector. The contributions of two frequent continuations
-may cancel one another. The decompositions by different levels refer to one
-and the same sum, and therefore they cannot be added once more.
+may cancel one another. The decompositions by different levels refer to the same sum, and therefore they cannot be added once more.
 
 The limitedness of the resource, competition for it and the opportunity cost
-refer to one actual graph, and not to separate hypothetical
+refer to one actual graph, not to separate hypothetical
 recognizers. The saving obtained by repeated use of an already formed
 value may free the possibility of acquiring another value.
 We distinguish the execution cost, defined in Subsection~\ref{c5:exchange} through the sensitivity of
@@ -254,7 +247,7 @@ If $J_a=L_aJ_0$ and the stacked map $L=(L_a)_a$ is injective on $\operatorname{i
 the consistent requirements $v_a=L_av_0$ are equivalent to the single requirement $J_0d=v_0$.
 Their rank and price equal the rank and price of one common correction, whereas
 $k$ independent copies of the same requirement with the same metric and the same $J_0$ require a $k$-fold larger quadratic price.
-This is a statement about compatible requirements, and not about every repetition.
+This is a statement about compatible requirements, not about every repetition.
 \end{remark}
 
 For orthogonal projectors $P_a$ onto $E_a$ the quantity
@@ -287,7 +280,7 @@ decomposition $P_1=P_0+(P_1-P_0)$.
 \textit{Item~3.} The maximum of the linear decrease on the unit ball of the space $E_i$ equals $\|P_iA^*z\|$, and by the orthogonal decomposition $\|P_1A^*z\|^2=\|P_0A^*z\|^2+\|(P_1-P_0)A^*z\|^2$.
 \end{proof}
 A strict advantage arises only given an accessible nonzero signal
-of another problem, and not from the nominal number of released parameters.
+of another problem, not from the nominal number of released parameters.
 
 Next we compare the training that the language itself drives with computations modified by an intervention. To distinguish them, we introduce the word ``natural''.
 
@@ -296,7 +289,7 @@ Natural inputs, states and answers are defined in Definition~\ref{c4:r-realizati
 
 \emph{NLL} (the negative log-likelihood) is the risk $R$ of Definition~\ref{c5:s4-1-2}; the natural NLL~--- this risk with the weights of the language.
 
-\emph{Natural training} is gradient descent or gradient flow on the risk $R$ without additional penalties and interventions.
+\emph{Natural training} is gradient descent or gradient flow on the risk $R$ without additional penalties and interventions. Training with a constant positive definite step matrix $P$ reduces to it by the change of coordinates $\theta=P^{1/2}\varphi$: in the coordinates $\varphi$ the step $\theta^+=\theta-P\nabla R$ becomes an ordinary step of gradient descent. The norms and the inner products of gradients are then taken in the metric $P$. The formulas that write out the change of a separate weight matrix refer to descent in the original coordinates.
 
 The catalog and the natural catalog are defined in Definition~\ref{c4:r-realizations}. In this chapter the rows of the catalog~--- input histories, that is, prefixes or pairs of a prefix and a context, and the weights of the natural catalog are specified by the language.
 \end{definition}
@@ -612,7 +605,7 @@ determines the value of the semantic unit, and otherwise several classes may cor
 value $S(x)$.
 
 \begin{example}
-Let the whole law of the next symbol serve as the observation. Then $S(x)=S(x')$ means that after $xc$ and after $x'c$ the next symbol has one and the same law for all $i$ and all $c\in C_i$.
+Let the whole law of the next symbol serve as the observation. Then $S(x)=S(x')$ means that after $xc$ and after $x'c$ the next symbol has the same law for all $i$ and all $c\in C_i$.
 \end{example}
 
 Under incomplete
@@ -979,10 +972,13 @@ and the step does not exceed the reciprocal of the Lipschitz constant.
 Under sufficient descent of ordinary GD with constant step $\eta>0$
 and uniform $K$, in the exact case
 $\sum_t\mathcal L_{Z,t}\leq 2K(R_0-R_{\inf})/\eta$.
+For any training that sufficiently decreases the risk with constant $\eta$
+(Definition~\ref{p04:o2}) and for which the gradient is estimated by the length of the step
+with constant $c_\nabla$ (Lemma~\ref{p04:o4}, Item~2), the right-hand side is multiplied by $c_\nabla^2$.
 In the approximate case summability of
 $\epsilon_t^2\|z_t\|^2$ is also sufficient.
-For a nonzero attainable residual risk, the earlier
-Theorem~\ref{ltint:p07:asym-60} is applied under its own conditions on the
+For a nonzero attainable residual risk, Theorem~\ref{ltint:p07:asym-60}
+of Chapter~\ref{sec:ltint-homomorphism} is applied under its own conditions on the
 stationary support, the curvature and the accessible correction.
 
 Instead of attainability of the correction, one may require that the adjoint Jacobian of the labeled sample not contract its residual. Then the excess of the risk on the sample decreases geometrically as long as the interaction with the remaining samples is bounded.
@@ -1007,6 +1003,15 @@ Here $A_Z$~--- the Jacobian of the weighted centered logits of the labeled sampl
 \begin{proof}
 The proof is given in Appendix~\ref{c5:alg-learning-proof}.
 \end{proof}
+
+For an arbitrary training method we write the step in the form $\theta_t-\theta_{t+1}=P_tg_t+n_t$, where $P_t$ is a symmetric positive semidefinite step matrix and $n_t$ is the remaining part of the step, and denote $\langle v,v'\rangle_t=\langle v,P_tv'\rangle$, $\|v\|_t^2=\langle v,v\rangle_t$. If the lower bound $\|A_Z^*v\|_t\geq\sigma\|v\|$ and the interaction condition
+$\langle g_Z,g_B\rangle_t+\langle g_Z,n_t\rangle\geq-\rho\|g_Z\|_t^2-b_t\|g_Z\|_t$ are taken in this metric, then by the same argument
+\[
+ \mathcal L_{Z,t+1}\leq
+ (1-(1-\rho)\sigma^2\mu/2)\mathcal L_{Z,t}
+ +\frac{b_t^2}{2(1-\rho)}+\frac{M_Z}{2}\|\theta_{t+1}-\theta_t\|^2 .
+\]
+For $P_t=\eta I$ and $n_t=0$ this gives~\eqref{c5:rr-N}: in the metric of the step, the quantities $\sigma^2$ and $b_t^2$ are multiplied by $\eta$.
 
 For summable remainders and sufficient descent the labeled sample is acquired even
 under a positive global deficit. It suffices, for example, that
@@ -1047,7 +1052,7 @@ The proof is given in Appendix~\ref{c5:alg-learning-proof}.
 Under exact accessibility and stationarity, $V_\ell=0$ irrespective of the
 systematic error of the class; under uniform constants and
 summable squares of the remainder, $\sum_t V_{\ell,t}<\infty$.
-This is the action of the ordinary NLL, and not of a new regularizer.
+This is the action of the ordinary NLL, not of a new regularizer.
 
 If a reader must preserve the class averages and its other uses, part of the within-class spread may turn out to be impossible to eliminate. The following theorem computes this forced remainder.
 
@@ -1063,8 +1068,8 @@ Then
  \min_{\Delta W|_M=0}\|(W+\Delta W)X\|_F^2=\rho^2,\qquad
  \Delta W_*=-WXK^+P .
 \]
-Under a lower curvature $\mu$ on the natural segments, an upper one
-not exceeding one, and admissibility of this competitor,
+Suppose that on the natural segments the curvature is at least $\mu$ and at most one,
+and that this competitor is admissible. Then
 \begin{equation}\label{c5:alg-E9}
  \sqrt{V_\ell}\leq
  2\|g_W\|_F\|K^+\|_{\rm op}/\mu+\rho/\sqrt\mu .
@@ -1098,7 +1103,7 @@ remainder without a separate condition.
 
 In this subsection the parameters of the instance are fixed, and we determine where inside the computation the difference between the classes of the lower unit first appears. First, two differences that are measured on tables of responses are introduced (Definition~\ref{c5:contrasts}), together with the events and ports of the computation (Definition~\ref{c5:events}). Proposition~\ref{c5:t154} points out the first event whose output carries the difference. Then the early boundary with the record of the value (Definition~\ref{c5:s6-1}) and the substitution of the record (Definition~\ref{c5:x2-subst}) are introduced; the tests of Subsections~\ref{c5:measurement}--\ref{c5:budgets} are built on them. At the end of the subsection we consider how training creates new accessible directions in the table of representations (Definition~\ref{c5:x2-availability}, Propositions~\ref{c5:rr-K}--\ref{c5:x2-upstream}).
 
-In training, the frequencies of continuations were determined by the language. To compare the classes of the lower unit with one another, it is more convenient to present to all classes the same contexts with the same weights. Then the difference of the responses is caused by the value of the lower unit, and not by which contexts occur more often after the prefixes of different classes. The difference itself is measured by orthogonal projectors that retain from a table its dependence on the value and its dependence on the context.
+In training, the frequencies of continuations were determined by the language. To compare the classes of the lower unit with one another, it is more convenient to present to all classes the same contexts with the same weights. Then the difference of the responses is caused by the value of the lower unit, not by which contexts occur more often after the prefixes of different classes. The difference itself is measured by orthogonal projectors that retain from a table its dependence on the value and its dependence on the context.
 
 \begin{definition}[Two differences]\label{c5:contrasts}
 Let the parameters $\theta$ be fixed and let one of the uses of Definition~\ref{c5:target} be chosen; we drop the index $i$ below. Let $n=|S_0|\ge2$, and let every class be presented with the same admissible contexts $c\in C$ with the same positive weights $\nu(c)$ of sum one. A \emph{table} is a function $Z(x,c)$ of a prefix $x\in X$ and a context $c\in C$ with values in a finite-dimensional Euclidean space. We introduce the spaces and orthogonal projectors
@@ -1331,7 +1336,7 @@ Consider $n$ steps of ordinary GD with constant step $\eta$ and a locally Lipsch
 \end{enumerate}
 Here
 \begin{itemize}
- \item $n$~--- the number of descent steps (in this proposition, and not the number of classes);
+ \item $n$~--- the number of descent steps (in this proposition, not the number of classes);
  \item $\theta_n$~--- the parameters after $n$ steps, $g_0$~--- the gradient of the risk at the initial point, and $Dg_0[g_0]$~--- the derivative of the gradient in the direction $g_0$;
  \item $W_0,H_0$~--- the initial reader matrix and the table of inputs, and $z_0$~--- the initial residual (not the mean state of Definition~\ref{c5:s6-1});
  \item $J$~--- the derivative of the table of inputs with respect to the parameters $\psi$, and $J^*$~--- the adjoint map.
@@ -1341,7 +1346,7 @@ Here
 The proof is given in Appendix~\ref{c5:alg-birth-proof}. Item~3 is an application of Proposition~\ref{c5:rr-K} to this correction.
 \end{proof}
 
-Zero signals and higher orders are not excluded. The cost of acquisition (Definition~\ref{c5:learning-cost}) of a new singular direction with a correction of scale $\varepsilon$ equals $\varepsilon^2/(\delta^2s_j^2)(1+o(1))$ for an actual free reading. This is a comparison of scales, and not a promise of monotonicity of training.
+Zero signals and higher orders are not excluded. The cost of acquisition (Definition~\ref{c5:learning-cost}) of a new singular direction with a correction of scale $\varepsilon$ equals $\varepsilon^2/(\delta^2s_j^2)(1+o(1))$ for an actual free reading. This is a comparison of scales, not a promise of monotonicity of training.
 
 \subsection{What Is Read from the Record and What Is Recognized Anew}
 \label{c5:measurement}
@@ -1722,7 +1727,7 @@ Here
 \begin{itemize}
  \item $\ell_{xc}$~--- the logits for the pair of a prefix $x$ and a context $c$, $b_c$~--- the shift, $O_c$~--- the reading matrix of the context $c$, and $a_x$~--- the representation of the prefix $x$;
  \item $w_{xc}$~--- the weights of the pairs of the catalog, and $p_{xc,k}$~--- the target probability of the symbol $k$ after the pair $(x,c)$;
- \item $Q$~--- the centering over the prefixes (in this item, and not the projector of Definition~\ref{c5:contrasts});
+ \item $Q$~--- the centering over the prefixes (in this item, not the projector of Definition~\ref{c5:contrasts});
  \item $H$~--- the centered table of representations;
  \item $F$~--- the table of logits centered over the vocabulary for all $c$, and $O$~--- the vertical stacking of the $O_c$; the matrices $O_c$ are taken centered over the vocabulary, which does not change the probabilities;
  \item $T_*=F_*Q$~--- the independent language table built from the target centered logits $F_*$, and $r=\operatorname{rank}T_*>0$;
@@ -1758,7 +1763,7 @@ Here $L_Z$ is the excess of the natural NLL (Definition~\ref{c5:natural}) on the
 The details and the quantitative form are given in Appendix~\ref{c5:alg-tight-proof}.
 \end{proof}
 
-For bounded scales and vanishing natural error, item~4 implies completeness of the invariant on the given boundary, and not identity of the encodings of all layers. The physical admissibility of the substitution in item~5 does not follow from the formula. In particular, even in the exact saturated case the code may be distributed: the coordinates $(s+t,s-t)$ with actual readers $(a_1+a_2)/2$ and $(a_1-a_2)/2$ separate two roles without separating the coordinates by roles. The rank limit does not carry over to an arbitrary nonlinear reading.
+For bounded scales and vanishing natural error, item~4 implies completeness of the invariant on the given boundary, not identity of the encodings of all layers. The physical admissibility of the substitution in item~5 does not follow from the formula. In particular, even in the exact saturated case the code may be distributed: the coordinates $(s+t,s-t)$ with actual readers $(a_1+a_2)/2$ and $(a_1-a_2)/2$ separate two roles without separating the coordinates by roles. The rank limit does not carry over to an arbitrary nonlinear reading.
 
 For $m=r$ and a sufficiently small natural error, the accessibility
 of a tangent correction to the current rank may be sufficient
@@ -1777,7 +1782,7 @@ Here $d$ is the error of the logits, $s>0$ is the bound on the invertibility of 
 The proof is given in Appendix~\ref{c5:alg-tight-proof}.
 \end{proof}
 
-This is a local result in the declared region, and not a proof of entering it from an arbitrary start.
+This is a local result in the declared region, not a proof of entering it from an arbitrary start.
 
 The width of an interface not only bounds the rank: at a local minimum, under an accessible signal, it is used completely. The following proposition concerns a two-factor interface (Definition~\ref{c5:two-factor}).
 
@@ -1837,7 +1842,7 @@ The proof is given in Appendix~\ref{c5:alg-tight-proof}.
 \end{proof}
 
 The factorization of the weights follows from the equality of the required conditional laws
-of the intermediate prefixes, and not from the equality of the final prediction alone.
+of the intermediate prefixes, not from the equality of the final prediction alone.
 If the weights do not factorize, the variability may be preserved.
 
 \begin{proposition}[Unbalanced weights]\label{c5:x2-unbalanced}
@@ -1867,7 +1872,7 @@ Here $B_s$ is the root-mean-square error of the prediction in the class $s$, and
 The conditions and proofs are given in Appendix~\ref{c5:alg-tight-proof}.
 \end{proof}
 
-This is a consequence of the exact Hessian of the NLL, and not an assumption of global affinity. Invariance does not automatically yield distinguishability of different classes; the deficit condition (Definition~\ref{c5:s4-7}), based on undertraining (Definition~\ref{c5:undertrained}), must not be replaced by a single positive Bayesian gap.
+This is a consequence of the exact Hessian of the NLL, not an assumption of global affinity. Invariance does not automatically yield distinguishability of different classes; the deficit condition (Definition~\ref{c5:s4-7}), based on undertraining (Definition~\ref{c5:undertrained}), must not be replaced by a single positive Bayesian gap.
 
 \subsection{What Can Be Estimated before the Substitution}
 \label{c5:budgets}
@@ -1881,7 +1886,7 @@ feature erasure~\cite[Theorems~3.1 and~3.4]{p03b-belrose2023},
 \cite[Corollary~2]{p03b-simai2026}. Here it is required to estimate what part of
 the remaining difference will pass through a specific continuation.
 
-For an admissible segment between physical states we apply the exact transfer from Theorem~\ref{ltint:p00:f09}. For a nonlinear continuation, an estimate for the actual reader (Definition~\ref{p03a:d4}) on the region under consideration is required, and not affinity of this reader.
+For an admissible segment between physical states we apply the exact transfer from Theorem~\ref{ltint:p00:f09}. For a nonlinear continuation, an estimate for the actual reader (Definition~\ref{p03a:d4}) on the region under consideration is required rather than affinity of this reader.
 
 The residual of the recipient does not change the class means, but its law may depend on the class. To measure how much the conditional laws of the residual differ from the unconditional one, we use a transport distance: it shows by what average distance the values of the residual must be shifted in order to obtain one law from the other. We allow singling out not the whole space of differences~$U$ but only its subspace~$H$; then the whole part of the record outside~$H$ also belongs to the residual.
 
@@ -2096,7 +2101,7 @@ Here $D_t$ is a convex region on which the continuations are defined, and $G_O=(
 We replace $z_0$ by $z_0+j(t)$ in the proof of
 Theorem~\ref{c5:r-1-5}. The laws of the residual and the directional costs
 remain the same. The projection can be restricted to the ancestors of the observation
-when both traces, that is, the runs of the computation together with the values on the boundary (Definition~\ref{ltint:p06:interface}), factor through one and the same set of ports.
+when both traces, that is, the runs of the computation together with the values on the boundary (Definition~\ref{ltint:p06:interface}), factor through the same set of ports.
 \end{proof}
 
 We pass from means over the class to individual recipients. We substitute into the recipient~$x$ the record of the class of an independent donor~$y$ and compare the response with the language target of the donor, without averaging over the class.
@@ -2118,7 +2123,7 @@ The error is computed before any averaging over the class.
 If the continuation is close to one affine map on both the natural and the mixed states, the substitution error is the sum of the natural error~$\varepsilon$ (Definition~\ref{c5:contrasts}) and two approximation errors.
 
 \begin{lemma}[Common affine approximation]\label{c5:p05-1-2}
-Let $A_c(z)=b_c+L_c(z-z_0)$ be one and the same on both tables of states.
+Let $A_c(z)=b_c+L_c(z-z_0)$ be the same on both tables of states.
 Let $N,M$ bound the norms of $G_c-A_c$ on the natural
 and on the mixed tables, respectively. Then $E_{\rm ind}\le\varepsilon+N+M$.
 \end{lemma}
@@ -2232,7 +2237,7 @@ errors are equal, individual responses may differ.
 
 This subsection introduces the price of reading (Definition~\ref{c5:price}) and shows that a small price forces the response to follow the record (Theorem~\ref{c5:t164}, Corollary~\ref{c5:t163}, Proposition~\ref{c5:double} and Lemma~\ref{p07:t06a}). Then the cost minimum is defined (Definition~\ref{c5:t161}), and conditions are given under which a configuration with minimal costs is obliged to use the record (Theorem~\ref{c5:t167} and Corollary~\ref{p07:t06b}). At the end the same estimate is carried over to the price of the joint response and to dependent donors (Theorem~\ref{c5:alg-I4} and Proposition~\ref{c5:alg-I11}).
 
-One and the same response may require different sensitivity to the record and
+The same response may require different sensitivity to the record and
 to the residual. We measure them on a common region where each argument can be
 varied independently. This price depends on the partition into arguments,
 on the norms and on the region. The number of operations or attention heads does not determine it.
@@ -2338,7 +2343,7 @@ We use $a\le b+\min(b_1,b_2)$ and Lemma~\ref{c5:r0}.
 The following proposition collects the estimates that the price gives simultaneously for both ways of obtaining a response: following the record and repeated recognition.
 
 \begin{proposition}[Simultaneous payment for two ways of reading]\label{c5:double}
-Let $H=U$. For one and the same continuation the following estimates hold.
+Let $H=U$. For the same continuation the following estimates hold.
 \begin{enumerate}
 \item\label{c5:sk4-a} Under independence of $R$ from $S$, for each $t$
 and each observable group $O$ we have $\rho_O(t)=0$.
@@ -2356,7 +2361,7 @@ For $\mathcal C=a$ all quantities of repeated recognition at the output are zero
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-\textit{Item~1.} We average under one and the same law of the residual.
+\textit{Item~1.} We average under the same law of the residual.
 
 \textit{Item~2.} We repeat the proof of Theorem~\ref{c5:t164} for
 fixed $j(t)$. We obtain $\widehat\rho_Y\le\alpha\sqrt{n-1}B$.
@@ -2608,7 +2613,7 @@ $g(x)=\mathbb E_tG(j(t),R(x))$ be the analytical mean.
 The proof is given in Appendix~\ref{c5:alg-price-proof}.
 \end{proof}
 
-This is an auxiliary comparison budget, and not a new definition of price.
+This is an auxiliary comparison budget, not a new definition of price.
 
 If donors and recipients are coupled rather than chosen independently, the sum of pairwise differences of residuals is estimated by the spectral constant of the measure of pairs.
 
@@ -2675,7 +2680,7 @@ The proof is given in Appendix~\ref{c5:alg-price-proof}.
 \end{proof}
 
 In the absence of an intermediate admissible input, a direct
-bound on the full response is needed, and not a fictitious substitution. Common addresses
+bound on the full response is needed rather than a fictitious substitution. Common addresses
 receive one consistent value; the dependence of the donors is not
 discarded. Neither the gap $\mathcal C-a$ nor its smallness follows
 from the stopping of ordinary gradient descent (GD). Only the previously established conditions
@@ -2717,7 +2722,7 @@ $u\mapsto\mathbb E[u Z_A]$ on $H$.
 \item On the common marked boundary (Definition~\ref{c5:s6-1})
 $j_+=a_*$ and $j_-=-a_*$.
 \item Both configurations are global minima
-of the cross-entropy, that is, of the risk of Definition~\ref{c5:s4-1-2}.
+of the cross-entropy on the rows of the given table.
 \item Near each of them there is an open region of starts
 from which the gradient flow and descent with a sufficiently small constant
 positive step converge to exact solutions of the corresponding sign.
@@ -2739,13 +2744,24 @@ Under approximate realization of interventions the strict signs are preserved
 by continuity, while equalities with $\pm a_*$ require exact realization.
 It does not follow from the theorem that every profile possesses such a reserve.
 
+The responses of the two configurations differ only at the modified nodes, that is,
+in states that arise after the deletion of the record and do not occur on the
+natural prefixes of the table. The law of the language does not prescribe the
+responses in these states. Proposition~\ref{ltint:p06:g6-29} establishes under what
+conditions a conclusion about the transfer of a value does not depend on the
+responses outside the natural inputs.
+
 The general principle by which observationally equivalent causal models
 may respond differently to an intervention is formulated
 in~\cite[Theorem~1 and Proposition~5]{c5-khanzadeh}. Theorem~\ref{c5:t153}
 gives such an example for a transformer: both configurations are
 global minima of the cross-entropy, and for each sign there is an
 open region of starts from which gradient descent converges
-to exact solutions of this sign. Components that in the original model
+to exact solutions of this sign. In a related example
+of~\cite[Proposition~1]{c5-gong}, two units of one model are indistinguishable
+by its intact state, but after the removal of other units one
+of them affects the response and the other does not. Theorem~\ref{c5:t153} compares
+two complete networks. Components that in the original model
 counteract the signal and weaken this counteraction after its
 deletion are experimentally
 described in~\cite[Sect.~4 and Appendix~O]{c5-ahmad}. In our example
@@ -2976,8 +2992,7 @@ If at a point $\theta_0$ with a regular neighborhood of constant rank $Y(\theta_
 points with the same full natural prediction and a nonzero
 test defect: along a curve that leaves $\theta_0$ in the fiber of $Z$ with velocity $v\in\ker A$, $Uv\ne0$, the derivative of $Y$ at the initial point equals $Uv$. If the original point is a minimum of the full
 risk, sufficiently close such points are also minima, since the full risk depends on the parameters only through $Z$.
-This result is conditional and concerns the given language and catalog,
-and not a specially constructed artificial example.
+This result is conditional and concerns the given language and catalog, not a specially constructed artificial example.
 For analytic tables the maximal ranks are attained
 on open dense sets, but trained minima may
 belong to a singular set.

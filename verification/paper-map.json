@@ -10093,7 +10093,7 @@
   "declarations": [
    {
     "file": "LTIntRelease/Chapter05/Section01.lean",
-    "line": 39,
+    "line": 40,
     "release_name": "LTIntRelease.LTInt.Ch5.risk_over_prefixes"
    }
   ]
@@ -10111,8 +10111,23 @@
   "declarations": [
    {
     "file": "LTIntRelease/Chapter05/Section01/Definitions.lean",
-    "line": 75,
+    "line": 76,
     "release_name": "LTIntRelease.LTInt.Ch5.PredictionSetting.Training"
+   },
+   {
+    "file": "LTIntRelease/Chapter05/Section01/Definitions.lean",
+    "line": 81,
+    "release_name": "LTIntRelease.LTInt.Ch5.PredictionSetting.SufficientDecrease"
+   },
+   {
+    "file": "LTIntRelease/Chapter05/Section01/Definitions.lean",
+    "line": 86,
+    "release_name": "LTIntRelease.LTInt.Ch5.PredictionSetting.GradientDescent"
+   },
+   {
+    "file": "LTIntRelease/Chapter05/Section01/Directed.lean",
+    "line": 21,
+    "release_name": "LTIntRelease.LTInt.Ch5.PredictionSetting.DirectedTraining"
    }
   ]
  },
@@ -10129,7 +10144,7 @@
   "declarations": [
    {
     "file": "LTIntRelease/Chapter05/Section01.lean",
-    "line": 58,
+    "line": 59,
     "release_name": "LTIntRelease.LTInt.Ch5.gradient_over_repetitions"
    }
   ]
@@ -10137,7 +10152,7 @@
  {
   "number": 452,
   "kind": "lemma",
-  "title": "Decrease of the risk under gradient descent",
+  "title": "Decrease of the risk and directedness of training",
   "label": "p04:o4",
   "section": "5.1",
   "appendix": false,
@@ -10147,8 +10162,23 @@
   "declarations": [
    {
     "file": "LTIntRelease/Chapter05/Section01.lean",
-    "line": 130,
+    "line": 154,
     "release_name": "LTIntRelease.LTInt.Ch5.risk_decrease"
+   },
+   {
+    "file": "LTIntRelease/Chapter05/Section01/Directed.lean",
+    "line": 31,
+    "release_name": "LTIntRelease.LTInt.Ch5.gradient_descent_directed"
+   },
+   {
+    "file": "LTIntRelease/Chapter05/Section01/Directed.lean",
+    "line": 50,
+    "release_name": "LTIntRelease.LTInt.Ch5.minibatch_descent_directed"
+   },
+   {
+    "file": "LTIntRelease/Chapter05/Section01/Directed.lean",
+    "line": 298,
+    "release_name": "LTIntRelease.LTInt.Ch5.adamw_directed"
    }
   ]
  },
@@ -10165,7 +10195,7 @@
   "declarations": [
    {
     "file": "LTIntRelease/Chapter05/Section01/Definitions.lean",
-    "line": 92,
+    "line": 102,
     "release_name": "LTIntRelease.LTInt.Ch5.PredictionSetting.IsTrained"
    }
   ]
@@ -13141,6 +13171,11 @@
     "file": "LTIntRelease/Chapter06/Section03.lean",
     "line": 456,
     "release_name": "LTIntRelease.LTInt.Ch6.acquisition_under_a_lower_bound_on_the_adjoint_jacobian"
+   },
+   {
+    "file": "LTIntRelease/Chapter06/Section03/MetricStep.lean",
+    "line": 48,
+    "release_name": "LTIntRelease.LTInt.Ch6.acquisition_in_the_metric_of_the_step"
    }
   ]
  },
@@ -16476,7 +16511,7 @@
   "declarations": [
    {
     "file": "LTIntRelease/Chapter08/Section08.lean",
-    "line": 121,
+    "line": 115,
     "release_name": "LTIntRelease.LTInt.Ch8.sensitivity_under_several_uses"
    }
   ]
@@ -16484,7 +16519,7 @@
  {
   "number": 777,
   "kind": "theorem",
-  "title": "Gradient training under a comparison of the cost of acquisition",
+  "title": "Training under a comparison of the cost of acquisition",
   "label": "ltint:p07:asym-60",
   "section": "8.9",
   "appendix": false,
@@ -16494,7 +16529,7 @@
   "declarations": [
    {
     "file": "LTIntRelease/Chapter08/Section09.lean",
-    "line": 16,
+    "line": 18,
     "release_name": "LTIntRelease.LTInt.Ch8.training_under_acquisition_cost"
    }
   ]
@@ -16512,7 +16547,7 @@
   "declarations": [
    {
     "file": "LTIntRelease/Chapter08/Section09.lean",
-    "line": 97,
+    "line": 140,
     "release_name": "LTIntRelease.LTInt.Ch8.progress_iff_gradient"
    }
   ]
@@ -16674,7 +16709,7 @@
   "declarations": [
    {
     "file": "LTIntRelease/Chapter08/Section11.lean",
-    "line": 26,
+    "line": 27,
     "release_name": "LTIntRelease.LTInt.Ch8.differential_condition"
    }
   ]
@@ -16692,7 +16727,7 @@
   "declarations": [
    {
     "file": "LTIntRelease/Chapter08/Section11.lean",
-    "line": 98,
+    "line": 75,
     "release_name": "LTIntRelease.LTInt.Ch8.limiting_defect"
    }
   ]
@@ -16710,7 +16745,7 @@
   "declarations": [
    {
     "file": "LTIntRelease/Chapter08/Section11.lean",
-    "line": 119,
+    "line": 97,
     "release_name": "LTIntRelease.LTInt.Ch8.directed_contract"
    }
   ]
@@ -16740,7 +16775,7 @@
   "declarations": [
    {
     "file": "LTIntRelease/Chapter08/Section11.lean",
-    "line": 178,
+    "line": 157,
     "release_name": "LTIntRelease.LTInt.Ch8.rank_restriction"
    }
   ]
@@ -16848,7 +16883,7 @@
   "declarations": [
    {
     "file": "LTIntRelease/Chapter08/Section14/Definitions.lean",
-    "line": 28,
+    "line": 30,
     "release_name": "LTIntRelease.LTInt.Ch8.RouteChange"
    }
   ]
@@ -16866,7 +16901,17 @@
   "declarations": [
    {
     "file": "LTIntRelease/Chapter08/Section14/Definitions.lean",
-    "line": 110,
+    "line": 142,
+    "release_name": "LTIntRelease.LTInt.Ch8.CatalogConditions"
+   },
+   {
+    "file": "LTIntRelease/Chapter08/Section14/Definitions.lean",
+    "line": 187,
+    "release_name": "LTIntRelease.LTInt.Ch8.ConsistentTraining"
+   },
+   {
+    "file": "LTIntRelease/Chapter08/Section14/Definitions.lean",
+    "line": 219,
     "release_name": "LTIntRelease.LTInt.Ch8.AccommodationConditions"
    }
   ]
@@ -16884,8 +16929,18 @@
   "declarations": [
    {
     "file": "LTIntRelease/Chapter08/Section14.lean",
-    "line": 34,
+    "line": 167,
     "release_name": "LTIntRelease.LTInt.Ch8.accommodative_homomorphism"
+   },
+   {
+    "file": "LTIntRelease/Chapter08/Section14.lean",
+    "line": 37,
+    "release_name": "LTIntRelease.LTInt.Ch8.accommodative_homomorphism_of_steps"
+   },
+   {
+    "file": "LTIntRelease/Chapter08/Section14.lean",
+    "line": 201,
+    "release_name": "LTIntRelease.LTInt.Ch8.accommodation_finite_training"
    }
   ]
  },
@@ -16902,7 +16957,7 @@
   "declarations": [
    {
     "file": "LTIntRelease/Chapter08/Section14.lean",
-    "line": 165,
+    "line": 227,
     "release_name": "LTIntRelease.LTInt.Ch8.stably_positive_saving"
    }
   ]
@@ -16920,7 +16975,7 @@
   "declarations": [
    {
     "file": "LTIntRelease/Chapter08/Section14.lean",
-    "line": 236,
+    "line": 310,
     "release_name": "LTIntRelease.LTInt.Ch8.sufficient_criteria"
    }
   ]
@@ -16938,7 +16993,7 @@
   "declarations": [
    {
     "file": "LTIntRelease/Chapter08/Section14.lean",
-    "line": 304,
+    "line": 358,
     "release_name": "LTIntRelease.LTInt.Ch8.target_on_stop_symbol"
    }
   ]

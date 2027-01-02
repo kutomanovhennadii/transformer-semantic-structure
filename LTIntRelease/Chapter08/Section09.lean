@@ -10,17 +10,19 @@ variable {Ω : Type u} [Fintype Ω] {A : Type u} [Fintype A] [DecidableEq A]
   {E : Type v} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {U : SemanticHierarchy Ω}
 
-/-! ### Theorem 777. Gradient training under a comparison of the cost of acquisition -/
+/-! ### Theorem 777. Training under a comparison of the cost of acquisition -/
 
-/-- Theorem 777. Gradient training under a comparison of the cost of acquisition. -/
+/-- Theorem 777. Training under a comparison of the cost of acquisition. The training is given by a
+method that sufficiently decreases the risk; `descent_acquisition` in `Section09/Lemmas.lean` shows that
+full gradient descent is such a method with `c = 1`. -/
 theorem training_under_acquisition_cost {L : PredictionSetting Ω A E} {C : TrialCatalog.{u}}
-    {X : CatalogExecution C E} (N : NaturalReading L U X) (η Λ d J K : ℝ) (D : Set E)
-    (θ : ℕ → E) (l : ℕ) (h : AcquisitionComparison N η Λ d J K D θ l) :
+    {X : CatalogExecution C E} (N : NaturalReading L U X) (η c d J K : ℝ) (D : Set E)
+    (θ : ℕ → E) (l : ℕ) (h : AcquisitionComparison N η c d J K D θ l) :
     let q := 1 - η / (2 * K)
     let s := 4 * Real.sqrt (K / J)
     let F := acquisitionBound N d J K (θ l)
     -- 1. convergence to a trained configuration and the two estimates
-    ((∃ θ' : E, Tendsto θ atTop (𝓝 θ') ∧ L.IsTrained η θ' ∧ L.excess θ' = d) ∧
+    ((∃ θ' : E, Tendsto θ atTop (𝓝 θ') ∧ L.IsTrained θ' ∧ L.excess θ' = d) ∧
       ∀ T, l ≤ T → L.excess (θ T) - d ≤ q ^ (T - l) * (L.excess (θ l) - d) ∧
         Real.sqrt (X.defect (θ T)) ≤
           F + (Real.sqrt N.kappa - s) * Real.sqrt (L.excess (θ T) - d)) ∧
@@ -92,9 +94,8 @@ theorem training_under_acquisition_cost {L : PredictionSetting Ω A E} {C : Tria
 
 /-! ### Lemma 778. Progress condition through the gradient -/
 
-/-- Lemma 778. Progress condition through the gradient. `S` is the linear subspace of admissible
-corrections. -/
-theorem progress_iff_gradient (R : E → ℝ) (z : E) (hR : DifferentiableAt ℝ R z)
+/-- Lemma 778 for `c = 1`. -/
+theorem progress_iff_gradient_one (R : E → ℝ) (z : E) (hR : DifferentiableAt ℝ R z)
     (S : Submodule ℝ E) (l K : ℝ) (hl : 0 < l) (hK : 0 < K) :
     (∃ u ∈ S, fderiv ℝ R z u ≤ -l ∧ ‖u‖ ^ 2 ≤ K * l) ↔
       l / K ≤ ‖S.orthogonalProjection (gradient R z)‖ ^ 2 := by
@@ -133,6 +134,23 @@ theorem progress_iff_gradient (R : E → ℝ) (z : E) (hR : DifferentiableAt ℝ
         ring
       rw [e, div_le_iff₀ hn]
       nlinarith
+
+/-- Lemma 778. Progress condition through the gradient. `S` is the linear subspace of admissible
+corrections and `c` is the constant of the estimate of the gradient by the length of the step. -/
+theorem progress_iff_gradient (R : E → ℝ) (z : E) (hR : DifferentiableAt ℝ R z)
+    (S : Submodule ℝ E) (l K c : ℝ) (hl : 0 < l) (hK : 0 < K) (hc : 0 < c) :
+    (∃ u ∈ S, fderiv ℝ R z u ≤ -l ∧ c ^ 2 * ‖u‖ ^ 2 ≤ K * l) ↔
+      c ^ 2 * l / K ≤ ‖S.orthogonalProjection (gradient R z)‖ ^ 2 := by
+  have hc2 : 0 < c ^ 2 := by positivity
+  have h := progress_iff_gradient_one R z hR S l (K / c ^ 2) hl (by positivity)
+  have e1 : l / (K / c ^ 2) = c ^ 2 * l / K := by
+    field_simp
+    ring
+  have e2 : ∀ u : E, ‖u‖ ^ 2 ≤ K / c ^ 2 * l ↔ c ^ 2 * ‖u‖ ^ 2 ≤ K * l := by
+    intro u
+    rw [div_mul_eq_mul_div, le_div_iff₀ hc2, mul_comm (‖u‖ ^ 2)]
+  rw [e1] at h
+  simpa only [e2] using h
 
 end
 end LTIntRelease.LTInt.Ch8

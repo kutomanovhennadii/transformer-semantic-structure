@@ -4,7 +4,7 @@ The appendix contains the complete list of grammar rules of the verbal class, th
 
 \subsection{The Complete List of Rules}
 \label{app:p01:grammar}
-We use the notation of Subsections~\ref{p01:b01}--\ref{p01:b02}. Square brackets denote an attribute of a nonterminal, and not input text. Each scheme means all and only the instances in the finite declared domains. Words in quotation marks are terminal sequences. A condition attached to a rule is a condition for the presence of the production. For readability we denote nonterminals by capital letters.
+We use the notation of Subsections~\ref{p01:b01}--\ref{p01:b02}. Square brackets denote an attribute of a nonterminal, not input text. Each scheme means all and only the instances in the finite declared domains. Words in quotation marks are terminal sequences. A condition attached to a rule is a condition for the presence of the production. For readability we denote nonterminals by capital letters.
 
 \begin{description}
 \item[NAME.]
@@ -74,7 +74,7 @@ For $2\le|w|\le K$:
  \mathrm{UNKNOWN}[r]\ \text{``means path by'' }\mathrm{WORD}[w].
 \]
 \end{description}
-The types NAME and NP are $T$ (NAME contains only names); BASE is $B$; UNKNOWN is $\{r\}$; WORD is $B^{1..K}$; REL, PROP, CONJ, LAW are $R,P,C,L$. A repetition of a member of CONJ is allowed, since the content is a set, and not a sequence. There are no productions with an empty right-hand side. The graph of unary rules between nonterminals is given by the transitions NP$\to$NAME, WORD$\to$BASE, REL$\to$BASE, REL$\to$UNKNOWN, CONJ$\to$PROP and is acyclic. The service ending ``to'' is a word of the language, and not an index of a ready-made boundary of an internal constituent. All formulations of the long PROP mean the existence of a pair, and not universal quantification.
+The types NAME and NP are $T$ (NAME contains only names); BASE is $B$; UNKNOWN is $\{r\}$; WORD is $B^{1..K}$; REL, PROP, CONJ, LAW are $R,P,C,L$. A repetition of a member of CONJ is allowed, since the content is a set, not a sequence. There are no productions with an empty right-hand side. The graph of unary rules between nonterminals is given by the transitions NP$\to$NAME, WORD$\to$BASE, REL$\to$BASE, REL$\to$UNKNOWN, CONJ$\to$PROP and is acyclic. The service ending ``to'' is a word of the language, not an index of a ready-made boundary of an internal constituent. All formulations of the long PROP mean the existence of a pair, not universal quantification.
 
 \subsection{Canonical Form and Uniqueness of the Content}
 \label{app:p01:canonical}
@@ -86,7 +86,7 @@ For NP the first word is either an unambiguous name, at which the expression end
 
 WORD begins with a BASE lexeme. After each ``then'' one more BASE is required; no BASE lexeme equals ``then'' or ``to''. In REL the word is bounded by the ending ``to'', in LAW by the end of the segment. Therefore the attribute of WORD is unambiguous. REL begins with one of the disjoint variants BASE, UNKNOWN, or ``path'', and its kind, length, and attribute are determined uniquely.
 
-The canonical PROP begins with ``some of'', and not with NAME; the short rules are excluded. The first NP has an unambiguous end, after which ``connected by'' and ``connected back by'' are distinguished. The canonical form is direct. REL has an unambiguous end; then follow ``with some of'' and the second NP. The triple is determined uniquely. For short forms with unambiguous names the content is also unambiguous, but for $n_*$ the ambiguity remains.
+The canonical PROP begins with ``some of'', not with NAME; the short rules are excluded. The first NP has an unambiguous end, after which ``connected by'' and ``connected back by'' are distinguished. The canonical form is direct. REL has an unambiguous end; then follow ``with some of'' and the second NP. The triple is determined uniquely. For short forms with unambiguous names the content is also unambiguous, but for $n_*$ the ambiguity remains.
 
 No PROP rule contains the terminal ``and''. Therefore the cuts of CONJ between PROPs are determined uniquely. All possible binary bracketings form the union of the same one-element sets; by the associativity of union the root attribute is unique. The number of distinct members in each subtree does not exceed $D$, and at least one tree exists. LAW begins with UNKNOWN and the distinguished phrase ``means path by'', after which WORD is unambiguous up to the end of the segment. The truth of a law does not affect its attribute.
 

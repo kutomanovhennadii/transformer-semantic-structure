@@ -340,8 +340,8 @@ iterates, `H (θ n)` the weighted inputs of the reader and `Z n` its weighted re
 theorem accumulated_term_on_a_late_interval {Ω : Type u} {A : Type u} [Fintype Ω] [Fintype A] [DecidableEq A]
     {E : Type v} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     {𝒰 : Ch5.SemanticHierarchy Ω} {L : Ch5.PredictionSetting Ω A E} {C : Ch8.TrialCatalog.{u}} {X : Ch8.CatalogExecution C E}
-    {N : Ch8.NaturalReading L 𝒰 X} {η Λ d J K : ℝ} {D : Set E} {θ : ℕ → E} {l : ℕ}
-    (h : Ch8.AcquisitionComparison N η Λ d J K D θ l) {ι Word M κ : Type*} [Fintype ι] [DecidableEq ι]
+    {N : Ch8.NaturalReading L 𝒰 X} {η cG d J K : ℝ} {D : Set E} {θ : ℕ → E} {l : ℕ}
+    (h : Ch8.AcquisitionComparison N η cG d J K D θ l) {ι Word M κ : Type*} [Fintype ι] [DecidableEq ι]
     [Fintype Word] [Fintype M] [Fintype κ] (H : E → Matrix M ι ℝ) (Z : ℕ → Matrix Word ι ℝ) {MH Zmax : ℝ}
     (hMH : 0 ≤ MH) {t : ℕ} (hlt : l ≤ t)
     (hH : ∀ n ∈ Ico l t, opNorm (H (θ n) - H (θ t)) ≤ MH * ‖θ n - θ t‖)
@@ -363,13 +363,8 @@ theorem accumulated_term_on_a_late_interval {Ω : Type u} {A : Type u} [Fintype 
   have he0 : ∀ n, 0 ≤ e n := fun n => by rw [he]; exact Real.sqrt_nonneg _
   -- the tail of the path
   have hstep : ∀ n, l ≤ n → ‖θ (n + 1) - θ n‖ ≤ 4 * Real.sqrt K * (e n - e (n + 1)) := fun n hn => by
-    have h1 := (Ch8.acquisition_step h (θ n) (Ch8.acquisition_mem h n hn)).2.2.2.2
-    rw [← h.step n hn] at h1
-    have h2 : θ (n + 1) - θ n = -(η • gradient L.R (θ n)) := by
-      rw [h.step n hn]
-      abel
-    rw [h2, norm_neg, norm_smul, Real.norm_eq_abs, abs_of_pos hη, he, he]
-    exact h1
+    rw [he, he]
+    exact (Ch8.acquisition_step h n hn (Ch8.acquisition_mem h n hn)).2.2.2.2
   have htail : ∀ n, l ≤ n → n ≤ t → ‖θ n - θ t‖ ≤ 4 * Real.sqrt K * e n := by
     intro n hn hnt
     have h1 : ∀ T, n ≤ T → ∑ k ∈ Ico n T, ‖θ (k + 1) - θ k‖ ≤ 4 * Real.sqrt K * (e n - e T) := by

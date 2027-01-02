@@ -1,11 +1,11 @@
 {
- "date": "2026-12-24",
+ "date": "2027-01-02",
  "lean": "leanprover/lean4:v4.19.0",
  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
- "modules": 816,
- "method": "lake build of a clean copy of the repository against the pinned Mathlib, then lake env lean PaperIndex.lean",
- "queried": 399,
- "reported": 399,
+ "modules": 819,
+ "method": "lake build of these sources against the pinned Mathlib, then lake env lean PaperIndex.lean",
+ "queried": 405,
+ "reported": 405,
  "non_standard_axioms": {},
  "sorry": []
 }

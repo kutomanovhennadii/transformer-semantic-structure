@@ -15,9 +15,9 @@ To speak about the loss of information inside the computation, we must state wha
 \begin{definition}[Complete state and the prediction from it]\label{c4:cut}
 Let
 \begin{itemize}
-\item $X$~--- be the random prefix of the text, which ranges over a finite domain of prefixes of positive mass (Subsection~\ref{p04:training});
-\item $Y$~--- be the predicted continuation;
-\item $C$~--- be the known context, for example a text context of Definition~\ref{p01:d18}.
+\item $X$ be the random prefix of the text, which ranges over a finite domain of prefixes of positive mass (Subsection~\ref{p04:training});
+\item $Y$ be the predicted continuation;
+\item $C$ be the known context, for example a text context of Definition~\ref{p01:d18}.
 \end{itemize}
 Fix a complete live boundary of the computation (Definition~\ref{ltint:p00:boundary}) and denote by $Z$ the complete state at it, that is, the collection of all live arguments from the already executed part of the computation. In particular, it includes the keys and values used later, the residual connections, and every bypass branch. For fixed parameters the model produces from this state and the context a prediction~--- the distribution $q_Z^C$ on continuations.
 
@@ -57,7 +57,7 @@ For probability distributions $p,q$ on a common finite set the \emph{relative en
 
 Logarithms are natural. In sums over the true distribution we omit events of zero mass. If $q(y)=0<p(y)$, the loss is infinite. In formulas with differences of finite losses it is assumed that the model probabilities are positive on the true support. The quantities $H$ and $I$ denote entropy and mutual information. We use the chain rules for relative entropy and information \cite[Ch.~2]{p01-cover2006}.
 
-If a prediction is built from a part of the available information, its error can be divided into the loss of information and the error of the prediction itself given the remaining data. Such a division is studied in the theory of proper loss functions \cite[Secs.~2--3]{c4-broecker} and in the grouping of predictions \cite[Lemma~4.1]{c4-perez}. Charpentier and Fernandes Machado \cite[Thm.~2.2, Cor.~2.8]{c4-charpentier} give a decomposition for nested information sets. For deterministic encoding such a decomposition of the excess logarithmic loss is given by Silva et al. \cite[Thm.~7, Eq.~(32)]{g10-silva2024}. Chedid \cite[Sec.~7.4, Eq.~(22)]{p03b-chedid2026} applies an analogous decomposition to attention under additional assumptions of the probabilistic model. In Wang and Dai \cite[Sec.~III, Thm.~3]{g10-wang-dai2026} the prediction error is further divided into the error of the family of predictors and the error of the chosen predictor. Below the known decomposition is used for the complete state at a complete live boundary and for each level of the hierarchy of observations.
+If a prediction is built from a part of the available information, its error can be divided into the loss of information and the error of the prediction itself given the remaining data. Such a division is studied in the theory of proper loss functions \cite[Secs.~2--3]{c4-broecker} and in the grouping of predictions \cite[Lemma~4.1]{c4-perez}. Charpentier and Fernandes Machado \cite[Thm.~2.2, Cor.~2.8]{c4-charpentier} give a decomposition for nested information sets. For deterministic encoding such a decomposition of the excess logarithmic loss is given by Silva et al. \cite[Thm.~7, Eq.~(32)]{g10-silva2024}. Chedid \cite[Sec.~7.4, Eq.~(22)]{p03b-chedid2026} applies an analogous decomposition to attention under additional assumptions of the probabilistic model. Dalla Riva \cite[Theorem~8]{ltint-dallariva2026} expresses the excess caused by the encoding of world states through the Jensen--Shannon divergence inside the cells of the code. In Wang and Dai \cite[Sec.~III, Thm.~3]{g10-wang-dai2026} the prediction error is further divided into the error of the family of predictors and the error of the chosen predictor. Below the known decomposition is used for the complete state at a complete live boundary and for each level of the hierarchy of observations.
 
 A prediction from the complete state falls short of the true law for two reasons: the complete state may have lost information about the prefix, and the reader may have used the remaining information inaccurately. The following definition introduces the total excess loss and its shares at the separate levels of the hierarchy of observations.
 
@@ -78,10 +78,10 @@ Now let the complete state at the complete live boundary with number~$l$ be dete
 \end{align*}
 Here
 \begin{itemize}
-\item $q_l$~--- is the prediction of the reader of the boundary~$l$; on the events $C_j$ it denotes the conditional distribution induced by the prediction of the continuation;
-\item $\Delta_j$~--- is the excess loss at the level~$j$ of the hierarchy of observations;
-\item $I_{j,l}$~--- is the \emph{loss of information} at the level~$j$: the information about the prefix that is needed for the observation $C_j$ and lost by the complete state $Z_l$;
-\item $E_{j,l}$~--- is the \emph{reading error} at the level~$j$: the shortfall of the prediction $q_l$ relative to the conditional law given the information that has been preserved.
+\item $q_l$ is the prediction of the reader of the boundary~$l$; on the events $C_j$ it denotes the conditional distribution induced by the prediction of the continuation;
+\item $\Delta_j$ is the excess loss at the level~$j$ of the hierarchy of observations;
+\item $I_{j,l}$ is the \emph{loss of information} at the level~$j$: the information about the prefix that is needed for the observation $C_j$ and lost by the complete state $Z_l$;
+\item $E_{j,l}$ is the \emph{reading error} at the level~$j$: the shortfall of the prediction $q_l$ relative to the conditional law given the information that has been preserved.
 \end{itemize}
 \end{definition}
 
@@ -138,10 +138,10 @@ Let the context $C$ have a positive distribution $\nu$ on the set of contexts, a
 \end{align*}
 Here
 \begin{itemize}
-\item $p_s^c$~--- is the continuation law common to the class $s$ in the context $c$;
-\item $d$~--- is the smallest root-mean-square distance between the families of laws $(p_s^c)_c$ of two different classes;
-\item $\pi_s$~--- is the conditional probability of the class $s$ given the observed boundary;
-\item $P_e$~--- is the smallest error probability in recovering the class.
+\item $p_s^c$ is the continuation law common to the class $s$ in the context $c$;
+\item $d$ is the smallest root-mean-square distance between the families of laws $(p_s^c)_c$ of two different classes;
+\item $\pi_s$ is the conditional probability of the class $s$ given the observed boundary;
+\item $P_e$ is the smallest error probability in recovering the class.
 \end{itemize}
 By $h(t)=-t\ln t-(1-t)\ln(1-t)$ with continuous extension at the endpoints we denote the binary entropy.
 \end{definition}
@@ -220,7 +220,7 @@ If between two successive boundaries the computation receives no new external ar
 
 \begin{corollary}[Transfer of the loss]\label{c4:a2}
 Consider two successive complete live boundaries of one computation
-with one and the same final prediction. If $Z_{l+1}=F_l(Z_l)$ and there are no new external
+with the same final prediction. If $Z_{l+1}=F_l(Z_l)$ and there are no new external
 arguments between the boundaries, then
 \[
  I_{j,l+1}-I_{j,l}
@@ -239,7 +239,7 @@ Parts of one computation are compared at unchanged weights.
 Theorem~\ref{c4:t90} concerns the loss of information at a complete live boundary. For different realizations of one joint semantic object a different question arises: how much do their actual responses differ, even if the mean prediction of the class is correct. To pose it, we must name the realizations, the measure on them, and the signatures that are compared.
 
 \begin{definition}[Catalog of realizations and functional variability]\label{c4:r-realizations}
-\emph{Natural} are the inputs of positive mass under the law of the language, as well as the states and responses that the instance computes on them without intervention. The states and responses obtained after an intervention (Definition~\ref{ltint:p00:f11}) are called \emph{altered}. The natural states form the natural domain of Definition~\ref{p03b:d-residual}.
+An input is called \emph{natural} if it has positive mass under the law of the language. The states and responses that the instance computes on natural inputs without intervention are also called natural. The states and responses obtained after an intervention (Definition~\ref{ltint:p00:f11}) are called \emph{altered}. The natural states form the natural domain of Definition~\ref{p03b:d-residual}.
 
 A \emph{joint semantic object} is a semantic object formed jointly by several roles, for example the class of the result of the first constructor (Definition~\ref{p01:d27}). A \emph{semantic label} is a function of the input that is given by the law of the language independently of the model. A semantic label is called \emph{sufficient} for an observation if the true law of this observation on the input depends only on its value, and \emph{joint} if its value is a joint semantic object. The \emph{realizations} of a value of the label are the different inputs with this value, for example different texts with one content.
 
@@ -251,10 +251,10 @@ Let $S$ be an independently given sufficient joint semantic label of the target 
 \]
 where
 \begin{itemize}
-\item $\nu$~--- is the measure of realizations in the catalog, fixed before the responses are evaluated;
-\item $P(S)$~--- is the \emph{true signature} of the value $S$, that is, the collection of the true laws of the target observation (a signature in the sense of Definition~\ref{p01:d16});
-\item $Q$~--- is the \emph{comparable actual signature} of a row, that is, the collection of the laws that the model produces for the same observation on this row;
-\item $\bar Q(S)$~--- is the mean actual signature of the realizations of one value $S$.
+\item $\nu$ is the measure of realizations in the catalog, fixed before the responses are evaluated;
+\item $P(S)$ is the \emph{true signature} of the value $S$, that is, the collection of the true laws of the target observation (a signature in the sense of Definition~\ref{p01:d16});
+\item $Q$ is the \emph{comparable actual signature} of a row, that is, the collection of the laws that the model produces for the same observation on this row;
+\item $\bar Q(S)$ is the mean actual signature of the realizations of one value $S$.
 \end{itemize}
 Refusals and unknown rows have a separate status and are not included in the comparable part of the catalog. The \emph{functional variability} of realizations is the quantity $\mathbb E_\nu\|Q-\bar Q(S)\|^2$.
 \end{definition}
@@ -289,7 +289,7 @@ The conditional independence of the samples does not mean the independence of th
 On a natural catalog the same functional variability is bounded by the natural risk. The following definition introduces the three quantities that Theorem~\ref{c4:alg-E1} compares.
 
 \begin{definition}[Natural risk and spread of responses]\label{c4:r-natural-risk}
-Let on a natural catalog with weights $w_x>0$ a sufficient joint semantic label $s(x)$ of the law of the given observation be given. Denote
+On a natural catalog with weights $w_x>0$, let a sufficient joint semantic label $s(x)$ of the law of the given observation be given. Denote
 \begin{align*}
  L_N&=\sum_x w_x D_{\rm KL}(p_{s(x)}\|q_x),\\
  V_N&=\sum_x w_x\|q_x-\bar q_{s(x)}\|^2,\\
@@ -297,13 +297,13 @@ Let on a natural catalog with weights $w_x>0$ a sufficient joint semantic label 
 \end{align*}
 where
 \begin{itemize}
-\item $p_s$~--- is the true law of the observation at the value $s$ of the label;
-\item $q_x$~--- is the actual prediction on the row $x$;
-\item $\bar q_s$~--- is the conditional mean of $q_x$ given $s(x)=s$, and $w_s$ is the mass of the class $s$;
-\item $D_{\rm KL}$~--- is the relative entropy $D$ of Definition~\ref{c4:r-info};
-\item $L_N$~--- is the \emph{natural excess risk};
-\item $V_N$~--- is the \emph{natural functional variability};
-\item $D_N$~--- is the \emph{natural squared error}.
+\item $p_s$ is the true law of the observation at the value $s$ of the label;
+\item $q_x$ is the actual prediction on the row $x$;
+\item $\bar q_s$ is the conditional mean of $q_x$ given $s(x)=s$, and $w_s$ is the mass of the class $s$;
+\item $D_{\rm KL}$ is the relative entropy $D$ of Definition~\ref{c4:r-info};
+\item $L_N$ is the \emph{natural excess risk};
+\item $V_N$ is the \emph{natural functional variability};
+\item $D_N$ is the \emph{natural squared error}.
 \end{itemize}
 \end{definition}
 
@@ -333,18 +333,18 @@ Under the conditions of Definition~\ref{c4:r-natural-risk}
 
 \textit{Item~3.} The bound follows directly from the domination of the natural weights.
 \end{proof}
-For conditionally independent samples with a common natural label the exact mean equals $2V_N$ by~\eqref{c4:alg-C4}. For several comparable laws the estimates are summed with weights given in advance. In the case of finite continuations the risk is taken by Theorem~\ref{p04:ladder-L}, including the necessary conditional masses. If the hidden joint law is not determined by the natural observations used, its recovery from the NLL does not follow. Therefore it is precisely the naturally covered functional variability, and not the variability of the physical carriers, that is controlled by the first summand of the future defect.
+For conditionally independent samples with a common natural label the exact mean equals $2V_N$ by~\eqref{c4:alg-C4}. For several comparable laws the estimates are summed with weights given in advance. In the case of finite continuations the risk is taken by Theorem~\ref{p04:ladder-L}, including the necessary conditional masses. If the hidden joint law is not determined by the natural observations used, its recovery from the NLL does not follow. Therefore it is precisely the naturally covered functional variability, not the variability of the physical carriers, that is controlled by the first summand of the future defect.
 
 \subsubsection{Sensitivity to the refinement of the observation}\label{c4:score}
 The preservation of information on the set of natural inputs does not yet describe
 the response of the prediction to a change of the message. Here this response is considered
 to first order: score functions are introduced (Definition~\ref{c4:score-def}), the Fisher information is decomposed over the levels of the hierarchy of observations (Proposition~\ref{c4:t91}), and this decomposition is transferred along an actual transition between boundaries (Corollary~\ref{c4:t92}).
 
-A score function shows how the logarithm of the probability of an observed outcome changes under a small shift of the argument of the prediction; in mathematical statistics it is called the score function. The mean square of the score function~--- the Fisher information~--- measures how well the outcomes distinguish close values of the argument.
+The score function is the derivative of the logarithm of the probability of the observed outcome with respect to the argument of the prediction. Its mean square, the Fisher information, measures how well the outcomes distinguish close values of the argument.
 
 \begin{definition}[Score function]\label{c4:score-def}
-Let on an open domain of arguments $z$ the law $Q_z$ be positive
-and differentiable. The argument may be the parameters, the complete state,
+Let the law $Q_z$ be positive and differentiable
+on an open domain of arguments $z$. The argument may be the parameters, the complete state,
 or the message of a single port with the other inputs fixed.
 For a direction $v$ we put
 \begin{align*}
@@ -356,12 +356,12 @@ The operators $\Pi_j$ act in $L^2(Q_z)$. Denote by $K_j$
 the set of directions that preserve the law of $C_j$ to first order.
 Here
 \begin{itemize}
-\item $Q_z$~--- is the continuation law that the reader produces at the argument $z$;
-\item $v$~--- is a direction in the space of arguments;
-\item $s(v)$~--- is the \emph{score function} of the complete continuation;
-\item $s_j(v)$~--- is the score function of the level $j$ of the hierarchy of observations;
-\item $\Pi_j$~--- is the conditional mean given the known observation $C_j$, an orthogonal projector in $L^2(Q_z)$;
-\item $D_j$~--- is the increment of the projector between the levels $j-1$ and $j$.
+\item $Q_z$ is the continuation law that the reader produces at the argument $z$;
+\item $v$ is a direction in the space of arguments;
+\item $s(v)$ is the \emph{score function} of the complete continuation;
+\item $s_j(v)$ is the score function of the level $j$ of the hierarchy of observations;
+\item $\Pi_j$ is the conditional mean given the known observation $C_j$, an orthogonal projector in $L^2(Q_z)$;
+\item $D_j$ is the increment of the projector between the levels $j-1$ and $j$.
 \end{itemize}
 \end{definition}
 
@@ -457,10 +457,10 @@ $a,b>0$ let the laws of the observation be $p,p'$. We introduce
 \end{align*}
 Here
 \begin{itemize}
-\item $a,b$~--- are the masses of the prefixes $x,x'$;
-\item $p,p'$~--- are the true laws of the observation $C_j$ after $x$ and after $x'$;
-\item $m$~--- is their mixture with the weights of the prefixes;
-\item $J_j(x,x')$~--- is the \emph{merging cost} of the prefixes $x,x'$ at the level~$j$.
+\item $a,b$ are the masses of the prefixes $x,x'$;
+\item $p,p'$ are the true laws of the observation $C_j$ after $x$ and after $x'$;
+\item $m$ is their mixture with the weights of the prefixes;
+\item $J_j(x,x')$ is the \emph{merging cost} of the prefixes $x,x'$ at the level~$j$.
 \end{itemize}
 \end{definition}
 
@@ -477,7 +477,7 @@ The following theorem shows that the merging cost bounds the excess loss from be
 
 \begin{theorem}[Obstruction to merging]\label{c4:a3}
 \begin{enumerate}
-\item If the actual prediction of the observation at $x,x'$ is one and the same, then
+\item If the actual prediction of the observation at $x,x'$ is the same, then
 \[
  \Delta\ge\sum_{i\le j}\Delta_i\ge J_j(x,x').
 \]
@@ -566,11 +566,11 @@ configurations in one external context. Denote
 \end{align*}
 Here
 \begin{itemize}
-\item $D(a,b)$~--- is the \emph{set of distinguishing ports} of the pair $a,b$, that is, the ports whose messages in these configurations are different;
-\item $p_j(a)$ and $q_j(a)$~--- are the true and the actual laws
+\item $D(a,b)$ is the \emph{set of distinguishing ports} of the pair $a,b$, that is, the ports whose messages in these configurations are different;
+\item $p_j(a)$ and $q_j(a)$ are the true and the actual laws
 of the observation $C_j$ in the configuration $a$;
-\item $\operatorname{TV}$~--- is the total variation distance, and $\delta_j(a,b)$ is the total variation distance between the true laws of the pair;
-\item $\Delta$~--- is the mean excess risk on the given domain.
+\item $\operatorname{TV}$ is the total variation distance, and $\delta_j(a,b)$ is the total variation distance between the true laws of the pair;
+\item $\Delta$ is the mean excess risk on the given domain.
 \end{itemize}
 \end{definition}
 
@@ -617,7 +617,7 @@ Now from the triangle inequality we obtain
 \]
 A positive right-hand side excludes an identical input to the reader.
 
-\textit{Item~3.} We have $|d_Q-d|\le 2\varepsilon$. Within a class $d_Q<m/2$,
+\textit{Item~3.} This is Item~2 of Lemma~\ref{p01:t43} for the threshold $m/2$: we have $|d_Q-d|\le 2\varepsilon$. Within a class $d_Q<m/2$,
 between classes $d_Q>m/2$.
 \end{proof}
 
@@ -709,9 +709,9 @@ All positions used, masks, and port types
 are fixed. The \emph{observation table} is $Y(x,c)=G_c(Z(x))$,
 and its \emph{external target} is the table $F_*(x,c)$ given by the law of the language. Here
 \begin{itemize}
-\item $Z_i(x)$~--- is the message of the port $i$ at the input $x$;
-\item $B(c)$~--- are the arguments of the reader that depend only on the context;
-\item $G$~--- is the reading (Definition~\ref{c4:r-port}), and $G_c$ is the reading at the context $c$.
+\item $Z_i(x)$ is the message of the port $i$ at the input $x$;
+\item $B(c)$ are the arguments of the reader that depend only on the context;
+\item $G$ is the reading (Definition~\ref{c4:r-port}), and $G_c$ is the reading at the context $c$.
 \end{itemize}
 Here and below the norms of tables
 are taken in $L^2(\mu\otimes\nu)$, while the norms of ports and of values of the observation
@@ -739,12 +739,12 @@ Denote
 \end{align*}
 Here
 \begin{itemize}
-\item $Z^-$~--- is the complete state after the removal of the component $U$;
-\item $\bar B$~--- is the mean over the context of the arguments $B$;
-\item $C_U$~--- is the mixed difference of the four computations;
-\item $Y_U^-$~--- is the observation table after the removal;
-\item $a_U$ and $a_{*U}$~--- are the norms of the joint part of the response and of the target;
-\item $e$~--- is the prediction error.
+\item $Z^-$ is the complete state after the removal of the component $U$;
+\item $\bar B$ is the mean over the context of the arguments $B$;
+\item $C_U$ is the mixed difference of the four computations;
+\item $Y_U^-$ is the observation table after the removal;
+\item $a_U$ and $a_{*U}$ are the norms of the joint part of the response and of the target;
+\item $e$ is the prediction error.
 \end{itemize}
 For $a_U>0$ the \emph{directional effect} is
 \begin{equation}\label{c4:effect}
@@ -803,12 +803,12 @@ remainder estimate
 \end{equation}
 The numbers $M_{ik}(c)$ are nonnegative. Here
 \begin{itemize}
-\item $z_{i0}$~--- is the mean message of the port $i$, and $z_0$ is the collection of mean messages;
-\item $S_i^2$~--- is the mean square deviation of the message of the port $i$ from the mean;
-\item $\mu_0$~--- is the smallest mass of an input;
-\item $R_{i,U}$~--- is the deviation of the message of the port $i$ after the removal of the component $U$, and $R_U$ is the collection of these deviations;
-\item $\mathcal D_i$~--- is the \emph{message domain} of the port $i$;
-\item $M_{ik}(c)$~--- are the \emph{derivative bounds}: the coefficients of the first-order remainder estimate for the ports $i,k$.
+\item $z_{i0}$ is the mean message of the port $i$, and $z_0$ is the collection of mean messages;
+\item $S_i^2$ is the mean square deviation of the message of the port $i$ from the mean;
+\item $\mu_0$ is the smallest mass of an input;
+\item $R_{i,U}$ is the deviation of the message of the port $i$ after the removal of the component $U$, and $R_U$ is the collection of these deviations;
+\item $\mathcal D_i$ is the \emph{message domain} of the port $i$;
+\item $M_{ik}(c)$ are the \emph{derivative bounds}: the coefficients of the first-order remainder estimate for the ports $i,k$.
 \end{itemize}
 In particular, for a twice continuously
 differentiable $G_c$ one can take the upper bounds of the norms of the blocks of the
@@ -866,8 +866,7 @@ we obtain the first estimate. The contractivity of $Q_U$ gives
 $a_U\ge a_{*U}-e$.
 
 \textit{Item~2.} With a strict margin $a_U>0$. From~\eqref{c4:effect} by the Cauchy--Schwarz
-inequality we have $j_U\ge a_U-B_U$. If $P_U Z=0$, two inputs to one
-and the same reader would coincide and $j_U$ would be zero.
+inequality we have $j_U\ge a_U-B_U$. If $P_U Z=0$, two inputs to the same reader would coincide and $j_U$ would be zero.
 
 \textit{Item~3.} We have
 \[
@@ -890,7 +889,7 @@ linear approximation to activation patching
 remaining response is estimated.
 
 \begin{theorem}[Directional estimate]\label{c4:t172}
-Let in addition $G_c$ be twice continuously differentiable on the necessary
+In addition, let $G_c$ be twice continuously differentiable on the necessary
 segments, and let $M_{ik}$ bound the corresponding blocks of the Hessian.
 For $t$ with density $2(1-t)$ on $[0,1]$, independent of $x,c$,
 put
@@ -1027,10 +1026,10 @@ We also introduce the operator of the complete state
 \]
 Here
 \begin{itemize}
-\item $V$~--- are the functions of the context with values in $E$ and zero mean; the subscript $0$ of the space denotes zero mean;
-\item $K_T$~--- is the \emph{operator of the table} $T$;
-\item $J$~--- is the \emph{operator of the complete state};
-\item $\|\cdot\|_{\rm HS}$~--- is the Hilbert--Schmidt norm; the norm
+\item $V$ are the functions of the context with values in $E$ and zero mean; the subscript $0$ of the space denotes zero mean;
+\item $K_T$ is the \emph{operator of the table} $T$;
+\item $J$ is the \emph{operator of the complete state};
+\item $\|\cdot\|_{\rm HS}$ is the Hilbert--Schmidt norm; the norm
 of an operator without a subscript denotes the operator norm.
 \end{itemize}
 \end{definition}
@@ -1060,11 +1059,11 @@ Put also
 \]
 Here
 \begin{itemize}
-\item $A$ and $A^-$~--- are the operators of the observation table before and after the removal of all of $H$;
-\item $D$~--- is the operator of the change under the removal;
-\item $A_*$~--- is the operator of the external target;
-\item $M$ and $M_*$~--- are the symmetrized effect operators for the response and for the target;
-\item $s_*$~--- is the smallest singular value of the operator of the target on $H$.
+\item $A$ and $A^-$ are the operators of the observation table before and after the removal of all of $H$;
+\item $D$ is the operator of the change under the removal;
+\item $A_*$ is the operator of the external target;
+\item $M$ and $M_*$ are the symmetrized effect operators for the response and for the target;
+\item $s_*$ is the smallest singular value of the operator of the target on $H$.
 \end{itemize}
 \end{definition}
 
@@ -1142,12 +1141,12 @@ The preceding criteria refer to chosen causal changes. The conditional relevance
 \begin{definition}[Joint group and the remaining arguments of the reader]\label{c4:r-group}
 Consider a finite natural catalog (Definition~\ref{c4:r-realizations}) with normalized weights, the states of all rows of which have one format, that is, the same dimensions and the same arrangement of data (Definition~\ref{p03b:alg-joint}). Let
 \begin{itemize}
-\item $S$~--- be an independent joint semantic object;
-\item $U$~--- be the remaining essential semantic roles and the context;
-\item $Y$~--- be the observed outcome, and $p_x=P(Y\mid x)=P(Y\mid S(x),U(x))$ on the complete natural catalog;
-\item $A$~--- be the \emph{complete joint group} of previously formed data;
-\item $B$~--- be all the remaining live arguments of the actual reader, including the preserved bypass branches;
-\item $q_x=G(A_x,B_x)$~--- be the complete response of the actual reader.
+\item $S$ be an independent joint semantic object;
+\item $U$ be the remaining essential semantic roles and the context;
+\item $Y$ be the observed outcome, and $p_x=P(Y\mid x)=P(Y\mid S(x),U(x))$ on the complete natural catalog;
+\item $A$ be the \emph{complete joint group} of previously formed data;
+\item $B$ be all the remaining live arguments of the actual reader, including the preserved bypass branches;
+\item $q_x=G(A_x,B_x)$ be the complete response of the actual reader.
 \end{itemize}
 The coincidence of the law for a given signature is verified independently, and is not derived from the coincidence of a separate semantic attribute. The origin of $A$ is established separately. The semantic label $U$ serves for selecting comparisons and is not added to the physical input. We introduce
 \begin{align*}
@@ -1180,7 +1179,7 @@ Under the conditions of Definition~\ref{c4:r-group}, for deterministic data $B$ 
 
 \textit{Item~3.} It follows from item~2.
 \end{proof}
-$K_A$ characterizes the conditional relevance that remains after accounting for all other live data. A duplicating representation can give $K_A=0$ with a nonzero causal effect of $A$. The semantic label $U$ is used for matching rows, not as an additional argument of the network. For $L<K_A$ the causal reading is certified only after verifying the formation of $A$ and the admissibility of the corresponding replacement. The presence of a predictive dependence does not replace these conditions.
+$K_A$ characterizes the conditional relevance that remains after accounting for all other live data. A duplicating representation can give $K_A=0$ with a nonzero causal effect of $A$. The semantic label $U$ is used for matching rows, not as an additional argument of the network. For $L<K_A$ the causal reading is certified only after verifying the formation of $A$ and the admissibility of the corresponding replacement. The presence of a predictive dependence does not replace these conditions. For the cross-entropy and the Bayes prediction, the same quantity measures the importance of a feature: the gain in predictive power from adding a feature to those already known equals the conditional mutual information~\cite[Appendix~C.1]{ltint-covert2020}.
 
 If the reading is sensitive to $A$, then two natural rows with the same remaining arguments must receive different responses when their true laws differ. The following theorem estimates the size and the direction of these differences.
 
@@ -1263,11 +1262,11 @@ For a complete live boundary $l$ denote
 \end{align*}
 Here
 \begin{itemize}
-\item $z_l$~--- is the mean complete state at the boundary $l$;
-\item $J_l$~--- is the operator that maps an input contrast to a vector of the complete state;
-\item $D_l$~--- is the \emph{linear part of the reading} over the contexts;
-\item $M_l$~--- is their composition;
-\item $b_l$~--- is a number that bounds in $L^2(\mu\nu)$
+\item $z_l$ is the mean complete state at the boundary $l$;
+\item $J_l$ is the operator that maps an input contrast to a vector of the complete state;
+\item $D_l$ is the \emph{linear part of the reading} over the contexts;
+\item $M_l$ is their composition;
+\item $b_l$ is a number that bounds in $L^2(\mu\nu)$
 the remainder of the first-order expansion of $G_{l,c}(Z_l)$ at the point $z_l$.
 \end{itemize}
 \end{definition}
@@ -1391,7 +1390,10 @@ $\eta_n\le1/L_R$ with an $L_R$-Lipschitz gradient on their segments
 the right-hand side is replaced by
 $2(R_0-R_t)\sum_{n<t}\eta_n L_{M,n}^2$. Here $L_{M,n}$ bounds
 the derivative at the step, and the decrease of the risk at the step is at least
-$\eta_n\|\nabla R_n\|^2/2$ by Taylor's formula.
+$\eta_n\|\nabla R_n\|^2/2$ by Taylor's formula. For any training that
+sufficiently decreases the risk with constant $\eta$
+(Definition~\ref{p04:o2}), the same estimate holds with the right-hand side
+$2\eta(R_0-R_t)\sum_{n<t}L_{M,n}^2$.
 \end{remark}
 
 \subsubsection{Transfer of differences by a nonlinear reader}\label{c4:r-nonlinear}
@@ -1411,7 +1413,7 @@ For two points $z\ne z'$ the measure $\delta_z-\delta_{z'}$ has norm $d(z,z')$: 
 \end{example}
 
 \begin{theorem}[Transfer over natural states]\label{c4:sr}
-Let on the complete live boundary $l$ with a metric $d$ on the complete states be given
+On the complete live boundary $l$ with a metric $d$ on the complete states, let the following be given:
 \[
  \Lambda_l f=\sum_x\mu(x)f(x)\delta_{Z_l(x)},\qquad
  g_l(z)=P_{\mathcal C}^0[G_{l,c}(z)] .
@@ -1495,11 +1497,11 @@ $U_0\subseteq L^2_0(\mu\nu)$ we define
 \]
 Here
 \begin{itemize}
-\item $z(\xi)$~--- is the last complete state after the prefix $\xi$, and $W,b$ are the matrix and the bias of the output;
-\item $Y$ and $F_*$~--- are the actual and the target logarithms of probabilities, projected onto $E$;
-\item $T_*$ and $T$~--- are the target and the actual operators on $U_0$;
-\item $J$~--- is the operator of the last complete state;
-\item $W_E$~--- is the output matrix projected onto $E$, and $w$ is its norm.
+\item $z(\xi)$ is the last complete state after the prefix $\xi$, and $W,b$ are the matrix and the bias of the output;
+\item $Y$ and $F_*$ are the actual and the target logarithms of probabilities, projected onto $E$;
+\item $T_*$ and $T$ are the target and the actual operators on $U_0$;
+\item $J$ is the operator of the last complete state;
+\item $W_E$ is the output matrix projected onto $E$, and $w$ is its norm.
 \end{itemize}
 \end{definition}
 
@@ -1627,7 +1629,7 @@ $-\eta\lambda_i$. Repeating the estimate requires control of the support.
 The spectral estimates characterize the differences that the reader can transmit. For an actual affine reader the natural table also allows one to single out all contrasts not explained by the remaining ports, even when no concrete natural remainders coincide for any pair of rows.
 
 \begin{proposition}[Natural cancellation of the remaining arguments]\label{c4:alg-H1}
-Let the actual complete reader have the form $\ell(a,b)=W_Aa+W_Bb+b_0$. The groups $A$ and $B$ form a jointly admissible partition of its input ports, and not an independent partition of the network. Denote by
+Let the actual complete reader have the form $\ell(a,b)=W_Aa+W_Bb+b_0$. The groups $A$ and $B$ form a jointly admissible partition of its input ports, not an independent partition of the network. Denote by
 \[
  H_A=(\sqrt{w_x}a_x)_x,\quad H_B=(\sqrt{w_x}b_x)_x,\quad
  L=W_AH_A+W_BH_B
@@ -1655,7 +1657,7 @@ Here $P_B$ is the projector that annihilates everything explained by the argumen
 
 \textit{Items~2 and~3.} We apply the contractivity of the projector and the quadratic lower bound of the logarithmic risk.
 \end{proof}
-This criterion concerns the accessible class of precisely affine readings, and not all functions of $B$. It can be nonzero even for $K_A=0$.
+This criterion concerns the accessible class of precisely affine readings, not all functions of $B$. It can be nonzero even for $K_A=0$.
 
 If the remaining arguments each depend on a single original role, then the joint contrasts pass through the projector $P_B$ without loss. The following lemma records this equality.
 
@@ -1672,7 +1674,7 @@ This condition does not presuppose the absence of information about the joint me
 
 \subsection{Consistency of representation and reading}\label{c4:geometry}
 
-From one and the same prediction two descriptions of the distances
+From the same prediction two descriptions of the distances
 between contrasts can be obtained. The first is built from the complete states of the network, the second
 from the target logits and the output matrix. In this subsection we determine how exactly they
 must coincide. Two metrics on contrasts are introduced (Definitions~\ref{c4:r-norm} and~\ref{c4:r-metrics}). Theorem~\ref{c4:gc-r-a} counts the number of constraints that their equality imposes, Theorem~\ref{c4:gc-r-b} connects the closeness of the metrics with information, and Theorem~\ref{c4:gc-r-c} connects it with the course of the gradient flow. Then Theorems~\ref{c4:alg-E11} and~\ref{c4:alg-F9} and Propositions~\ref{c4:alg-H6}, \ref{c4:alg-H7}, and~\ref{c4:alg-H9} transfer the natural estimate to mixed inputs (Definition~\ref{c4:r-substitution}).
@@ -1689,10 +1691,10 @@ The block $b$ includes the scales of the normalization and the free output matri
 Denote by $W$ their product after projection onto the contrasts
 of the vocabulary, and require full column rank $d$. Here
 \begin{itemize}
-\item $d$~--- is the dimension of the normalized vector;
-\item $a$~--- are the parameters on which the input $x_a$ of the normalization depends;
-\item $z_a$~--- is the last complete state;
-\item $b$~--- is the block of parameters of the reading, and $W$ is the reading matrix after projection onto the contrasts of the vocabulary.
+\item $d$ is the dimension of the normalized vector;
+\item $a$ are the parameters on which the input $x_a$ of the normalization depends;
+\item $z_a$ is the last complete state;
+\item $b$ is the block of parameters of the reading, and $W$ is the reading matrix after projection onto the contrasts of the vocabulary.
 \end{itemize}
 \end{definition}
 
@@ -1714,11 +1716,11 @@ formula as $T_*$ in Definition~\ref{c4:r-last-def}, on the space $U_1$. Put
 \]
 Here
 \begin{itemize}
-\item $J(a)$~--- is the operator of the complete state at the parameters $a$;
-\item $G_A$~--- is the \emph{metric of the representation};
-\item $G_B$~--- is the \emph{metric of the reading};
+\item $J(a)$ is the operator of the complete state at the parameters $a$;
+\item $G_A$ is the \emph{metric of the representation};
+\item $G_B$ is the \emph{metric of the reading};
 \item the superscript $+$ denotes the Moore--Penrose pseudoinverse;
-\item $s$~--- is the dimension of the space of symmetric matrices of order $r$.
+\item $s$ is the dimension of the space of symmetric matrices of order $r$.
 \end{itemize}
 Symmetric matrices of order $r$ form a Euclidean space
 of dimension $s$ with the Frobenius norm.
@@ -1918,7 +1920,7 @@ Here $h^0$ is the natural support of the history $h$ (Definition~\ref{c4:r-subst
 is equivalent to $\operatorname{im}D\subseteq\operatorname{im}X$; for one fixed $W$, $WU_D=0$ suffices.
 \end{enumerate}
 \end{theorem}
-The proof is given in Appendix~\ref{c4:alg-cover-proof}. A mixed state may coincide with no natural state. What is essential is the coverage of its complete difference, and not the coincidence of coordinates. Only the action $WU_D$ of the part not covered by natural contrasts requires a separate estimate. Nonlinear preceding segments are already included in the actual inputs $a$. If the mixed and the natural inputs have different formats (Definition~\ref{p03b:alg-joint}), their responses at a common actual reader are compared.
+The proof is given in Appendix~\ref{c4:alg-cover-proof}. A mixed state may coincide with no natural state. What is essential is the coverage of its complete difference, not the coincidence of coordinates. Only the action $WU_D$ of the part not covered by natural contrasts requires a separate estimate. Nonlinear preceding segments are already included in the actual inputs $a$. If the mixed and the natural inputs have different formats (Definition~\ref{p03b:alg-joint}), their responses at a common actual reader are compared.
 
 For positive target laws one can use the entire natural table instead of the intraclass differences.
 
@@ -1945,7 +1947,7 @@ Here $U_*$ is the part of the mixed contrasts not covered by the natural table, 
 \end{equation}
 \end{enumerate}
 \end{theorem}
-$T_*$ is determined by the true language table and the actual geometry of the natural inputs, independently of the correctness of the mixed output. For zero target probabilities infinite logits are not introduced, and the criterion~\eqref{c4:alg-E12} remains. For a tied matrix only the complete admissible parametric contract applies, and not the assumption of a free change of $W$.
+$T_*$ is determined by the true language table and the actual geometry of the natural inputs, independently of the correctness of the mixed output. For zero target probabilities infinite logits are not introduced, and the criterion~\eqref{c4:alg-E12} remains. For a tied matrix only the complete admissible parametric contract applies, not the assumption of a free change of $W$.
 
 The same computation allows one to single out the necessary coverage for changes of the already formed joint group $A$, with the other arguments unchanged.
 
@@ -1999,7 +2001,7 @@ where $C_{s,t}^{\rm mix}$ is the covariance of the read contributions in the act
 \begin{proof}
 In each case we expand the square with respect to the conditional means. The single centered terms vanish upon averaging; the mixed term is preserved.
 \end{proof}
-Therefore the smallness of the natural spread of the complete response does not require the smallness of each contribution. The destruction of their dependence can change the mixed response. The preservation of the mean, variance, and covariance of the retained contribution suffices for the preservation of this quadratic error only in the given affine contract, and not for an arbitrary nonlinear function.
+Therefore the smallness of the natural spread of the complete response does not require the smallness of each contribution. The destruction of their dependence can change the mixed response. The preservation of the mean, variance, and covariance of the retained contribution suffices for the preservation of this quadratic error only in the given affine contract, not for an arbitrary nonlinear function.
 
 Under the substitution of the group $A$ from a donor, the change of the response of an affine reader depends only on the read difference of the remaining arguments. Therefore physically different remainders can be functionally equivalent.
 
@@ -2021,13 +2023,13 @@ where $W_2$ is the quadratic transport distance;
        +\sqrt{\mathbb E_\lambda\|W_B(B_r-B_d)\|^2}.
 \end{equation}
 \end{enumerate}
-The equality of item~2 refers to a finite catalog: any coupling of the read values lifts by conditional sampling of the physical remainders within the corresponding preimages. Under physical admissibility constraints this quantity is a lower bound of the minimum, and not an upper estimate of the actual protocol. Here $D_{\rm mix}^{\rm prob}$ is the mean over the protocol of the squared deviation of the probabilities on the mixed input from the target law.
+The equality of item~2 refers to a finite catalog: any coupling of the read values lifts by conditional sampling of the physical remainders within the corresponding preimages. Under physical admissibility constraints this quantity is a lower bound of the minimum, not an upper estimate of the actual protocol. Here $D_{\rm mix}^{\rm prob}$ is the mean over the protocol of the squared deviation of the probabilities on the mixed input from the target law.
 \end{proposition}
 The proof is given in Appendix~\ref{c4:alg-cover-proof}. When the laws of the read remainders coincide and the corresponding coupling is admissible, the second term can be zero although the physical remainders differ. For a general nonlinear response $G(a,b)$ an analogous exact coincidence follows only under an independently established actual factor $r(b)$ through which all influences of $b$ pass for the necessary $a$. Its universal existence is not assumed. For recursive use the descent of the relation and the lifting of each subsequent operation by Theorem~\ref{p03b:alg-rel-desc} are required.
 
 \subsection{Limits of inference from trainedness}\label{c4:limits}
 
-In this subsection we determine what can and what cannot be inferred from the sole fact of trainedness. Subsubsection~\ref{c4:r-stationarity} compares the stationarity of the risk with the accuracy of the prediction at chosen levels (Theorem~\ref{c4:t160}). Subsubsection~\ref{c4:r-two} is built on a finite language: two computations give one and the same table of predictions but use an intermediate result differently (Proposition~\ref{c4:t21}, Theorem~\ref{c4:t22}, Corollaries~\ref{c4:t23} and~\ref{c4:t33}). Subsubsection~\ref{c4:r-reach} shows that training can arrive at each of these computations (Theorems~\ref{c4:t36} and~\ref{c4:t37}), and Subsubsection~\ref{c4:r-risk} compares the deterioration of the risk after the removal with the directional effect (Theorem~\ref{c4:t141}).
+In this subsection we determine what can and what cannot be inferred from the sole fact of trainedness. Subsubsection~\ref{c4:r-stationarity} compares the stationarity of the risk with the accuracy of the prediction at chosen levels (Theorem~\ref{c4:t160}). Subsubsection~\ref{c4:r-two} is built on a finite language: two computations give the same table of predictions but use an intermediate result differently (Proposition~\ref{c4:t21}, Theorem~\ref{c4:t22}, Corollaries~\ref{c4:t23} and~\ref{c4:t33}). Subsubsection~\ref{c4:r-reach} shows that training can arrive at each of these computations (Theorems~\ref{c4:t36} and~\ref{c4:t37}), and Subsubsection~\ref{c4:r-risk} compares the deterioration of the risk after the removal with the directional effect (Theorem~\ref{c4:t141}).
 
 \subsubsection{What stationarity gives}\label{c4:r-stationarity}
 The trained transformer (Definition~\ref{p04:o5}) is at a stationary point of the risk. To find out what follows from this for the prediction, we must name the accuracy of the prediction at a separate level of the hierarchy of observations.
@@ -2062,10 +2064,10 @@ admissible variations $v$. In $L^2(\mu q)$ put
 \end{align*}
 Here
 \begin{itemize}
-\item $\mathcal U$~--- are the functions with zero conditional mean at a given input;
-\item $\mathcal S$~--- are the tangent directions of the prediction generated by admissible variations;
-\item $\Pi_j$~--- is the conditional mean given the known input and the observation $C_j$;
-\item $W_J$~--- is the sum of the contributions of the levels from the set $J$.
+\item $\mathcal U$ are the functions with zero conditional mean at a given input;
+\item $\mathcal S$ are the tangent directions of the prediction generated by admissible variations;
+\item $\Pi_j$ is the conditional mean given the known input and the observation $C_j$;
+\item $W_J$ is the sum of the contributions of the levels from the set $J$.
 \end{itemize}
 Then
 \begin{enumerate}
@@ -2194,7 +2196,7 @@ matrix on the side of the node index gives the exact output.
 For the two programs we take common sizes, padding the smaller blocks with zeros.
 \end{proof}
 
-The table of probabilities of the two programs is one and the same, so external observation does not distinguish them.
+The table of probabilities of the two programs is the same, so external observation does not distinguish them.
 
 \begin{corollary}[External criterion]\label{c4:t23}
 No functional of the complete table of probabilities on $\mathcal P$
@@ -2308,7 +2310,7 @@ gives an open region with this sign. A multidimensional variant is given
 in Appendix~\ref{c4:negative}.
 
 \subsubsection{Change of risk after removal}\label{c4:r-risk}
-The deterioration of the prediction and the directional effect compare different quantities. In this subsubsection we determine their relation on a cyclic task, where the true law is given by a single contrast.
+The deterioration of the prediction and the directional effect compare different quantities. In this subsubsection we determine their relation on a cyclic task, where the true law is given by a single contrast. This task repeats the second step of the cyclic family of Chapter~\ref{sec:p01} (Definition~\ref{p01:witness:cyclic}).
 
 \begin{definition}[Cyclic task]\label{c4:r-cyclic}
 Consider independent uniform $u,v,c$ in $\mathbb Z/k\mathbb Z$,
@@ -2367,7 +2369,7 @@ Therefore the term with $\Phi$ cannot be omitted.
 In this subsection we construct a finite language on which the second operation uses the result of the first, and we determine when a trained transformer is forced to use this result. Subsubsection~\ref{c4:r-language} describes the language and two predictive contrasts (Definition~\ref{c4:r-language-def} and Lemma~\ref{c4:t01}). Subsubsection~\ref{c4:r-variation} estimates how much variation of the complete state is available to the reader (Theorems~\ref{c4:t74} and~\ref{c4:t75}) and gives a sufficient condition for use (Theorem~\ref{c4:t169}). Subsubsection~\ref{c4:r-threshold} shows that these conditions are reached in finite training time (Theorem~\ref{c4:t170}), and Subsubsection~\ref{c4:r-competition} compares the use of the result with direct reading along the bypass branch (Theorems~\ref{c4:t119}--\ref{c4:t121} and Corollary~\ref{c4:t122}).
 
 \subsubsection{From word meanings to two predictions}\label{c4:r-language}
-The language is constructed so that the first step computes the sign $\chi=uv$ from two roles, and the second step computes the sign $\tau=\chi w$ from the result of the first and a new word. Both signs affect the probabilities of the next words, so an exact prediction requires computing them.
+The language is constructed so that the first step computes the sign $\chi=uv$ from two roles, and the second step computes the sign $\tau=\chi w$ from the result of the first and a new word. Both signs affect the probabilities of the next words, so an exact prediction requires computing them. This is the two-contrast language of Chapter~\ref{sec:p01} (Definitions~\ref{p01:witness:cycle-world} and~\ref{p01:witness:contrast-law}).
 
 \begin{definition}[Finite language of two steps]\label{c4:r-language-def}
 Let the relation $E$ map each object of a four-element cycle
@@ -2378,9 +2380,9 @@ and $3$ for $\chi=-1$. The roles are given by different words of a fixed
 template. Both are equiprobable and independent.
 
 The first prefix $x_1$ ends with words stating that the named
-object is ``linked''. Next comes ``along'' with probability $3/4$ for $\chi=1$
+object is ``connected''. Next comes ``by'' with probability $3/4$ for $\chi=1$
 and $1/4$ for $\chi=-1$. Otherwise comes ``back'', then
-``along'', and the phrase ends with a fixed admissible continuation. In the direct branch
+``by'', and the phrase ends with a fixed admissible continuation. In the direct branch
 the relation $E$ connects the first object with the object $2$ for $w=1$
 and with $0$ for $w=-1$. The sign $w$ is chosen independently and equiprobably.
 The statement obtained by the end of $x_2$ is true exactly when $\tau=\chi w=1$.
@@ -2394,7 +2396,7 @@ The accuracy of the prediction of the next word at two places of the text is mea
 
 \begin{lemma}[Two predictive contrasts]\label{c4:t01}
 Let $k=\log3$, and let $Y_1,Y_2$ be the logarithms, divided by $k$,
-of the ratios of the probabilities of ``along'' to ``back'' and of ``and'' to the end of the text.
+of the ratios of the probabilities of ``by'' to ``back'' and of ``and'' to the end of the text.
 Put
 \[
  \alpha_1=\mathbb E[\chi Y_1],\quad
@@ -2441,11 +2443,11 @@ Put
 \]
 Here
 \begin{itemize}
-\item $G_w$~--- is the reading that returns $Y_2$ in the context $w$;
-\item $g$~--- is half the difference of the two responses;
-\item $q$~--- is the coefficient of the first result in the complete state;
-\item $W^-$~--- is the complete state after the removal of this result;
-\item $\beta$~--- is the contrast after the removal.
+\item $G_w$ is the reading that returns $Y_2$ in the context $w$;
+\item $g$ is half the difference of the two responses;
+\item $q$ is the coefficient of the first result in the complete state;
+\item $W^-$ is the complete state after the removal of this result;
+\item $\beta$ is the contrast after the removal.
 \end{itemize}
 \end{definition}
 
@@ -2678,10 +2680,10 @@ $\ell$ we require
 \]
 Here
 \begin{itemize}
-\item $s=\pi(x)$~--- is the class of the result of the first step, and $F(s,c)$ is the class of the result of the second step;
-\item $h_x^*$ and $t_{x,c}$~--- are the centered logarithms of the lower and the upper target laws;
-\item $\xi$~--- is the joint contrast of the first step, and $\zeta$ is the contrast of the continuation;
-\item $\alpha_*$~--- is the target contrast of the upper response.
+\item $s=\pi(x)$ is the class of the result of the first step, and $F(s,c)$ is the class of the result of the second step;
+\item $h_x^*$ and $t_{x,c}$ are the centered logarithms of the lower and the upper target laws;
+\item $\xi$ is the joint contrast of the first step, and $\zeta$ is the contrast of the continuation;
+\item $\alpha_*$ is the target contrast of the upper response.
 \end{itemize}
 \end{definition}
 
@@ -2771,5 +2773,21 @@ The proofs of Theorems~\ref{c4:t119} and~\ref{c4:t121} are given
 in Appendix~\ref{c4:competition}. In all these constructions the initial
 conditions and the way in which the training law allocates
 weight among the continuations are important. These constructions do not predict which path
-the network will choose under a different initialization or a different visit law. In Chapter~\ref{c5:chapter} we compare the costs of recomputing the
+the network will choose under a different initialization or a different visit law.
+
+In Theorem~\ref{c4:t170} (item~2) and in Theorems~\ref{c4:t119} and~\ref{c4:t121}
+the gradient is multiplied by a positive definite step matrix, whereas the full
+gradient descent of Definition~\ref{p04:o2} proceeds without one. The matrix is chosen
+together with the construction. If the direction from one point to another makes
+an acute angle with the antigradient, then for a suitable matrix one step leads
+from the first point to the second. Therefore the statements of these theorems
+establish that the link is attainable, not that it is preferred to the bypass.
+The share of the answer that the ordinary gradient flow leaves to the bypass once
+the code has been learned is given by Theorem~\ref{c4:t120} and
+Corollary~\ref{c4:t122}. In the proof of Theorem~\ref{c4:t119} given here, the
+main form of the second operation is rare. In the Lean formalization, the theorem
+is proved for the original law of the language of Definition~\ref{c4:r-language-def}
+in one step with a chosen matrix.
+
+In Chapter~\ref{c5:chapter} we compare the costs of recomputing the
 result and of reading its ready value.

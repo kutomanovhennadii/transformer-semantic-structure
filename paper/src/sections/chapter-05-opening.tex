@@ -10,7 +10,7 @@ weights needed to learn one regularity can facilitate
 or hinder the learning of another.
 
 The hierarchical structure of language opens the possibility of saving these
-resources. One and the same semantic pattern enters into many
+resources. The same semantic pattern enters into many
 patterns of higher order. If the transformer has already learned to
 recognize it, then to solve a new task it sometimes suffices
 to learn to pass the ready result to the next operation. This
@@ -20,8 +20,7 @@ way of recognition, the transformer can improve the prediction in
 many contexts at once.
 
 The costs of learning and of performing computations are not explicitly included in the
-training objective. If two ways of computing give one
-and the same prediction, then the values of the loss function coincide as well. Why, then,
+training objective. If two ways of computing give the same prediction, then the values of the loss function coincide as well. Why, then,
 in the course of gradient training can the more economical way acquire
 an advantage?
 
@@ -41,7 +40,7 @@ such a link between operations arises even when the network can
 compute this result anew.
 
 Finally, we establish the limits of the conclusions that can be drawn from the very
-fact of having been trained. Even on one and the same language, gradient descent,
+fact of having been trained. Even on the same language, gradient descent,
 depending on the initial conditions, can lead to different
 local minima. We show that in these minima, with complete
 agreement of the predictions, the role of an intermediate result in the subsequent

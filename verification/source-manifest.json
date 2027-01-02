@@ -10,7 +10,7 @@
   },
   {
    "path": "CITATION.cff",
-   "sha256": "3cec61f3799b2d6bb9fcabda8e922b20cefbf031a7b6b469380930adc78cfe01"
+   "sha256": "d2510deba2cef08bf1d6f48712419ec58ca1f799d78b88de60a9a657ca75ca30"
   },
   {
    "path": "lake-manifest.json",
@@ -1178,7 +1178,7 @@
   },
   {
    "path": "LTIntRelease/Chapter05.lean",
-   "sha256": "6fc8dea0f72e8e973f7d8c896dcb4f58abafff277147399c878d548b202065dd"
+   "sha256": "c7c7632f20b0f2f4ba89c3ff578c2770bf18af7e34a54e69f2a4bd69056999b9"
   },
   {
    "path": "LTIntRelease/Chapter05/Core/CausalUse.lean",
@@ -1218,11 +1218,19 @@
   },
   {
    "path": "LTIntRelease/Chapter05/Section01.lean",
-   "sha256": "ed9ada33846372a57b4d7bd9228246a3b90fc891a6aaaf7bc45455eb2c6a9c54"
+   "sha256": "783c6677f17448e2011553bdbc0f51150dbe98afb53e21fcc9dfe1e80348be1b"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section01/Adam.lean",
+   "sha256": "bc00167c45d6efd39f624ac4e4e1204e690a8dfc4cb032b313e9deffa73306f0"
   },
   {
    "path": "LTIntRelease/Chapter05/Section01/Definitions.lean",
-   "sha256": "17ab17158e0081d168d0c1d148d4ad49e63790a0435b062cfefc11c582cf166e"
+   "sha256": "cf69699cc006b4b477d819757fc7ef8080903982f79a95b8bac320b17e1e723f"
+  },
+  {
+   "path": "LTIntRelease/Chapter05/Section01/Directed.lean",
+   "sha256": "0b62795ac79586d01eb2dfea174a850f08b202fbea6449e006da9d5672388c9f"
   },
   {
    "path": "LTIntRelease/Chapter05/Section01/Lemmas.lean",
@@ -1482,7 +1490,7 @@
   },
   {
    "path": "LTIntRelease/Chapter06.lean",
-   "sha256": "37c23736140d8f52c24f14e4685a9c3021ea89dc82a5d646e3ee62d0c435b913"
+   "sha256": "2d071df9d3253c0b71b7d40aa0e1b9882175219dfcf5fb16101ad36a16251501"
   },
   {
    "path": "LTIntRelease/Chapter06/Core/ActualDirectedOmega.lean",
@@ -2305,6 +2313,10 @@
    "sha256": "bee1803311f622306015bef4bc1108757d3be98f164746e56ab83a84af6bc575"
   },
   {
+   "path": "LTIntRelease/Chapter06/Section03/MetricStep.lean",
+   "sha256": "a726466b1e0d1dbbc5e98cd736fa5bcb46351fd9b1fc5cb0c138910034ade36a"
+  },
+  {
    "path": "LTIntRelease/Chapter06/Section04.lean",
    "sha256": "e300f8aa39743ead23aa853e4bdcf366cd57f41908977e7953375aa9be374e5a"
   },
@@ -2422,7 +2434,7 @@
   },
   {
    "path": "LTIntRelease/Chapter06/Section09.lean",
-   "sha256": "58843e38b5cee011cc9b5e688ae245a2fae3359644836cc85ec9d417f37f36da"
+   "sha256": "f19b4f10f0d4d543a515a01b6a27ec7060ed025d70483fade426e4f819041a3a"
   },
   {
    "path": "LTIntRelease/Chapter06/Section09/Definitions.lean",
@@ -2694,7 +2706,7 @@
   },
   {
    "path": "LTIntRelease/Chapter08/Section08.lean",
-   "sha256": "e54f3d72d715fd9b21c67d674cbd8dcce724fa0374196006eb7f619ddae9c33c"
+   "sha256": "9d86b060361f4c92c59b85d92f8dbb451f594b6cf37b6cb9cb07b127a3493b21"
   },
   {
    "path": "LTIntRelease/Chapter08/Section08/Definitions.lean",
@@ -2706,19 +2718,19 @@
   },
   {
    "path": "LTIntRelease/Chapter08/Section09.lean",
-   "sha256": "f0d356d14a1fcb6f1ab559af5a74e409fb62969178133440fc0576c93c1ea381"
+   "sha256": "547e3e5952125fd43ec4e3ee82ca1a9dda2aff3cd06aa25459a0fbfe0edfde03"
   },
   {
    "path": "LTIntRelease/Chapter08/Section09/Definitions.lean",
-   "sha256": "38ae0e2582aa9070397c60868d4da485cffeaace1ce8aaf3464d43c8d56a1ce0"
+   "sha256": "5c1313287132a256cdbc5fd5d7ba1bc779fede556ffbc91cc7cdaac05765604a"
   },
   {
    "path": "LTIntRelease/Chapter08/Section09/Lemmas.lean",
-   "sha256": "9a5544637c0f4fd326a28967a364722d0f5426b55b6969317e9db33f87f495cf"
+   "sha256": "890af12e4f7d53e42868f1712f26c6db5483a635433dff0ad98767c6505a70d7"
   },
   {
    "path": "LTIntRelease/Chapter08/Section10.lean",
-   "sha256": "6caeed7b82d75dde9959e61fd67442e714e5de42353f7c41f22777cd629813a4"
+   "sha256": "ee1f2020ba7d452e382c3b5f07c094efb48f15c8e3729ec73067472e3b48029c"
   },
   {
    "path": "LTIntRelease/Chapter08/Section10/Definitions.lean",
@@ -2730,15 +2742,15 @@
   },
   {
    "path": "LTIntRelease/Chapter08/Section11.lean",
-   "sha256": "89d5a450a92c4b7ef43bd657d0cc2fac83eae00f853ff866e9f6b16ee5e0231c"
+   "sha256": "f9ee907b3d5e071ffa68f872a30c98ad253562b5712121ecd1f5617f59eaa597"
   },
   {
    "path": "LTIntRelease/Chapter08/Section11/Definitions.lean",
-   "sha256": "cbf15b632d2e48e2a8d895359a0bad73d5af7fcafbe0d23866d6f8d011ceec72"
+   "sha256": "5100d6057f8a818eb131ac32f8bd4ef6eb8f0742e648ee59ab911d12c47622c9"
   },
   {
    "path": "LTIntRelease/Chapter08/Section11/Lemmas.lean",
-   "sha256": "6dd0ab18abad828bde713a2635011d8ad185c24a1a1b4f29b4e5bfa6771b0fc6"
+   "sha256": "582842f074cef389fff996e3a147cdf5b90f4a15af81d5907193fd99f10a3a24"
   },
   {
    "path": "LTIntRelease/Chapter08/Section12.lean",
@@ -2754,7 +2766,7 @@
   },
   {
    "path": "LTIntRelease/Chapter08/Section13.lean",
-   "sha256": "a5e538b0e7120c764fc15dc8e0480ad934f53f4d84890dd34f3cd8d5653e7293"
+   "sha256": "bf011a23b33e84e92433917dff0079fd6624a2ff41161c13e8a4452b02399859"
   },
   {
    "path": "LTIntRelease/Chapter08/Section13/Definitions.lean",
@@ -2766,15 +2778,15 @@
   },
   {
    "path": "LTIntRelease/Chapter08/Section14.lean",
-   "sha256": "ffe6e0d8db5c3788692fe5da209c2aef3332330538808ab03a1470f85ccff81e"
+   "sha256": "f528bd4cde01c8b5bbf8d424591f05220c2bd5809718eb1bba5d03c675e7199a"
   },
   {
    "path": "LTIntRelease/Chapter08/Section14/Definitions.lean",
-   "sha256": "1a3642cbb46fa456b5a3a58ebe7f8c2c4bfe32656f4b2f9caa2df865af81f576"
+   "sha256": "11a5453be188452c28d74f985a04fcb67db51f733a50ef97d6a342717565dc11"
   },
   {
    "path": "LTIntRelease/Chapter08/Section14/Lemmas.lean",
-   "sha256": "8645dc2d43dbd4ee4b98ef3dd06c91c6ddb8e226cfefe200e2d1f4c522c9b4ba"
+   "sha256": "5fad5ae187228be27ed8a7f14516f5fe600829be6d98862b899be9222a01b9ba"
   },
   {
    "path": "LTIntRelease/Support/Accuracy.lean",
@@ -3302,39 +3314,39 @@
   },
   {
    "path": "paper/how-transformers-learn-semantic-structure.pdf",
-   "sha256": "bd2ef56af5e3a57f577c05514bff885ad7fb7563486800169440f8d439c7a42f"
+   "sha256": "13b09683b4cd7d3d2171933600ed5ba5f8c84c1a59b05263cd162661ac01f217"
   },
   {
    "path": "paper/src/appendices/appendix-01-abstract-transformer-proofs.tex",
-   "sha256": "f944332cc049daf6fad73945a2d7543c3df52a5835c4abb8c8107859adca662f"
+   "sha256": "ddd09bab01ac801f270d0f38716e3d5c961c4e874c85b7ee8e10a3a7936b3ae3"
   },
   {
    "path": "paper/src/appendices/appendix-02-patterns-proofs.tex",
-   "sha256": "a486a861f6721bbefe77578015e201cef896e65286c181b8f473e9f90147989d"
+   "sha256": "49c091965ac997969b53bb3f3cde71c6fc05e3ec176cc8ee90c85503572f7627"
   },
   {
    "path": "paper/src/appendices/appendix-03-invariants-proofs.tex",
-   "sha256": "6f16391272394fd52b9e33afa6d56a23cd539383fdeae7898556f177b2e75403"
+   "sha256": "c156f05d2714c76da886b3dffb768b0fdf597dc3386327c9785aac76c10b712d"
   },
   {
    "path": "paper/src/appendices/appendix-04-operational-proofs.tex",
-   "sha256": "e83ed0e2f80e93dcb99c1cc45da5eef87efcbaabc8170ba12e047aaa007c254c"
+   "sha256": "639397c3dcc635620c68c0cd6e98428f216dbeb35f89de40a1b4c924561b834f"
   },
   {
    "path": "paper/src/appendices/appendix-05-trained-proofs.tex",
-   "sha256": "f59307fe496c55278767325912ffb02ad017cb9be5ebcf749026fe7818b52478"
+   "sha256": "fbc5dfc3275d4964c1d764b8b4c3191f9867aa867e0506e0060bf8d20c9e041b"
   },
   {
    "path": "paper/src/appendices/appendix-06-formation-proofs.tex",
-   "sha256": "47059bd0b3e6c3614d96d15a4a14dd3a799d7083db13de5a091fe41a54e08c87"
+   "sha256": "2fa5e8ae4ccf89875d4de1fa0afc6badf841953d1bfd830bad0f0eb85122a590"
   },
   {
    "path": "paper/src/appendices/appendix-07-semantic-invariants-proofs.tex",
-   "sha256": "c1ae1a192043bc939018c80d708ec705148d6397e29e8f24d349779b092162a2"
+   "sha256": "78d6bc0e08a6ef820c81037f6ddf8523560ec291553e7b74274ab39c6485b53b"
   },
   {
    "path": "paper/src/appendices/appendix-08-homomorphism-proofs.tex",
-   "sha256": "80865776e1130491db84ab5caab75ecc8d1aafb75261fe6a9ddcef6f543c916e"
+   "sha256": "3093f94c31fb4f0fdfede8d0f85db4556289c1a92995dcfeed2f1487d186e9c1"
   },
   {
    "path": "paper/src/figures/fig-01-map.pdf",
@@ -3354,15 +3366,19 @@
   },
   {
    "path": "paper/src/figures/fig-05-homomorphism.pdf",
-   "sha256": "fdf81ddec74304f86e60b09253e62e0ef9579853a5caa5b932e8a2cac23e5a28"
+   "sha256": "e536127ef140c0a512a36cc58bfd0243a19e7f58cb68d5553e9ed5c33ee23888"
+  },
+  {
+   "path": "paper/src/figures/make_figures.py",
+   "sha256": "7c499150e0d3cb6f5e7cd1ffc3dfbdc893525f795c8d6fc946de6d5a0e6cda15"
   },
   {
    "path": "paper/src/main.bbl",
-   "sha256": "f5afdcbe4f5b3894586eb5040b456dfb25e522f213b921878edbb0fd3cdb91f9"
+   "sha256": "61116a748688ded29d58a3fc248615a67a3460f579614027bb73725b52b715ee"
   },
   {
    "path": "paper/src/main.tex",
-   "sha256": "e61a50a44c97dabb20a9e4039062bec9c1d3cdfb8b434c80d89d6c27d54b86e7"
+   "sha256": "8bf3fa325b927d09cde2ac7389c72357352169ce18e1b347956e1eb11acc134b"
   },
   {
    "path": "paper/src/preamble.tex",
@@ -3374,7 +3390,7 @@
   },
   {
    "path": "paper/src/sections/abstract.tex",
-   "sha256": "45e30538bed29fb4d4271caaf4211eb0e2a5787ff3246182cf167e0781c8dc43"
+   "sha256": "941c9fd83de491075349bade698bf47cbee0617fff691c986a055bb2b1062b98"
   },
   {
    "path": "paper/src/sections/acknowledgments.tex",
@@ -3382,11 +3398,11 @@
   },
   {
    "path": "paper/src/sections/background.tex",
-   "sha256": "a2bf98e5b059752181b15e825209e1ca56dd3c9e103774709fc650a17a55cfb1"
+   "sha256": "70221c8dde95c140f470144783254c67910d59e70495b1238cf15549d04ec190"
   },
   {
    "path": "paper/src/sections/chapter-01-abstract-transformer.tex",
-   "sha256": "d4ee17716a3bbd30698b62dc9539aa5526750e4786359df79c31019a22a78724"
+   "sha256": "0ea24050b3d0d873bc817701646d8c429c7a42035798892a5d3b0421abaa260f"
   },
   {
    "path": "paper/src/sections/chapter-01-opening.tex",
@@ -3394,19 +3410,19 @@
   },
   {
    "path": "paper/src/sections/chapter-02-opening.tex",
-   "sha256": "f3492906714b489e92f71d94472f1187b91176beb16c7b5abb5353cc2e331305"
+   "sha256": "77153f123a0331bec87f6f79e6d358f1d2fb5aa80f80e65be712e8cbf1b47316"
   },
   {
    "path": "paper/src/sections/chapter-02-patterns-witness.tex",
-   "sha256": "fcf8b2748524a6dd25e4f0f0afeff916178ea52b4ab4a699fe193587e8e2d10c"
+   "sha256": "a0329a1d1f964e855c6cdd54f52ab1905a65456468327e4d5e38ec7fa4c628b1"
   },
   {
    "path": "paper/src/sections/chapter-02-patterns.tex",
-   "sha256": "8653937e6c88b6a9ed0668052e843ee241ee46686f424e0137e6d25613d70c72"
+   "sha256": "ff268513f6e4dc4b5883ac0d7faafeae646806b92d6ff6b002689168fe2ad905"
   },
   {
    "path": "paper/src/sections/chapter-03-invariants.tex",
-   "sha256": "6998b2aeb3922254a0a25e06969c9e69fd9fd6044cfddcd9bd8b781895819a62"
+   "sha256": "ebcc6f19128d86dda655e62e143eed74ed6ed062101fdeecacec7cbfb36fcd58"
   },
   {
    "path": "paper/src/sections/chapter-03-opening.tex",
@@ -3418,59 +3434,59 @@
   },
   {
    "path": "paper/src/sections/chapter-04-operational-continued.tex",
-   "sha256": "96d1cee1805fb3c77883f2e9d638b5b42c978cf9ef7ecb0c9f0bdc85fa119772"
+   "sha256": "ad08109e1ce2d3b1cb9384794dfb265e145689d583390058334cc5b4ab326843"
   },
   {
    "path": "paper/src/sections/chapter-04-operational.tex",
-   "sha256": "f4e70662c335135763f6d38c34ea186bb4fcad43acac15b06429e7cf0d8510c1"
+   "sha256": "bc53710f2303ad7e5bafc2f1978dc0b107bfdc081918acdc3cc4d3ae13e1fed3"
   },
   {
    "path": "paper/src/sections/chapter-05-opening.tex",
-   "sha256": "670de66c81d2f3482c859afddfcaef0c25e422368e279a633715e6b4169c10ad"
+   "sha256": "f153739806b2dcfd1bfd24b6967bbeb9c5712d0d02f9d5204887f51c512af706"
   },
   {
    "path": "paper/src/sections/chapter-05-trained-ladder.tex",
-   "sha256": "b12534069cb534757a0d810250d9ca7c94fa393e2505bcf80040c352a9084062"
+   "sha256": "04bce24d3e0ff69f1d8d8c160f2a0326caa00f2b33bf7e1a979bd049ceff2ea9"
   },
   {
    "path": "paper/src/sections/chapter-05-trained.tex",
-   "sha256": "4c687a673b85e5650c11f603d6da5584da1148de13203d274f710787e9e91942"
+   "sha256": "87c554ddcd3e9473cccdaff940339378bd937a7b1c957f725e5690003a09391d"
   },
   {
    "path": "paper/src/sections/chapter-06-formation.tex",
-   "sha256": "ede7c9652b1f40c1652f3151d5759f935f8b402afe603c20f2c0e213c8f6ca6c"
+   "sha256": "77eb06e9b990155ecd73ae8c0adca8343342878121de55952fb9ea824480cbbf"
   },
   {
    "path": "paper/src/sections/chapter-06-opening.tex",
-   "sha256": "8bb88968467d942fd3561a44a10f14b782d4b739cfe9a0d18cbc3ff654e74060"
+   "sha256": "0e5a813cc26201a7cdcd97de460e3a41df911cee414630485b64dec97c2609cf"
   },
   {
    "path": "paper/src/sections/chapter-07-opening.tex",
-   "sha256": "8eb72e405919cdf6cf20e21740b367ac4e837a8f482dfbce322559bacb3b89e7"
+   "sha256": "ecbcac36babc2550f71b70133bb45cb550c60b5cd09d5027fde403a86d807ee8"
   },
   {
    "path": "paper/src/sections/chapter-07-semantic-invariants.tex",
-   "sha256": "8003e30ac63967857f7f3cb7a6a5cfd97c723be2da1fc7151f935df70b2a183c"
+   "sha256": "11dd896c8fa90e64843ba48ca18bf214a6d63a717a92c31476c30e875f8ae53a"
   },
   {
    "path": "paper/src/sections/chapter-08-accommodation.tex",
-   "sha256": "4b7873238a139346f9f55074c565613eb3cf0392e53581986b9d4af27de8ad13"
+   "sha256": "2e04926629c7e29772a1fd4087871ae6c95a723a00620c2d52fe4cc23c44a87f"
   },
   {
    "path": "paper/src/sections/chapter-08-homomorphism.tex",
-   "sha256": "9a436393b17ad4458db1544cd03cc4a2d2ab047c20137665de02fca1ed011171"
+   "sha256": "6715ce3dc474f521d1b446b113a12473567737ef8e580f1ac42e8df9dc5cad20"
   },
   {
    "path": "paper/src/sections/chapter-08-opening.tex",
-   "sha256": "11ff60d6f795757f2bdd3b94b0ecaada2eb1b739582b9e2fbe8d7c81004df671"
+   "sha256": "0924a842b833bcab54d68bc6898ac95ca77d2776e4e787657367cd9ead2de0f8"
   },
   {
    "path": "paper/src/sections/conclusion.tex",
-   "sha256": "7d2c582bb99a0b1958d87b427c232fae32fd738b5d42b1a6857aea27bd5ef8f3"
+   "sha256": "0929ffc0fe1c6d16796abc007d47954f3c6f6abc3e65937b63c0a476c16b9f06"
   },
   {
    "path": "paper/src/sections/declarations.tex",
-   "sha256": "4d60edacb3b1058ea18b7993cd98cb5c9bf9ff8e8bd1d011d711fb0b89acb59e"
+   "sha256": "42b8ed0b94fbd960f0c13e5352c41ef67af83eea508dfcd2a91b8169b8d2c66a"
   },
   {
    "path": "paper/src/sections/front-matter.tex",
@@ -3482,11 +3498,11 @@
   },
   {
    "path": "paper/src/sections/lean-refs.tex",
-   "sha256": "22677f999b4d2dd1c94f52e7eef7aa85ae68e2b5cd2ec6a5743712e356549a71"
+   "sha256": "16562260d4110fa822527a21b3fc5b0aa4f8ae23e7d71d28282bae990f0927b8"
   },
   {
    "path": "paper/src/sections/main-results.tex",
-   "sha256": "d4cb02a2457e39932ec94b79e1a3fb728c0af2b2f0bdf0a1bbb1b7041e05b184"
+   "sha256": "1ca904065d75baf288e265fc4944b84bd7d6f9a2b8551454120c8598ce209655"
   },
   {
    "path": "paper/src/sections/notation.tex",
@@ -3494,27 +3510,27 @@
   },
   {
    "path": "PaperIndex.lean",
-   "sha256": "803da686d0678217f0f4a051b384d2025aa6e7b2d7bff8c8612cb4f525341824"
+   "sha256": "4e215aff94cc8553d5e21e95bb11c04436db0a3f962a47bc3018dc01ea7cf375"
   },
   {
    "path": "README.md",
-   "sha256": "d52bc94f40fd559f8de65ee2403a36fd33d3c2311a3971b2e06416dd22ae3315"
+   "sha256": "a42360baa9a58a0e32ba709eaf65f62f05cc7ca7ef2b3fb788bf817d101205af"
   },
   {
    "path": "verification/audit-expected.json",
-   "sha256": "a3df8a370df637c29a69e008feefb8c552a25b091e4d882411529ad1d9fe7c65"
+   "sha256": "2a20322f210ed7a6b711cece3808776b962236789761edf3e4bfe9d6455f56b5"
   },
   {
    "path": "verification/axioms-report.txt",
-   "sha256": "d6c0e91462f8cd891c7187f0a0832ffd83880998a74b8640bf04123d3bf378c7"
+   "sha256": "7a2b4024b3ae477fcda23fe7d07c0b1299172887de85a3cf1c54bfd529946dce"
   },
   {
    "path": "verification/build-and-audit.json",
-   "sha256": "22b4d1c51c1ddc3279e1dfb232c0260a84adf0e2e5ea07ae5f31fac009133fd2"
+   "sha256": "a29dcc570cecac1404ae5edb8d3bf526058f8ad05bf98546ce74d458304faad9"
   },
   {
    "path": "verification/paper-map.json",
-   "sha256": "0998a3319c5d013b1bd964e5a29e4ac03bf3d421fece91e7b959f9f17ec42c95"
+   "sha256": "03e47896147c9482f2a76465cbc4f94892ff792b3077d89af6f14ddc3dc8bb27"
   }
  ]
 }

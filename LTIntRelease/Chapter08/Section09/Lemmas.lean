@@ -10,7 +10,7 @@ variable {Ω : Type u} [Fintype Ω] {A : Type u} [Fintype A] [DecidableEq A]
   {E : Type v} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {U : SemanticHierarchy Ω}
 
-/-! ### Theorem 777. Gradient training under a comparison of the cost of acquisition -/
+/-! ### Theorem 777. Training under a comparison of the cost of acquisition -/
 
 /-- The expected risk is continuously differentiable on `Θ`. -/
 theorem acquisition_risk_contDiffOn (L : PredictionSetting Ω A E) : ContDiffOn ℝ 1 L.R L.Θ := by
@@ -113,10 +113,10 @@ theorem acquisition_complement_eq {C : TrialCatalog.{u}} {Θ : Type v} (X : Cata
 
 section AcquisitionHelpers
 variable {L : PredictionSetting Ω A E} {C : TrialCatalog.{u}} {X : CatalogExecution C E}
-  {N : NaturalReading L U X} {η Λ d J K : ℝ} {D : Set E} {θ : ℕ → E} {l : ℕ}
+  {N : NaturalReading L U X} {η c d J K : ℝ} {D : Set E} {θ : ℕ → E} {l : ℕ}
 
 /-- The factor `q = 1 - η/(2K)` lies in `[0,1)`. -/
-theorem acquisition_q_bounds (h : AcquisitionComparison N η Λ d J K D θ l) :
+theorem acquisition_q_bounds (h : AcquisitionComparison N η c d J K D θ l) :
     0 ≤ 1 - η / (2 * K) ∧ 1 - η / (2 * K) < 1 := by
   have hK := h.K_pos
   have hη := h.step_pos
@@ -126,116 +126,108 @@ theorem acquisition_q_bounds (h : AcquisitionComparison N η Λ d J K D θ l) :
   · have : 0 < η / (2 * K) := by positivity
     linarith
 
-/-- At a point of the domain the squared gradient is at least `(excess - d)/K`: Cauchy's
-inequality with the correction of the cost of acquisition. -/
-theorem acquisition_gradient_sq_ge (h : AcquisitionComparison N η Λ d J K D θ l) (z : E)
-    (hz : z ∈ D) : (L.excess z - d) / K ≤ ‖gradient L.R z‖ ^ 2 := by
-  have hK := h.K_pos
-  have hΘ : z ∈ L.Θ := h.admissible hz
-  have hℓ : 0 ≤ L.excess z - d := sub_nonneg.2 (h.level z hz)
-  rcases hℓ.eq_or_lt with h0 | hpos
-  · rw [← h0, zero_div]
-    positivity
-  · obtain ⟨u, hu1, hu2⟩ := h.progress z hz hpos
-    have hg := acquisition_risk_hasGradientAt L z hΘ
-    have hf : fderiv ℝ L.R z u = @inner ℝ E _ (gradient L.R z) u := by
-      rw [hg.hasFDerivAt.fderiv]
-      simp [InnerProductSpace.toDual_apply]
-    rw [hf] at hu1
-    have h1 : L.excess z - d ≤ ‖gradient L.R z‖ * ‖u‖ := by
-      have := real_inner_le_norm (-gradient L.R z) u
-      rw [inner_neg_left, norm_neg] at this
-      linarith
-    have h2 : (L.excess z - d) ^ 2 ≤ ‖gradient L.R z‖ ^ 2 * (K * (L.excess z - d)) :=
-      calc (L.excess z - d) ^ 2 ≤ (‖gradient L.R z‖ * ‖u‖) ^ 2 := pow_le_pow_left₀ hpos.le h1 2
-        _ = ‖gradient L.R z‖ ^ 2 * ‖u‖ ^ 2 := mul_pow _ _ _
-        _ ≤ ‖gradient L.R z‖ ^ 2 * (K * (L.excess z - d)) :=
-          mul_le_mul_of_nonneg_left hu2 (sq_nonneg _)
-    rw [div_le_iff₀ hK]
-    have h3 : (L.excess z - d) * (L.excess z - d) ≤
-        (‖gradient L.R z‖ ^ 2 * K) * (L.excess z - d) := by nlinarith
-    exact le_of_mul_le_mul_right h3 hpos
-
-/-- One step of the gradient descent from a point of the ball: the point stays in `D`, the excess
-over `d` stays nonnegative, it is multiplied by at most `q`, and the length of the step is
-bounded by the decrease of the square root of the excess. -/
-theorem acquisition_step (h : AcquisitionComparison N η Λ d J K D θ l) (z : E)
-    (hz : z ∈ Metric.closedBall (θ l) (4 * Real.sqrt (K * (L.excess (θ l) - d)))) :
-    z - η • gradient L.R z ∈ D ∧ 0 ≤ L.excess z - d ∧
-    0 ≤ L.excess (z - η • gradient L.R z) - d ∧
-    L.excess (z - η • gradient L.R z) - d ≤ (1 - η / (2 * K)) * (L.excess z - d) ∧
-    η * ‖gradient L.R z‖ ≤ 4 * Real.sqrt K *
-      (Real.sqrt (L.excess z - d) - Real.sqrt (L.excess (z - η • gradient L.R z) - d)) := by
-  have hK := h.K_pos
-  have hη := h.step_pos
-  have hzD : z ∈ D := interior_subset (h.ball hz)
-  have hz'D := h.margin z hz
-  have hℓ : 0 ≤ L.excess z - d := sub_nonneg.2 (h.level z hzD)
-  have hℓ' : 0 ≤ L.excess (z - η • gradient L.R z) - d := sub_nonneg.2 (h.level _ hz'D)
-  have hΛη : Λ * η ≤ 1 := by
-    have := (le_div_iff₀ h.Λ_pos).mp h.step_le
+/-- The arithmetic of one step: `x` and `y` are the values of the excess over `d` before and after
+the step, and `G` is the length of the step divided by `η`. -/
+theorem acquisition_step_arith (x y G K₁ η₁ : ℝ) (hK : 0 < K₁) (hη : 0 < η₁) (hx : 0 ≤ x)
+    (hy : 0 ≤ y) (hG0 : 0 ≤ G) (hex : y ≤ x - η₁ / 2 * G ^ 2) (hgs : x / K₁ ≤ G ^ 2) :
+    y ≤ (1 - η₁ / (2 * K₁)) * x ∧
+      η₁ * G ≤ 4 * Real.sqrt K₁ * (Real.sqrt x - Real.sqrt y) := by
+  have hqs : y ≤ (1 - η₁ / (2 * K₁)) * x := by
+    have e : (1 - η₁ / (2 * K₁)) * x = x - η₁ / 2 * (x / K₁) := by ring
+    have := mul_le_mul_of_nonneg_left hgs (by positivity : 0 ≤ η₁ / 2)
     linarith
-  have hpt : ∀ s ∈ Set.Icc (0 : ℝ) η, z - s • gradient L.R z ∈ D := by
-    intro s hs
-    apply h.convex.segment_subset hzD hz'D
-    rw [segment_eq_image']
-    refine ⟨s / η, ⟨div_nonneg hs.1 hη.le, (div_le_one hη).mpr hs.2⟩, ?_⟩
-    show z + (s / η) • (z - η • gradient L.R z - z) = z - s • gradient L.R z
-    have h1 : z - η • gradient L.R z - z = -(η • gradient L.R z) := by abel
-    rw [h1, smul_neg, smul_smul, div_mul_cancel₀ s hη.ne']
-    abel
-  have hdesc : L.R (z - η • gradient L.R z) ≤ L.R z - η / 2 * ‖gradient L.R z‖ ^ 2 := by
-    have key := gradient_descent_step L.R (gradient L.R) z η Λ hη h.Λ_pos.le hΛη
-      (fun s hs => acquisition_risk_hasGradientAt L _ (h.admissible (hpt s hs)))
-      (fun s hs => h.lipschitz _ (hpt s hs) _ hzD)
-    unfold gradientStep at key
-    exact key
-  have hex : L.excess (z - η • gradient L.R z) - d ≤
-      L.excess z - d - η / 2 * ‖gradient L.R z‖ ^ 2 := by
-    unfold PredictionSetting.excess
-    linarith
-  have hgs := acquisition_gradient_sq_ge h z hzD
-  have hqs : L.excess (z - η • gradient L.R z) - d ≤ (1 - η / (2 * K)) * (L.excess z - d) := by
-    have e : (1 - η / (2 * K)) * (L.excess z - d) =
-        (L.excess z - d) - η / 2 * ((L.excess z - d) / K) := by ring
-    have := mul_le_mul_of_nonneg_left hgs (by positivity : 0 ≤ η / 2)
-    linarith
-  refine ⟨hz'D, hℓ, hℓ', hqs, ?_⟩
-  have hs : 0 < Real.sqrt K := Real.sqrt_pos.2 hK
-  have hsq : Real.sqrt K ^ 2 = K := Real.sq_sqrt hK.le
-  have ha : Real.sqrt (L.excess z - d) ^ 2 = L.excess z - d := Real.sq_sqrt hℓ
-  have hb : Real.sqrt (L.excess (z - η • gradient L.R z) - d) ^ 2 =
-      L.excess (z - η • gradient L.R z) - d := Real.sq_sqrt hℓ'
-  have hb0 := Real.sqrt_nonneg (L.excess (z - η • gradient L.R z) - d)
-  have hba : Real.sqrt (L.excess (z - η • gradient L.R z) - d) ≤ Real.sqrt (L.excess z - d) :=
-    Real.sqrt_le_sqrt (by nlinarith [sq_nonneg ‖gradient L.R z‖])
-  have haG : Real.sqrt (L.excess z - d) ≤ ‖gradient L.R z‖ * Real.sqrt K := by
+  refine ⟨hqs, ?_⟩
+  have hs : 0 < Real.sqrt K₁ := Real.sqrt_pos.2 hK
+  have hsq : Real.sqrt K₁ ^ 2 = K₁ := Real.sq_sqrt hK.le
+  have ha : Real.sqrt x ^ 2 = x := Real.sq_sqrt hx
+  have hb : Real.sqrt y ^ 2 = y := Real.sq_sqrt hy
+  have hb0 := Real.sqrt_nonneg y
+  have hba : Real.sqrt y ≤ Real.sqrt x := Real.sqrt_le_sqrt (by nlinarith [sq_nonneg G])
+  have haG : Real.sqrt x ≤ G * Real.sqrt K₁ := by
     rw [Real.sqrt_le_iff]
     refine ⟨by positivity, ?_⟩
     rw [mul_pow, hsq]
     exact (div_le_iff₀ hK).1 hgs
-  rcases (norm_nonneg (gradient L.R z)).eq_or_lt with hG | hG
+  rcases hG0.eq_or_lt with hG | hG
   · rw [← hG, mul_zero]
     exact mul_nonneg (by positivity) (sub_nonneg.2 hba)
-  · have e1 : η / 2 * ‖gradient L.R z‖ ^ 2 ≤
-        (Real.sqrt (L.excess z - d) - Real.sqrt (L.excess (z - η • gradient L.R z) - d)) *
-          (Real.sqrt (L.excess z - d) + Real.sqrt (L.excess (z - η • gradient L.R z) - d)) := by
+  · have e1 : η₁ / 2 * G ^ 2 ≤ (Real.sqrt x - Real.sqrt y) * (Real.sqrt x + Real.sqrt y) := by
       nlinarith [ha, hb, hex]
-    have e2 : (Real.sqrt (L.excess z - d) -
-          Real.sqrt (L.excess (z - η • gradient L.R z) - d)) *
-        (Real.sqrt (L.excess z - d) + Real.sqrt (L.excess (z - η • gradient L.R z) - d)) ≤
-        (Real.sqrt (L.excess z - d) - Real.sqrt (L.excess (z - η • gradient L.R z) - d)) *
-          (2 * (‖gradient L.R z‖ * Real.sqrt K)) :=
+    have e2 : (Real.sqrt x - Real.sqrt y) * (Real.sqrt x + Real.sqrt y) ≤
+        (Real.sqrt x - Real.sqrt y) * (2 * (G * Real.sqrt K₁)) :=
       mul_le_mul_of_nonneg_left (by linarith) (sub_nonneg.2 hba)
-    have e3 : (η * ‖gradient L.R z‖) * ‖gradient L.R z‖ ≤
-        (4 * Real.sqrt K * (Real.sqrt (L.excess z - d) -
-          Real.sqrt (L.excess (z - η • gradient L.R z) - d))) * ‖gradient L.R z‖ := by
+    have e3 : (η₁ * G) * G ≤ (4 * Real.sqrt K₁ * (Real.sqrt x - Real.sqrt y)) * G := by
       nlinarith [e1, e2]
     exact le_of_mul_le_mul_right e3 hG
 
+/-- At an iterate of the ball the squared length of the step divided by `η²` is at least
+`(excess - d)/K`: Cauchy's inequality with the correction of the cost of acquisition. -/
+theorem acquisition_step_sq_ge (h : AcquisitionComparison N η c d J K D θ l) (T : ℕ) (hT : l ≤ T)
+    (hz : θ T ∈ Metric.closedBall (θ l) (4 * Real.sqrt (K * (L.excess (θ l) - d)))) :
+    (L.excess (θ T) - d) / K ≤ (‖θ (T + 1) - θ T‖ / η) ^ 2 := by
+  have hK := h.K_pos
+  have hη := h.step_pos
+  have hzD : θ T ∈ D := interior_subset (h.ball hz)
+  have hΘ : θ T ∈ L.Θ := h.admissible hzD
+  have hℓ : 0 ≤ L.excess (θ T) - d := sub_nonneg.2 (h.level _ hzD)
+  rcases hℓ.eq_or_lt with h0 | hpos
+  · rw [← h0, zero_div]
+    positivity
+  · obtain ⟨u, hu1, hu2⟩ := h.progress _ hzD hpos
+    have hg := acquisition_risk_hasGradientAt L (θ T) hΘ
+    have hf : fderiv ℝ L.R (θ T) u = @inner ℝ E _ (gradient L.R (θ T)) u := by
+      rw [hg.hasFDerivAt.fderiv]
+      simp [InnerProductSpace.toDual_apply]
+    rw [hf] at hu1
+    have h1 : L.excess (θ T) - d ≤ ‖gradient L.R (θ T)‖ * ‖u‖ := by
+      have := real_inner_le_norm (-gradient L.R (θ T)) u
+      rw [inner_neg_left, norm_neg] at this
+      linarith
+    have h2 : η * (L.excess (θ T) - d) ≤ c * ‖θ (T + 1) - θ T‖ * ‖u‖ := by
+      have h3 := mul_le_mul_of_nonneg_right (h.gradient_le T hT hz) (norm_nonneg u)
+      have h4 := mul_le_mul_of_nonneg_left h1 hη.le
+      linarith
+    have h5 : (η * (L.excess (θ T) - d)) ^ 2 ≤
+        ‖θ (T + 1) - θ T‖ ^ 2 * (K * (L.excess (θ T) - d)) :=
+      calc (η * (L.excess (θ T) - d)) ^ 2 ≤ (c * ‖θ (T + 1) - θ T‖ * ‖u‖) ^ 2 :=
+            pow_le_pow_left₀ (mul_nonneg hη.le hpos.le) h2 2
+        _ = ‖θ (T + 1) - θ T‖ ^ 2 * (c ^ 2 * ‖u‖ ^ 2) := by ring
+        _ ≤ _ := mul_le_mul_of_nonneg_left hu2 (sq_nonneg _)
+    rw [div_pow, div_le_div_iff₀ hK (by positivity)]
+    have h6 : (L.excess (θ T) - d) * η ^ 2 * (L.excess (θ T) - d) ≤
+        ‖θ (T + 1) - θ T‖ ^ 2 * K * (L.excess (θ T) - d) := by nlinarith
+    exact le_of_mul_le_mul_right h6 hpos
+
+/-- One step of the training from an iterate of the ball: the next iterate is in `D`, the excess
+over `d` stays nonnegative, it is multiplied by at most `q`, and the length of the step is
+bounded by the decrease of the square root of the excess. -/
+theorem acquisition_step (h : AcquisitionComparison N η c d J K D θ l) (T : ℕ) (hT : l ≤ T)
+    (hz : θ T ∈ Metric.closedBall (θ l) (4 * Real.sqrt (K * (L.excess (θ l) - d)))) :
+    θ (T + 1) ∈ D ∧ 0 ≤ L.excess (θ T) - d ∧ 0 ≤ L.excess (θ (T + 1)) - d ∧
+    L.excess (θ (T + 1)) - d ≤ (1 - η / (2 * K)) * (L.excess (θ T) - d) ∧
+    ‖θ (T + 1) - θ T‖ ≤ 4 * Real.sqrt K *
+      (Real.sqrt (L.excess (θ T) - d) - Real.sqrt (L.excess (θ (T + 1)) - d)) := by
+  have hη := h.step_pos
+  have hz'D := h.margin T hT hz
+  have hℓ : 0 ≤ L.excess (θ T) - d := sub_nonneg.2 (h.level _ (interior_subset (h.ball hz)))
+  have hℓ' : 0 ≤ L.excess (θ (T + 1)) - d := sub_nonneg.2 (h.level _ hz'D)
+  have hex : L.excess (θ (T + 1)) - d ≤
+      L.excess (θ T) - d - η / 2 * (‖θ (T + 1) - θ T‖ / η) ^ 2 := by
+    have h1 := h.decrease T hT hz
+    have e : η / 2 * (‖θ (T + 1) - θ T‖ / η) ^ 2 = ‖θ (T + 1) - θ T‖ ^ 2 / (2 * η) := by
+      field_simp
+      ring
+    unfold PredictionSetting.excess
+    rw [e]
+    linarith
+  obtain ⟨h1, h2⟩ := acquisition_step_arith _ _ _ K η h.K_pos hη hℓ hℓ' (by positivity) hex
+    (acquisition_step_sq_ge h T hT hz)
+  rw [mul_div_cancel₀ _ hη.ne'] at h2
+  exact ⟨hz'D, hℓ, hℓ', h1, h2⟩
+
 /-- The iterates from the step `l` stay in the ball, the lengths of the steps are bounded by the
 decrease of the square root of the excess, and the excess over `d` decreases geometrically. -/
-theorem acquisition_aux (h : AcquisitionComparison N η Λ d J K D θ l) :
+theorem acquisition_aux (h : AcquisitionComparison N η c d J K D θ l) :
     ∀ T, l ≤ T →
       θ T ∈ Metric.closedBall (θ l) (4 * Real.sqrt (K * (L.excess (θ l) - d))) ∧
       ∑ t ∈ Finset.Ico l T, ‖θ (t + 1) - θ t‖ ≤
@@ -252,17 +244,11 @@ theorem acquisition_aux (h : AcquisitionComparison N η Λ d J K D θ l) :
     · simp
   | succ T hT ih =>
     obtain ⟨hmem, hsum, hqT⟩ := ih
-    have hs := acquisition_step h (θ T) hmem
-    rw [← h.step T hT] at hs
-    obtain ⟨-, hℓ, hℓ', hqs, hlen⟩ := hs
-    have hnorm : ‖θ (T + 1) - θ T‖ = η * ‖gradient L.R (θ T)‖ := by
-      rw [h.step T hT]
-      have e : θ T - η • gradient L.R (θ T) - θ T = -(η • gradient L.R (θ T)) := by abel
-      rw [e, norm_neg, norm_smul, Real.norm_eq_abs, abs_of_pos h.step_pos]
+    obtain ⟨-, hℓ, hℓ', hqs, hlen⟩ := acquisition_step h T hT hmem
     have hsum' : ∑ t ∈ Finset.Ico l (T + 1), ‖θ (t + 1) - θ t‖ ≤
         4 * Real.sqrt K *
           (Real.sqrt (L.excess (θ l) - d) - Real.sqrt (L.excess (θ (T + 1)) - d)) := by
-      rw [Finset.sum_Ico_succ_top hT, hnorm]
+      rw [Finset.sum_Ico_succ_top hT]
       nlinarith [hsum, hlen]
     refine ⟨?_, hsum', ?_⟩
     · rw [Metric.mem_closedBall]
@@ -279,13 +265,13 @@ theorem acquisition_aux (h : AcquisitionComparison N η Λ d J K D θ l) :
         _ = (1 - η / (2 * K)) ^ (T - l) * (1 - η / (2 * K)) * (L.excess (θ l) - d) := by ring
 
 /-- The iterates from the step `l` stay in the closed ball. -/
-theorem acquisition_mem (h : AcquisitionComparison N η Λ d J K D θ l) (T : ℕ) (hT : l ≤ T) :
+theorem acquisition_mem (h : AcquisitionComparison N η c d J K D θ l) (T : ℕ) (hT : l ≤ T) :
     θ T ∈ Metric.closedBall (θ l) (4 * Real.sqrt (K * (L.excess (θ l) - d))) :=
   (acquisition_aux h T hT).1
 
 /-- The length of the path from the step `l` to the step `T` is at most
 `4 √K (√L_l - √L_T)`. -/
-theorem acquisition_path_length (h : AcquisitionComparison N η Λ d J K D θ l) (T : ℕ)
+theorem acquisition_path_length (h : AcquisitionComparison N η c d J K D θ l) (T : ℕ)
     (hT : l ≤ T) :
     ∑ t ∈ Finset.Ico l T, ‖θ (t + 1) - θ t‖ ≤
       4 * Real.sqrt K *
@@ -293,23 +279,23 @@ theorem acquisition_path_length (h : AcquisitionComparison N η Λ d J K D θ l)
   (acquisition_aux h T hT).2.1
 
 /-- The excess over `d` decreases at least geometrically with the factor `q`. -/
-theorem acquisition_excess_le (h : AcquisitionComparison N η Λ d J K D θ l) (T : ℕ)
+theorem acquisition_excess_le (h : AcquisitionComparison N η c d J K D θ l) (T : ℕ)
     (hT : l ≤ T) :
     L.excess (θ T) - d ≤ (1 - η / (2 * K)) ^ (T - l) * (L.excess (θ l) - d) :=
   (acquisition_aux h T hT).2.2
 
 /-- The iterates from the step `l` lie in the domain `D`. -/
-theorem acquisition_mem_D (h : AcquisitionComparison N η Λ d J K D θ l) (T : ℕ) (hT : l ≤ T) :
+theorem acquisition_mem_D (h : AcquisitionComparison N η c d J K D θ l) (T : ℕ) (hT : l ≤ T) :
     θ T ∈ D :=
   interior_subset (h.ball (acquisition_mem h T hT))
 
 /-- The excess over `d` is nonnegative along the iterates from the step `l`. -/
-theorem acquisition_level_nonneg (h : AcquisitionComparison N η Λ d J K D θ l) (T : ℕ)
+theorem acquisition_level_nonneg (h : AcquisitionComparison N η c d J K D θ l) (T : ℕ)
     (hT : l ≤ T) : 0 ≤ L.excess (θ T) - d :=
   sub_nonneg.2 (h.level _ (acquisition_mem_D h T hT))
 
 /-- The excess over `d` tends to zero. -/
-theorem acquisition_excess_tendsto_zero (h : AcquisitionComparison N η Λ d J K D θ l) :
+theorem acquisition_excess_tendsto_zero (h : AcquisitionComparison N η c d J K D θ l) :
     Tendsto (fun T => L.excess (θ T) - d) atTop (𝓝 0) := by
   have hq := acquisition_q_bounds h
   have hpow : Tendsto (fun T : ℕ => (1 - η / (2 * K)) ^ (T - l) * (L.excess (θ l) - d)) atTop
@@ -323,8 +309,8 @@ theorem acquisition_excess_tendsto_zero (h : AcquisitionComparison N η Λ d J K
   · filter_upwards [eventually_ge_atTop l] with T hT using acquisition_excess_le h T hT
 
 /-- Convergence of the iterates to a trained configuration of the excess `d` inside `D`. -/
-theorem acquisition_limit (h : AcquisitionComparison N η Λ d J K D θ l) :
-    ∃ θ' : E, Tendsto θ atTop (𝓝 θ') ∧ L.IsTrained η θ' ∧ L.excess θ' = d ∧
+theorem acquisition_limit (h : AcquisitionComparison N η c d J K D θ l) :
+    ∃ θ' : E, Tendsto θ atTop (𝓝 θ') ∧ L.IsTrained θ' ∧ L.excess θ' = d ∧
       θ' ∈ interior D := by
   haveI : CompleteSpace E := FiniteDimensional.complete ℝ E
   have hK := h.K_pos
@@ -359,13 +345,8 @@ theorem acquisition_limit (h : AcquisitionComparison N η Λ d J K D θ l) :
   have hex : L.excess θ' - d = 0 :=
     tendsto_nhds_unique (hcont.sub_const d) (acquisition_excess_tendsto_zero h)
   have hex' : L.excess θ' = d := by linarith
-  refine ⟨θ', hlim, ⟨hΘ, ⟨fun k => θ (k + l), ⟨h.step_pos, fun k => ?_, fun k => ?_⟩, hshift⟩,
-    ?_⟩, hex', hint⟩
+  refine ⟨θ', hlim, ⟨hΘ, ⟨fun k => θ (k + l), ⟨fun k => ?_⟩, hshift⟩, ?_⟩, hex', hint⟩
   · exact h.admissible (acquisition_mem_D h (k + l) (by omega))
-  · show θ (k + 1 + l) = θ (k + l) - η • gradient L.R (θ (k + l))
-    have e : k + 1 + l = (k + l) + 1 := by omega
-    rw [e]
-    exact h.step (k + l) (by omega)
   · show ∀ᶠ z in 𝓝 θ', L.R θ' ≤ L.R z
     filter_upwards [mem_interior_iff_mem_nhds.1 hint] with z hz
     have := h.level z hz
@@ -373,7 +354,7 @@ theorem acquisition_limit (h : AcquisitionComparison N η Λ d J K D θ l) :
     linarith
 
 /-- The vector of discrepancies at a point of the domain is bounded by the bound of Theorem 777. -/
-theorem acquisition_Y_bound (h : AcquisitionComparison N η Λ d J K D θ l) (T : ℕ) (hT : l ≤ T) :
+theorem acquisition_Y_bound (h : AcquisitionComparison N η c d J K D θ l) (T : ℕ) (hT : l ≤ T) :
     ‖X.Y (θ T)‖ ≤ acquisitionBound N d J K (θ l) +
       (Real.sqrt N.kappa - 4 * Real.sqrt (K / J)) * Real.sqrt (L.excess (θ T) - d) := by
   have hK := h.K_pos
@@ -425,7 +406,7 @@ theorem acquisition_Y_bound (h : AcquisitionComparison N η Λ d J K D θ l) (T 
         nlinarith [hX, hV]
 
 /-- The square root of the defect along the iterates from the step `l` (estimate (growth)). -/
-theorem acquisition_sqrt_defect (h : AcquisitionComparison N η Λ d J K D θ l) (T : ℕ)
+theorem acquisition_sqrt_defect (h : AcquisitionComparison N η c d J K D θ l) (T : ℕ)
     (hT : l ≤ T) :
     Real.sqrt (X.defect (θ T)) ≤ acquisitionBound N d J K (θ l) +
       (Real.sqrt N.kappa - 4 * Real.sqrt (K / J)) * Real.sqrt (L.excess (θ T) - d) := by
@@ -433,7 +414,7 @@ theorem acquisition_sqrt_defect (h : AcquisitionComparison N η Λ d J K D θ l)
   exact acquisition_Y_bound h T hT
 
 /-- The vector of discrepancies converges along the iterates. -/
-theorem acquisition_Y_tendsto (h : AcquisitionComparison N η Λ d J K D θ l) {θ' : E}
+theorem acquisition_Y_tendsto (h : AcquisitionComparison N η c d J K D θ l) {θ' : E}
     (hlim : Tendsto θ atTop (𝓝 θ')) (hint : θ' ∈ interior D) :
     Tendsto (fun T => X.Y (θ T)) atTop (𝓝 (N.naturalPart θ' + N.residualPart θ')) := by
   have hJ := h.J_pos
@@ -458,7 +439,7 @@ theorem acquisition_Y_tendsto (h : AcquisitionComparison N η Λ d J K D θ l) {
   exact hnat.add hV
 
 /-- The limit of the complement exists and is at least `1 - F²`. -/
-theorem acquisition_complement_limit (h : AcquisitionComparison N η Λ d J K D θ l) :
+theorem acquisition_complement_limit (h : AcquisitionComparison N η c d J K D θ l) :
     ∃ cInf : ℝ, Tendsto (fun T => X.complement (θ T)) atTop (𝓝 cInf) ∧
       1 - acquisitionBound N d J K (θ l) ^ 2 ≤ cInf := by
   obtain ⟨θ', hlim, -, -, hint⟩ := acquisition_limit h
@@ -483,10 +464,65 @@ theorem acquisition_complement_limit (h : AcquisitionComparison N η Λ d J K D 
 
 end AcquisitionHelpers
 
+/-- Full gradient descent satisfies the conditions of Theorem 777 with `c = 1`: the gradient of the
+risk is Lipschitz with the constant `Λ` on the convex domain, `0 < η ≤ 1/Λ`, and the next step from
+every point of the ball lies in the domain. -/
+theorem descent_acquisition {L : PredictionSetting Ω A E} {C : TrialCatalog.{u}}
+    {X : CatalogExecution C E} (N : NaturalReading L U X) (η Λ d J K : ℝ) (D : Set E)
+    (θ : ℕ → E) (l : ℕ) (hη : 0 < η) (hΛ : 0 < Λ) (hle : η ≤ 1 / Λ) (hconv : Convex ℝ D)
+    (hD : D ⊆ L.Θ)
+    (hlip : ∀ z ∈ D, ∀ z' ∈ D, ‖gradient L.R z - gradient L.R z'‖ ≤ Λ * ‖z - z'‖)
+    (hstep : ∀ t, l ≤ t → θ (t + 1) = θ t - η • gradient L.R (θ t))
+    (hd : 0 ≤ d) (hlevel : ∀ z ∈ D, d ≤ L.excess z) (hJ : 0 < J)
+    (hres : ∀ z ∈ D, ∀ z' ∈ D,
+      ‖N.residualPart z - N.residualPart z'‖ ≤ 1 / Real.sqrt J * ‖z - z'‖)
+    (hK : 0 < K)
+    (hprog : ∀ z ∈ D, 0 < L.excess z - d →
+      ∃ u : E, fderiv ℝ L.R z u ≤ -(L.excess z - d) ∧ ‖u‖ ^ 2 ≤ K * (L.excess z - d))
+    (hball : Metric.closedBall (θ l) (4 * Real.sqrt (K * (L.excess (θ l) - d))) ⊆ interior D)
+    (hmargin : ∀ z ∈ Metric.closedBall (θ l) (4 * Real.sqrt (K * (L.excess (θ l) - d))),
+      z - η • gradient L.R z ∈ D)
+    (hrate : η ≤ 2 * K) : AcquisitionComparison N η 1 d J K D θ l := by
+  have hlen : ∀ t, l ≤ t → ‖θ (t + 1) - θ t‖ = η * ‖gradient L.R (θ t)‖ := by
+    intro t ht
+    have e : θ (t + 1) - θ t = -(η • gradient L.R (θ t)) := by rw [hstep t ht]; abel
+    rw [e, norm_neg, norm_smul, Real.norm_eq_abs, abs_of_pos hη]
+  have hmem : ∀ t, l ≤ t →
+      θ t ∈ Metric.closedBall (θ l) (4 * Real.sqrt (K * (L.excess (θ l) - d))) →
+        θ (t + 1) ∈ D := fun t ht hz => by rw [hstep t ht]; exact hmargin _ hz
+  refine ⟨hη, hD, hd, hlevel, hJ, hres, hK, fun z hz h0 => ?_, hball, hmem, fun t ht hz => ?_,
+    fun t ht _ => by rw [hlen t ht, one_mul], hrate⟩
+  · obtain ⟨u, h1, h2⟩ := hprog z hz h0
+    exact ⟨u, h1, by rw [one_pow, one_mul]; exact h2⟩
+  · have hzD : θ t ∈ D := interior_subset (hball hz)
+    have hz'D := hmargin _ hz
+    have hΛη : Λ * η ≤ 1 := by
+      have := (le_div_iff₀ hΛ).mp hle
+      linarith
+    have hpt : ∀ s ∈ Set.Icc (0 : ℝ) η, θ t - s • gradient L.R (θ t) ∈ D := by
+      intro s hs
+      apply hconv.segment_subset hzD hz'D
+      rw [segment_eq_image']
+      refine ⟨s / η, ⟨div_nonneg hs.1 hη.le, (div_le_one hη).mpr hs.2⟩, ?_⟩
+      show θ t + (s / η) • (θ t - η • gradient L.R (θ t) - θ t) = θ t - s • gradient L.R (θ t)
+      have h1 : θ t - η • gradient L.R (θ t) - θ t = -(η • gradient L.R (θ t)) := by abel
+      rw [h1, smul_neg, smul_smul, div_mul_cancel₀ s hη.ne']
+      abel
+    have key := gradient_descent_step L.R (gradient L.R) (θ t) η Λ hη hΛ.le hΛη
+      (fun s hs => acquisition_risk_hasGradientAt L _ (hD (hpt s hs)))
+      (fun s hs => hlip _ (hpt s hs) _ hzD)
+    unfold gradientStep at key
+    have e : ‖θ (t + 1) - θ t‖ ^ 2 / (2 * η) = η / 2 * ‖gradient L.R (θ t)‖ ^ 2 := by
+      rw [hlen t ht]
+      field_simp
+      ring
+    rw [e, hstep t ht]
+    exact key
+
 /-- The limit value of `𝒞` in Theorem 777 is at least `1 - F²`: in the limit `‖Y_∞‖ ≤ F`. -/
 theorem limit_complement_ge {L : PredictionSetting Ω A E} {C : TrialCatalog.{u}}
-    {X : CatalogExecution C E} (N : NaturalReading L U X) (η Λ d J K : ℝ) (D : Set E)
-    (θ : ℕ → E) (l : ℕ) (h : AcquisitionComparison N η Λ d J K D θ l) (cInf : ℝ)
+    {X : CatalogExecution C E} (N : NaturalReading L U X) (η c d J K : ℝ) (D : Set E)
+    (θ : ℕ → E) (l : ℕ) (h : AcquisitionComparison N η c d J K D θ l) (cInf : ℝ)
     (hc : Tendsto (fun T => X.complement (θ T)) atTop (𝓝 cInf)) :
     1 - acquisitionBound N d J K (θ l) ^ 2 ≤ cInf := by
   obtain ⟨c0, hc0, hge⟩ := acquisition_complement_limit h

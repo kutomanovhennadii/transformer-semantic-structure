@@ -108,7 +108,7 @@ The lexemes of names and relations are distinct from one another and do not coin
 \end{enumerate}
 \end{definition}
 
-To parse a segment, one must know what type of content is expected in it. The expected type of a complete segment is fixed by the speech act: an observation segment has the type CONJ, an atom query the type PROP, and a law query the type LAW. This is part of the context of use from Definition~\ref{p01:d07}, and not a hint of the content. For an expected type $q$ the set of contents of a string is denoted $\operatorname{Sem}_q$. A PROP and a one-element CONJ may have one expression of different types.
+To parse a segment, one must know what type of content is expected in it. The expected type of a complete segment is fixed by the speech act: an observation segment has the type CONJ, an atom query the type PROP, and a law query the type LAW. This is part of the context of use from Definition~\ref{p01:d07}, not a hint of the content. For an expected type $q$ the set of contents of a string is denoted $\operatorname{Sem}_q$. A PROP and a one-element CONJ may have one expression of different types.
 
 The limit $D$ bounds the number of distinct members of a conjunction, but not the number of repetitions. Therefore a separate finite bound $N$ on the length of a segment is introduced. The number $N$ is chosen not smaller than the upper bound on the length of the canonical expressions from Theorem~\ref{p01:t11}. A common limit on the totality of segments and answers is not specified here.
 
@@ -133,7 +133,7 @@ We proceed by induction on the tree and consider the rules in turn.
 \end{itemize}
 The restrictions $J,K,D$ are built into the rules, so each result lies in its carrier. To each rule a fixed function of the attributes of the children is assigned, so the attribute of a chosen tree is unique and the condition of compositionality holds.
 \end{proof}
-Ambiguity is possible owing to the choice of a tree or of a lexical rule, and not owing to ambiguity of the function for a fixed tree. Grammatical correctness does not mean the truth of the text.
+Ambiguity is possible owing to the choice of a tree or of a lexical rule, not owing to ambiguity of the function for a fixed tree. Grammatical correctness does not mean the truth of the text.
 
 \begin{theorem}[Finiteness of the semantic class]\label{p01:t10}
 \begin{enumerate}
@@ -225,7 +225,7 @@ Let the operations be given by Definition~\ref{p01:witness:operations}.
 \item The triple, the one-element conjunction, and the union have the denotational contracts (Definition~\ref{p01:d09}) declared by the truth formulas of Definition~\ref{p01:witness:world}.
 \item If both premises of the operation $\operatorname{Path}$ are true, the result is true.
 \item If the law and the proposition are true, the result of the operation $\operatorname{UseLaw}$ is true.
-\item The denotational contract of a law description $(r,w)$ is the assertion of the equality of relations, and not the establishment of this equality.
+\item The denotational contract of a law description $(r,w)$ is the assertion of the equality of relations, not the establishment of this equality.
 \item Each defined result lies in the corresponding carrier and has a unique canonical expression.
 \item Repeated application of $\operatorname{Path}$ to a sequence of true named edges with consistent names and total length $k\le K$ gives a true proposition with the relation $\operatorname{rel}(b_1\cdots b_k)$, where the word $b_1\cdots b_k$ is the concatenation of the relation words of these edges.
 \end{enumerate}
@@ -245,7 +245,7 @@ Let the operations be given by Definition~\ref{p01:witness:operations}.
 \end{proof}
 Conversely, each element of $E_w$ has a chain of witnesses of length $|w|$ by the definition of composition. This does not mean that these edges were presented in the speech.
 
-A law is an explicit operand, and not a hidden parameter of the operation. Before the law is established, no ready-made true description is supplied. For $B=\{E\}$ and $K\ge3$ the results $E^2,E^3$ may be used further, and, for a true law, replaced by the name $r$.
+A law is an explicit operand, not a hidden parameter of the operation. Before the law is established, no ready-made true description is supplied. For $B=\{E\}$ and $K\ge3$ the results $E^2,E^3$ may be used further, and, for a true law, replaced by the name $r$.
 
 \subsubsection{Joint Verification of the Properties}
 \label{p01:example}
@@ -253,7 +253,7 @@ We verify the listed properties on one small world. Consider four objects with t
 \[
  E=\{(A,B),(B,C),(C,D)\}.
 \]
-Two possible worlds have $E_r=E^2=\{(A,C),(B,D)\}$ and $E_r=E^3=\{(A,D)\}$, respectively, with one and the same grammar.
+Two possible worlds have $E_r=E^2=\{(A,C),(B,D)\}$ and $E_r=E^3=\{(A,D)\}$, respectively, with the same grammar.
 
 \begin{example}[Nested descriptions]
 The nested description ``successors by E of successors by E of A'' has the denotation $\{C\}$. The next operator gives $\{D\}$. The inverse image after the direct one returns $\{A\}$, but is structurally different from the name $A$. Thus a composite description is indeed an operand of the next level.
@@ -281,7 +281,7 @@ These results are not the original atoms. The first has, for example, the canoni
 \end{example}
 
 \begin{example}[Common role of two schemes]
-The schemes $E(A,x)$ and $E(y,C)$ with $x,y\in\{B,D\}$ and the common role $x=y$ admit only two joint assignments instead of four in the independent product. This is a count of substitutions, and not of true facts in the chosen world. By Theorems~\ref{p01:t15}--\ref{p01:t16}, the projection of the joint relation of the two links onto the extreme variables gives $E^2$, which can be joined with the next link up to $E^3$.
+The schemes $E(A,x)$ and $E(y,C)$ with $x,y\in\{B,D\}$ and the common role $x=y$ admit only two joint assignments instead of four in the independent product. This is a count of substitutions, not of true facts in the chosen world. By Theorems~\ref{p01:t15}--\ref{p01:t16}, the projection of the joint relation of the two links onto the extreme variables gives $E^2$, which can be joined with the next link up to $E^3$.
 
 The formal words $EE$ and $EEE$ are distinguished here even in a world with empty relations, in which both laws are true. A law template with a parameter from these words differs from the two concrete descriptions and from their truth in the world. An arbitrary such template need not have an expression in the given grammar.
 \end{example}
@@ -345,7 +345,7 @@ Here
 \end{proof}
 The quantity $\chi$ determines the denotation of the description, but not its whole content: the four descriptions $t(u,v)$ are distinct, whereas they have two denotations. For the observation of the denotation the factor $\chi$ suffices. It is precisely this factor that is used in the probabilistic law below.
 
-It should not be identified with the class of contextual equivalence of the full signature (Theorem~\ref{p01:t06}). In particular, for a union of conjunctions the definedness of the operation depends on the number of distinct formal propositions, and not only on their truth. Two descriptions of one denotation may therefore be distinguished in a context in which the limiting number of members of a conjunction is reached. The general factor structure of the speech class does not change. For the contrast observed here, the example realizes item~4 of Proposition~\ref{p01:t44}: the function $(uv)w$ is formed by two constructors and has interaction degree $3$.
+It should not be identified with the class of contextual equivalence of the full signature (Theorem~\ref{p01:t06}). In particular, for a union of conjunctions the definedness of the operation depends on the number of distinct formal propositions, not only on their truth. Two descriptions of one denotation may therefore be distinguished in a context in which the limiting number of members of a conjunction is reached. The general factor structure of the speech class does not change. For the contrast observed here, the example realizes item~4 of Proposition~\ref{p01:t44}: the function $(uv)w$ is formed by two constructors and has interaction degree $3$.
 
 \subsubsection{The Two-Contrast Law}
 \label{p01:b04}
@@ -400,11 +400,11 @@ and $Y_1$ does not depend on $u$; likewise for $v$. For given $u$ and $\chi$ the
 \]
 where $h(\tfrac34)=-\tfrac34\ln\tfrac34-\tfrac14\ln\tfrac14=2\ln2-\tfrac34\ln3$ is the entropy of a Bernoulli law with parameter $\tfrac34$. Likewise for $v$.
 \end{proof}
-The law is specified without any model and without labels of internal constituents: the words ``by'' and ``back'', ``and'' and $\mathrm{EOS}$ are ordinary branchings of the grammar. The normalized logarithms of the probability ratios in items~1 and~2 equal the joint contrasts of the first and second constructors (Proposition~\ref{p01:t47}). Therefore the continuation law depends on the new content of the composition, and not on the individual roles. Item~4 of Proposition~\ref{p01:t45} is not applicable here: the individual roles have no conditional relevance, whereas their composition does.
+The law is specified without any model and without labels of internal constituents: the words ``by'' and ``back'', ``and'' and $\mathrm{EOS}$ are ordinary branchings of the grammar. The normalized logarithms of the probability ratios in items~1 and~2 equal the joint contrasts of the first and second constructors (Proposition~\ref{p01:t47}). Therefore the continuation law depends on the new content of the composition, not on the individual roles. Item~4 of Proposition~\ref{p01:t45} is not applicable here: the individual roles have no conditional relevance, whereas their composition does.
 
 \subsubsection{The Two-Contrast Law with an Alias}
 \label{p01:b05}
-One and the same content may have two forms after which the text continues differently. To obtain such an example, we modify the preceding law only in the choice of the final name of the direct branch.
+The same content may have two forms after which the text continues differently. To obtain such an example, we modify the preceding law only in the choice of the final name of the direct branch.
 
 \begin{definition}[Two-contrast law with an alias]\label{p01:witness:alias-law}
 Let $0<\varepsilon<1$. In the law of Definition~\ref{p01:witness:contrast-law}, after the words ``with some of'' of the direct branch comes the canonical name $n_{a'(w)}$ with probability $\varepsilon$ and its unambiguous alias $n'_{a'(w)}$ with probability $1-\varepsilon$. After the canonical name the continuation is the same as in the original law, and after the alias the text ends with the symbol $\mathrm{EOS}$. The rest does not change. Here
@@ -551,7 +551,7 @@ and the value $\operatorname{val}(t)$, including undefinedness, is uniquely dete
 
 \textit{Item~2.} We have $P(t\,?_s)>0$ for all such pairs, and the equality follows from the definition of the law. The value $\operatorname{val}(t)$ is the unique $s$ for which $P(\text{``yes''}\mid t\,?_s)=3/4$.
 
-\textit{Item~3.} The term $n_{a_1}\cdots n_{a_m}\sigma_f$ has length $m+1\le M$ and therefore positive mass. Its value equals $f^+(a)$ and is determined by item~2. A term of type $q$ may take the place of a name of this type if, after the substitution, the length of the enclosing term does not exceed $M$. Here $M$ bounds only the length of the term, and not the length of the complete string with the question, the answer, and the symbol $\mathrm{EOS}$.
+\textit{Item~3.} The term $n_{a_1}\cdots n_{a_m}\sigma_f$ has length $m+1\le M$ and therefore positive mass. Its value equals $f^+(a)$ and is determined by item~2. A term of type $q$ may take the place of a name of this type if, after the substitution, the length of the enclosing term does not exceed $M$. Here $M$ bounds only the length of the term, not the length of the complete string with the question, the answer, and the symbol $\mathrm{EOS}$.
 
 \textit{Item~4} is a particular case of item~2.
 \end{proof}
@@ -560,7 +560,7 @@ and the value $\operatorname{val}(t)$, including undefinedness, is uniquely dete
 Let the algebra have one type with the carrier $\{0,1\}$ and one binary constructor $f$ defined only on the pair $(0,1)$, where $f(0,1)=1$. The term $n_0n_1\sigma_f$ has the value $1$, so after $n_0n_1\sigma_f\,?_1$ the answer ``yes'' has probability $3/4$. The term $n_1n_1\sigma_f$ has the value $\bot$, so the answer ``yes'' has probability $3/4$ only after the question $?_\bot$.
 \end{example}
 
-The language of the full signature is a general witness for Definition~\ref{p01:d29}: for any finite algebra all constructors and their definedness are observable simultaneously, and the system of text contexts $\{?_s\}$ contains $\sum_q(|C_q|+1)$ contexts. The continuation laws after names distinguish all elements, and not only the classes. Therefore the language demands the quotient structure of the algebra for any declared observations.
+The language of the full signature is a general witness for Definition~\ref{p01:d29}: for any finite algebra all constructors and their definedness are observable simultaneously, and the system of text contexts $\{?_s\}$ contains $\sum_q(|C_q|+1)$ contexts. The continuation laws after names distinguish all elements, not only the classes. Therefore the language demands the quotient structure of the algebra for any declared observations.
 
 \paragraph{Limits of the result.}
 The constructed languages define multilevel semantic objects, conditions for the preservation of roles, criteria of sufficient abstraction, the expressibility of a closed bounded class, and probabilistic laws in which the continuation law depends on the new content of the composition. The hierarchy of history, the inclusion of sets of manifestations, and the order of observational factors are not identified.

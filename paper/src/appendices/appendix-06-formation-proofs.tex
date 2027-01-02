@@ -34,7 +34,7 @@ For the matrix of hidden responses
 as $b\to+\infty$ the limit matrix is triangular with positive diagonal.
 Hence for some finite $b$ the matrix is invertible. The factor
 $1/b$ can be absorbed into the output weights. We solve the linear system for each
-coordinate of the required addition. For coinciding inputs one and the same
+coordinate of the required addition. For coinciding inputs the same
 record is necessary.
 \end{proof}
 
@@ -110,7 +110,7 @@ For $0<2\delta<d$ a perturbation of each coordinate by at most $\delta$
 preserves the strict maximum, which had a margin of at least $d$.
 \end{proof}
 
-The rank characterizes the projections of coordinates, and not the possibility of recovering
+The rank characterizes the projections of coordinates, not the possibility of recovering
 an invariant record from them without a remainder. Moreover, it may be full
 already before training. Even on an analytic region a nonzero scalar
 product need not have one sign almost everywhere.
@@ -269,7 +269,7 @@ $1/2$ and $2/3$. Local means are insufficient for such a combination.
 We use Theorem~\ref{p01:t35} on the identification of a fragment operator.
 For positive row sums
 the identity $\Phi_K=\Phi_L$ on all distributions means either a common
-positive scale of the kernels, or one and the same normalized row
+positive scale of the kernels, or the same normalized row
 in all rows of both kernels.
 \end{corollary}
 \begin{proof}
@@ -296,7 +296,7 @@ follows from the representation of the law as a mixture over types.
 \end{proof}
 
 \begin{lemma}[Simultaneous protection up to the horizon]\label{c5:t106}
-Let for a given prefix of positive mass the probability of the type be at least
+For a given prefix of positive mass, let the probability of the type be at least
 $1-\varepsilon$. For nested observations the probability of at least one
 drop to $1-\delta$ or below up to a finite horizon is at most
 $\varepsilon/\delta$ for $\delta>0$.
@@ -636,7 +636,7 @@ $\epsilon/2$ around a maximal separated set.
 Let an exact or covering code of all responses of the port $j$ to one
 argument cost $c_j$ bits, and let recovery from all ports change the
 logarithm of the ratio of two probabilities by less than $\gamma$, where
-$0<\gamma<\ln3$. Let in each world each of the $J$ ports depend
+$0<\gamma<\ln3$. In each world, let each of the $J$ ports depend
 on only one role or be constant. Then for
 $C_{\rm sep}=J\log_2 3+n\sum_j c_j<m$ the excess risk of the last
 response satisfies
@@ -677,7 +677,7 @@ role under composition with a function for fixed memory.
 \end{proof}
 
 \begin{proposition}[How many queries must be distinguished]\label{c5:t150}
-Let for each attained history $T_{<j}$ the queries be united
+For each attained history $T_{<j}$, let the queries be united
 if they give one response in all worlds compatible with the history.
 We denote the number of classes by $N_j(T_{<j})$. Then for an error
 of recovery of the bits $e$ it is required that
@@ -795,7 +795,7 @@ for the single last response of the separate class.
 \end{proof}
 
 \begin{proposition}[Training in a finite class of trees]\label{c5:t159}
-Let for the candidates of a finite set of binary trees the distance
+For the candidates of a finite set of binary trees, let the distance
 matrices between labeled leaves be distinct, and let there be a common pair of
 leaves at distance two. The root symbol is equiprobable. On each edge
 the symbol $s$ generates $t$ with probability $(1+\rho st)/2$ independently
@@ -884,7 +884,7 @@ Then all rows of $d$ belong to $E$ and $\Delta W=dH^+$;
 in the approximate case the distance to $E$ is estimated through
 $\|(I-P_E)P_{S_Z+P_ZE}\|$. For eliminating variability only,
 $(P_Z-P_{S_Z})E\subseteq E$ suffices.
-In the general contract the full Jacobian is verified, and not only
+In the general contract the full Jacobian is verified, not only
 the formal space of inputs.
 For~\eqref{c5:rr-N} convexity and the lower curvature give
 $L_Z\leq\|z_Z\|^2/\mu$; we then apply the lower bound of $A_Z^*$,
@@ -896,8 +896,7 @@ but not necessarily summability.
 In~\eqref{c5:rr-G} the difference of logsumexp relative to the mean
 logit is a Bregman difference; its linear part cancels
 under averaging, and it equals $D_{\rm KL}(q_s^g\|q_x)$.
-This is an exact identity, including for zero components of $p_s$,
-and not a decomposition by the arithmetic mean of the probabilities.
+This is an exact identity, including for zero components of $p_s$, not a decomposition by the arithmetic mean of the probabilities.
 Integration of the Hessian gives~\eqref{c5:alg-E4}.
 Further, $DR[u]=\langle z,Au\rangle\leq-\mu V_\ell+
 \epsilon\|z\|\sqrt{V_\ell}$; we apply Cauchy. The inequality
@@ -922,8 +921,8 @@ target logits $l_s^*$ the same reader satisfies
  \|l_m-l_s^*\|\leq
  \sqrt{(2L_Z/\mu)\sum_x\lambda_x^2/w_x}+\|Wr_m\|.
 \]
-This is the weighted Cauchy inequality, and not a requirement of positivity
-of the coefficients. Let $H_N$ and $H_M$ be the tables of the full inputs of the reader on the natural rows and on the anchors, let $L_N$ and $L_M$ be the tables of its actual logits on them, and let $L_N^*$ and $L_M^*$ be the tables of the target logits. Here $L_N$ is a table, and not the excess of the risk of Definition~\ref{c4:r-natural-risk}. For a full anchor, that is, when $H_M=H_N C$ and $L_M^*=L_N^*C$,
+This is the weighted Cauchy inequality, not a requirement of positivity
+of the coefficients. Let $H_N$ and $H_M$ be the tables of the full inputs of the reader on the natural rows and on the anchors, let $L_N$ and $L_M$ be the tables of its actual logits on them, and let $L_N^*$ and $L_M^*$ be the tables of the target logits. Here $L_N$ is a table, not the excess of the risk of Definition~\ref{c4:r-natural-risk}. For a full anchor, that is, when $H_M=H_N C$ and $L_M^*=L_N^*C$,
 the exact equality of errors $(L_M-L_M^*)=(L_N-L_N^*)C$ holds; with weight matrices
 $\Omega_M,\Omega_N$ the factor of the estimate equals
 $\|\Omega_N^{-1/2}C\Omega_M^{1/2}\|_{\rm op}$.
@@ -938,9 +937,9 @@ of the reader $F_c$ we have
  \big(\|F_c(O_ca_x,r_x)-F_c(O_ca_y,r_y)\|
  +L_c^R\|r_x-r_y\|\big)/\gamma_c .
 \]
-Let the columns of the table $D_N$ be within-class differences that span $N$, and let $P_N$ be the orthogonal projector onto $N$. Here $D_N$ is a table, and not the quadratic error of Definition~\ref{c4:r-natural-risk}. Then
+Let the columns of the table $D_N$ be within-class differences that span $N$, and let $P_N$ be the orthogonal projector onto $N$. Here $D_N$ is a table, not the quadratic error of Definition~\ref{c4:r-natural-risk}. Then
 $\|OP_N\|\leq\|OD_N\|/\sigma_{\min}^+(D_N)$.
-This is a control of the actually readable reserve, and not a proof of
+This is a control of the actually readable reserve, not a proof of
 the possibility of releasing an element.
 
 \subsection{Dynamics of Formation and Rotation of the Space}\label{c5:alg-birth-proof}

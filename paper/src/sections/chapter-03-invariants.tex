@@ -117,7 +117,7 @@ Here:
 \item $A_i$~--- the space of all scalar functions determined by the reached state;
 \item $1$~--- the constant unit function.
 \end{itemize}
-The spaces themselves are defined inside one and the same $H$, and not only up to an abstract isomorphism.
+The spaces themselves are defined inside the same $H$, not only up to an abstract isomorphism.
 \end{definition}
 
 On the empty prefix, $L_0=0$, $M_0=A_0=\mathbb R1$. For fixed $\Omega$, the spaces $L_i,M_i,A_i$ form increasing flags, that is, chains of subspaces increasing in~$i$, and the relations $K_i$ are successively refined. The definitions do not assume that all mathematically accessible reading is already realized by some operator of the transformer.
@@ -226,12 +226,12 @@ Equality of the relations guarantees that $C_i$ is well defined, injective, and 
 On the full product of the coordinate spaces, a finite consistent correspondence can be extended to a two-sided causal bijection of sets, that is, a bijection that is causal together with its inverse (Definitions~\ref{ltint:p00:causality} and~\ref{ltint:p00:src:a02:def:bicausal}). On each already aligned prefix, a finite one-to-one correspondence of the next coordinates is completed to a bijection on the union of its domain and image, and outside this finite set the identity map is chosen. Successive application yields the extension. This statement does not guarantee continuity, smoothness, preservation of an arbitrary bounded domain, or realizability of the change in a given architectural profile.
 \end{remark}
 
-Equality of kernels and the extension of an isomorphism to complements belong to standard linear algebra; the restrictions of linearly invariant comparisons under full row rank are considered in \cite[Theorem~1]{p03-kornblith2019}. The relation between linear measures of representation similarity and the information accessible to linear decoding is studied in \cite[Sec.~2.2, Propositions~1--2; Sec.~3]{p03-harvey2024}; this is not a criterion for actual reading by a standard operator. In our case, entire prefix flags on a common family of labels are compared, and not a single rank or a single table.
+Equality of kernels and the extension of an isomorphism to complements belong to standard linear algebra; the restrictions of linearly invariant comparisons under full row rank are considered in \cite[Theorem~1]{p03-kornblith2019}. The relation between linear measures of representation similarity and the information accessible to linear decoding is studied in \cite[Sec.~2.2, Propositions~1--2; Sec.~3]{p03-harvey2024}; this is not a criterion for actual reading by a standard operator. In our case, entire prefix flags on a common family of labels are compared rather than a single rank or a single table.
 
 \subsection{Marked reading interfaces}\label{p03a:a3}
 Completeness of the invariant of a state relative to a broad group of recodings does not mean alignment of the computational mechanism. For such alignment, it is necessary to preserve those readings that are actually used by the subsequent computation. In this section we introduce the marking of the reading (Definition~\ref{p03a:d4}) and prove that the alignment of a reading suffices to check on texts (Lemma~\ref{p03a:l2}). Then we construct a complete invariant of the table of states together with a linear reader (Theorem~\ref{p03a:t8}); the property of extending an isomorphism on which its proof rests is isolated as Lemma~\ref{p03a:lext}.
 
-Precisely the actual readings are considered, and not arbitrary external decoders; cf.\ \cite{p03-geiger2023,p03-godfrey2022}. The distinction between the preserved differences and the capabilities of a given family of reading operators is also considered in detail in \cite[Sec.~4--7]{p03-rosario2026}. Here, complete invariants are further constructed for specific declared actions with fixed reading coordinates.
+Precisely the actual readings are considered, not arbitrary external decoders; cf.\ \cite{p03-geiger2023,p03-godfrey2022}. The distinction between the preserved differences and the capabilities of a given family of reading operators is also considered in detail in \cite[Sec.~4--7]{p03-rosario2026}. Here, complete invariants are further constructed for specific declared actions with fixed reading coordinates.
 
 The subsequent computation accesses the state through actual reading operators. The coordinates of the result of such a reading are given by the subsequent computation; therefore a recoding of the state must carry the reader together with the state and must not change the coordinates of its result.
 
@@ -284,7 +284,7 @@ Let $U,W,Y$ be finite-dimensional real spaces, where the input labels $U$ and th
 \[
 \mathcal I_F(V,R)=\bigl((V^{-1}F_i)_i,(R F_i)_i,RV\bigr),
 \]
-where $V^{-1}F_i\subseteq U$ is the preimage of the subspace $F_i$, $RF_i\subseteq Y$ is its image under the reading, and $RV:U\to Y$ is the composition. The index $i$ runs over $0,\ldots,n$; in particular, $V^{-1}F_0=\ker V$ belongs to the invariant. Here the subspaces themselves in the fixed spaces $U,Y$ matter, and not only their dimensions.
+where $V^{-1}F_i\subseteq U$ is the preimage of the subspace $F_i$, $RF_i\subseteq Y$ is its image under the reading, and $RV:U\to Y$ is the composition. The index $i$ runs over $0,\ldots,n$; in particular, $V^{-1}F_0=\ker V$ belongs to the invariant. Here the subspaces themselves in the fixed spaces $U,Y$ matter, not only their dimensions.
 \item In the absence of a nontrivial flag, that is, for $n=1$, we obtain $(\ker V,\operatorname{im}R,RV)$.
 \end{enumerate}
 \end{theorem}
@@ -351,7 +351,7 @@ The dimension of the cokernel is the number of classes born at step~$i$, and the
 A pair of original flags $U,V$ is complete for an abstract independent action; however, the relative module $Q$ by itself is not a complete invariant of the pair. For a single text, comparing the layers requires a common channel space or a given transfer. On a common family of labeled texts, the number of new classes at a step is bounded by $\dim E_{\ell,i}$; their total number is bounded by $\dim H$ and by the sum of the dimensions of the new blocks. The first total bound follows from the fact that the dimension of each cokernel does not exceed the increment of the dimension of the increasing space $W_i$; the second, from the fact that a new class must be generated by the coordinates of the added block of the next boundary. If shifts from a common embedded space $S_i$ are admitted (here $S_i$ is the space of shifts and not the set of reached states of Definition~\ref{p03a:d2}), then after adding $S_i$ the corresponding hulls are preserved when it is fixed or explicitly transferred. For linked shifts, the entire joint image must be taken into account.
 \end{remark}
 
-If the prefix computation (Definition~\ref{p03a:d1}) is continuous, analytic, and surjective onto the full real state space, then for each maximal possible prefix rank there exists a nonzero analytic minor. Its nonzero set is open and dense. For a finite set of such conditions, their intersection is also open and dense. This saturation effect does not carry over to a finite domain of texts: there, functions on a family of labels are essential, and not a single vector or a single matrix of tokens.
+If the prefix computation (Definition~\ref{p03a:d1}) is continuous, analytic, and surjective onto the full real state space, then for each maximal possible prefix rank there exists a nonzero analytic minor. Its nonzero set is open and dense. For a finite set of such conditions, their intersection is also open and dense. This saturation effect does not carry over to a finite domain of texts: there, functions on a family of labels are essential, not a single vector or a single matrix of tokens.
 
 For a proven common space of ambiguities $D_i\supseteq U_i$, the relative structure can be considered as $(D_i+V_i)/D_i$. The additional directions must originate from an established admissible action and not be chosen arbitrarily. When comparing quotients with different denominators, an explicit transfer is necessary.
 
@@ -361,9 +361,9 @@ The full algebra of functions determined by the subsequent live boundary is cont
 
 \paragraph{Channel transformations}\label{p03a:channel}
 
-\emph{Channels} are the coordinates of the state space of one position, that is, the coordinates of the hidden state. A change of channels acts by one and the same map on the states of all positions and all texts.
+\emph{Channels} are the coordinates of the state space of one position, that is, the coordinates of the hidden state. A change of channels acts by the same map on the states of all positions and all texts.
 
-Let $Z$ be a matrix whose columns contain the states of all compared texts and positions, placed in one and the same channel space $\mathbb R^d$. The order of the columns is fixed. One and the same channel map acts on all columns, including the jointly transformed \emph{reference vectors}, or \emph{supports}~--- marked vectors (Definition~\ref{p03a:d4}) that are transformed together with the table and are compared by their labels. When several boundaries are compared for which a single map is required, their tables are merged before the invariant is computed.
+Let $Z$ be a matrix whose columns contain the states of all compared texts and positions, placed in the same channel space $\mathbb R^d$. The order of the columns is fixed. The same channel map acts on all columns, including the jointly transformed \emph{reference vectors}, or \emph{supports}~--- marked vectors (Definition~\ref{p03a:d4}) that are transformed together with the table and are compared by their labels. When several boundaries are compared for which a single map is required, their tables are merged before the invariant is computed.
 
 For a general linear or orthogonal change of channels, the standard criteria of linear algebra apply.
 
@@ -460,7 +460,7 @@ Linear readers with fixed output coordinates enter the proposition through their
 
 \subsubsection{Joint transformation of channels and positions}\label{p03a:joint}
 
-Changes of channels and mixing of positions can be applied simultaneously. Then one and the same channel map acts on all positions and texts, and one and the same mixing matrix acts on all channels, and the invariant must take both links into account at once.
+Changes of channels and mixing of positions can be applied simultaneously. Then the same channel map acts on all positions and texts, and the same mixing matrix acts on all channels, and the invariant must take both links into account at once.
 
 \begin{definition}[Joint channel-positional action]\label{p03a:djoint}
 Let all pairs $C\in G\subseteq GL(d)$, $T\in B_n$ be permitted, and let the action on the tables $M$ of Definition~\ref{p03a:dscalar} be given by the formula
@@ -526,7 +526,7 @@ Let three continuous invertible maps $C_x,C_y,C_z$ align addition on the full pr
 C_y(x+z)=C_x(x)+C_z(z)\quad\text{for all }x,z.
 \]
 \begin{enumerate}
-\item These maps are affine and have one and the same invertible linear part.
+\item These maps are affine and have the same invertible linear part.
 \item The shift of $C_y$ equals the sum of the shifts of $C_x,C_z$.
 \end{enumerate}
 \end{proposition}
@@ -665,7 +665,7 @@ A_{\mathrm{sat}}=\operatorname{span}\{Ba:B\in G,\ a\in A\}.
 \textit{Item~2.} For the full group, every matrix unit $E_{ij}$ with $j\leq i$ belongs to the linear span of the invertible lower triangular matrices. Applying $E_{ij}$ selects the $j$-th component of the shift into the $i$-th position. This gives the whole product $D_i$; the reverse inclusion follows from causality.
 \end{proof}
 
-Here it is assumed that all generators are permitted in one and the same action on a common domain. If this is not proven for the parameters of a transformer, the saturation is an abstract group and not a proven physical symmetry.
+Here it is assumed that all generators are permitted in the same action on a common domain. If this is not proven for the parameters of a transformer, the saturation is an abstract group and not a proven physical symmetry.
 
 After saturation, the denominators, that is, the subspaces $D_i$ by which the quotients are taken, are fixed, and the action has a complete invariant.
 
@@ -771,7 +771,7 @@ The condition of strict contraction of the residual increment and the estimate o
 
 If surjectivity of the prefixes is absent but the full domain of states is declared together with the actual reading, a more general invariant is constructed as a labeled prefix tree. The full admissible states of prefixes of different lengths form a tree: the parent of the state of a prefix of length~$n$ is its restriction to length $n-1$. For a vertex $z$, we store the set of input labels that fall into $z$, the value of the full declared reading at $z$, and the types of its child subtrees with their cardinal multiplicities. The type is defined by recursion from the leaves to the root. For finite height, equality of the root types is necessary and sufficient for the existence of a bijection of trees that preserves these labels: for each type of children, a bijection is chosen and the subtrees are aligned recursively. For a marked state, an additional invariant is the path of types from the root to it. This generalizes a known approach to the isomorphism of labeled trees \cite{p03-colbourn1981}; for arbitrary cardinalities of the levels, this is a mathematical criterion and not a finite algorithm.
 
-Even an identical set of reached states with one and the same external result does not determine the full reading outside this set. Suppose that, with a single reached point $a$, two readings coincide; one is injective on the full space and the other identifies $a,b$. They cannot be aligned by an invertible recoding with a fixed output. The actual collision operator $F$ of Theorem~\ref{p03a:t4}, that is, an operator that sends two distinct states to one, provides such a witness if the first reading is the identity, the second is $F$, and the input table reaches only $a$. Hence the need to distinguish a finite textual problem from a full operator problem.
+Even an identical set of reached states with the same external result does not determine the full reading outside this set. Suppose that, with a single reached point $a$, two readings coincide; one is injective on the full space and the other identifies $a,b$. They cannot be aligned by an invertible recoding with a fixed output. The actual collision operator $F$ of Theorem~\ref{p03a:t4}, that is, an operator that sends two distinct states to one, provides such a witness if the first reading is the identity, the second is $F$, and the input table reaches only $a$. Hence the need to distinguish a finite textual problem from a full operator problem.
 
 For finite depth, the recursive invariant of a labeled tree is used. The classical algorithms for tree isomorphism \cite{p03-colbourn1981} refer to finite trees; here, cardinal multiplicities and readings on the full domain are also preserved.
 
@@ -991,7 +991,7 @@ These objects are vector quotients and not quotient algebras: $B_i$ need not be 
 \end{definition}
 
 \begin{theorem}[Completeness and nontriviality of the quotient spaces]\label{p03a:t3}
-Let the external observation $Y_i$ be one and the same, and let the labels be fixed.
+Let the external observation $Y_i$ be the same, and let the labels be fixed.
 \begin{enumerate}
 \item The space $\mathcal D_i$ is a complete relative invariant of bijective comparison of reached states.
 \item The space $\mathcal E_i$ is invariant under affine comparison but is not necessarily complete by itself.
@@ -1218,7 +1218,7 @@ Comparing the constant terms gives $\lambda=1$, and here $\varepsilon>0$ is esse
 \end{proof}
 
 \begin{remark}
-The inclusion $O(d)\subseteq\operatorname{St}(N_\varepsilon)$ is used in SliceGPT \cite[Theorem~1]{p03-ashkboos2024}, and an orthogonal map of the residual stream and, for $\varepsilon=0$, a positive scale belong to the symmetry group of LLaMA-type decoders \cite[Sec.~3.4, Theorem~4.7]{p03-konda2026}; the equality $\operatorname{St}(N_\varepsilon)=O(d)$ and the contract (N2) are proved above. In the author version of the work of Wang and Wang \cite[Lemma~27]{p03-wang2026gauge}, a different setting is considered: the same map on both sides of a fixed affine LayerNorm. This result is not used in the proof of our statement about RMS normalization; maximality of the groups for arbitrary profiles does not follow from it. The scale vector of the normalization is transferred to the readers that follow it.
+The inclusion $O(d)\subseteq\operatorname{St}(N_\varepsilon)$ is used in SliceGPT \cite[Theorem~1]{p03-ashkboos2024}, and an orthogonal map of the residual stream and, for $\varepsilon=0$, a positive scale belong to the symmetry group of LLaMA-type decoders \cite[Sec.~3.4, Theorem~4.7]{p03-konda2026}; the equality $\operatorname{St}(N_\varepsilon)=O(d)$ and the contract (N2) are proved above. In the work of Wang and Wang \cite[Lemma~26]{p03-wang2026gauge}, a different setting is considered: the same map on both sides of a fixed affine LayerNorm. This result is not used in the proof of our statement about RMS normalization; maximality of the groups for arbitrary profiles does not follow from it. The scale vector of the normalization is transferred to the readers that follow it. If, on the contrary, the trainable scale is kept inside the normalization, then for pairwise distinct values of it the largest orthogonal group reduces to signed permutations of the coordinates \cite[Theorem~2.1]{ltint-sweeney2026}.
 
 For $\varepsilon=0$, the pairs $(A,B)$ with $N_0\circ A=B\circ N_0$ on nonzero vectors have the form $(sO,O)$, where $s>0$ and $O\in O(d)$. Therefore the diagonal stabilizer $\operatorname{St}(N_0)$, by the adopted definition, is still equal to $O(d)$, whereas the projection of the set of two-sided alignments onto the input map equals the noncompact group $\mathbb R_{>0}\cdot O(d)$. The contract (N2) is violated, and this case is not covered by the theorem. LayerNorm violates the contract (N1): it vanishes on the line of constant vectors. Networks with LayerNorm reduce to RMS normalization by moving the centering into the preceding writers \cite{p03-ashkboos2024}.
 \end{remark}
@@ -1249,18 +1249,18 @@ The results form several consistent but not interchangeable levels. Table~\ref{p
 \endhead
 \hline
 \endfoot
-General linear, orthogonal, conformal, discrete, and affine maps of channels & Kernels, Gram matrix, normalized Gram matrix, discrete classes of rows, differences & Sec.~\ref{p03a:channel} \\
-Scalar mixing of positions & Flag of vector-valued hulls & Sec.~\ref{p03a:positions} \\
-Full block causal mixing & Functional flags; when readers are added --- preimages, images, and the composition & Secs.~\ref{p03a:a2}, \ref{p03a:a3} \\
-Joint channel-positional action & Joint transporter or traces of words in blocks of projectors & Sec.~\ref{p03a:joint} \\
-The entire sequence and transfer of a causal flag & Full Gram matrix and Gram matrices of the graded pieces, or the corresponding linear transporters & Sec.~\ref{p03a:positions} \\
-Independent and linked interlayer actions & Typed arrows, shared parameters, joint markings; relative modules & Secs.~\ref{p03a:a4}, App.~\ref{p03a:diagram} \\
-Local centerings and linked shifts & Fiber decomposition, joint image of shifts, and the conditions for its saturation & Sec.~\ref{p03a:saturation}, App.~\ref{p03a:shifts} \\
-Nonlinear compensation & Equality of reached fibers, support-dependent quotients, necessity of the reader & Secs.~\ref{p03a:a2}, \ref{p03a:shear}, \ref{p03a:reader} \\
-Internal readers, score and positional operators & Joint diagrams, covariance conditions, and exact stabilizers & App.~\ref{p03a:diagram}, \ref{p03a:jointapp} \\
-Linked parameters, fixed features, degenerate ranks & Common space of constraints, criteria of coefficient realizability & Sec.~\ref{p03a:parameters} \\
-Infinitesimal and finite alignments & Fiber factorization of velocities, integration, local analytic ideals & Sec.~\ref{p03a:lift}, App.~\ref{p03a:analytic} \\
-Topology, regularity, external equivalence & Fibers, algebras of readings, local multiplicities, limits of continuous completeness & Sec.~\ref{p03a:a5}, App.~\ref{p03a:canonical} \\
+1. General linear, orthogonal, conformal, discrete, and affine maps of channels & Kernels, Gram matrix, normalized Gram matrix, discrete classes of rows, differences & Sec.~\ref{p03a:channel} \\
+2. Scalar mixing of positions & Flag of vector-valued hulls & Sec.~\ref{p03a:positions} \\
+3. Full block causal mixing & Functional flags; when readers are added --- preimages, images, and the composition & Secs.~\ref{p03a:a2}, \ref{p03a:a3} \\
+4. Joint channel-positional action & Joint transporter or traces of words in blocks of projectors & Sec.~\ref{p03a:joint} \\
+5. The entire sequence and transfer of a causal flag & Full Gram matrix and Gram matrices of the graded pieces, or the corresponding linear transporters & Sec.~\ref{p03a:positions} \\
+6. Independent and linked interlayer actions & Typed arrows, shared parameters, joint markings; relative modules & Secs.~\ref{p03a:a4}, App.~\ref{p03a:diagram} \\
+7. Local centerings and linked shifts & Fiber decomposition, joint image of shifts, and the conditions for its saturation & Sec.~\ref{p03a:saturation}, App.~\ref{p03a:shifts} \\
+8. Nonlinear compensation & Equality of reached fibers, support-dependent quotients, necessity of the reader & Secs.~\ref{p03a:a2}, \ref{p03a:shear}, \ref{p03a:reader} \\
+9. Internal readers, score and positional operators & Joint diagrams, covariance conditions, and exact stabilizers & App.~\ref{p03a:diagram}, \ref{p03a:jointapp} \\
+10. Linked parameters, fixed features, degenerate ranks & Common space of constraints, criteria of coefficient realizability & Sec.~\ref{p03a:parameters} \\
+11. Infinitesimal and finite alignments & Fiber factorization of velocities, integration, local analytic ideals & Sec.~\ref{p03a:lift}, App.~\ref{p03a:analytic} \\
+12. Topology, regularity, external equivalence & Fibers, algebras of readings, local multiplicities, limits of continuous completeness & Sec.~\ref{p03a:a5}, App.~\ref{p03a:canonical} \\
 \hline\end{longtable}\endgroup
 
 The twelve families listed cover the considered ways of changing representations and their markings. Theorem~\ref{p03a:t14} connects them for the entire diagram of an instance: residual connections and normalization leave one map of the residual stream, and for an orthogonal stabilizer the families reduce to one complete invariant. Completeness for a declared action does not prove a physical lift to admissible parameters. Equality of the invariant of a supergroup does not mean membership in one orbit of a narrower group. Local operators may impose additional restrictions on stabilizers and alignments; these cannot be transferred between architectures without verification. Theorem~\ref{p03a:t14} establishes the maximal group of linear recodings of an elementary diagram, but not the maximality of the group of arbitrary transformations of the parameters of a modern transformer. Complete criteria are established for explicitly given actions, together with exact obstructions to broader statements. In the next chapter these results are used to study the information accessible to actual computational operators. An experimental separation of the presence of information, the actual dependence of the computation on it, decodability, and the quality of subsequent reading in tasks of Markov prediction is given in \cite{p03-karydas2026}.

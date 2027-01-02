@@ -11,7 +11,7 @@ For each event and actual context, denote by $D_h>0$ the denominator of the head
 \]
 For a single head before the output map it is equivalent to $N_hD'_h=N'_hD_h$. After an irreversible merging, the requirement of componentwise equalities would be too strong. For a varying bias or a nonlinear merging, the actual operator as a whole is used. Joint permitted probes with identical remaining inputs are compared.
 
-We apply Theorem~\ref{p03b:b2-5} and Proposition~\ref{ltint:p06:g6-17} on a single labeled domain of each family. If the object of comparison is an entire table, a point denotes the whole table with its probes, and not a separate token. Let
+We apply Theorem~\ref{p03b:b2-5} and Proposition~\ref{ltint:p06:g6-17} on a single labeled domain of each family. If the object of comparison is an entire table, a point denotes the whole table with its probes, not a separate token. Let
 \[
  D_0=\ker C_R\cap\ker C_P,\qquad
  \kappa(I)=[\,\cdot\,]_{K_I\vee K_R\vee K_P}.
@@ -73,14 +73,14 @@ In the relative space $W/U$ (for $U\subseteq W$) the classes with a suitable rep
 \begin{proof}
 For linear forms, constancy on the fibers is equivalent to vanishing on $\ker B$. For $h\in\ker B$ the difference of the quadratic functions equals $2v^{\mathsf T}Mh+h^{\mathsf T}Mh+b^{\mathsf T}h$. Its vanishing for all $v$ is equivalent to $Mh=0$ and $b^{\mathsf T}h=0$. For the relative space we apply the rank theorem to the kernel of the map $W\cap D_0\to W/U$ with kernel $U\cap D_0$. In the seventh family, a shift by $s\in S_0$ changes the linear form by $\lambda^{\mathsf T}s$, which gives an additional intersection.
 \end{proof}
-In a bounded domain of attained points, the unconditional criterion is the pairwise equalities on $K_R$ and $K_P$, and not conditions on the full space. For sufficiency we preserve the joint features before selecting the invariant parts, apply the cover of pairs and then check the actual operations. The absence of nonconstant invariant features in a separate family does not exclude its participation in a mixed carrier. All twelve specializations preserve the operator hypotheses of Theorem~\ref{p03b:b2-5} and of Appendix~\ref{p03b:operator-matrix}.
+In a bounded domain of attained points, the unconditional criterion is the pairwise equalities on $K_R$ and $K_P$, not conditions on the full space. For sufficiency we preserve the joint features before selecting the invariant parts, apply the cover of pairs and then check the actual operations. The absence of nonconstant invariant features in a separate family does not exclude its participation in a mixed carrier. All twelve specializations preserve the operator hypotheses of Theorem~\ref{p03b:b2-5} and of Appendix~\ref{p03b:operator-matrix}.
 
 \subsection{Measures of the cache and their identification}
 
 The measure representation of a positive normalized aggregation is established by Proposition~\ref{ltint:p00:measure}. In this subsection we additionally study the identification of precisely the marked cache from the observations available to a reader.
 \begin{definition}[Measure representation of an already computed cache]
 \label{ltint:p06:g6-50}
-In the standard profile the keys contain a prescribed positional transformation; one and the same prefix mask and scale are included in the inner product. A varying bias requires an extension of the argument. For $n>0$ entries we define
+In the standard profile the keys contain a prescribed positional transformation; the same prefix mask and scale are included in the inner product. A varying bias requires an extension of the argument. For $n>0$ entries we define
 \begin{align*}
  \mu&=\sum_{i=1}^n\delta_{k_i},&
  \nu&=\sum_{i=1}^n v_i\delta_{k_i},\\
@@ -89,7 +89,7 @@ In the standard profile the keys contain a prescribed positional transformation;
 \end{align*}
 Here $k_i$ are the keys, $v_i$ the values, $\mu$ is the scalar measure of multiplicities, and $\nu$ is the vector measure of sums of values. Repeated keys are counted with multiplicity. For suffix terms $D_s,N_s$ the answer equals $(N+N_s)/(D+D_s)$.
 \end{definition}
-The measure-theoretic view of attention and of normalized aggregates is known~\cite{p06-vuckovic2020,p06-zandieh2023}; here what is required is the joint preservation of two measures for adding already computed suffix entries. When the measures of all layers and groups are equal and the remaining live inputs are unchanged, the responses of the suffix are equal: the proof is by induction over the actual graph. Addition of measures corresponds to joining already computed arrays, and not to a statement about independent computation of prefixes.
+The measure-theoretic view of attention and of normalized aggregates is known~\cite{p06-vuckovic2020,p06-zandieh2023}; here what is required is the joint preservation of two measures for adding already computed suffix entries. When the measures of all layers and groups are equal and the remaining live inputs are unchanged, the responses of the suffix are equal: the proof is by induction over the actual graph. Addition of measures corresponds to joining already computed arrays, not to a statement about independent computation of prefixes.
 
 \begin{proposition}[Identification of the measures from the numerator and the denominator]
 \label{ltint:p06:measure-identification}
@@ -214,7 +214,7 @@ through $L_i^r\delta_i$, and apply the reverse separation
 or the upper sensitivity. For an admissible smooth
 segment with a differential close to a fixed map,
 integration and the reverse triangle inequality give
-$\gamma_i=\sigma-\epsilon$. For the old physical defect,
+$\gamma_i=\sigma-\epsilon$. For the defect of the physical representations,
 the square of the sum of bounds is at most twice the sum of squares;
 the normalization $d^2/(1+d^2)\leq d^2$ and summation over the
 fixed catalog give the stated estimate.

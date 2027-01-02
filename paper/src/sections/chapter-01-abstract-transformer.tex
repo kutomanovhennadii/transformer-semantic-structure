@@ -395,7 +395,7 @@ The internal state at a boundary can be written in another basis, and the comput
 \label{ltint:p00:f06}
 Let a linear isomorphism
 \[
- C_\ell:X_\ell\longrightarrow X'_\ell.
+ C_\ell:X_\ell\longrightarrow X'_\ell
 \]
 be given at each boundary~$\ell$. The maps $C_\ell$ are fixed independently of the state and the parameters of the model. A \emph{consistent change of coordinates} specifies a step and its domain of definition by the formulas
 \begin{align}
@@ -627,7 +627,7 @@ The input states are consistent by condition~5. Traverse the nodes in topologica
 
 The proof uses conditions~1, 2, and~5, while conditions~3 and~4 ensure the causality and the prefix consistency of the transformed computation. By Proposition~\ref{ltint:p00:f02}, a two-sided causal change preserves full prefix causality, and commuting with the restrictions preserves prefix consistency. If a step is causal with respect to a dependence narrower than the full prefix dependence, this is not enough: a two-sided causal change may mix into a position $j\in\mathcal J_{\ell,n}(i)$ the values of positions outside $\mathcal J_{\ell,n}(i)$. Therefore consistency must be checked precisely for the permitted input positions of the step. Internal agreement or a parameter symmetry does not follow from functional equivalence. The transported norm does not automatically coincide with a previously chosen Euclidean norm in the new coordinates.
 
-Condition~\eqref{ltint:p00:eq:node} is checked separately for each kind of node. For residual addition it holds if one and the same linear map is used on both summands and on the sum.
+Condition~\eqref{ltint:p00:eq:node} is checked separately for each kind of node. For residual addition it holds if the same linear map is used on both summands and on the sum.
 
 \begin{proposition}[Residual addition]
 \label{ltint:p00:src:a08:prop:residual}
@@ -881,7 +881,7 @@ Let $F$ be of class $C^1$ on an open domain containing the segment between admis
  B_x(x,y;\theta)=\int_0^1 D_xF(x+th;\theta)\,dt
  \in\mathcal L(X,Y).
 \end{equation}
-The integral is taken in the finite-dimensional space of linear maps, and not only for an individual vector~$h$.
+The integral is taken in the finite-dimensional space of linear maps, not only for an individual vector~$h$.
 \end{definition}
 
 \begin{theorem}[Exact transport and preservation of causality]
@@ -893,7 +893,7 @@ Let the conditions of Definition~\ref{ltint:p00:src:a01:def:transfer} hold.
  \label{ltint:p00:src:a01:eq:exact-transfer}
   F(y;\theta)-F(x;\theta)=B_x(x,y;\theta)h.
  \end{equation}
- \item If $F$ is causal with respect to one and the same dependence in an open neighborhood of the whole segment, then the forbidden blocks of $B_x$ are zero, and
+ \item If $F$ is causal with respect to the same dependence in an open neighborhood of the whole segment, then the forbidden blocks of $B_x$ are zero, and
  \[
   (B_x)_{ij}=\int_0^1 J_{ij}(x+th,\theta)\,dt.
  \]
@@ -1310,7 +1310,7 @@ Let $I_1:\mathcal M\rightharpoonup\mathcal N$ and $I_2:\mathcal N\rightharpoonup
 \textit{Item~1.} The point $a(m)$ belongs to the domain of the composition if and only if $m\in D_{I_1}$ and $b(I_1(m))\in b(D_{I_2})$. The latter is equivalent to the condition $I_1(m)\in D_{I_2}$. On this domain, the intermediate maps $b$ and $b^{-1}$ cancel in the composition. \textit{Item~2.} For the identity operation, $a$ and $a^{-1}$ cancel. \textit{Item~3} follows by induction on the number of operations.
 \end{proof}
 
-To compare two descriptions of one model, it is convenient to specify explicitly the task on which the observation is made, and not to require the values of the observation to be vectors.
+To compare two descriptions of one model, it is convenient to specify explicitly the task on which the observation is made, without requiring the values of the observation to be vectors.
 
 \begin{definition}[Configuration and observation]
 \label{ltint:p00:src:a09:def:configuration}
@@ -1326,7 +1326,7 @@ where
 If the empty configuration is admissible, it corresponds to the original model.
 \end{definition}
 
-The configuration observation differs from the configuration function of Definition~\ref{ltint:p00:src:a06:def:configuration} in three respects: the task~$p$ is indicated explicitly, the values need not lie in a vector space, and the operation of a configuration may perform the interventions jointly, and not only as a word.
+The configuration observation differs from the configuration function of Definition~\ref{ltint:p00:src:a06:def:configuration} in three respects: the task~$p$ is indicated explicitly, the values need not lie in a vector space, and the operation of a configuration may perform the interventions jointly, not only as a word.
 
 One often asks how many interventions are needed for an observation to acquire a given property, for example for the model's answer to change. The smallest such number is called the minimal cardinality of a satisfying configuration.
 
@@ -1530,7 +1530,7 @@ Lemma~\ref{ltint:p00:src:a07:lem:half} gives a simple bound on the admissible pe
 
 \begin{corollary}[Stability of a unique maximum]
 \label{ltint:p00:margin-robust}
-Let in a preference vector $z$ the maximum be attained only at the token~$a$, let competitors exist, and let $w=z+\delta$.
+Let the maximum in a preference vector $z$ be attained only at the token~$a$, let competitors exist, and let $w=z+\delta$.
 \begin{enumerate}
  \item If $2\|\delta\|_\infty<m_a(z)$, then in $w$ the unique maximum is still attained at~$a$.
  \item In the full space of independent preferences with the norm $\ell^\infty$, this bound is sharp: decreasing the coordinate of the winner and increasing the coordinate of the nearest competitor by half of the margin creates a tie.
@@ -1542,7 +1542,7 @@ Let in a preference vector $z$ the maximum be attained only at the token~$a$, le
 \textit{Item~2.} Let $b$ be the nearest competitor, that is, $m_{ab}(z)=m_a(z)$. Take $\delta_a=-m_a(z)/2$, $\delta_b=m_a(z)/2$, and zero for the other coordinates. Then $\|\delta\|_\infty=m_a(z)/2$, and by Item~1 of the lemma $m_{ab}(w)=0$.
 \end{proof}
 
-For a bounded domain of states, Corollary~\ref{ltint:p00:margin-robust} gives a sufficient bound in the space of preferences, and not necessarily an attainable perturbation. The relation between the margin and the robustness of classification is considered in \cite{p00-hein2017formal}. A unique maximum does not mean probability one. A common shift of the logits does not change softmax.
+For a bounded domain of states, Corollary~\ref{ltint:p00:margin-robust} gives a sufficient bound in the space of preferences, not necessarily an attainable perturbation. The relation between the margin and the robustness of classification is considered in \cite{p00-hein2017formal}. A unique maximum does not mean probability one. A common shift of the logits does not change softmax.
 
 Text generation is random. Besides the output, it is useful to have the law of all quantities of the computation at once: the parameters, the initial prefix, the interventions, the internal states, and the observations. The joint record assembles them into one random variable.
 
@@ -1705,7 +1705,7 @@ Let $P,Q$ be laws of horizon $T$ with normalized kernels $k,l$, let the conditio
 \textit{Item~2} follows from Item~1 and Pinsker's inequality, and the bound by one follows from the definition of total variation.
 \end{proof}
 
-A uniform bound over histories is a sufficient condition, and not a replacement for estimates averaged over the target prefixes.
+A uniform bound over histories is a sufficient condition, not a replacement for estimates averaged over the target prefixes.
 
 The constructive witnesses of the subsequent sections, that is, explicit constructions of instances with prescribed behavior, rely on which finite programs are realized by one instance without changing the parameters when the input changes. For this, a program is first written in an ideal form, on working states, and then transferred to the physical computation of the instance. The following definition separates these two levels.
 
@@ -1713,7 +1713,7 @@ The constructive witnesses of the subsequent sections, that is, explicit constru
 \label{ltint:p00:working-program}
 A \emph{working state} of position~$i$ is a vector $u_i\in\mathbb R^D$ with $D$ coordinates. On a finite sequence of working states $u=(u_i)_i$, the norm
 \[
- \|u\|_{\max}=\max_i\|u_i\|_\infty .
+ \|u\|_{\max}=\max_i\|u_i\|_\infty 
 \]
 is used. A \emph{reference operation} is a map of sequences of working states given by an explicit formula; reference operations need not be smooth. A \emph{reference program} is a finite sequence of reference operations. The \emph{physical computation} is the computation of an instance (Definition~\ref{ltint:p00:f01}) on its own states. For a program of $L$ operations, this computation is divided into $L$ steps (Definition~\ref{ltint:p00:boundary}), one for each operation, and the states of one position at all boundaries belong to one space. A \emph{representation} is a map from working states to states of the instance that has a left inverse on its image; this left inverse is called the \emph{inverse readout}.
 \end{definition}
@@ -1722,7 +1722,7 @@ A compatible realization requires that the physical computation, after the inver
 
 \begin{definition}[Component conditions]
 \label{ltint:p00:src:a11:def:components}
-Let $x_+=\max(x,0)$ be the positive part of a number. Consider a family of profiles in which the following reference operations admit a compatible realization. The representation $I_\delta$ has a left inverse map on its image; one and the same pair of maps is used throughout the program. In this definition, positions are numbered from zero.
+Let $x_+=\max(x,0)$ be the positive part of a number. Consider a family of profiles in which the following reference operations admit a compatible realization. The representation $I_\delta$ has a left inverse map on its image; the same pair of maps is used throughout the program. In this definition, positions are numbered from zero.
 \begin{enumerate}
  \item[(C0)] Initialization: the working state contains the indicators $t_{i,a}$ of the input token, including BOS, and the necessary finite number of zero coordinates. The start symbol stands only at position~$0$.
  \item[(C1)] Causal aggregation: adding to the selected coordinates the quantity

@@ -1,4 +1,4 @@
-\begin{thebibliography}{332}
+\begin{thebibliography}{360}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -31,12 +31,6 @@ Jean Piaget.
 \newblock \doi{10.1037/11494-000}.
 \newblock Translated by Margaret Cook.
 
-\bibitem[Khanzadeh et~al.(2026)Khanzadeh, Platnick, Alirezaie, and Rahnama]{c5-khanzadeh}
-Sourena Khanzadeh, Daniel Platnick, Marjan Alirezaie, and Hossein Rahnama.
-\newblock Certifying interventional agreement among observationally equivalent causal models.
-\newblock \href{https://arxiv.org/abs/2609.32247}{arXiv:2609.32247}, 2026.
-\newblock \url{https://doi.org/10.48550/arxiv.2609.32247}.
-
 \bibitem[Kracht(2006)]{kracht2006}
 Marcus Kracht.
 \newblock Partial algebras, meaning categories and algebraization.
@@ -48,7 +42,7 @@ Marcus Kracht.
 Hong Wang and Kelly Wang.
 \newblock Complete characterization of gauge symmetries in transformer architectures.
 \newblock In \emph{Proceedings of the NeurIPS Workshops on Symmetry and Geometry in Neural Representations}, volume 282 of \emph{Proceedings of Machine Learning Research}, pages 622--663, 2026.
-\newblock Definitions and sufficient transformations checked in the OpenReview version, \url{https://openreview.net/pdf?id=KrkbYbK0cH}.
+\newblock The numbers refer to the version of the proceedings.
 
 \bibitem[Konda(2026{\natexlab{a}})]{p03-konda2026}
 Pranav~Venkata Konda.
@@ -81,6 +75,24 @@ Ulf Grenander.
 \newblock \emph{Proceedings of the National Academy of Sciences}, 94\penalty0 (3):\penalty0 783--789, 1997.
 \newblock \doi{10.1073/pnas.94.3.783}.
 
+\bibitem[Montague(1970)]{ltint-montague1970}
+Richard Montague.
+\newblock Universal grammar.
+\newblock \emph{Theoria}, 36\penalty0 (3):\penalty0 373--398, 1970.
+\newblock \doi{10.1111/j.1755-2567.1970.tb00434.x}.
+
+\bibitem[Hodges(2001)]{ltint-hodges2001}
+Wilfrid Hodges.
+\newblock Formal features of compositionality.
+\newblock \emph{Journal of Logic, Language and Information}, 10\penalty0 (1):\penalty0 7--28, 2001.
+\newblock \doi{10.1023/A:1026502210492}.
+
+\bibitem[Werning(2004)]{ltint-werning2004}
+Markus Werning.
+\newblock Compositionality, context, categories and the indeterminacy of translation.
+\newblock \emph{Erkenntnis}, 60\penalty0 (2):\penalty0 145--178, 2004.
+\newblock \doi{10.1023/B:ERKE.0000012876.85940.b3}.
+
 \bibitem[Rumelhart et~al.(1986)Rumelhart, Hinton, and Williams]{c5-rumelhart}
 David~E. Rumelhart, Geoffrey~E. Hinton, and Ronald~J. Williams.
 \newblock Learning representations by back-propagating errors.
@@ -93,11 +105,47 @@ Samuel Lippl and Jack Lindsey.
 \newblock In \emph{Advances in Neural Information Processing Systems 37}, 2024.
 \newblock \doi{10.52202/079017-3771}.
 
+\bibitem[Saxe et~al.(2019)Saxe, McClelland, and Ganguli]{ltint-saxe2019}
+Andrew~M. Saxe, James~L. McClelland, and Surya Ganguli.
+\newblock A mathematical theory of semantic development in deep neural networks.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 116\penalty0 (23):\penalty0 11537--11546, 2019.
+\newblock \doi{10.1073/pnas.1820226116}.
+
+\bibitem[Cagnetta and Wyart(2024)]{ltint-cagnetta2024}
+Francesco Cagnetta and Matthieu Wyart.
+\newblock Towards a theory of how the structure of language is acquired by deep neural networks.
+\newblock In \emph{Advances in Neural Information Processing Systems 37}, pages 83119--83163, 2024.
+\newblock \doi{10.52202/079017-2645}.
+
+\bibitem[Parley et~al.(2026)Parley, Cagnetta, and Wyart]{ltint-parley2026}
+Jack~T. Parley, Francesco Cagnetta, and Matthieu Wyart.
+\newblock Deep networks learn to parse uniform-depth context-free languages from local statistics.
+\newblock \url{https://arxiv.org/abs/2602.06065v4}, 2026.
+\newblock \url{https://doi.org/10.48550/arxiv.2602.06065}.
+
+\bibitem[Allen-Zhu and Li(2023)]{ltint-allenzhu2023}
+Zeyuan Allen-Zhu and Yuanzhi Li.
+\newblock Physics of language models: Part 1, learning hierarchical language structures.
+\newblock \url{https://arxiv.org/abs/2305.13673v4}, 2023.
+\newblock \url{https://doi.org/10.48550/arxiv.2305.13673}.
+
 \bibitem[Li et~al.(2024)Li, Huang, Ildiz, Singh~Rawat, and Oymak]{pci-li2024mechanics}
 Yingcong Li, Yixiao Huang, Muhammed~E. Ildiz, Ankit Singh~Rawat, and Samet Oymak.
 \newblock Mechanics of next token prediction with self-attention.
 \newblock In \emph{Proceedings of the 27th International Conference on Artificial Intelligence and Statistics}, volume 238 of \emph{Proceedings of Machine Learning Research}, pages 685--693, 2024.
 \newblock URL \url{https://proceedings.mlr.press/v238/li24f.html}.
+
+\bibitem[Marion et~al.(2025)Marion, Berthier, Biau, and Boyer]{ltint-marion2025}
+Pierre Marion, Rapha{\"e}l Berthier, G{\'e}rard Biau, and Claire Boyer.
+\newblock Attention layers provably solve single-location regression.
+\newblock In \emph{The Thirteenth International Conference on Learning Representations}, 2025.
+\newblock \url{https://arxiv.org/abs/2410.01537v2}.
+
+\bibitem[Saxe et~al.(2022)Saxe, Sodhani, and Lewallen]{ltint-saxe2022}
+Andrew~M. Saxe, Shagun Sodhani, and Sam Lewallen.
+\newblock The neural race reduction: Dynamics of abstraction in gated networks.
+\newblock In \emph{Proceedings of the 39th International Conference on Machine Learning}, volume 162 of \emph{Proceedings of Machine Learning Research}, 2022.
+\newblock \url{https://proceedings.mlr.press/v162/saxe22a.html}.
 
 \bibitem[Merullo et~al.(2024)Merullo, Eickhoff, and Pavlick]{pci-merullo2024reuse}
 Jack Merullo, Carsten Eickhoff, and Ellie Pavlick.
@@ -136,6 +184,18 @@ Adam Shai, Loren Amdahl-Culleton, Casper~L. Christensen, Henry~R. Bigelow, Ferna
 \newblock In \emph{Proceedings of the 43rd International Conference on Machine Learning}, volume 306 of \emph{Proceedings of Machine Learning Research}, pages 109734--109764, 2026.
 \newblock URL \url{https://proceedings.mlr.press/v306/shai26a.html}.
 
+\bibitem[Khemakhem et~al.(2020)Khemakhem, Kingma, Monti, and Hyv{\"a}rinen]{ltint-khemakhem2020}
+Ilyes Khemakhem, Diederik~P. Kingma, Ricardo~Pio Monti, and Aapo Hyv{\"a}rinen.
+\newblock Variational autoencoders and nonlinear {ICA}: A unifying framework.
+\newblock In \emph{Proceedings of the 23rd International Conference on Artificial Intelligence and Statistics}, volume 108 of \emph{Proceedings of Machine Learning Research}, pages 2207--2217, 2020.
+\newblock \url{https://arxiv.org/abs/1907.04809v4}.
+
+\bibitem[Gassiat et~al.(2013)Gassiat, Cleynen, and Robin]{ltint-gassiat2013}
+Elisabeth Gassiat, Alice Cleynen, and St{\'e}phane Robin.
+\newblock Finite state space non parametric hidden {Markov} models are in general identifiable.
+\newblock \url{https://arxiv.org/abs/1306.4657v1}, 2013.
+\newblock \url{https://doi.org/10.48550/arxiv.1306.4657}.
+
 \bibitem[Andreas(2019)]{ltint-andreas2019}
 Jacob Andreas.
 \newblock Measuring compositionality in representation learning.
@@ -149,18 +209,41 @@ Ru~Wang, Gouki Minegishi, Yivan Zhang, Qi~Cao, and Yutaka Matsuo.
 \newblock \href{https://arxiv.org/abs/2612.15632}{arXiv:2612.15632}, 2026.
 \newblock \url{https://doi.org/10.48550/arxiv.2612.15632}.
 
+\bibitem[Li(2025)]{ltint-li2025compositional}
+Yuanpeng Li.
+\newblock A theoretical analysis of provable compositional generalization in neural networks: A necessary and sufficient condition.
+\newblock \url{https://arxiv.org/abs/2505.02627v2}, 2025.
+\newblock \url{https://doi.org/10.48550/arxiv.2505.02627}.
+
+\bibitem[Huh et~al.(2025)Huh, Horesh, and Jeong]{ltint-huh2025}
+Dongsung Huh, Lior Horesh, and Halyun Jeong.
+\newblock Functional compression as {O}ccam's razor: Algebraic complexity from sensitivity minimization.
+\newblock \url{https://arxiv.org/abs/2511.23152v5}, 2025.
+\newblock \url{https://doi.org/10.48550/arxiv.2511.23152}.
+
+\bibitem[Uselis et~al.(2026)Uselis, Dittadi, and Oh]{ltint-uselis2026}
+Arnas Uselis, Andrea Dittadi, and Seong~Joon Oh.
+\newblock Compositional generalization requires linear, orthogonal representations in vision embedding models.
+\newblock \url{https://arxiv.org/abs/2602.24264v2}, 2026.
+\newblock \url{https://doi.org/10.48550/arxiv.2602.24264}.
+
 \bibitem[Pruthi et~al.(2026)Pruthi, Yuan, D'Amour, and Jensen]{pci-pruthi2026equivalence}
 Purva Pruthi, Andrew Yuan, Alexander D'Amour, and David Jensen.
 \newblock Evaluating compositional generalization in transformers: The role of composition equivalence and module coverage, 2026.
 \newblock URL \url{https://arxiv.org/abs/2611.13498v2}.
 \newblock arXiv:2611.13498v2. DOI: \url{https://doi.org/10.48550/arXiv.2611.13498}.
 
+\bibitem[Connes and Higson(1990)]{ltint-conneshigson1990}
+Alain Connes and Nigel Higson.
+\newblock D{\'e}formations, morphismes asymptotiques et {$K$}-th{\'e}orie bivariante.
+\newblock \emph{Comptes Rendus de l'Acad{\'e}mie des Sciences. S{\'e}rie I. Math{\'e}matique}, 311\penalty0 (2):\penalty0 101--106, 1990.
+
 \bibitem[Shtern(2007)]{p07-shtern2007}
 A.~I. Shtern.
 \newblock Finite-dimensional quasirepresentations of connected {L}ie groups and {M}ishchenko's conjecture.
 \newblock \emph{Fundamental'naya i Prikladnaya Matematika}, 13\penalty0 (7):\penalty0 85--225, 2007.
 \newblock URL \url{https://www.mathnet.ru/rus/fpm1096}.
-\newblock In Russian. P.~210, Definition~4.1.3.
+\newblock In Russian. P.~208, Definition~4.1.1.
 
 \bibitem[Sprunger and Jacobs(2019)]{p00-sprunger2019calculus}
 David Sprunger and Bart Jacobs.
@@ -767,6 +850,12 @@ Sunyeop Kim and Insung Kim.
 \newblock \url{https://arxiv.org/abs/2608.03294v3}, 2026.
 \newblock \url{https://doi.org/10.48550/arxiv.2608.03294}.
 
+\bibitem[Sweeney(2026)]{ltint-sweeney2026}
+John Sweeney.
+\newblock Signed-permutation coordinate transport for {RMSNorm} transformers.
+\newblock \url{https://arxiv.org/abs/2606.31963v2}, 2026.
+\newblock \url{https://doi.org/10.48550/arxiv.2606.31963}.
+
 \bibitem[Karydas et~al.(2026)Karydas, Margaritis, and Leligou]{p03-karydas2026}
 Dimitris Karydas, Dimosthenis Margaritis, and Helen~C. Leligou.
 \newblock Context sufficiency in transformers: Information-theoretic limits, native functional dependence, representational accessibility, and predictive readout.
@@ -784,42 +873,6 @@ Idris Delsol, Olivier Rioul, Julien B{\'e}guinot, Victor Rabiet, and Antoine Sou
 \newblock \emph{Entropy}, 26\penalty0 (1):\penalty0 86, 2024.
 \newblock \doi{10.3390/e26010086}.
 \newblock DOI: 10.3390/e26010086; Proposition 19.
-
-\bibitem[Karakasis and Saad(2026)]{p03b-karakasis2026}
-Paris~A. Karakasis and Walid Saad.
-\newblock From common information to canonical correlation analysis and beyond: Bridging information theory, signal processing, and machine learning.
-\newblock \emph{Entropy}, 28\penalty0 (10):\penalty0 1161, 2026.
-\newblock \doi{10.3390/e28101161}.
-
-\bibitem[Gottwald and Braun(2026)]{p03b-gottwald2026}
-Sebastian Gottwald and Daniel~A. Braun.
-\newblock On the structure of information.
-\newblock \url{https://arxiv.org/abs/2409.20331v4}, 2026.
-\newblock Version 4, 10 October 2026; Definitions 1--2, Lemma 3 and Proposition 4; \url{https://doi.org/10.48550/arxiv.2409.20331}.
-
-\bibitem[Ma et~al.(2026)Ma, Luo, Zhangji, Xiao, Gao, Wang, Wu, Li, Wei, and Zhang]{p03b-ma2026forked}
-SiYuan Ma, Yiqin Luo, Zhangji, Canran Xiao, Albert Gao, Wei Wang, Qiwei Wu, Xinran Li, Jinfeng Wei, and Qixin Zhang.
-\newblock Hidden apis in language models: Discovering reusable causal interfaces from forked futures.
-\newblock \url{https://arxiv.org/abs/2607.27617v2}, 2026.
-\newblock Version 2, 12 September 2026; Appendices C.1 and Q.1--Q.2, Eqs. (S1)--(S3); \url{https://doi.org/10.48550/arxiv.2607.27617}.
-
-\bibitem[Achille and Soatto(2018)]{p03b-achille2018}
-Alessandro Achille and Stefano Soatto.
-\newblock Emergence of invariance and disentanglement in deep representations.
-\newblock \emph{Journal of Machine Learning Research}, 19\penalty0 (50):\penalty0 1--34, 2018.
-\newblock URL \url{https://jmlr.org/papers/volume19/17-646/17-646.pdf}.
-
-\bibitem[Di~Poce et~al.(2026)Di~Poce, D'Acunto, Calvanese~Strinati, Barbarossa, and Di~Lorenzo]{p03b-dipoce2026}
-Giuseppe Di~Poce, Gabriele D'Acunto, Emilio Calvanese~Strinati, Sergio Barbarossa, and Paolo Di~Lorenzo.
-\newblock Causal semantic communications via constructive abstractions.
-\newblock \url{https://arxiv.org/abs/2612.05427}, 2026.
-\newblock First submitted 3 December 2026; Theorem 1, Eqs. (11)--(14); \url{https://doi.org/10.48550/arxiv.2612.05427}.
-
-\bibitem[Chedid(2026)]{p03b-chedid2026}
-Fouad~B. Chedid.
-\newblock Toward a theoretical understanding of transformer attention: Bayesian estimation and predictive sufficiency.
-\newblock \url{https://arxiv.org/abs/2611.30349v1}, 2026.
-\newblock 23 November 2026; Sections 7.1, 7.3--7.4; \url{https://doi.org/10.48550/arxiv.2611.30349}.
 
 \bibitem[Miao et~al.(2009)Miao, Zhao, Yao, Li, and Xu]{p03b-miao2009}
 D.~Q. Miao, Y.~Zhao, Y.~Y. Yao, H.~X. Li, and F.~F. Xu.
@@ -846,36 +899,6 @@ Giovanni Alberti, Helmut B{\"o}lcskei, Camillo De~Lellis, G{\"u}nther Koliander,
 \newblock \emph{IEEE Transactions on Information Theory}, 65\penalty0 (11):\penalty0 7480--7513, 2019.
 \newblock \doi{10.1109/TIT.2019.2923091}.
 
-\bibitem[Faghihi and Saki(2026)]{p03b-faghihi2026}
-Usef Faghihi and Amir Saki.
-\newblock Causal inference for group-contaminated structured outcomes: observable quotients, lossless reduction and exact randomization inference.
-\newblock \url{https://arxiv.org/abs/2608.11954v1}, 2026.
-\newblock Theorems 2.1 and 2.4, Proposition 4.1; \url{https://doi.org/10.48550/arxiv.2608.11954}.
-
-\bibitem[Nissen~Gonzalez et~al.(2026)Nissen~Gonzalez, Albuquerque, Wroe, Cohen, Smith, and Dooms]{p03b-nissen2026}
-ML~Nissen~Gonzalez, Melwina Albuquerque, Laurence Wroe, Jacob~Meyer Cohen, Logan~Riggs Smith, and Thomas Dooms.
-\newblock When are two networks the same? tensor similarity for mechanistic interpretability.
-\newblock \url{https://arxiv.org/abs/2605.15183v1}, 2026.
-\newblock 14 May 2026, Section 2.3 and Appendix A.1; \url{https://doi.org/10.48550/arxiv.2605.15183}.
-
-\bibitem[Santos-Escriche et~al.(2026)Santos-Escriche, Engelmayer, Lin, and Jegelka]{g10-santos2026}
-Eduardo Santos-Escriche, Valerie Engelmayer, Ya-Wei~Eileen Lin, and Stefanie Jegelka.
-\newblock How do transformers learn to represent symmetries?
-\newblock \url{https://arxiv.org/abs/2610.10305}, 2026.
-\newblock \url{https://doi.org/10.48550/arxiv.2610.10305}.
-
-\bibitem[Yao et~al.(2026)Yao, Li, and Liu]{p03b-yao2026group}
-Louie~Hong Yao, Yuhao Li, and Shengchao Liu.
-\newblock The linear representation hypothesis needs a group action.
-\newblock \url{https://arxiv.org/abs/2609.27158v1}, 2026.
-\newblock Definitions 3.1, 3.3--3.5; Proposition 4.3; \url{https://doi.org/10.48550/arxiv.2609.27158}.
-
-\bibitem[Tran et~al.(2026)Tran, Bui, Trinh, Ngoc, and Nguyen]{p03b-tran2026attention}
-Viet-Hoang Tran, Khanh~Vinh Bui, Van-Hoan Trinh, Tan~Lai Ngoc, and Tan~Minh Nguyen.
-\newblock Functional equivalence in attention: A comprehensive study with applications to linear mode connectivity.
-\newblock In \emph{Proceedings of the 43rd International Conference on Machine Learning}, volume 306 of \emph{Proceedings of Machine Learning Research}, pages 122044--122122, 2026.
-\newblock URL \url{https://proceedings.mlr.press/v306/tran26d.html}.
-
 \bibitem[Burmeister and Wojdy{\l}o(1992)]{p03b-burmeisterwojdylo1992}
 Peter Burmeister and Boles{\l}aw Wojdy{\l}o.
 \newblock The meaning of basic category theoretical notions in some categories of partial algebras. i.
@@ -883,47 +906,17 @@ Peter Burmeister and Boles{\l}aw Wojdy{\l}o.
 \newblock \doi{10.1515/dema-1992-0315}.
 \newblock DOI: 10.1515/dema-1992-0315; pp. 583--585, 592--594.
 
-\bibitem[Gauderis et~al.(2026)Gauderis, Dooms, Homer, Ayonrinde, and Wiggins]{p03b-gauderis2026}
-Ward Gauderis, Thomas Dooms, Steven~T. Homer, Kola Ayonrinde, and Geraint~A. Wiggins.
-\newblock From mechanistic to compositional interpretability.
-\newblock \url{https://arxiv.org/abs/2605.08934v2}, 2026.
-\newblock Version 2, 16 June 2026; Definitions 2.4, 3.1 and 4.1; \url{https://doi.org/10.48550/arxiv.2605.08934}.
-
-\bibitem[Palumbo et~al.(2024)Palumbo, Mangal, Wang, Vijayakumar, P{\u{a}}s{\u{a}}reanu, and Jha]{p03b-palumbo2024}
-Nils Palumbo, Ravi Mangal, Zifan Wang, Saranya Vijayakumar, Corina P{\u{a}}s{\u{a}}reanu, and Somesh Jha.
-\newblock Mechanistically interpreting a transformer-based 2-sat solver: An axiomatic approach.
-\newblock \url{https://arxiv.org/abs/2407.13594v1}, 2024.
-\newblock Section 3, Axioms 1--4; \url{https://doi.org/10.48550/arxiv.2407.13594}.
-
-\bibitem[Tikka(2026)]{p03b-tikka2026}
-Santtu Tikka.
-\newblock Validating identifying functionals across causal diagrams.
-\newblock \url{https://arxiv.org/abs/2612.07232v1}, 2026.
-\newblock Definitions 3.1--3.2, Lemma 4.1, Theorem 4.2; \url{https://doi.org/10.48550/arxiv.2612.07232}.
-
 \bibitem[Lorenz and Tull(2026)]{p03b-lorenz2026}
 Robin Lorenz and Sean Tull.
 \newblock Causal and compositional abstraction.
 \newblock \url{https://arxiv.org/abs/2602.16612}, 2026.
 \newblock Definition 46, Proposition 47, Section 6 and Appendix A; \url{https://doi.org/10.48550/arxiv.2602.16612}.
 
-\bibitem[Konda(2026{\natexlab{b}})]{p03b-konda2026normalized}
-Pranav~Venkata Konda.
-\newblock The identifiability and observability of deep normalized attention.
-\newblock \url{https://arxiv.org/abs/2610.09620}, 2026{\natexlab{b}}.
-\newblock 7 October 2026; Theorem 2, Appendix B.2; \url{https://doi.org/10.48550/arxiv.2610.09620}.
-
 \bibitem[Appuswamy et~al.(2011)Appuswamy, Franceschetti, Karamchandani, and Zeger]{p03b-appuswamy2011}
 Rathinakumar Appuswamy, Massimo Franceschetti, Nikhil Karamchandani, and Kenneth Zeger.
 \newblock Network coding for computing: Cut-set bounds.
 \newblock \emph{IEEE Transactions on Information Theory}, 57\penalty0 (2):\penalty0 1015--1030, 2011.
 \newblock \doi{10.1109/TIT.2010.2095070}.
-
-\bibitem[Charpenay et~al.(2024)Charpenay, Le~Treust, and Roumy]{p03b-charpenay2024}
-Nicolas Charpenay, Ma{\"e}l Le~Treust, and Aline Roumy.
-\newblock Side information design in zero-error coding for computing.
-\newblock \emph{Entropy}, 26\penalty0 (4):\penalty0 338, 2024.
-\newblock \doi{10.3390/e26040338}.
 
 \bibitem[Almeida et~al.(2023)Almeida, Goulet-Ouellet, and Kl{\'i}ma]{ltint-alg-almeida2023}
 Jorge Almeida, Herman Goulet-Ouellet, and Ond{\v{r}}ej Kl{\'i}ma.
@@ -961,12 +954,6 @@ Per-Gunnar Martinsson, Vladimir Rokhlin, and Mark Tygert.
 \newblock \emph{Communications in Applied Mathematics and Computational Science}, 1\penalty0 (1):\penalty0 133--142, 2006.
 \newblock \doi{10.2140/camcos.2006.1.133}.
 
-\bibitem[Ahnouch and Elaachak(2026)]{p03b-ahnouch2026}
-Mohammed Ahnouch and Lotfi Elaachak.
-\newblock Interpolation is not invariance: Pair count is not coverage in transformation audits.
-\newblock \url{https://arxiv.org/abs/2609.14870v1}, 2026.
-\newblock 14 September 2026; Theorems 1 and 3, Proposition 4; \url{https://doi.org/10.48550/arxiv.2609.14870}.
-
 \bibitem[O'Donnell(2014)]{p03b-odonnell2014}
 Ryan O'Donnell.
 \newblock \emph{Analysis of Boolean Functions}.
@@ -987,44 +974,12 @@ Frances~Y. Kuo, Ian~H. Sloan, Grzegorz~W. Wasilkowski, and Henryk Wo{\'z}niakows
 \newblock \doi{10.1090/S0025-5718-09-02319-9}.
 \newblock Theorems 2.1 and 3.1; Example 2.3; author's extended version: \url{https://web.maths.unsw.edu.au/~fkuo/pubs/ksww09-decomp.pdf}.
 
-\bibitem[Chastaing et~al.(2012)Chastaing, Gamboa, and Prieur]{p03b-chastaing2012}
-Ga{\"e}lle Chastaing, Fabrice Gamboa, and Cl{\'e}mentine Prieur.
-\newblock Generalized hoeffding-sobol decomposition for dependent variables---application to sensitivity analysis.
-\newblock \emph{Electronic Journal of Statistics}, 6:\penalty0 2420--2448, 2012.
-\newblock \doi{10.1214/12-ejs749}.
-\newblock arXiv:1112.1788.
-
-\bibitem[Il~Idrissi et~al.(2025)Il~Idrissi, Bousquet, Gamboa, Iooss, and Loubes]{p03b-ilidrissi2025}
-Marouane Il~Idrissi, Nicolas Bousquet, Fabrice Gamboa, Bertrand Iooss, and Jean-Michel Loubes.
-\newblock Hoeffding decomposition of functions of random dependent variables.
-\newblock \emph{Journal of Multivariate Analysis}, 208:\penalty0 105444, 2025.
-\newblock \doi{10.1016/j.jmva.2025.105444}.
-\newblock Preprint arXiv:2310.06567, originally titled Hoeffding decomposition of black-box models with dependent inputs.
-
-\bibitem[Ferrere et~al.(2026)Ferrere, Bousquet, Gamboa, and Loubes]{p03b-ferrere2026anova}
-Baptiste Ferrere, Nicolas Bousquet, Fabrice Gamboa, and Jean-Michel Loubes.
-\newblock Generalized functional anova: A complete theoretical framework.
-\newblock \url{https://arxiv.org/abs/2605.18422v2}, 2026.
-\newblock Version 2, 26 September 2026; \url{https://doi.org/10.48550/arxiv.2605.18422}.
-
-\bibitem[Antarou~Ba et~al.(2024)Antarou~Ba, Melnyk, Wald, and Steidl]{p03b-ba2024}
-Fatima Antarou~Ba, Oleh Melnyk, Christian Wald, and Gabriele Steidl.
-\newblock Sparse additive function decompositions facing basis transforms.
-\newblock \url{https://arxiv.org/abs/2403.15563v2}, 2024.
-\newblock Theorems 2.1, 2.5--2.6 and Appendix A; \url{https://doi.org/10.48550/arxiv.2403.15563}.
-
 \bibitem[Tal(2012)]{p03b-tal2012}
 Avishay Tal.
 \newblock Properties and applications of boolean function composition.
 \newblock Technical Report TR12-163, Electronic Colloquium on Computational Complexity, 2012.
 \newblock URL \url{https://eccc.weizmann.ac.il/report/2012/163/}.
 \newblock Lemma 3.1, item 1, p. 7.
-
-\bibitem[P{\^i}slar et~al.(2025)P{\^i}slar, Magliacane, and Geiger]{ltint-alg-pislar2025}
-Theodora-Mara P{\^i}slar, Sara Magliacane, and Atticus Geiger.
-\newblock Combining causal models for more accurate abstractions of neural networks.
-\newblock In \emph{Proceedings of the Fourth Conference on Causal Learning and Reasoning}, volume 275 of \emph{Proceedings of Machine Learning Research}, pages 114--138, 2025.
-\newblock URL \url{https://proceedings.mlr.press/v275/pislar25a.html}.
 
 \bibitem[Rota(1964)]{p03b-rota1964}
 Gian-Carlo Rota.
@@ -1051,42 +1006,12 @@ Yunfeng Cai and Ping Li.
 \newblock In \emph{Proceedings of the 24th International Conference on Artificial Intelligence and Statistics}, volume 130 of \emph{Proceedings of Machine Learning Research}, pages 1495--1503, 2021.
 \newblock \url{https://proceedings.mlr.press/v130/cai21a.html}.
 
-\bibitem[Domanov and De~Lathauwer(2020)]{p03b-domanov2020}
-Ignat Domanov and Lieven De~Lathauwer.
-\newblock On uniqueness and computation of the decomposition of a tensor into multilinear rank-{$(1,L_r,L_r)$} terms.
-\newblock \emph{SIAM Journal on Matrix Analysis and Applications}, 41\penalty0 (2):\penalty0 747--803, 2020.
-\newblock \doi{10.1137/18M1206849}.
-
-\bibitem[Domanov et~al.(2024)Domanov, Vervliet, Evert, and De~Lathauwer]{p03b-domanov2024}
-Ignat Domanov, Nico Vervliet, Eric Evert, and Lieven De~Lathauwer.
-\newblock Decomposition of a tensor into multilinear rank-{$(M_r,N_r,\cdot)$} terms.
-\newblock \emph{SIAM Journal on Matrix Analysis and Applications}, 45\penalty0 (3), 2024.
-\newblock \doi{10.1137/23M1557246}.
-
-\bibitem[Massidda et~al.(2026)Massidda, Bacciu, and Magliacane]{p03b-massidda2026mise}
-Riccardo Massidda, Davide Bacciu, and Sara Magliacane.
-\newblock Learning sufficient extensions of linear causal abstractions.
-\newblock \url{https://arxiv.org/abs/2611.37190v1}, 2026.
-\newblock Preprint, 27 November 2026; \url{https://doi.org/10.48550/arxiv.2611.37190}.
-
-\bibitem[Beltr{\'a}n et~al.(2019)Beltr{\'a}n, Breiding, and Vannieuwenhoven]{p03b-beltran2019}
-Carlos Beltr{\'a}n, Paul Breiding, and Nick Vannieuwenhoven.
-\newblock Pencil-based algorithms for tensor rank decomposition are not stable.
-\newblock \emph{SIAM Journal on Matrix Analysis and Applications}, 40\penalty0 (2):\penalty0 739--773, 2019.
-\newblock \doi{10.1137/18M1200531}.
-
 \bibitem[D{\"o}rfler et~al.(2018)D{\"o}rfler, Simpson-Porco, and Bullo]{p03b-dorfler2018}
 Florian D{\"o}rfler, John~W. Simpson-Porco, and Francesco Bullo.
 \newblock Electrical networks and algebraic graph theory: Models, properties, and applications.
 \newblock \emph{Proceedings of the IEEE}, 106\penalty0 (5):\penalty0 977--1005, 2018.
 \newblock \doi{10.1109/JPROC.2018.2821924}.
 \newblock Section III.9; \url{https://www.control.utoronto.ca/~jwsimpson/papers/2017k/}.
-
-\bibitem[Dickenstein and Tobis(2010)]{p03b-dickenstein2010}
-Alicia Dickenstein and Enrique~A. Tobis.
-\newblock Additive edge labelings.
-\newblock \emph{Discrete Applied Mathematics}, 158\penalty0 (5):\penalty0 444--452, 2010.
-\newblock \doi{10.1016/j.dam.2009.10.006}.
 
 \bibitem[Lin(1991)]{p03b-lin1991}
 Jianhua Lin.
@@ -1149,18 +1074,277 @@ David~P. Woodruff.
 \newblock URL \url{https://arxiv.org/abs/1411.4357v3}.
 \newblock Author preprint arXiv:1411.4357v3, 2015, Section 2.1 Definition 1 and Section 2.5.
 
+\bibitem[Zahm et~al.(2020)Zahm, Constantine, Prieur, and Marzouk]{p03b-zahm2020}
+Olivier Zahm, Paul~G. Constantine, Cl{\'e}mentine Prieur, and Youssef~M. Marzouk.
+\newblock Gradient-based dimension reduction of multivariate vector-valued functions.
+\newblock \emph{SIAM Journal on Scientific Computing}, 42\penalty0 (1):\penalty0 A534--A558, 2020.
+\newblock \doi{10.1137/18M1221837}.
+
+\bibitem[Ay et~al.(2015)Ay, Jost, L{\^e}, and Schwachh{\"o}fer]{p03b-ay2017}
+Nihat Ay, J{\"u}rgen Jost, H{\^o}ng~V{\^a}n L{\^e}, and Lorenz Schwachh{\"o}fer.
+\newblock Parametrized measure models.
+\newblock \url{https://arxiv.org/abs/1510.07305v3}, 2015.
+\newblock Journal version: Bernoulli 24(3), 2018, 1692--1725; DOI: 10.3150/16-BEJ910; \url{https://doi.org/10.48550/arxiv.1510.07305}.
+
+\bibitem[Dubey and M{\"u}ller(2020)]{p03b-dubey2020}
+Paromita Dubey and Hans-Georg M{\"u}ller.
+\newblock Functional models for time-varying random objects.
+\newblock \emph{Journal of the Royal Statistical Society: Series B (Statistical Methodology)}, 82\penalty0 (2):\penalty0 275--327, 2020.
+\newblock \doi{10.1111/rssb.12337}.
+
+\bibitem[Rischel and Weichwald(2021)]{p03b-rischel2021}
+Eigil~F. Rischel and Sebastian Weichwald.
+\newblock Compositional abstraction error and a category of causal models.
+\newblock In \emph{Proceedings of the Thirty-Seventh Conference on Uncertainty in Artificial Intelligence}, volume 161 of \emph{Proceedings of Machine Learning Research}, pages 1013--1023, 2021.
+\newblock URL \url{https://proceedings.mlr.press/v161/rischel21a.html}.
+
+\bibitem[Nieuwenhuis and Oliveras(2005)]{p03b-nieuwenhuisoliveras2005}
+Robert Nieuwenhuis and Albert Oliveras.
+\newblock Proof-producing congruence closure.
+\newblock In \emph{Rewriting Techniques and Applications}, 2005.
+\newblock \doi{10.1007/978-3-540-32033-3_33}.
+\newblock \url{https://www.cs.upc.edu/~oliveras/rta05.pdf}.
+
+\bibitem[Kadu et~al.(2026)Kadu, Kalyanasundaram, and Krishnan]{p03b-kadu2026}
+Ankush Kadu, Ananth Kalyanasundaram, and Aswanth Krishnan.
+\newblock What can activation patching actually establish? reachable-state geometry and the limits of mechanistic evidence.
+\newblock \url{https://arxiv.org/abs/2611.39166v1}, 2026.
+\newblock 28 November 2026; Definition 1, Theorem 2, Proposition 3, Appendix B Proposition 5; \url{https://doi.org/10.48550/arxiv.2611.39166}.
+
+\bibitem[Montanari et~al.(2022)Montanari, Duan, Aguirre, and Motter]{p03b-montanari2022}
+Arthur~N. Montanari, Chao Duan, Luis~A. Aguirre, and Adilson~E. Motter.
+\newblock Functional observability and target state estimation in large-scale networks.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 119:\penalty0 e2113750119, 2022.
+\newblock \doi{10.1073/pnas.2113750119}.
+
+\bibitem[Gon{\c c}alves(2026)]{p03b-goncalves2026boxcox}
+Rui Gon{\c c}alves.
+\newblock On the structural distortion induced by the inverse {Box--Cox} transformation.
+\newblock \emph{Axioms}, 15\penalty0 (7):\penalty0 519, 2026.
+\newblock \doi{10.3390/axioms15070519}.
+\newblock 10 July 2026, Section 2, Theorem 1.
+
+\bibitem[Panaretos and Zemel(2019)]{p03b-panaretos2019}
+Victor~M. Panaretos and Yoav Zemel.
+\newblock Statistical aspects of wasserstein distances.
+\newblock \emph{Annual Review of Statistics and Its Application}, 6:\penalty0 405--431, 2019.
+\newblock \doi{10.1146/annurev-statistics-030718-104938}.
+\newblock Section 2.3; \url{https://arxiv.org/abs/1806.05500v3}.
+
+\bibitem[Bubenik and Elchesen(2022)]{p03b-bubenik2022}
+Peter Bubenik and Alex Elchesen.
+\newblock Universality of persistence diagrams and the bottleneck and wasserstein distances.
+\newblock \emph{Computational Geometry}, 105--106:\penalty0 101882, 2022.
+\newblock \doi{10.1016/j.comgeo.2022.101882}.
+
+\bibitem[Bubenik and Elchesen(2026)]{p03b-bubenik2026}
+Peter Bubenik and Alex Elchesen.
+\newblock Relative optimal transport.
+\newblock \emph{Studia Mathematica}, 290\penalty0 (2):\penalty0 121--170, 2026.
+\newblock \doi{10.4064/sm250522-6-5}.
+\newblock arXiv:2411.05678v3, 6 April 2026; journal published online 1 September 2026.
+
+\bibitem[Vaidyanathan et~al.(2026)Vaidyanathan, Arbour, Mueller, Niekum, and Jensen]{p03b-vaidyanathan2026}
+Sankaran Vaidyanathan, David Arbour, Aaron Mueller, Scott Niekum, and David Jensen.
+\newblock The curse of multiple mediators: Hidden interaction effects in activation patching.
+\newblock \url{https://arxiv.org/abs/2606.27510}, 2026.
+\newblock Propositions 3.1 and 3.2, Theorem 4.1, Appendix A; \url{https://doi.org/10.48550/arxiv.2606.27510}.
+
+\bibitem[Baligar(2026)]{p03b-baligar2026}
+Yash Baligar.
+\newblock Float32-induced distortion in activation patching: Precision floors and displacement-dependent endpoint-curvature error.
+\newblock \emph{Computation}, 14\penalty0 (9):\penalty0 212, 2026.
+\newblock \doi{10.3390/computation14090212}.
+
+\bibitem[Ji et~al.(2026)Ji, Wang, and Sun]{p03b-ji2026}
+Ethan Ji, Wei Wang, and Yizhou Sun.
+\newblock Bridging singular learning theory and mechanistic interpretability at the billion-parameter scale.
+\newblock \url{https://arxiv.org/abs/2611.00640v1}, 2026.
+\newblock Appendix B.4, equation (38); \url{https://doi.org/10.48550/arxiv.2611.00640}.
+
+\bibitem[Nair(2013)]{b7-nair}
+Girish~N. Nair.
+\newblock A nonstochastic information theory for communication and state estimation.
+\newblock \emph{IEEE Transactions on Automatic Control}, 58\penalty0 (6):\penalty0 1497--1510, 2013.
+\newblock \doi{10.1109/tac.2013.2241491}.
+\newblock \url{https://arxiv.org/abs/1112.3471v5}.
+
+\bibitem[Shannon(1956)]{b7-shannon}
+Claude~E. Shannon.
+\newblock The zero error capacity of a noisy channel.
+\newblock \emph{IRE Transactions on Information Theory}, 2\penalty0 (3):\penalty0 8--19, 1956.
+\newblock \url{https://doi.org/10.1109/TIT.1956.1056798}.
+
+\bibitem[Karakasis and Saad(2026)]{p03b-karakasis2026}
+Paris~A. Karakasis and Walid Saad.
+\newblock From common information to canonical correlation analysis and beyond: Bridging information theory, signal processing, and machine learning.
+\newblock \emph{Entropy}, 28\penalty0 (10):\penalty0 1161, 2026.
+\newblock \doi{10.3390/e28101161}.
+
+\bibitem[Gottwald and Braun(2026)]{p03b-gottwald2026}
+Sebastian Gottwald and Daniel~A. Braun.
+\newblock On the structure of information.
+\newblock \url{https://arxiv.org/abs/2409.20331v4}, 2026.
+\newblock Version 4, 10 October 2026; Definitions 1--2, Lemma 3 and Proposition 4; \url{https://doi.org/10.48550/arxiv.2409.20331}.
+
+\bibitem[Ma et~al.(2026)Ma, Luo, Zhangji, Xiao, Gao, Wang, Wu, Li, Wei, and Zhang]{p03b-ma2026forked}
+SiYuan Ma, Yiqin Luo, Zhangji, Canran Xiao, Albert Gao, Wei Wang, Qiwei Wu, Xinran Li, Jinfeng Wei, and Qixin Zhang.
+\newblock Hidden apis in language models: Discovering reusable causal interfaces from forked futures.
+\newblock \url{https://arxiv.org/abs/2607.27617v2}, 2026.
+\newblock Version 2, 12 September 2026; Appendices C.1 and Q.1--Q.2, Eqs. (S1)--(S3); \url{https://doi.org/10.48550/arxiv.2607.27617}.
+
+\bibitem[Achille and Soatto(2018)]{p03b-achille2018}
+Alessandro Achille and Stefano Soatto.
+\newblock Emergence of invariance and disentanglement in deep representations.
+\newblock \emph{Journal of Machine Learning Research}, 19\penalty0 (50):\penalty0 1--34, 2018.
+\newblock URL \url{https://jmlr.org/papers/volume19/17-646/17-646.pdf}.
+
+\bibitem[Di~Poce et~al.(2026)Di~Poce, D'Acunto, Calvanese~Strinati, Barbarossa, and Di~Lorenzo]{p03b-dipoce2026}
+Giuseppe Di~Poce, Gabriele D'Acunto, Emilio Calvanese~Strinati, Sergio Barbarossa, and Paolo Di~Lorenzo.
+\newblock Causal semantic communications via constructive abstractions.
+\newblock \url{https://arxiv.org/abs/2612.05427}, 2026.
+\newblock First submitted 3 December 2026; Theorem 1, Eqs. (11)--(14); \url{https://doi.org/10.48550/arxiv.2612.05427}.
+
+\bibitem[Chedid(2026)]{p03b-chedid2026}
+Fouad~B. Chedid.
+\newblock Toward a theoretical understanding of transformer attention: Bayesian estimation and predictive sufficiency.
+\newblock \url{https://arxiv.org/abs/2611.30349v1}, 2026.
+\newblock 23 November 2026; Sections 7.1, 7.3--7.4; \url{https://doi.org/10.48550/arxiv.2611.30349}.
+
+\bibitem[Faghihi and Saki(2026)]{p03b-faghihi2026}
+Usef Faghihi and Amir Saki.
+\newblock Causal inference for group-contaminated structured outcomes: observable quotients, lossless reduction and exact randomization inference.
+\newblock \url{https://arxiv.org/abs/2608.11954v1}, 2026.
+\newblock Theorems 2.1 and 2.4, Proposition 4.1; \url{https://doi.org/10.48550/arxiv.2608.11954}.
+
+\bibitem[Nissen~Gonzalez et~al.(2026)Nissen~Gonzalez, Albuquerque, Wroe, Cohen, Smith, and Dooms]{p03b-nissen2026}
+ML~Nissen~Gonzalez, Melwina Albuquerque, Laurence Wroe, Jacob~Meyer Cohen, Logan~Riggs Smith, and Thomas Dooms.
+\newblock When are two networks the same? tensor similarity for mechanistic interpretability.
+\newblock \url{https://arxiv.org/abs/2605.15183v1}, 2026.
+\newblock 14 May 2026, Section 2.3 and Appendix A.1; \url{https://doi.org/10.48550/arxiv.2605.15183}.
+
+\bibitem[Santos-Escriche et~al.(2026)Santos-Escriche, Engelmayer, Lin, and Jegelka]{g10-santos2026}
+Eduardo Santos-Escriche, Valerie Engelmayer, Ya-Wei~Eileen Lin, and Stefanie Jegelka.
+\newblock How do transformers learn to represent symmetries?
+\newblock \url{https://arxiv.org/abs/2610.10305}, 2026.
+\newblock \url{https://doi.org/10.48550/arxiv.2610.10305}.
+
+\bibitem[Yao et~al.(2026)Yao, Li, and Liu]{p03b-yao2026group}
+Louie~Hong Yao, Yuhao Li, and Shengchao Liu.
+\newblock The linear representation hypothesis needs a group action.
+\newblock \url{https://arxiv.org/abs/2609.27158v1}, 2026.
+\newblock Definitions 3.1, 3.3--3.5; Proposition 4.3; \url{https://doi.org/10.48550/arxiv.2609.27158}.
+
+\bibitem[Tran et~al.(2026)Tran, Bui, Trinh, Ngoc, and Nguyen]{p03b-tran2026attention}
+Viet-Hoang Tran, Khanh~Vinh Bui, Van-Hoan Trinh, Tan~Lai Ngoc, and Tan~Minh Nguyen.
+\newblock Functional equivalence in attention: A comprehensive study with applications to linear mode connectivity.
+\newblock In \emph{Proceedings of the 43rd International Conference on Machine Learning}, volume 306 of \emph{Proceedings of Machine Learning Research}, pages 122044--122122, 2026.
+\newblock URL \url{https://proceedings.mlr.press/v306/tran26d.html}.
+
+\bibitem[Gauderis et~al.(2026)Gauderis, Dooms, Homer, Ayonrinde, and Wiggins]{p03b-gauderis2026}
+Ward Gauderis, Thomas Dooms, Steven~T. Homer, Kola Ayonrinde, and Geraint~A. Wiggins.
+\newblock From mechanistic to compositional interpretability.
+\newblock \url{https://arxiv.org/abs/2605.08934v2}, 2026.
+\newblock Version 2, 16 June 2026; Definitions 2.4, 3.1 and 4.1; \url{https://doi.org/10.48550/arxiv.2605.08934}.
+
+\bibitem[Palumbo et~al.(2024)Palumbo, Mangal, Wang, Vijayakumar, P{\u{a}}s{\u{a}}reanu, and Jha]{p03b-palumbo2024}
+Nils Palumbo, Ravi Mangal, Zifan Wang, Saranya Vijayakumar, Corina P{\u{a}}s{\u{a}}reanu, and Somesh Jha.
+\newblock Mechanistically interpreting a transformer-based 2-sat solver: An axiomatic approach.
+\newblock \url{https://arxiv.org/abs/2407.13594v1}, 2024.
+\newblock Section 3, Axioms 1--4; \url{https://doi.org/10.48550/arxiv.2407.13594}.
+
+\bibitem[Tikka(2026)]{p03b-tikka2026}
+Santtu Tikka.
+\newblock Validating identifying functionals across causal diagrams.
+\newblock \url{https://arxiv.org/abs/2612.07232v1}, 2026.
+\newblock Definitions 3.1--3.2, Lemma 4.1, Theorem 4.2; \url{https://doi.org/10.48550/arxiv.2612.07232}.
+
+\bibitem[Konda(2026{\natexlab{b}})]{p03b-konda2026normalized}
+Pranav~Venkata Konda.
+\newblock The identifiability and observability of deep normalized attention.
+\newblock \url{https://arxiv.org/abs/2610.09620}, 2026{\natexlab{b}}.
+\newblock 7 October 2026; Theorem 2, Appendix B.2; \url{https://doi.org/10.48550/arxiv.2610.09620}.
+
+\bibitem[Charpenay et~al.(2024)Charpenay, Le~Treust, and Roumy]{p03b-charpenay2024}
+Nicolas Charpenay, Ma{\"e}l Le~Treust, and Aline Roumy.
+\newblock Side information design in zero-error coding for computing.
+\newblock \emph{Entropy}, 26\penalty0 (4):\penalty0 338, 2024.
+\newblock \doi{10.3390/e26040338}.
+
+\bibitem[Ahnouch and Elaachak(2026)]{p03b-ahnouch2026}
+Mohammed Ahnouch and Lotfi Elaachak.
+\newblock Interpolation is not invariance: Pair count is not coverage in transformation audits.
+\newblock \url{https://arxiv.org/abs/2609.14870v1}, 2026.
+\newblock 14 September 2026; Theorems 1 and 3, Proposition 4; \url{https://doi.org/10.48550/arxiv.2609.14870}.
+
+\bibitem[Chastaing et~al.(2012)Chastaing, Gamboa, and Prieur]{p03b-chastaing2012}
+Ga{\"e}lle Chastaing, Fabrice Gamboa, and Cl{\'e}mentine Prieur.
+\newblock Generalized hoeffding-sobol decomposition for dependent variables---application to sensitivity analysis.
+\newblock \emph{Electronic Journal of Statistics}, 6:\penalty0 2420--2448, 2012.
+\newblock \doi{10.1214/12-ejs749}.
+\newblock arXiv:1112.1788.
+
+\bibitem[Il~Idrissi et~al.(2025)Il~Idrissi, Bousquet, Gamboa, Iooss, and Loubes]{p03b-ilidrissi2025}
+Marouane Il~Idrissi, Nicolas Bousquet, Fabrice Gamboa, Bertrand Iooss, and Jean-Michel Loubes.
+\newblock Hoeffding decomposition of functions of random dependent variables.
+\newblock \emph{Journal of Multivariate Analysis}, 208:\penalty0 105444, 2025.
+\newblock \doi{10.1016/j.jmva.2025.105444}.
+\newblock Preprint arXiv:2310.06567, originally titled Hoeffding decomposition of black-box models with dependent inputs.
+
+\bibitem[Ferrere et~al.(2026)Ferrere, Bousquet, Gamboa, and Loubes]{p03b-ferrere2026anova}
+Baptiste Ferrere, Nicolas Bousquet, Fabrice Gamboa, and Jean-Michel Loubes.
+\newblock Generalized functional anova: A complete theoretical framework.
+\newblock \url{https://arxiv.org/abs/2605.18422v2}, 2026.
+\newblock Version 2, 26 September 2026; \url{https://doi.org/10.48550/arxiv.2605.18422}.
+
+\bibitem[Antarou~Ba et~al.(2024)Antarou~Ba, Melnyk, Wald, and Steidl]{p03b-ba2024}
+Fatima Antarou~Ba, Oleh Melnyk, Christian Wald, and Gabriele Steidl.
+\newblock Sparse additive function decompositions facing basis transforms.
+\newblock \url{https://arxiv.org/abs/2403.15563v2}, 2024.
+\newblock Theorems 2.1, 2.5--2.6 and Appendix A; \url{https://doi.org/10.48550/arxiv.2403.15563}.
+
+\bibitem[P{\^i}slar et~al.(2025)P{\^i}slar, Magliacane, and Geiger]{ltint-alg-pislar2025}
+Theodora-Mara P{\^i}slar, Sara Magliacane, and Atticus Geiger.
+\newblock Combining causal models for more accurate abstractions of neural networks.
+\newblock In \emph{Proceedings of the Fourth Conference on Causal Learning and Reasoning}, volume 275 of \emph{Proceedings of Machine Learning Research}, pages 114--138, 2025.
+\newblock URL \url{https://proceedings.mlr.press/v275/pislar25a.html}.
+
+\bibitem[Domanov and De~Lathauwer(2020)]{p03b-domanov2020}
+Ignat Domanov and Lieven De~Lathauwer.
+\newblock On uniqueness and computation of the decomposition of a tensor into multilinear rank-{$(1,L_r,L_r)$} terms.
+\newblock \emph{SIAM Journal on Matrix Analysis and Applications}, 41\penalty0 (2):\penalty0 747--803, 2020.
+\newblock \doi{10.1137/18M1206849}.
+
+\bibitem[Domanov et~al.(2024)Domanov, Vervliet, Evert, and De~Lathauwer]{p03b-domanov2024}
+Ignat Domanov, Nico Vervliet, Eric Evert, and Lieven De~Lathauwer.
+\newblock Decomposition of a tensor into multilinear rank-{$(M_r,N_r,\cdot)$} terms.
+\newblock \emph{SIAM Journal on Matrix Analysis and Applications}, 45\penalty0 (3), 2024.
+\newblock \doi{10.1137/23M1557246}.
+
+\bibitem[Massidda et~al.(2026)Massidda, Bacciu, and Magliacane]{p03b-massidda2026mise}
+Riccardo Massidda, Davide Bacciu, and Sara Magliacane.
+\newblock Learning sufficient extensions of linear causal abstractions.
+\newblock \url{https://arxiv.org/abs/2611.37190v1}, 2026.
+\newblock Preprint, 27 November 2026; \url{https://doi.org/10.48550/arxiv.2611.37190}.
+
+\bibitem[Beltr{\'a}n et~al.(2019)Beltr{\'a}n, Breiding, and Vannieuwenhoven]{p03b-beltran2019}
+Carlos Beltr{\'a}n, Paul Breiding, and Nick Vannieuwenhoven.
+\newblock Pencil-based algorithms for tensor rank decomposition are not stable.
+\newblock \emph{SIAM Journal on Matrix Analysis and Applications}, 40\penalty0 (2):\penalty0 739--773, 2019.
+\newblock \doi{10.1137/18M1200531}.
+
+\bibitem[Dickenstein and Tobis(2010)]{p03b-dickenstein2010}
+Alicia Dickenstein and Enrique~A. Tobis.
+\newblock Additive edge labelings.
+\newblock \emph{Discrete Applied Mathematics}, 158\penalty0 (5):\penalty0 444--452, 2010.
+\newblock \doi{10.1016/j.dam.2009.10.006}.
+
 \bibitem[Lin and Sinnamon(2012)]{p03b-lin-sinnamon2012}
 Minghua Lin and Gord Sinnamon.
 \newblock The generalized wielandt inequality in inner product spaces.
 \newblock \emph{Eurasian Mathematical Journal}, 3\penalty0 (1):\penalty0 72--85, 2012.
 \newblock \doi{10.48550/arXiv.1201.6294}.
 \newblock URL \url{https://arxiv.org/abs/1201.6294}.
-
-\bibitem[Zahm et~al.(2020)Zahm, Constantine, Prieur, and Marzouk]{p03b-zahm2020}
-Olivier Zahm, Paul~G. Constantine, Cl{\'e}mentine Prieur, and Youssef~M. Marzouk.
-\newblock Gradient-based dimension reduction of multivariate vector-valued functions.
-\newblock \emph{SIAM Journal on Scientific Computing}, 42\penalty0 (1):\penalty0 A534--A558, 2020.
-\newblock \doi{10.1137/18M1221837}.
 
 \bibitem[Venkatesh and Kurapath(2026)]{p03b-venkatesh2026}
 Sohan Venkatesh and Ashish~Mahendran Kurapath.
@@ -1192,18 +1376,6 @@ Agnibh Dasgupta, Abdullah Tanvir, and Xin Zhong.
 \newblock \url{https://arxiv.org/abs/2605.06458v2}, 2026.
 \newblock Version 2, 4 November 2026; \url{https://doi.org/10.48550/arxiv.2605.06458}.
 
-\bibitem[Ay et~al.(2015)Ay, Jost, L{\^e}, and Schwachh{\"o}fer]{p03b-ay2017}
-Nihat Ay, J{\"u}rgen Jost, H{\^o}ng~V{\^a}n L{\^e}, and Lorenz Schwachh{\"o}fer.
-\newblock Parametrized measure models.
-\newblock \url{https://arxiv.org/abs/1510.07305v3}, 2015.
-\newblock Journal version: Bernoulli 24(3), 2018, 1692--1725; DOI: 10.3150/16-BEJ910; \url{https://doi.org/10.48550/arxiv.1510.07305}.
-
-\bibitem[Dubey and M{\"u}ller(2020)]{p03b-dubey2020}
-Paromita Dubey and Hans-Georg M{\"u}ller.
-\newblock Functional models for time-varying random objects.
-\newblock \emph{Journal of the Royal Statistical Society: Series B (Statistical Methodology)}, 82\penalty0 (2):\penalty0 275--327, 2020.
-\newblock \doi{10.1111/rssb.12337}.
-
 \bibitem[Grant and Wang(2026)]{p03b-grant2026}
 Bryce Grant and Peng Wang.
 \newblock Gluing local contexts into global meaning: A sheaf-theoretic decomposition of transformer representations.
@@ -1215,12 +1387,6 @@ Andrzej Szablewski and Marek Masiak.
 \newblock Activation transport operators.
 \newblock \url{https://arxiv.org/abs/2508.17540v2}, 2025.
 \newblock Version 2, 4 November 2025; \url{https://doi.org/10.48550/arxiv.2508.17540}.
-
-\bibitem[Rischel and Weichwald(2021)]{p03b-rischel2021}
-Eigil~F. Rischel and Sebastian Weichwald.
-\newblock Compositional abstraction error and a category of causal models.
-\newblock In \emph{Proceedings of the Thirty-Seventh Conference on Uncertainty in Artificial Intelligence}, volume 161 of \emph{Proceedings of Machine Learning Research}, pages 1013--1023, 2021.
-\newblock URL \url{https://proceedings.mlr.press/v161/rischel21a.html}.
 
 \bibitem[Keki{\'c} et~al.(2023)Keki{\'c}, Sch{\"o}lkopf, and Besserve]{p03b-kekic2023}
 Armin Keki{\'c}, Bernhard Sch{\"o}lkopf, and Michel Besserve.
@@ -1252,6 +1418,13 @@ Sander Beckers and Joseph~Y. Halpern.
 \newblock Abstracting causal models.
 \newblock In \emph{Proceedings of the AAAI Conference on Artificial Intelligence}, volume~33, pages 2678--2685, 2019.
 \newblock \doi{10.1609/aaai.v33i01.33012678}.
+\newblock The numbers refer to the version arXiv:1812.03789v4.
+
+\bibitem[Fan and Zhang(2026)]{ltint-fanzhang2026}
+Shunxing Fan and Jiji Zhang.
+\newblock Characterizing constructive causal abstraction via intervention composition.
+\newblock \url{https://arxiv.org/abs/2612.29649v1}, 2026.
+\newblock \url{https://doi.org/10.48550/arxiv.2612.29649}.
 
 \bibitem[Zhu et~al.(2026)Zhu, Garrido~Mejia, and Janzing]{p03b-zhu2026cca}
 Yuchen Zhu, Sergio~Hernan Garrido~Mejia, and Dominik Janzing.
@@ -1264,19 +1437,6 @@ Karim Zaghw, Wieland Brendel, and Patrik Reizinger.
 \newblock When do learned blocks preserve causal meaning? block identifiability and constructive causal abstractions.
 \newblock \url{https://arxiv.org/abs/2610.18155v2}, 2026.
 \newblock Version 2, 14 October 2026; Definitions 1--4 and Theorem 1; \url{https://doi.org/10.48550/arxiv.2610.18155}.
-
-\bibitem[Nieuwenhuis and Oliveras(2005)]{p03b-nieuwenhuisoliveras2005}
-Robert Nieuwenhuis and Albert Oliveras.
-\newblock Proof-producing congruence closure.
-\newblock In \emph{Rewriting Techniques and Applications}, 2005.
-\newblock \doi{10.1007/978-3-540-32033-3_33}.
-\newblock \url{https://www.cs.upc.edu/~oliveras/rta05.pdf}.
-
-\bibitem[Kadu et~al.(2026)Kadu, Kalyanasundaram, and Krishnan]{p03b-kadu2026}
-Ankush Kadu, Ananth Kalyanasundaram, and Aswanth Krishnan.
-\newblock What can activation patching actually establish? reachable-state geometry and the limits of mechanistic evidence.
-\newblock \url{https://arxiv.org/abs/2611.39166v1}, 2026.
-\newblock 28 November 2026; Definition 1, Theorem 2, Proposition 3, Appendix B Proposition 5; \url{https://doi.org/10.48550/arxiv.2611.39166}.
 
 \bibitem[Massidda et~al.(2023)Massidda, Geiger, Icard, and Bacciu]{p03b-massidda2023soft}
 Riccardo Massidda, Atticus Geiger, Thomas Icard, and Davide Bacciu.
@@ -1296,12 +1456,6 @@ Tianyi Yu and Lilin Wang.
 \newblock Identifiability of counterfactual physical responses under partial observation.
 \newblock \url{https://arxiv.org/abs/2612.13403v1}, 2026.
 \newblock Version 1, 8 December 2026; \url{https://doi.org/10.48550/arxiv.2612.13403}.
-
-\bibitem[Montanari et~al.(2022)Montanari, Duan, Aguirre, and Motter]{p03b-montanari2022}
-Arthur~N. Montanari, Chao Duan, Luis~A. Aguirre, and Adilson~E. Motter.
-\newblock Functional observability and target state estimation in large-scale networks.
-\newblock \emph{Proceedings of the National Academy of Sciences}, 119:\penalty0 e2113750119, 2022.
-\newblock \doi{10.1073/pnas.2113750119}.
 
 \bibitem[Gonzalez-Soto(2026)]{p03b-gonzalez2026offline}
 Mauricio Gonzalez-Soto.
@@ -1333,13 +1487,6 @@ Chi Zhang, Jingpu Cheng, Zhixian Wang, and Ping Liu.
 \newblock \url{https://arxiv.org/abs/2604.10032v1}, 2026{\natexlab{b}}.
 \newblock \url{https://doi.org/10.48550/arxiv.2604.10032}.
 
-\bibitem[Gon{\c c}alves(2026)]{p03b-goncalves2026boxcox}
-Rui Gon{\c c}alves.
-\newblock On the structural distortion induced by the inverse {Box--Cox} transformation.
-\newblock \emph{Axioms}, 15\penalty0 (7):\penalty0 519, 2026.
-\newblock \doi{10.3390/axioms15070519}.
-\newblock 10 July 2026, Section 2, Theorem 1.
-
 \bibitem[Belrose et~al.(2023)Belrose, Schneider-Joseph, Ravfogel, Cotterell, Raff, and Biderman]{p03b-belrose2023}
 Nora Belrose, David Schneider-Joseph, Shauli Ravfogel, Ryan Cotterell, Edward Raff, and Stella Biderman.
 \newblock {LEACE}: Perfect linear concept erasure in closed form.
@@ -1359,26 +1506,6 @@ Idan Simai, Shauli Ravfogel, and Uri Shaham.
 \newblock \url{https://arxiv.org/abs/2610.32516v1}, 2026.
 \newblock 23 October 2026; Theorem 1, Proposition 1, Appendices A.2--A.3; \url{https://doi.org/10.48550/arxiv.2610.32516}.
 
-\bibitem[Panaretos and Zemel(2019)]{p03b-panaretos2019}
-Victor~M. Panaretos and Yoav Zemel.
-\newblock Statistical aspects of wasserstein distances.
-\newblock \emph{Annual Review of Statistics and Its Application}, 6:\penalty0 405--431, 2019.
-\newblock \doi{10.1146/annurev-statistics-030718-104938}.
-\newblock Section 2.3; \url{https://arxiv.org/abs/1806.05500v3}.
-
-\bibitem[Bubenik and Elchesen(2022)]{p03b-bubenik2022}
-Peter Bubenik and Alex Elchesen.
-\newblock Universality of persistence diagrams and the bottleneck and wasserstein distances.
-\newblock \emph{Computational Geometry}, 105--106:\penalty0 101882, 2022.
-\newblock \doi{10.1016/j.comgeo.2022.101882}.
-
-\bibitem[Bubenik and Elchesen(2026)]{p03b-bubenik2026}
-Peter Bubenik and Alex Elchesen.
-\newblock Relative optimal transport.
-\newblock \emph{Studia Mathematica}, 290\penalty0 (2):\penalty0 121--170, 2026.
-\newblock \doi{10.4064/sm250522-6-5}.
-\newblock arXiv:2411.05678v3, 6 April 2026; journal published online 1 September 2026.
-
 \bibitem[Erramilli(2026)]{p03b-erramilli2026}
 Vijay Erramilli.
 \newblock Mechanistic tomography: Designed measurement for control-oriented interpretability.
@@ -1391,24 +1518,6 @@ Joseph~D. Janizek, Pascal Sturmfels, and Su-In Lee.
 \newblock \emph{Journal of Machine Learning Research}, 22\penalty0 (104):\penalty0 1--54, 2021.
 \newblock URL \url{https://www.jmlr.org/papers/v22/20-1223.html}.
 
-\bibitem[Vaidyanathan et~al.(2026)Vaidyanathan, Arbour, Mueller, Niekum, and Jensen]{p03b-vaidyanathan2026}
-Sankaran Vaidyanathan, David Arbour, Aaron Mueller, Scott Niekum, and David Jensen.
-\newblock The curse of multiple mediators: Hidden interaction effects in activation patching.
-\newblock \url{https://arxiv.org/abs/2606.27510}, 2026.
-\newblock Proposition 3.1, Theorems 3.2 and 4.1, Appendix A; \url{https://doi.org/10.48550/arxiv.2606.27510}.
-
-\bibitem[Baligar(2026)]{p03b-baligar2026}
-Yash Baligar.
-\newblock Float32-induced distortion in activation patching: Precision floors and displacement-dependent endpoint-curvature error.
-\newblock \emph{Computation}, 14\penalty0 (9):\penalty0 212, 2026.
-\newblock \doi{10.3390/computation14090212}.
-
-\bibitem[Ji et~al.(2026)Ji, Wang, and Sun]{p03b-ji2026}
-Ethan Ji, Wei Wang, and Yizhou Sun.
-\newblock Bridging singular learning theory and mechanistic interpretability at the billion-parameter scale.
-\newblock \url{https://arxiv.org/abs/2611.00640v1}, 2026.
-\newblock Appendix B.4, equation (38); \url{https://doi.org/10.48550/arxiv.2611.00640}.
-
 \bibitem[Olivieri and P{\'e}rez~Rodr{\'i}guez(2026)]{p03b-olivieri2026field}
 David~N. Olivieri and Antonio~F. P{\'e}rez~Rodr{\'i}guez.
 \newblock Transformer field theory: A response-theoretic approach to mechanistic interpretability.
@@ -1420,19 +1529,6 @@ Amartya Hatua.
 \newblock When verbalization is not introspection: Causal tests for internal-state reporting.
 \newblock \url{https://arxiv.org/abs/2612.07921v2}, 2026.
 \newblock Version 2, 7 December 2026; \url{https://doi.org/10.48550/arxiv.2612.07921}.
-
-\bibitem[Nair(2013)]{b7-nair}
-Girish~N. Nair.
-\newblock A nonstochastic information theory for communication and state estimation.
-\newblock \emph{IEEE Transactions on Automatic Control}, 58\penalty0 (6):\penalty0 1497--1510, 2013.
-\newblock \doi{10.1109/tac.2013.2241491}.
-\newblock \url{https://arxiv.org/abs/1112.3471v5}.
-
-\bibitem[Shannon(1956)]{b7-shannon}
-Claude~E. Shannon.
-\newblock The zero error capacity of a noisy channel.
-\newblock \emph{IRE Transactions on Information Theory}, 2\penalty0 (3):\penalty0 8--19, 1956.
-\newblock \url{https://doi.org/10.1109/TIT.1956.1056798}.
 
 \bibitem[Lenz et~al.(2023)Lenz, Bitar, Wachter-Zeh, and Yaakobi]{b7-lenz}
 Andreas Lenz, Rawad Bitar, Antonia Wachter-Zeh, and Eitan Yaakobi.
@@ -1497,6 +1593,24 @@ Tilmann Gneiting and Adrian~E. Raftery.
 \newblock Strictly proper scoring rules, prediction, and estimation.
 \newblock \emph{Journal of the American Statistical Association}, 102\penalty0 (477):\penalty0 359--378, 2007.
 \newblock \doi{10.1198/016214506000001437}.
+
+\bibitem[Kingma and Ba(2015)]{ltint-kingma2015}
+Diederik~P. Kingma and Jimmy Ba.
+\newblock Adam: A method for stochastic optimization.
+\newblock In \emph{The Third International Conference on Learning Representations}, 2015.
+\newblock \url{https://arxiv.org/abs/1412.6980v9}.
+
+\bibitem[Loshchilov and Hutter(2019)]{ltint-loshchilov2019}
+Ilya Loshchilov and Frank Hutter.
+\newblock Decoupled weight decay regularization.
+\newblock In \emph{The Seventh International Conference on Learning Representations}, 2019.
+\newblock \url{https://arxiv.org/abs/1711.05101v3}.
+
+\bibitem[Attouch et~al.(2013)Attouch, Bolte, and Svaiter]{ltint-attouch2013}
+Hedy Attouch, J{\'e}r{\^o}me Bolte, and Benar~Fux Svaiter.
+\newblock Convergence of descent methods for semi-algebraic and tame problems: proximal algorithms, forward--backward splitting, and regularized {Gauss--Seidel} methods.
+\newblock \emph{Mathematical Programming}, 137\penalty0 (1--2):\penalty0 91--129, 2013.
+\newblock \doi{10.1007/s10107-011-0484-9}.
 
 \bibitem[Karimi et~al.(2016)Karimi, Nutini, and Schmidt]{ltint-training-karimi2016}
 Hamed Karimi, Julie Nutini, and Mark Schmidt.
@@ -1569,6 +1683,12 @@ Jorge~F. Silva, Victor Faraggi, Camilo Ramirez, Alvaro Egana, and Eduardo Pavez.
 \newblock \url{https://arxiv.org/abs/2405.20452v1}, 2024.
 \newblock \url{https://doi.org/10.48550/arxiv.2405.20452}.
 
+\bibitem[Dalla~Riva(2026)]{ltint-dallariva2026}
+Giulio~Valentino Dalla~Riva.
+\newblock Task ecologies and the evolution of world-tracking representations in large language models.
+\newblock \url{https://arxiv.org/abs/2604.05469v1}, 2026.
+\newblock \url{https://doi.org/10.48550/arxiv.2604.05469}.
+
 \bibitem[Zegers(2015)]{c4-zegers}
 Pablo Zegers.
 \newblock Fisher information properties.
@@ -1586,6 +1706,12 @@ Atticus Geiger, Zhengxuan Wu, Christopher Potts, Thomas Icard, and Noah~D. Goodm
 \newblock In \emph{Conference on Causal Learning and Reasoning}, volume 236 of \emph{PMLR}, 2024.
 \newblock \doi{10.48550/arXiv.2303.02536}.
 \newblock \href{https://arxiv.org/abs/2303.02536}{arXiv:2303.02536}.
+
+\bibitem[Covert et~al.(2020)Covert, Lundberg, and Lee]{ltint-covert2020}
+Ian~C. Covert, Scott Lundberg, and Su-In Lee.
+\newblock Understanding global feature contributions with additive importance measures.
+\newblock In \emph{Advances in Neural Information Processing Systems 33}, 2020.
+\newblock \url{https://arxiv.org/abs/2004.00668v2}.
 
 \bibitem[Eckart and Young(1936)]{c4-ey}
 Carl Eckart and Gale Young.
@@ -1752,17 +1878,23 @@ Andrea Gesmundo and Kaitlin Maile.
 \newblock \href{https://arxiv.org/abs/2308.06103}{arXiv:2308.06103}, 2023.
 \newblock \url{https://doi.org/10.48550/arxiv.2308.06103}.
 
-\bibitem[Ahmad et~al.(2026)Ahmad, Seth, and Sankarapu]{c5-ahmad}
-Areeb Ahmad, Pratinav Seth, and Vinay~Kumar Sankarapu.
-\newblock Every ablation is a dose: Counterweights and the semblance of self-repair.
-\newblock \href{https://arxiv.org/abs/2610.02173}{arXiv:2610.02173}, 2026.
-\newblock \url{https://doi.org/10.48550/arxiv.2610.02173}.
+\bibitem[Khanzadeh et~al.(2026)Khanzadeh, Platnick, Alirezaie, and Rahnama]{c5-khanzadeh}
+Sourena Khanzadeh, Daniel Platnick, Marjan Alirezaie, and Hossein Rahnama.
+\newblock Certifying interventional agreement among observationally equivalent causal models.
+\newblock \href{https://arxiv.org/abs/2609.32247}{arXiv:2609.32247}, 2026.
+\newblock \url{https://doi.org/10.48550/arxiv.2609.32247}.
 
 \bibitem[Gong et~al.(2026)Gong, Lu, Wang, Zhang, Wang, Zeng, Xiao, Yuen, and Lim]{c5-gong}
 Zhiren Gong, He~Lu, Tiantong Wang, Yichi Zhang, Yixin Wang, Zihao Zeng, Ming Xiao, Chau Yuen, and Wei Yang~Bryan Lim.
 \newblock Conditional co-ablation: Recovering self-repair backups in transformer circuits.
 \newblock \href{https://arxiv.org/abs/2607.01940}{arXiv:2607.01940}, 2026.
 \newblock \url{https://doi.org/10.48550/arxiv.2607.01940}.
+
+\bibitem[Ahmad et~al.(2026)Ahmad, Seth, and Sankarapu]{c5-ahmad}
+Areeb Ahmad, Pratinav Seth, and Vinay~Kumar Sankarapu.
+\newblock Every ablation is a dose: Counterweights and the semblance of self-repair.
+\newblock \href{https://arxiv.org/abs/2610.02173}{arXiv:2610.02173}, 2026.
+\newblock \url{https://doi.org/10.48550/arxiv.2610.02173}.
 
 \bibitem[Denis and Esposito(2006)]{p06-denis2006}
 Fran{\c c}ois Denis and Yann Esposito.
@@ -1818,6 +1950,11 @@ Raymond Reiter.
 \newblock \emph{Artificial Intelligence}, 32:\penalty0 57--95, 1987.
 \newblock \doi{10.1016/0004-3702(87)90062-2}.
 
+\bibitem[Adolfi et~al.(2025)Adolfi, Vilas, and Wareham]{p06-adolfi2025}
+Federico Adolfi, Martina~G. Vilas, and Todd Wareham.
+\newblock The computational complexity of circuit discovery for inner interpretability, 2025.
+\newblock International Conference on Learning Representations.
+
 \bibitem[Zhang et~al.(2017)Zhang, Bengio, Hardt, Recht, and Vinyals]{p06-zhang2017}
 Chiyuan Zhang, Samy Bengio, Moritz Hardt, Benjamin Recht, and Oriol Vinyals.
 \newblock Understanding deep learning requires rethinking generalization.
@@ -1843,6 +1980,19 @@ Akihiro Maeda, Takuma Torii, Yohei Oseki, and Shohei Hidaka.
 \newblock \emph{Transactions of the Japanese Society for Artificial Intelligence}, 41\penalty0 (4):\penalty0 AN40--A, 2026.
 \newblock \doi{10.1527/tjsai.41-4_AN40-A}.
 \newblock In Japanese.
+
+\bibitem[Cifuentes(2026)]{ltint-cifuentes2026}
+Santiago Cifuentes.
+\newblock Approximate homomorphisms and convergent representations in transducers.
+\newblock \url{https://arxiv.org/abs/2608.20428v1}, 2026.
+\newblock \url{https://doi.org/10.48550/arxiv.2608.20428}.
+
+\bibitem[Merrill et~al.(2022)Merrill, Warstadt, and Linzen]{ltint-merrill2022}
+William Merrill, Alex Warstadt, and Tal Linzen.
+\newblock Entailment semantics can be extracted from an ideal language model.
+\newblock In \emph{Proceedings of the 26th Conference on Computational Natural Language Learning}, pages 176--193, 2022.
+\newblock \doi{10.18653/v1/2022.conll-1.13}.
+\newblock Version with the erratum of October 2023, \url{https://aclanthology.org/2022.conll-1.13/}.
 
 \bibitem[Yang(2026)]{g10-yang2026}
 Dekun Yang.
@@ -1918,6 +2068,24 @@ Gaoang Bian and Alessandro Abate.
 \newblock In \emph{Foundations of Software Science and Computation Structures}, pages 321--337, 2017.
 \newblock \doi{10.1007/978-3-662-54458-7_19}.
 \newblock URL \url{https://arxiv.org/abs/1701.04547}.
+
+\bibitem[Polyak and Tsypkin(1973)]{ltint-polyak1973}
+B.~T. Polyak and Ya.~Z. Tsypkin.
+\newblock Pseudogradient adaptation and training algorithms.
+\newblock \emph{Avtomatika i Telemekhanika}, \penalty0 (3):\penalty0 45--68, 1973.
+\newblock In Russian.
+
+\bibitem[Polyak and Tsypkin(1980)]{ltint-polyak1980}
+B.~T. Polyak and Ya.~Z. Tsypkin.
+\newblock Optimal pseudogradient adaptation algorithms.
+\newblock \emph{Avtomatika i Telemekhanika}, \penalty0 (8):\penalty0 74--84, 1980.
+\newblock In Russian, \url{https://www.mathnet.ru/eng/at7155}.
+
+\bibitem[Bertsekas and Tsitsiklis(2000)]{ltint-bertsekas2000}
+Dimitri~P. Bertsekas and John~N. Tsitsiklis.
+\newblock Gradient convergence in gradient methods with errors.
+\newblock \emph{SIAM Journal on Optimization}, 10\penalty0 (3):\penalty0 627--642, 2000.
+\newblock \doi{10.1137/S1052623497331063}.
 
 \bibitem[Robbins and Siegmund(1971)]{pci-robbins1971siegmund}
 H.~Robbins and D.~Siegmund.

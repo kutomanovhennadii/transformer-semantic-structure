@@ -76,46 +76,41 @@ theorem accommodative_homomorphism_descent {E₁ : Type*} [NormedAddCommGroup E�
 
 /-- The estimate of the defect at one step of training. -/
 theorem accommodative_homomorphism_step (L : PredictionSetting Ω Tok E)
-    (P : TracedExecution A X θ) (K : P.DeclaredCovering) (W : ℕ → C.History → ExecutionWays.{r}) (η χ M : ℝ) (t₀ : ℕ)
-    (ε j : ℕ → ℝ) (H : AccommodationConditions L P K W η χ M t₀ ε j) (t : ℕ) (ht : t₀ ≤ t) :
-    X.defect (θ (t + 1)) ≤ X.defect (θ t) - η * χ * savingError X W θ t +
-      accommodationRemainder L θ H.route η M ε j t := by
+    (P : TracedExecution A X θ) (K : P.DeclaredCovering) (W : ℕ → C.History → ExecutionWays.{r})
+    (a : ℕ → ℝ) (M : ℝ) (t₀ : ℕ) (e ν j : ℕ → ℝ)
+    (H : StepAccommodation L P K W a M t₀ e ν j) (t : ℕ) (ht : t₀ ≤ t) :
+    X.defect (θ (t + 1)) ≤ X.defect (θ t) - a t * savingError X W θ t +
+      accommodationRemainder θ H.route M e j t + ν t := by
   classical
   by_cases hRC : RouteChange H.route θ t
   · have h := H.changed t ht hRC
-    have : accommodationRemainder L θ H.route η M ε j t = j t := by
+    have : accommodationRemainder θ H.route M e j t = j t := by
       unfold accommodationRemainder; rw [if_pos hRC]
     rw [this]; exact h
-  · have hη : 0 < η := H.training.step_pos
-    haveI : CompleteSpace E := FiniteDimensional.complete ℝ E
-    have hstep : θ (t + 1) = θ t - η • gradient L.R (θ t) := H.training.step t
+  · haveI : CompleteSpace E := FiniteDimensional.complete ℝ E
+    have hstep : θ (t + 1) = θ t - (1 : ℝ) • (θ t - θ (t + 1)) := by rw [one_smul, sub_sub_cancel]
     have hsm := H.differentiable t ht hRC
     have hlip := H.lipschitz t ht hRC
     rw [hstep] at hsm hlip
-    have hdesc : ‖X.Y (θ (t + 1))‖ ^ 2 ≤ ‖X.Y (θ t)‖ ^ 2 -
-        η * @inner ℝ E _ (gradient (fun z => ‖X.Y z‖ ^ 2) (θ t)) (gradient L.R (θ t)) +
-          M / 2 * η ^ 2 * ‖gradient L.R (θ t)‖ ^ 2 := by
-      rw [hstep]
-      exact accommodative_homomorphism_descent (fun z => ‖X.Y z‖ ^ 2) (θ t)
-        (gradient L.R (θ t)) η M hη H.M_nonneg hsm hlip
-    have hc := H.consistent t ht hRC
-    have hr : accommodationRemainder L θ H.route η M ε j t =
-        η * ε t + M * η ^ 2 / 2 * ‖gradient L.R (θ t)‖ ^ 2 := by
+    have hdesc := accommodative_homomorphism_descent (fun z => ‖X.Y z‖ ^ 2) (θ t)
+      (θ t - θ (t + 1)) 1 M one_pos H.M_nonneg hsm hlip
+    rw [← hstep, norm_sub_rev (θ t)] at hdesc
+    have hc := H.directed t ht hRC
+    have hr : accommodationRemainder θ H.route M e j t = e t + M / 2 * ‖θ (t + 1) - θ t‖ ^ 2 := by
       unfold accommodationRemainder; rw [if_neg hRC]
     rw [hr, (X.defect_eq_norm_sq (θ (t + 1))).1, (X.defect_eq_norm_sq (θ t)).1]
-    have h2 := mul_le_mul_of_nonneg_left hc hη.le
-    nlinarith [hdesc, h2]
+    beta_reduce at hdesc
+    linarith
 
 /-- The remainder is nonnegative. -/
 theorem accommodative_homomorphism_remainder_nonneg (L : PredictionSetting Ω Tok E)
-    (P : TracedExecution A X θ) (K : P.DeclaredCovering) (W : ℕ → C.History → ExecutionWays.{r}) (η χ M : ℝ) (t₀ : ℕ)
-    (ε j : ℕ → ℝ) (H : AccommodationConditions L P K W η χ M t₀ ε j) (t : ℕ) :
-    0 ≤ accommodationRemainder L θ H.route η M ε j t := by
+    (P : TracedExecution A X θ) (K : P.DeclaredCovering) (W : ℕ → C.History → ExecutionWays.{r})
+    (a : ℕ → ℝ) (M : ℝ) (t₀ : ℕ) (e ν j : ℕ → ℝ)
+    (H : StepAccommodation L P K W a M t₀ e ν j) (t : ℕ) :
+    0 ≤ accommodationRemainder θ H.route M e j t := by
   classical
-  have hη : 0 < η := H.training.step_pos
-  have hnn : 0 ≤ η * ε t + M * η ^ 2 / 2 * ‖gradient L.R (θ t)‖ ^ 2 :=
-    add_nonneg (mul_nonneg hη.le (H.ε_nonneg t))
-      (mul_nonneg (div_nonneg (mul_nonneg H.M_nonneg (sq_nonneg η)) (by norm_num)) (sq_nonneg _))
+  have hnn : 0 ≤ e t + M / 2 * ‖θ (t + 1) - θ t‖ ^ 2 :=
+    add_nonneg (H.e_nonneg t) (mul_nonneg (div_nonneg H.M_nonneg (by norm_num)) (sq_nonneg _))
   unfold accommodationRemainder
   split_ifs with h
   · exact H.j_nonneg t
@@ -123,23 +118,21 @@ theorem accommodative_homomorphism_remainder_nonneg (L : PredictionSetting Ω To
 
 /-- The remainder is summable. -/
 theorem accommodative_homomorphism_remainder_summable (L : PredictionSetting Ω Tok E)
-    (P : TracedExecution A X θ) (K : P.DeclaredCovering) (W : ℕ → C.History → ExecutionWays.{r}) (η χ M : ℝ) (t₀ : ℕ)
-    (ε j : ℕ → ℝ) (H : AccommodationConditions L P K W η χ M t₀ ε j) :
-    Summable (accommodationRemainder L θ H.route η M ε j) := by
+    (P : TracedExecution A X θ) (K : P.DeclaredCovering) (W : ℕ → C.History → ExecutionWays.{r})
+    (a : ℕ → ℝ) (M : ℝ) (t₀ : ℕ) (e ν j : ℕ → ℝ)
+    (H : StepAccommodation L P K W a M t₀ e ν j) :
+    Summable (accommodationRemainder θ H.route M e j) := by
   classical
-  have hη : 0 < η := H.training.step_pos
-  have hsq : Summable (fun t => ‖gradient L.R (θ t)‖ ^ 2) :=
-    (risk_decrease L η H.Λ θ H.training).2.1.1
-  have hb : Summable (fun t => j t + (η * ε t + M * η ^ 2 / 2 * ‖gradient L.R (θ t)‖ ^ 2)) :=
-    H.j_summable.add ((H.ε_summable.mul_left η).add (hsq.mul_left (M * η ^ 2 / 2)))
+  have hb : Summable (fun t => j t + (e t + M / 2 * ‖θ (t + 1) - θ t‖ ^ 2)) :=
+    H.j_summable.add (H.e_summable.add (H.energy.mul_left (M / 2)))
   refine Summable.of_nonneg_of_le
-    (fun t => accommodative_homomorphism_remainder_nonneg L P K W η χ M t₀ ε j H t) (fun t => ?_) hb
-  have hnn : 0 ≤ η * ε t + M * η ^ 2 / 2 * ‖gradient L.R (θ t)‖ ^ 2 :=
-    add_nonneg (mul_nonneg hη.le (H.ε_nonneg t))
-      (mul_nonneg (div_nonneg (mul_nonneg H.M_nonneg (sq_nonneg η)) (by norm_num)) (sq_nonneg _))
+    (fun t => accommodative_homomorphism_remainder_nonneg L P K W a M t₀ e ν j H t)
+    (fun t => ?_) hb
+  have h2 : 0 ≤ M / 2 * ‖θ (t + 1) - θ t‖ ^ 2 :=
+    mul_nonneg (div_nonneg H.M_nonneg (by norm_num)) (sq_nonneg _)
   unfold accommodationRemainder
   split_ifs with h
-  · linarith
+  · linarith [H.e_nonneg t]
   · linarith [H.j_nonneg t]
 
 /-- The tail of a summable series is its first term and the tail after it. -/
@@ -152,129 +145,152 @@ theorem accommodative_homomorphism_tail {ρ : ℕ → ℝ} (hρ : Summable ρ) (
   refine tsum_congr fun k => ?_
   rw [show t + (k + 1) = t + 1 + k by omega]
 
-/-- The bound of the defect is nonnegative and not less than the defect. -/
-theorem accommodative_homomorphism_bound_nonneg (ρ : ℕ → ℝ) (hρ : ∀ t, 0 ≤ ρ t) (t : ℕ) :
-    X.defect (θ t) ≤ defectBound X θ ρ t ∧ 0 ≤ defectBound X θ ρ t := by
+/-- The defect is at most its bound without the tail of the series of the noise. -/
+theorem accommodative_homomorphism_bound_ge (ρ ν : ℕ → ℝ) (N : ℝ) (hρ : ∀ t, 0 ≤ ρ t) (t : ℕ) :
+    X.defect (θ t) ≤ defectBound X θ ρ ν N t - (N - ∑ k ∈ range t, ν k) := by
   have h0 : 0 ≤ ∑' k, ρ (t + k) := tsum_nonneg fun k => hρ _
-  have hd := accommodative_homomorphism_defect_nonneg (X := X) (θ t)
   unfold defectBound
-  exact ⟨le_add_of_nonneg_right h0, add_nonneg hd h0⟩
+  linarith
 
 /-- The nonincreasing bound of the defect: the inequality of the step. -/
 theorem accommodative_homomorphism_bound_step (L : PredictionSetting Ω Tok E)
-    (P : TracedExecution A X θ) (K : P.DeclaredCovering) (W : ℕ → C.History → ExecutionWays.{r}) (η χ M : ℝ) (t₀ : ℕ)
-    (ε j : ℕ → ℝ) (H : AccommodationConditions L P K W η χ M t₀ ε j) (t : ℕ) (ht : t₀ ≤ t) :
-    defectBound X θ (accommodationRemainder L θ H.route η M ε j) (t + 1) ≤
-      defectBound X θ (accommodationRemainder L θ H.route η M ε j) t -
-        η * χ * savingError X W θ t := by
-  have hρs := accommodative_homomorphism_remainder_summable L P K W η χ M t₀ ε j H
-  have h1 := accommodative_homomorphism_step L P K W η χ M t₀ ε j H t ht
+    (P : TracedExecution A X θ) (K : P.DeclaredCovering) (W : ℕ → C.History → ExecutionWays.{r})
+    (a : ℕ → ℝ) (M : ℝ) (t₀ : ℕ) (e ν j : ℕ → ℝ)
+    (H : StepAccommodation L P K W a M t₀ e ν j) (t : ℕ) (ht : t₀ ≤ t) :
+    defectBound X θ (accommodationRemainder θ H.route M e j) ν H.noiseSum (t + 1) ≤
+      defectBound X θ (accommodationRemainder θ H.route M e j) ν H.noiseSum t -
+        a t * savingError X W θ t := by
+  have hρs := accommodative_homomorphism_remainder_summable L P K W a M t₀ e ν j H
+  have h1 := accommodative_homomorphism_step L P K W a M t₀ e ν j H t ht
   have h2 := accommodative_homomorphism_tail hρs t
   unfold defectBound
-  rw [h2]
+  rw [h2, Finset.sum_range_succ]
   linarith
 
-/-- Convergence of the nonincreasing bound under a divergent sum of the savings. -/
-theorem accommodative_homomorphism_limit (D S g ρ : ℕ → ℝ) (a : ℝ) (t₀ : ℕ) (ha : 0 < a)
-    (hD0 : ∀ t, 0 ≤ D t) (hρ0 : ∀ t, 0 ≤ ρ t) (hg0 : ∀ t, 0 ≤ g t)
-    (hS : ∀ t, g t * D t ≤ S t)
-    (hstep : ∀ t, t₀ ≤ t → D (t + 1) + ∑' k, ρ (t + 1 + k) ≤ D t + ∑' k, ρ (t + k) - a * S t)
-    (hG : Tendsto (fun n => ∑ t ∈ range n, g t) atTop atTop) :
-    Tendsto (fun t => D t + ∑' k, ρ (t + k)) atTop (𝓝 0) := by
-  set B : ℕ → ℝ := fun t => D t + ∑' k, ρ (t + k) with hB
-  have hT0 : ∀ t, 0 ≤ ∑' k, ρ (t + k) := fun t => tsum_nonneg fun k => hρ0 _
-  have hB0 : ∀ t, 0 ≤ B t := fun t => add_nonneg (hD0 t) (hT0 t)
-  have hS0 : ∀ t, 0 ≤ S t := fun t => (mul_nonneg (hg0 t) (hD0 t)).trans (hS t)
-  have hBstep : ∀ t, t₀ ≤ t → B (t + 1) ≤ B t - a * S t := fun t ht => hstep t ht
-  have htele : ∀ T, t₀ ≤ T → ∀ n, a * ∑ k ∈ range n, S (T + k) ≤ B T - B (T + n) := by
-    intro T hT n
-    induction n with
-    | zero => simp
-    | succ n ih =>
-      rw [Finset.sum_range_succ, mul_add]
-      have h1 := hBstep (T + n) (by omega)
-      have e : T + (n + 1) = T + n + 1 := by omega
-      rw [e]; linarith
+/-- The bound of the defect converges, and the defect has the same limit. -/
+theorem accommodative_homomorphism_converges (D S ρ ν a : ℕ → ℝ) (N : ℝ) (t₀ : ℕ)
+    (ha : ∀ t, 0 ≤ a t) (hD0 : ∀ t, 0 ≤ D t) (hS0 : ∀ t, 0 ≤ S t)
+    (hN : Tendsto (fun n => ∑ t ∈ range n, ν t) atTop (𝓝 N)) (B : ℕ → ℝ)
+    (hB : ∀ t, B t = D t + ∑' k, ρ (t + k) + (N - ∑ k ∈ range t, ν k))
+    (hstep : ∀ t, t₀ ≤ t → B (t + 1) ≤ B t - a t * S t) :
+    ∃ ℓ : ℝ, 0 ≤ ℓ ∧ Tendsto B atTop (𝓝 ℓ) ∧ Tendsto D atTop (𝓝 ℓ) ∧ ∀ t, t₀ ≤ t → ℓ ≤ B t := by
+  have htail : Tendsto (fun t => ∑' k, ρ (t + k)) atTop (𝓝 0) :=
+    (tendsto_sum_nat_add ρ).congr fun t => tsum_congr fun k => by rw [add_comm]
+  have hnoise : Tendsto (fun t => N - ∑ k ∈ range t, ν k) atTop (𝓝 0) := by
+    have := (tendsto_const_nhds (x := N)).sub hN
+    rwa [sub_self] at this
+  have hrest : Tendsto (fun t => ∑' k, ρ (t + k) + (N - ∑ k ∈ range t, ν k)) atTop (𝓝 0) := by
+    have := htail.add hnoise
+    rwa [add_zero] at this
+  obtain ⟨c, hc⟩ := hrest.bddBelow_range
+  have hcB : ∀ t, c ≤ B t := fun t => by
+    have h1 : c ≤ ∑' k, ρ (t + k) + (N - ∑ k ∈ range t, ν k) := hc ⟨t, rfl⟩
+    rw [hB]
+    linarith [hD0 t]
   have hanti : Antitone (fun n => B (n + t₀)) := by
     refine antitone_nat_of_succ_le fun n => ?_
-    have h1 := hBstep (n + t₀) (by omega)
-    have h2 := mul_nonneg ha.le (hS0 (n + t₀))
+    have h1 := hstep (n + t₀) (by omega)
+    have h2 := mul_nonneg (ha (n + t₀)) (hS0 (n + t₀))
     have e : n + 1 + t₀ = n + t₀ + 1 := by omega
     show B (n + 1 + t₀) ≤ B (n + t₀)
     rw [e]; linarith
-  have hbdd : BddBelow (Set.range fun n => B (n + t₀)) :=
-    ⟨0, by rintro _ ⟨n, rfl⟩; exact hB0 _⟩
+  have hbdd : BddBelow (Set.range fun n => B (n + t₀)) := ⟨c, by rintro _ ⟨n, rfl⟩; exact hcB _⟩
   have hlim' := tendsto_atTop_ciInf hanti hbdd
-  set ℓ := ⨅ n, B (n + t₀) with hℓ
+  obtain ⟨ℓ, hℓ⟩ : ∃ ℓ, ℓ = ⨅ n, B (n + t₀) := ⟨_, rfl⟩
+  rw [← hℓ] at hlim'
   have hBl : Tendsto B atTop (𝓝 ℓ) := (tendsto_add_atTop_iff_nat t₀).1 hlim'
-  have hℓ0 : 0 ≤ ℓ := ge_of_tendsto' hBl hB0
-  have htail : Tendsto (fun t => ∑' k, ρ (t + k)) atTop (𝓝 0) :=
-    (tendsto_sum_nat_add ρ).congr fun t => tsum_congr fun k => by rw [add_comm]
   have hDl : Tendsto D atTop (𝓝 ℓ) := by
-    have h1 := hBl.sub htail
+    have h1 := hBl.sub hrest
     rw [sub_zero] at h1
-    exact h1.congr fun t => by simp only [hB]; ring
+    exact h1.congr fun t => by rw [hB]; ring
+  refine ⟨ℓ, ge_of_tendsto' hDl hD0, hBl, hDl, fun t ht => ?_⟩
+  have h1 := hanti.le_of_tendsto hlim' (t - t₀)
+  have e : t - t₀ + t₀ = t := by omega
+  simpa only [e] using h1
+
+/-- The sum of the steps weighted by the errors is bounded by the fall of the bound. -/
+theorem accommodative_homomorphism_telescope (B S a : ℕ → ℝ) (t₀ : ℕ)
+    (hstep : ∀ t, t₀ ≤ t → B (t + 1) ≤ B t - a t * S t) (T : ℕ) (hT : t₀ ≤ T) (n : ℕ) :
+    ∑ k ∈ range n, a (T + k) * S (T + k) ≤ B T - B (T + n) := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [Finset.sum_range_succ]
+    have h1 := hstep (T + n) (by omega)
+    have e : T + (n + 1) = T + n + 1 := by omega
+    rw [e]; linarith
+
+/-- Convergence of the nonincreasing bound under a divergent weighted sum of the savings. -/
+theorem accommodative_homomorphism_limit (D S g ρ ν a : ℕ → ℝ) (N : ℝ) (t₀ : ℕ)
+    (ha : ∀ t, 0 ≤ a t) (hD0 : ∀ t, 0 ≤ D t) (hg0 : ∀ t, 0 ≤ g t) (hS : ∀ t, g t * D t ≤ S t)
+    (hN : Tendsto (fun n => ∑ t ∈ range n, ν t) atTop (𝓝 N)) (B : ℕ → ℝ)
+    (hB : ∀ t, B t = D t + ∑' k, ρ (t + k) + (N - ∑ k ∈ range t, ν k))
+    (hstep : ∀ t, t₀ ≤ t → B (t + 1) ≤ B t - a t * S t)
+    (hG : Tendsto (fun n => ∑ t ∈ range n, a t * g t) atTop atTop) :
+    Tendsto B atTop (𝓝 0) ∧ Tendsto D atTop (𝓝 0) := by
+  have hS0 : ∀ t, 0 ≤ S t := fun t => (mul_nonneg (hg0 t) (hD0 t)).trans (hS t)
+  obtain ⟨ℓ, hℓ0, hBl, hDl, hℓB⟩ := accommodative_homomorphism_converges D S ρ ν a N t₀ ha hD0
+    hS0 hN B hB hstep
   have hℓ_eq : ℓ = 0 := by
     by_contra hne
     have hℓpos : 0 < ℓ := lt_of_le_of_ne hℓ0 (Ne.symm hne)
-    obtain ⟨N, hN⟩ := eventually_atTop.1 (hDl.eventually (lt_mem_nhds (half_lt_self hℓpos)))
-    have hTt₀ : t₀ ≤ max N t₀ := le_max_right _ _
-    have hTN : ∀ t, max N t₀ ≤ t → ℓ / 2 < D t := fun t ht => hN t ((le_max_left _ _).trans ht)
-    have hbd : ∀ n, ∑ t ∈ range (max N t₀ + n), g t ≤
-        ∑ t ∈ range (max N t₀), g t + B (max N t₀) / (a * (ℓ / 2)) := by
+    obtain ⟨T₁, hT₁⟩ := eventually_atTop.1 (hDl.eventually (lt_mem_nhds (half_lt_self hℓpos)))
+    obtain ⟨T, hTdef⟩ : ∃ T, T = max T₁ t₀ := ⟨_, rfl⟩
+    have hTt₀ : t₀ ≤ T := hTdef ▸ le_max_right _ _
+    have hTN : ∀ t, T ≤ t → ℓ / 2 < D t := fun t ht =>
+      hT₁ t ((le_max_left _ _).trans (hTdef ▸ ht))
+    have hpos : 0 < ℓ / 2 := by positivity
+    have hbd : ∀ n, ∑ t ∈ range (T + n), a t * g t ≤
+        ∑ t ∈ range T, a t * g t + (B T - ℓ) / (ℓ / 2) := by
       intro n
       rw [Finset.sum_range_add]
-      have hpos : 0 < a * (ℓ / 2) := by positivity
-      have h1 : a * (ℓ / 2) * ∑ k ∈ range n, g (max N t₀ + k) ≤ B (max N t₀) := by
-        calc a * (ℓ / 2) * ∑ k ∈ range n, g (max N t₀ + k)
-            = ∑ k ∈ range n, a * (ℓ / 2) * g (max N t₀ + k) := by rw [Finset.mul_sum]
-          _ ≤ ∑ k ∈ range n, a * S (max N t₀ + k) := Finset.sum_le_sum fun k _ => by
-              have h2 := hTN (max N t₀ + k) (by omega)
-              have h5 : g (max N t₀ + k) * (ℓ / 2) ≤ S (max N t₀ + k) :=
-                (mul_le_mul_of_nonneg_left h2.le (hg0 _)).trans (hS _)
-              nlinarith [mul_le_mul_of_nonneg_left h5 ha.le]
-          _ = a * ∑ k ∈ range n, S (max N t₀ + k) := by rw [Finset.mul_sum]
-          _ ≤ B (max N t₀) - B (max N t₀ + n) := htele _ hTt₀ n
-          _ ≤ B (max N t₀) := by linarith [hB0 (max N t₀ + n)]
-      have h2 : ∑ k ∈ range n, g (max N t₀ + k) ≤ B (max N t₀) / (a * (ℓ / 2)) := by
-        rw [le_div_iff₀ hpos]; linarith
+      have h1 : (∑ k ∈ range n, a (T + k) * g (T + k)) * (ℓ / 2) ≤ B T - ℓ := by
+        calc (∑ k ∈ range n, a (T + k) * g (T + k)) * (ℓ / 2)
+            = ∑ k ∈ range n, a (T + k) * (g (T + k) * (ℓ / 2)) := by
+              rw [Finset.sum_mul]
+              exact Finset.sum_congr rfl fun k _ => by ring
+          _ ≤ ∑ k ∈ range n, a (T + k) * S (T + k) := by
+              refine Finset.sum_le_sum fun k _ => mul_le_mul_of_nonneg_left ?_ (ha _)
+              exact (mul_le_mul_of_nonneg_left (hTN (T + k) (by omega)).le (hg0 _)).trans (hS _)
+          _ ≤ B T - B (T + n) := accommodative_homomorphism_telescope B S a t₀ hstep T hTt₀ n
+          _ ≤ B T - ℓ := by linarith [hℓB (T + n) (by omega)]
+      have h2 : ∑ k ∈ range n, a (T + k) * g (T + k) ≤ (B T - ℓ) / (ℓ / 2) :=
+        (le_div_iff₀ hpos).2 h1
       linarith
-    have hlim := (tendsto_add_atTop_iff_nat (max N t₀)).2 hG
+    have hlim := (tendsto_add_atTop_iff_nat T).2 hG
     obtain ⟨n, hn⟩ := (hlim.eventually_gt_atTop
-      (∑ t ∈ range (max N t₀), g t + B (max N t₀) / (a * (ℓ / 2)))).exists
-    have hn' : ∑ t ∈ range (max N t₀), g t + B (max N t₀) / (a * (ℓ / 2)) <
-        ∑ t ∈ range (max N t₀ + n), g t := by
-      simpa only [add_comm n (max N t₀)] using hn
+      (∑ t ∈ range T, a t * g t + (B T - ℓ) / (ℓ / 2))).exists
+    have hn' : ∑ t ∈ range T, a t * g t + (B T - ℓ) / (ℓ / 2) <
+        ∑ t ∈ range (T + n), a t * g t := by
+      simpa only [add_comm n T] using hn
     exact absurd (hbd n) (not_le.2 hn')
-  rw [hℓ_eq] at hBl
-  exact hBl
+  rw [hℓ_eq] at hBl hDl
+  exact ⟨hBl, hDl⟩
 
-/-- The summability of the defect from the step on, under a lower bound of the saving. -/
-theorem accommodative_homomorphism_sum (D S ρ : ℕ → ℝ) (a g₀ : ℝ) (t₁ : ℕ) (ha : 0 < a)
-    (hg₀ : 0 < g₀) (hD0 : ∀ t, 0 ≤ D t) (hρ0 : ∀ t, 0 ≤ ρ t)
+/-- The weighted summability of the defect from the step on, under a lower bound of the saving. -/
+theorem accommodative_homomorphism_sum (D S ρ ν a : ℕ → ℝ) (N g₀ : ℝ) (t₁ : ℕ)
+    (hg₀ : 0 < g₀) (ha : ∀ t, 0 ≤ a t) (hD0 : ∀ t, 0 ≤ D t) (hS0 : ∀ t, 0 ≤ S t)
+    (hN : Tendsto (fun n => ∑ t ∈ range n, ν t) atTop (𝓝 N)) (B : ℕ → ℝ)
+    (hB : ∀ t, B t = D t + ∑' k, ρ (t + k) + (N - ∑ k ∈ range t, ν k))
     (hS : ∀ t, t₁ ≤ t → g₀ * D t ≤ S t)
-    (hstep : ∀ t, t₁ ≤ t → D (t + 1) + ∑' k, ρ (t + 1 + k) ≤ D t + ∑' k, ρ (t + k) - a * S t) :
-    Summable (fun t => D (t₁ + t)) ∧
-      a * g₀ * ∑' t, D (t₁ + t) ≤ D t₁ + ∑' k, ρ (t₁ + k) := by
-  set B : ℕ → ℝ := fun t => D t + ∑' k, ρ (t + k) with hB
-  have hB0 : ∀ t, 0 ≤ B t := fun t => add_nonneg (hD0 t) (tsum_nonneg fun k => hρ0 _)
-  have hpart : ∀ n, ∑ k ∈ range n, a * g₀ * D (t₁ + k) ≤ B t₁ - B (t₁ + n) := by
-    intro n
-    induction n with
-    | zero => simp
-    | succ n ih =>
-      rw [Finset.sum_range_succ]
-      have h1 : B (t₁ + n + 1) ≤ B (t₁ + n) - a * S (t₁ + n) := hstep (t₁ + n) (by omega)
-      have h2 := mul_le_mul_of_nonneg_left (hS (t₁ + n) (by omega)) ha.le
-      have e : t₁ + (n + 1) = t₁ + n + 1 := by omega
-      rw [e]; nlinarith
-  have hbound : ∀ n, ∑ k ∈ range n, a * g₀ * D (t₁ + k) ≤ B t₁ := fun n => by
-    linarith [hpart n, hB0 (t₁ + n)]
-  have hf0 : ∀ k, 0 ≤ a * g₀ * D (t₁ + k) := fun k =>
-    mul_nonneg (mul_nonneg ha.le hg₀.le) (hD0 _)
+    (hstep : ∀ t, t₁ ≤ t → B (t + 1) ≤ B t - a t * S t) :
+    Summable (fun t => a (t₁ + t) * D (t₁ + t)) ∧
+      g₀ * ∑' t, a (t₁ + t) * D (t₁ + t) ≤ B t₁ := by
+  obtain ⟨ℓ, hℓ0, -, -, hℓB⟩ := accommodative_homomorphism_converges D S ρ ν a N t₁ ha hD0
+    hS0 hN B hB hstep
+  have hf0 : ∀ k, 0 ≤ g₀ * (a (t₁ + k) * D (t₁ + k)) := fun k =>
+    mul_nonneg hg₀.le (mul_nonneg (ha _) (hD0 _))
+  have hbound : ∀ n, ∑ k ∈ range n, g₀ * (a (t₁ + k) * D (t₁ + k)) ≤ B t₁ := fun n => by
+    have h1 := accommodative_homomorphism_telescope B S a t₁ hstep t₁ le_rfl n
+    have h2 : ∑ k ∈ range n, g₀ * (a (t₁ + k) * D (t₁ + k)) ≤
+        ∑ k ∈ range n, a (t₁ + k) * S (t₁ + k) := by
+      refine Finset.sum_le_sum fun k _ => ?_
+      have h3 := mul_le_mul_of_nonneg_left (hS (t₁ + k) (by omega)) (ha (t₁ + k))
+      calc _ = a (t₁ + k) * (g₀ * D (t₁ + k)) := by ring
+        _ ≤ _ := h3
+    linarith [hℓB (t₁ + n) (by omega)]
   have hsum := summable_of_sum_range_le hf0 hbound
-  have hne : a * g₀ ≠ 0 := (mul_pos ha hg₀).ne'
-  refine ⟨(summable_mul_left_iff hne).1 hsum, ?_⟩
+  refine ⟨(summable_mul_left_iff hg₀.ne').1 hsum, ?_⟩
   have := Real.tsum_le_of_sum_range_le hf0 hbound
   rwa [tsum_mul_left] at this
 
@@ -614,114 +630,6 @@ theorem accommodative_homomorphism_traced {P : TracedExecution A X θ} {t : ℕ}
     exact P.read_traced t h i r p0 (by simpa using ha)
 
 end Data
-
-/-! ### Lemma 803. Sufficient criteria of consistency -/
-
-section Criteria
-variable {Ω : Type z} [Fintype Ω] {Tok : Type z} [Fintype Tok] [DecidableEq Tok]
-  {E : Type s} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-  {L : PredictionSetting Ω Tok E} {C : TrialCatalog.{z}} {X : CatalogExecution C E}
-  [∀ i, CompleteSpace (X.Port i)] {θ : ℕ → E} {I : Set ℕ}
-open ContinuousLinearMap (adjoint)
-
-/-- The sum of the squared norms of the blocks of a history in the vector of discrepancies is
-its weighted mean square error. -/
-theorem sufficient_criteria_weightedBlocks {C₁ : TrialCatalog.{z}} {Θ₁ : Type s}
-    (X₁ : CatalogExecution C₁ Θ₁) (G : C₁.History → ℝ) (θ₁ : Θ₁) :
-    weightedBlocks (X := X₁) G (X₁.Y θ₁) = ∑ h, C₁.μ h * G h * X₁.e θ₁ h := by
-  have hY : ∀ i : C₁.Index, ‖X₁.Y θ₁ i‖ ^ 2 = C₁.weight i * ‖X₁.y θ₁ i‖ ^ 2 := by
-    intro i
-    simp only [CatalogExecution.Y, WithLp.equiv_symm_pi_apply]
-    rw [norm_smul, mul_pow, Real.norm_eq_abs, sq_abs,
-      Real.sq_sqrt (show 0 ≤ C₁.weight i from (mul_pos (C₁.μ_pos _) (C₁.lam_pos _ _)).le)]
-  unfold weightedBlocks
-  refine Finset.sum_congr rfl fun h _ => ?_
-  have h1 : ∑ j, ‖X₁.Y θ₁ ⟨h, j⟩‖ ^ 2 = C₁.μ h * X₁.e θ₁ h := by
-    simp only [hY]
-    unfold CatalogExecution.e
-    rw [Finset.mul_sum]
-    refine Finset.sum_congr rfl fun j _ => ?_
-    simp only [TrialCatalog.weight]
-    ring
-  rw [h1]
-  ring
-
-/-- The weighted blocks of the vector of discrepancies are the error weighted by the saving. -/
-theorem sufficient_criteria_saving {C₁ : TrialCatalog.{z}} {Θ₁ : Type s}
-    (X₁ : CatalogExecution C₁ Θ₁) (W : ℕ → C₁.History → ExecutionWays.{r}) (θ₁ : ℕ → Θ₁)
-    (t : ℕ) :
-    weightedBlocks (X := X₁) (fun h => (W t h).saving) (X₁.Y (θ₁ t)) = savingError X₁ W θ₁ t :=
-  sufficient_criteria_weightedBlocks X₁ _ (θ₁ t)
-
-/-- The gradient of the defect `D = ‖Y‖²` is `2 U* Y`. -/
-theorem sufficient_criteria_gradient_D (g : TrialGeometry L X θ I) (t : ℕ) (ht : t ∈ I) :
-    gradient (fun z => ‖X.Y z‖ ^ 2) (θ t) = (2 : ℝ) • adjoint (g.U t) (X.Y (θ t)) := by
-  have hd := (g.hU t ht).norm_sq
-  have hdiff : DifferentiableAt ℝ (fun z => ‖X.Y z‖ ^ 2) (θ t) := hd.differentiableAt
-  refine ext_inner_right ℝ fun v => ?_
-  rw [← progress_fderiv_apply _ _ hdiff v, hd.fderiv, real_inner_smul_left,
-    ContinuousLinearMap.adjoint_inner_left]
-  simp [innerSL_apply]
-
-/-- The gradient of the risk is `C Y + e`. -/
-theorem sufficient_criteria_gradient_R (g : TrialGeometry L X θ I) (t : ℕ) (ht : t ∈ I)
-    (hθ : θ t ∈ L.Θ) :
-    gradient L.R (θ t) = g.contractMap t (X.Y (θ t)) + g.remainder t := by
-  rw [g.gradient_eq t ht hθ]
-  show adjoint (g.Az t) (naturalError L (θ t)) =
-    adjoint (g.Az t) (g.T (X.Y (θ t))) + adjoint (g.Az t) (naturalError L (θ t) - g.T (X.Y (θ t)))
-  rw [← map_add, add_sub_cancel]
-
-/-- The adjoint of `T* A - U` is `C - U*`. -/
-theorem sufficient_criteria_adjoint_sub (g : TrialGeometry L X θ I) (t : ℕ) (u : X.Space) :
-    adjoint ((adjoint g.T).comp (g.Az t) - g.U t) u = g.contractMap t u - adjoint (g.U t) u := by
-  rw [map_sub, ContinuousLinearMap.sub_apply, ContinuousLinearMap.adjoint_comp,
-    ContinuousLinearMap.adjoint_adjoint]
-  try rfl
-
-/-- A vector close to `u` has the inner product with `u` bounded from below. -/
-theorem sufficient_criteria_inner_lower {F : Type*} [NormedAddCommGroup F]
-    [InnerProductSpace ℝ F] (u p : F) (ρ : ℝ) (hρ : ‖p - u‖ ≤ ρ * ‖u‖) :
-    (1 - ρ) * ‖u‖ ^ 2 ≤ @inner ℝ F _ u p := by
-  have h1 : @inner ℝ F _ u p = ‖u‖ ^ 2 + @inner ℝ F _ u (p - u) := by
-    rw [inner_sub_right, real_inner_self_eq_norm_sq]; ring
-  have h2 := abs_real_inner_le_norm u (p - u)
-  have h3 := neg_abs_le (@inner ℝ F _ u (p - u))
-  have h4 : ‖u‖ * ‖p - u‖ ≤ ‖u‖ * (ρ * ‖u‖) := mul_le_mul_of_nonneg_left hρ (norm_nonneg u)
-  nlinarith
-
-/-- The core estimate: the inner product of `2u` and `p + e`. -/
-theorem sufficient_criteria_core {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
-    (u p e : F) (κ b m S : ℝ) (hκ : 0 < κ)
-    (hp : κ * ‖u‖ ^ 2 ≤ @inner ℝ F _ u p) (he : |@inner ℝ F _ u e| ≤ b * ‖u‖)
-    (hS : m * S ≤ ‖u‖ ^ 2) :
-    κ * m * S - b ^ 2 / κ ≤ @inner ℝ F _ ((2 : ℝ) • u) (p + e) := by
-  rw [real_inner_smul_left, inner_add_right]
-  have hAM : 2 * b * ‖u‖ ≤ κ * ‖u‖ ^ 2 + b ^ 2 / κ := by
-    have h : κ * ‖u‖ ^ 2 + b ^ 2 / κ - 2 * b * ‖u‖ = (κ * ‖u‖ - b) ^ 2 / κ := by
-      field_simp
-      ring
-    have : 0 ≤ (κ * ‖u‖ - b) ^ 2 / κ := by positivity
-    linarith
-  have h1 := neg_abs_le (@inner ℝ F _ u e)
-  have h2 := mul_le_mul_of_nonneg_left hS hκ.le
-  nlinarith
-
-/-- The remainder of Theorem 801 is the remainder of the piecewise smooth route. -/
-theorem sufficient_criteria_remainder {Route : Type z} (route : E → Route) (t₀ : ℕ)
-    (hI : ∀ t, t₀ ≤ t → (t ∈ I ↔ ¬ RouteChange route θ t)) (b j : ℕ → ℝ) (η M κ : ℝ) (t : ℕ)
-    (ht : t₀ ≤ t) :
-    accommodationRemainder L θ route η M (fun t => b t ^ 2 / κ) j t =
-      routedRemainder I
-        (fun t => η * b t ^ 2 / κ + M * η ^ 2 / 2 * ‖gradient L.R (θ t)‖ ^ 2) j t := by
-  unfold accommodationRemainder routedRemainder
-  by_cases h : RouteChange route θ t
-  · rw [if_pos h, if_neg (fun h' => (hI t ht).1 h' h)]
-  · rw [if_neg h, if_pos ((hI t ht).2 h)]
-    beta_reduce
-    ring
-
-end Criteria
 
 /-! ### Lemma 804. Target concentrated on the stop symbol -/
 

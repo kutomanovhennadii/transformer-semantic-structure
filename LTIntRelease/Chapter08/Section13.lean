@@ -49,8 +49,8 @@ theorem functional_defect_along_training :
               priceExcess (movedState T (Z (θ l)) (G (θ l))) LJ LR| ≤
             ((LJ + LR) * MZ + MY) * ∑ n ∈ Ico l t, ‖θ (n + 1) - θ n‖) ∧
         ∀ (L : PredictionSetting Ω Tok E) (U : SemanticHierarchy Ω) {K₀ : TrialCatalog.{u}} {X₀ : CatalogExecution K₀ E}
-          (N : NaturalReading L U X₀) (η Λ d J K : ℝ) (D : Set E),
-          AcquisitionComparison N η Λ d J K D θ l → ∀ t, l ≤ t →
+          (N : NaturalReading L U X₀) (η cG d J K : ℝ) (D : Set E),
+          AcquisitionComparison N η cG d J K D θ l → ∀ t, l ≤ t →
             priceExcess (movedState T (Z (θ t)) (G (θ t))) LJ LR ≤
               priceExcess (movedState T (Z (θ l)) (G (θ l))) LJ LR +
                 4 * ((LJ + LR) * MZ + MY) * Real.sqrt K * Real.sqrt (L.excess (θ l) - d) := by
@@ -167,7 +167,7 @@ theorem functional_defect_along_training :
         (hlip n hln (θ n) (left_mem_segment ℝ _ _) (θ (n + 1)) (right_mem_segment ℝ _ _))
         (hlip n hln (θ (n + 1)) (right_mem_segment ℝ _ _) (θ n) (left_mem_segment ℝ _ _))
     refine ⟨hpart3, ?_⟩
-    intro L U K₀ X₀ N η Λ d J K D hAC t ht
+    intro L U K₀ X₀ N η cG d J K D hAC t ht
     have h1 := (le_abs_self _).trans (hpart3 t ht)
     have h2 := acquisition_path_length hAC t ht
     have h3 := mul_le_mul_of_nonneg_left h2 hKξ

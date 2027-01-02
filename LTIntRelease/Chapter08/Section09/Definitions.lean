@@ -9,24 +9,19 @@ variable {Ω : Type u} [Fintype Ω] {A : Type u} [Fintype A] [DecidableEq A]
   {E : Type v} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {U : SemanticHierarchy Ω}
 
-/-! ### Theorem 777. Gradient training under a comparison of the cost of acquisition -/
+/-! ### Theorem 777. Training under a comparison of the cost of acquisition -/
 
-/-- The conditions of Theorem 777 for the gradient descent `θ` counted from the step `l`. `D` is
-the convex domain of independent weights on which the estimates hold, `d` is the attainable level
-of the excess risk, `1/√J` is the Lipschitz constant of the residual part `V` and `K` is the
-constant of the cost of an accessible improvement. -/
+/-- The conditions of Theorem 777 for the training `θ` counted from the step `l`. `D` is the convex
+domain of independent weights on which the estimates hold, `η` is the constant of the sufficient
+decrease of the risk, `c` bounds the gradient of the risk by the length of the step, `d` is the
+attainable level of the excess risk, `1/√J` is the Lipschitz constant of the residual part `V` and
+`K` is the constant of the cost of an accessible improvement. The conditions on the steps are
+required while the iterate is in the closed ball. -/
 structure AcquisitionComparison {L : PredictionSetting Ω A E} {C : TrialCatalog.{u}}
-    {X : CatalogExecution C E} (N : NaturalReading L U X) (η Λ d J K : ℝ) (D : Set E)
+    {X : CatalogExecution C E} (N : NaturalReading L U X) (η c d J K : ℝ) (D : Set E)
     (θ : ℕ → E) (l : ℕ) : Prop where
-  -- the conditions of Lemma 452 on the convex domain
   step_pos : 0 < η
-  Λ_pos : 0 < Λ
-  step_le : η ≤ 1 / Λ
-  convex : Convex ℝ D
   admissible : D ⊆ L.Θ
-  lipschitz : ∀ z ∈ D, ∀ z' ∈ D, ‖gradient L.R z - gradient L.R z'‖ ≤ Λ * ‖z - z'‖
-  -- full gradient descent from the step `l`
-  step : ∀ t, l ≤ t → θ (t + 1) = θ t - η • gradient L.R (θ t)
   -- the level `d` of the excess risk
   d_nonneg : 0 ≤ d
   level : ∀ z ∈ D, d ≤ L.excess z
@@ -37,11 +32,19 @@ structure AcquisitionComparison {L : PredictionSetting Ω A E} {C : TrialCatalog
   -- an admissible correction of cost at most `K L` at every point with `L > 0`
   K_pos : 0 < K
   progress : ∀ z ∈ D, 0 < L.excess z - d →
-    ∃ u : E, fderiv ℝ L.R z u ≤ -(L.excess z - d) ∧ ‖u‖ ^ 2 ≤ K * (L.excess z - d)
+    ∃ u : E, fderiv ℝ L.R z u ≤ -(L.excess z - d) ∧ c ^ 2 * ‖u‖ ^ 2 ≤ K * (L.excess z - d)
   -- the closed ball lies inside the domain with a margin for the full next step
   ball : Metric.closedBall (θ l) (4 * Real.sqrt (K * (L.excess (θ l) - d))) ⊆ interior D
-  margin : ∀ z ∈ Metric.closedBall (θ l) (4 * Real.sqrt (K * (L.excess (θ l) - d))),
-    z - η • gradient L.R z ∈ D
+  margin : ∀ t, l ≤ t → θ t ∈ Metric.closedBall (θ l) (4 * Real.sqrt (K * (L.excess (θ l) - d))) →
+    θ (t + 1) ∈ D
+  -- the training sufficiently decreases the risk from the step `l`
+  decrease : ∀ t, l ≤ t →
+    θ t ∈ Metric.closedBall (θ l) (4 * Real.sqrt (K * (L.excess (θ l) - d))) →
+      L.R (θ (t + 1)) ≤ L.R (θ t) - ‖θ (t + 1) - θ t‖ ^ 2 / (2 * η)
+  -- the gradient of the risk is bounded by the length of the step
+  gradient_le : ∀ t, l ≤ t →
+    θ t ∈ Metric.closedBall (θ l) (4 * Real.sqrt (K * (L.excess (θ l) - d))) →
+      η * ‖gradient L.R (θ t)‖ ≤ c * ‖θ (t + 1) - θ t‖
   -- `q = 1 - η/(2K) ∈ [0,1)`
   rate : η ≤ 2 * K
 

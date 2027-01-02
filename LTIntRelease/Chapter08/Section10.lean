@@ -18,10 +18,10 @@ starts with the probability `ν`, `θ s` is the trajectory of the start `s`, and
 the starts for which the conditions of Theorem 777 have not been established. -/
 theorem probabilistic_decrease {L : PredictionSetting Ω A E} {U : SemanticHierarchy Ω}
     {C : TrialCatalog.{u}} {X : CatalogExecution C E} (N : NaturalReading L U X) {S : Type w} [MeasurableSpace S]
-    (ν : Measure S) [IsProbabilityMeasure ν] (θ : S → ℕ → E) (l : ℕ) (η Λ d J K : ℝ)
+    (ν : Measure S) [IsProbabilityMeasure ν] (θ : S → ℕ → E) (l : ℕ) (η c d J K : ℝ)
     (D : S → Set E) (δ₀ H₀ : ℝ) (hδ₀ : 0 ≤ δ₀) (bad : Set S)
     (hbad : ν bad ≤ ENNReal.ofReal δ₀)
-    (hgood : ∀ s ∉ bad, AcquisitionComparison N η Λ d J K (D s) (θ s) l ∧
+    (hgood : ∀ s ∉ bad, AcquisitionComparison N η c d J K (D s) (θ s) l ∧
       L.excess (θ s l) - d ≤ H₀)
     (X₀ : X.Space) (mV mX : ℝ)
     (hV : Integrable (fun s => ‖N.residualPart (θ s l)‖ ^ 2) ν)
@@ -105,11 +105,11 @@ theorem probabilistic_decrease {L : PredictionSetting Ω A E} {U : SemanticHiera
       linarith
     have hFB' : acquisitionBound N d J K (θ s l) <
         ‖N.naturalPart (θ s l)‖ - ‖N.residualPart (θ s l)‖ := by linarith
-    have T4 := training_under_acquisition_cost N η Λ d J K (D s) (θ s) l hacq
+    have T4 := training_under_acquisition_cost N η c d J K (D s) (θ s) l hacq
     dsimp only at T4
     obtain ⟨-, -, cInf, hc, h4⟩ := T4
     obtain ⟨h4a, -⟩ := h4 hFB'
-    have hlim := limit_complement_ge N η Λ d J K (D s) (θ s) l hacq cInf hc
+    have hlim := limit_complement_ge N η c d J K (D s) (θ s) l hacq cInf hc
     have h6 := pow_le_pow_left₀ hF0 hFle 2
     show ∃ cInf : ℝ, Tendsto (fun t => X.complement (θ s t)) atTop (𝓝 cInf) ∧
       1 - F₀ ^ 2 ≤ cInf ∧ B₀ ^ 2 - F₀ ^ 2 ≤ cInf - X.complement (θ s l)

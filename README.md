@@ -8,13 +8,13 @@ described by two homomorphisms: the first relates the construction of linguistic
 formation of semantic units, and the second relates semantic units to invariants of the internal
 representations of the transformer. The paper also gives conditions under which next-token training
 contributes to a decrease of the homomorphism defect, and shows that the cost advantage of reusing semantic
-units is not sufficient for this by itself. For full gradient descent on the expected risk it bounds the
-total homomorphism defect over the course of training on a finite trial catalog with positive weights. Under
-full coverage of the operations considered and preservation in the limit of semantic distinctions,
-admissibility of operations, shared roles and actual transfer of values, the approximate correspondence
-becomes asymptotically exact; such a homomorphism is called accommodative. This repository also contains
-a Lean 4 formalization of the paper; the table at the end of this file lists, for every numbered
-statement of the paper, the Lean declarations that formalize it and the extent of the coverage.
+units is not sufficient for this by itself. For a broad class of training methods it bounds the homomorphism
+defect over the whole course of training; the defect tends to zero if the reuse of semantic units remains
+advantageous for long enough. Under full coverage of the operations considered and preservation in the limit
+of semantic distinctions, admissibility of operations, shared roles and actual transfer of values, the
+approximate correspondence becomes asymptotically exact; such a homomorphism is called accommodative. This
+repository also contains a Lean 4 formalization of the paper; the table at the end of this file lists, for
+every numbered statement of the paper, the Lean declarations that formalize it and the extent of the coverage.
 
 - Paper (PDF): [paper/how-transformers-learn-semantic-structure.pdf](paper/how-transformers-learn-semantic-structure.pdf)
 - Archive of all versions: [doi.org/10.5281/zenodo.25426083](https://doi.org/10.5281/zenodo.25426083)
@@ -46,6 +46,10 @@ The paper and the Lean code follow each other.
 
 ## Versions
 
+- **1.2.0.** The theorem on accommodation (Theorem 801) is no longer limited to full gradient descent. It is
+  proved for directed training, a class of training methods given by the form of the step (Definition 450). Full
+  gradient descent, gradient descent on mini-batches, and Adam and AdamW with the gradient of the expected risk
+  belong to this class (Lemma 452); this is also proved in Lean. The numbers of the statements are unchanged.
 - **1.1.1.** The program that draws the figures is added. The reference list of the paper cites the archive of
   this repository, and DOIs are added to 26 references. The statements, the proofs and the Lean code are unchanged.
 - **1.1.0.** The exposition of the paper is rewritten and its statements are numbered anew. The Lean code now
@@ -64,8 +68,8 @@ lake build
 lake env lean PaperIndex.lean
 ```
 
-Result of the build of 2026-12-24 on the author's computer: `lake build` compiled all 816 modules without
-errors, and `PaperIndex.lean` reports that the axioms of all 399 theorems of the table are among `propext`,
+Result of the build of 2027-01-02 on the author's computer: `lake build` completed for all 819 modules without
+errors, and `PaperIndex.lean` reports that the axioms of all 405 theorems of the table are among `propext`,
 `Classical.choice` and `Quot.sound`, the standard axioms of Lean. The code contains no `sorry` and declares
 no axioms of its own.
 
@@ -614,11 +618,11 @@ The names of the declarations are given without the common prefix `LTIntRelease.
 | <a name="statement-446"></a>Definition 446. Prediction of the next symbol | 5.1 | defined | [`Ch5.PredictionSetting`](LTIntRelease/Chapter05/Section01/Definitions.lean#L18) | — |
 | <a name="statement-447"></a>Definition 447. Expected risk and excess risk | 5.1 | defined | [`Ch5.PredictionSetting.textLoss`](LTIntRelease/Chapter05/Section01/Definitions.lean#L52)<br>[`Ch5.PredictionSetting.R`](LTIntRelease/Chapter05/Section01/Definitions.lean#L56)<br>[`Ch5.PredictionSetting.p`](LTIntRelease/Chapter05/Section01/Definitions.lean#L59)<br>[`Ch5.PredictionSetting.RB`](LTIntRelease/Chapter05/Section01/Definitions.lean#L62)<br>[`Ch5.PredictionSetting.excess`](LTIntRelease/Chapter05/Section01/Definitions.lean#L65)<br>[`Ch5.PredictionSetting.excessOver`](LTIntRelease/Chapter05/Section01/Definitions.lean#L68) | — |
 | <a name="statement-448"></a>Example 448 | 5.1 | not formalized | — | — |
-| <a name="statement-449"></a>Lemma 449. Decomposition of the risk over prefixes | 5.1 | full | [`Ch5.risk_over_prefixes`](LTIntRelease/Chapter05/Section01.lean#L39) | — |
-| <a name="statement-450"></a>Definition 450. Training | 5.1 | defined | [`Ch5.PredictionSetting.Training`](LTIntRelease/Chapter05/Section01/Definitions.lean#L75) | — |
-| <a name="statement-451"></a>Lemma 451. Gradient as a sum over repetitions | 5.1 | full | [`Ch5.gradient_over_repetitions`](LTIntRelease/Chapter05/Section01.lean#L58) | — |
-| <a name="statement-452"></a>Lemma 452. Decrease of the risk under gradient descent | 5.1 | full | [`Ch5.risk_decrease`](LTIntRelease/Chapter05/Section01.lean#L130) | — |
-| <a name="statement-453"></a>Definition 453. Trained transformer | 5.1 | defined | [`Ch5.PredictionSetting.IsTrained`](LTIntRelease/Chapter05/Section01/Definitions.lean#L92) | — |
+| <a name="statement-449"></a>Lemma 449. Decomposition of the risk over prefixes | 5.1 | full | [`Ch5.risk_over_prefixes`](LTIntRelease/Chapter05/Section01.lean#L40) | — |
+| <a name="statement-450"></a>Definition 450. Training | 5.1 | defined | [`Ch5.PredictionSetting.Training`](LTIntRelease/Chapter05/Section01/Definitions.lean#L76)<br>[`Ch5.PredictionSetting.SufficientDecrease`](LTIntRelease/Chapter05/Section01/Definitions.lean#L81)<br>[`Ch5.PredictionSetting.GradientDescent`](LTIntRelease/Chapter05/Section01/Definitions.lean#L86)<br>[`Ch5.PredictionSetting.DirectedTraining`](LTIntRelease/Chapter05/Section01/Directed.lean#L21) | — |
+| <a name="statement-451"></a>Lemma 451. Gradient as a sum over repetitions | 5.1 | full | [`Ch5.gradient_over_repetitions`](LTIntRelease/Chapter05/Section01.lean#L59) | — |
+| <a name="statement-452"></a>Lemma 452. Decrease of the risk and directedness of training | 5.1 | full | [`Ch5.risk_decrease`](LTIntRelease/Chapter05/Section01.lean#L154)<br>[`Ch5.gradient_descent_directed`](LTIntRelease/Chapter05/Section01/Directed.lean#L31)<br>[`Ch5.minibatch_descent_directed`](LTIntRelease/Chapter05/Section01/Directed.lean#L50)<br>[`Ch5.adamw_directed`](LTIntRelease/Chapter05/Section01/Directed.lean#L298) | — |
+| <a name="statement-453"></a>Definition 453. Trained transformer | 5.1 | defined | [`Ch5.PredictionSetting.IsTrained`](LTIntRelease/Chapter05/Section01/Definitions.lean#L102) | — |
 | <a name="statement-454"></a>Definition 454. Model distribution and its variants | 5.2 | defined | [`Ch5.SemanticHierarchy`](LTIntRelease/Chapter05/Section02/Definitions.lean#L14)<br>[`Ch5.SemanticHierarchy.Unit`](LTIntRelease/Chapter05/Section02/Definitions.lean#L27)<br>[`Ch5.SemanticHierarchy.unit`](LTIntRelease/Chapter05/Section02/Definitions.lean#L30)<br>[`Ch5.PredictionSetting.Terminal`](LTIntRelease/Chapter05/Section02/Definitions.lean#L40)<br>[`Ch5.PredictionSetting.languageLaw`](LTIntRelease/Chapter05/Section02/Definitions.lean#L58)<br>[`Ch5.PredictionSetting.modelLaw`](LTIntRelease/Chapter05/Section02/Definitions.lean#L61)<br>[`Ch5.PredictionSetting.interpretationAt`](LTIntRelease/Chapter05/Section02/Definitions.lean#L66)<br>[`Ch5.PredictionSetting.languageVariant`](LTIntRelease/Chapter05/Section02/Definitions.lean#L72)<br>[`Ch5.PredictionSetting.modelVariant`](LTIntRelease/Chapter05/Section02/Definitions.lean#L76)<br>[`Ch5.PredictionSetting.nextGivenVariant`](LTIntRelease/Chapter05/Section02/Definitions.lean#L84) | — |
 | <a name="statement-455"></a>Lemma 455. Refinement of the model distribution | 5.2 | full | [`Ch5.refinement_of_model_distribution`](LTIntRelease/Chapter05/Section02.lean#L33) | — |
 | <a name="statement-456"></a>Theorem 456. Recognition hierarchy | 5.2 | full | [`Ch5.recognition_hierarchy`](LTIntRelease/Chapter05/Section02.lean#L85) | — |
@@ -769,7 +773,7 @@ The names of the declarations are given without the common prefix `LTIntRelease.
 | <a name="statement-596"></a>Remark 596. Comparison under a nonzero bypass path | 6.3 | not formalized | — | — |
 | <a name="statement-597"></a>Proposition 597. Quantitative strengthening of the theorem on gradient contributions | 6.3 | full | [`Ch6.quantitative_gradient_contributions`](LTIntRelease/Chapter06/Section03.lean#L341) | — |
 | <a name="statement-598"></a>Theorem 598. Accessible acquisition of a natural labeled sample | 6.3 | full | [`Ch6.accessible_acquisition_of_a_natural_labeled_sample`](LTIntRelease/Chapter06/Section03.lean#L401) | — |
-| <a name="statement-599"></a>Proposition 599. Acquisition under a lower bound on the adjoint Jacobian | 6.3 | full | [`Ch6.acquisition_under_a_lower_bound_on_the_adjoint_jacobian`](LTIntRelease/Chapter06/Section03.lean#L456) | — |
+| <a name="statement-599"></a>Proposition 599. Acquisition under a lower bound on the adjoint Jacobian | 6.3 | full | [`Ch6.acquisition_under_a_lower_bound_on_the_adjoint_jacobian`](LTIntRelease/Chapter06/Section03.lean#L456)<br>[`Ch6.acquisition_in_the_metric_of_the_step`](LTIntRelease/Chapter06/Section03/MetricStep.lean#L48) | — |
 | <a name="statement-600"></a>Proposition 600. Elimination of accessible functional variability | 6.3 | full | [`Ch6.elimination_of_accessible_functional_variability`](LTIntRelease/Chapter06/Section03.lean#L511) | — |
 | <a name="statement-601"></a>Theorem 601. Forced remainder under preservation of readings | 6.3 | full | [`Ch6.forced_remainder_under_preservation_of_readings`](LTIntRelease/Chapter06/Section03.lean#L574) | — |
 | <a name="statement-602"></a>Definition 602. Two differences | 6.4 | defined | [`Ch6.Contrasts`](LTIntRelease/Chapter06/Section04/Definitions.lean#L75)<br>[`Ch6.Difference`](LTIntRelease/Chapter06/Section04/Definitions.lean#L87)<br>[`Ch6.Contrasts.mass`](LTIntRelease/Chapter06/Section04/Definitions.lean#L96)<br>[`Ch6.Contrasts.mean`](LTIntRelease/Chapter06/Section04/Definitions.lean#L102)<br>[`Ch6.Contrasts.classMean`](LTIntRelease/Chapter06/Section04/Definitions.lean#L106)<br>[`Ch6.Contrasts.PU`](LTIntRelease/Chapter06/Section04/Definitions.lean#L110)<br>[`Ch6.Contrasts.PC`](LTIntRelease/Chapter06/Section04/Definitions.lean#L113)<br>[`Ch6.Contrasts.Q`](LTIntRelease/Chapter06/Section04/Definitions.lean#L116)<br>[`Ch6.Contrasts.project`](LTIntRelease/Chapter06/Section04/Definitions.lean#L119)<br>[`Ch6.Contrasts.tnorm`](LTIntRelease/Chapter06/Section04/Definitions.lean#L127)<br>[`Ch6.Contrasts.cnorm`](LTIntRelease/Chapter06/Section04/Definitions.lean#L130)<br>[`Ch6.Contrasts.target`](LTIntRelease/Chapter06/Section04/Definitions.lean#L133) | — |
@@ -956,9 +960,9 @@ The names of the declarations are given without the common prefix `LTIntRelease.
 | <a name="statement-773"></a>Definition 773. Natural and residual parts of the vector of trials | 8.8 | defined | [`Ch8.NaturalReading.naturalPart`](LTIntRelease/Chapter08/Section08/Definitions.lean#L92)<br>[`Ch8.NaturalReading.residualPart`](LTIntRelease/Chapter08/Section08/Definitions.lean#L95) | — |
 | <a name="statement-774"></a>Lemma 774. Natural part of the defect | 8.8 | full | [`Ch8.natural_part_of_defect`](LTIntRelease/Chapter08/Section08.lean#L27) | — |
 | <a name="statement-775"></a>Proposition 775. Estimate of the defect along the trajectory | 8.8 | full | [`Ch8.defect_along_trajectory`](LTIntRelease/Chapter08/Section08.lean#L42) | — |
-| <a name="statement-776"></a>Lemma 776. Sensitivity under several uses | 8.8 | full | [`Ch8.sensitivity_under_several_uses`](LTIntRelease/Chapter08/Section08.lean#L121) | — |
-| <a name="statement-777"></a>Theorem 777. Gradient training under a comparison of the cost of acquisition | 8.9 | full | [`Ch8.training_under_acquisition_cost`](LTIntRelease/Chapter08/Section09.lean#L16) | — |
-| <a name="statement-778"></a>Lemma 778. Progress condition through the gradient | 8.9 | full | [`Ch8.progress_iff_gradient`](LTIntRelease/Chapter08/Section09.lean#L97) | — |
+| <a name="statement-776"></a>Lemma 776. Sensitivity under several uses | 8.8 | full | [`Ch8.sensitivity_under_several_uses`](LTIntRelease/Chapter08/Section08.lean#L115) | — |
+| <a name="statement-777"></a>Theorem 777. Training under a comparison of the cost of acquisition | 8.9 | full | [`Ch8.training_under_acquisition_cost`](LTIntRelease/Chapter08/Section09.lean#L18) | — |
+| <a name="statement-778"></a>Lemma 778. Progress condition through the gradient | 8.9 | full | [`Ch8.progress_iff_gradient`](LTIntRelease/Chapter08/Section09.lean#L140) | — |
 | <a name="statement-779"></a>Remark 779. Verification of the quantitative conditions | 8.9 | not formalized | — | — |
 | <a name="statement-780"></a>Corollary 780. Probabilistic estimate of the decrease of the defect | 8.10 | full | [`Ch8.probabilistic_decrease`](LTIntRelease/Chapter08/Section10.lean#L19) | — |
 | <a name="statement-781"></a>Remark 781. Verification on a ball of starts | 8.10 | not formalized | — | — |
@@ -968,23 +972,23 @@ The names of the declarations are given without the common prefix `LTIntRelease.
 | <a name="statement-785"></a>Lemma 785. Chain estimate of the total variation | 8.10 | full | [`Ch8.chain_total_variation`](LTIntRelease/Chapter08/Section10.lean#L332) | — |
 | <a name="statement-786"></a>Remark 786. Accounting for unverified links | 8.10 | not formalized | — | — |
 | <a name="statement-787"></a>Theorem 787. Exact discrete functional factor at a nonzero error | 8.10 | full | [`Ch8.exact_discrete_factor`](LTIntRelease/Chapter08/Section10.lean#L347) | — |
-| <a name="statement-788"></a>Theorem 788. Differential condition for the decrease of the defect | 8.11 | full | [`Ch8.differential_condition`](LTIntRelease/Chapter08/Section11.lean#L26) | — |
-| <a name="statement-789"></a>Corollary 789. Limiting defect under directed decrease | 8.11 | full | [`Ch8.limiting_defect`](LTIntRelease/Chapter08/Section11.lean#L98) | — |
-| <a name="statement-790"></a>Proposition 790. Directed contract | 8.11 | full | [`Ch8.directed_contract`](LTIntRelease/Chapter08/Section11.lean#L119) | — |
+| <a name="statement-788"></a>Theorem 788. Differential condition for the decrease of the defect | 8.11 | full | [`Ch8.differential_condition`](LTIntRelease/Chapter08/Section11.lean#L27) | — |
+| <a name="statement-789"></a>Corollary 789. Limiting defect under directed decrease | 8.11 | full | [`Ch8.limiting_defect`](LTIntRelease/Chapter08/Section11.lean#L75) | — |
+| <a name="statement-790"></a>Proposition 790. Directed contract | 8.11 | full | [`Ch8.directed_contract`](LTIntRelease/Chapter08/Section11.lean#L97) | — |
 | <a name="statement-791"></a>Example 791 | 8.11 | not formalized | — | — |
-| <a name="statement-792"></a>Lemma 792. Rank restriction | 8.11 | full | [`Ch8.rank_restriction`](LTIntRelease/Chapter08/Section11.lean#L178) | — |
+| <a name="statement-792"></a>Lemma 792. Rank restriction | 8.11 | full | [`Ch8.rank_restriction`](LTIntRelease/Chapter08/Section11.lean#L157) | — |
 | <a name="statement-793"></a>Proposition 793. The saving at execution does not determine the trajectory | 8.12 | full | [`Ch8.saving_does_not_determine_trajectory`](LTIntRelease/Chapter08/Section12.lean#L25) | The witness differs from that of the paper: the value is uv, the transformer has six blocks (Section 5.8), the response is the centred logits and the texts have a fixed length. |
 | <a name="statement-794"></a>Definition 794. Accommodation homomorphism | 8.13 | defined | [`Ch8.TracedExecution.IsAccommodationHomomorphism`](LTIntRelease/Chapter08/Section13/Definitions.lean#L165) | — |
 | <a name="statement-795"></a>Example 795 | 8.13 | not formalized | — | — |
 | <a name="statement-796"></a>Remark 796. Limiting configuration | 8.13 | not formalized | — | — |
 | <a name="statement-797"></a>Remark 797. A sequence of trained models | 8.13 | not formalized | — | — |
 | <a name="statement-798"></a>Proposition 798. Functional defect along the training trajectory | 8.13 | full | [`Ch8.functional_defect_along_training`](LTIntRelease/Chapter08/Section13.lean#L23) | — |
-| <a name="statement-799"></a>Definition 799. Data of the theorem on accommodation | 8.14 | defined | [`Ch8.RouteChange`](LTIntRelease/Chapter08/Section14/Definitions.lean#L28) | — |
-| <a name="statement-800"></a>Definition 800. Conditions of accommodation | 8.14 | defined | [`Ch8.AccommodationConditions`](LTIntRelease/Chapter08/Section14/Definitions.lean#L110) | — |
-| <a name="statement-801"></a>Theorem 801. Accommodative homomorphism | 8.14 | full | [`Ch8.accommodative_homomorphism`](LTIntRelease/Chapter08/Section14.lean#L34) | — |
-| <a name="statement-802"></a>Lemma 802. Stably positive saving | 8.14 | full | [`Ch8.stably_positive_saving`](LTIntRelease/Chapter08/Section14.lean#L165) | — |
-| <a name="statement-803"></a>Lemma 803. Sufficient criteria of consistency | 8.14 | full | [`Ch8.sufficient_criteria`](LTIntRelease/Chapter08/Section14.lean#L236) | — |
-| <a name="statement-804"></a>Lemma 804. Target concentrated on the stop symbol | 8.14 | full | [`Ch8.target_on_stop_symbol`](LTIntRelease/Chapter08/Section14.lean#L304) | — |
+| <a name="statement-799"></a>Definition 799. Data of the theorem on accommodation | 8.14 | defined | [`Ch8.RouteChange`](LTIntRelease/Chapter08/Section14/Definitions.lean#L30) | — |
+| <a name="statement-800"></a>Definition 800. Conditions of accommodation | 8.14 | defined | [`Ch8.CatalogConditions`](LTIntRelease/Chapter08/Section14/Definitions.lean#L142)<br>[`Ch8.ConsistentTraining`](LTIntRelease/Chapter08/Section14/Definitions.lean#L187)<br>[`Ch8.AccommodationConditions`](LTIntRelease/Chapter08/Section14/Definitions.lean#L219) | — |
+| <a name="statement-801"></a>Theorem 801. Accommodative homomorphism | 8.14 | full | [`Ch8.accommodative_homomorphism`](LTIntRelease/Chapter08/Section14.lean#L167)<br>[`Ch8.accommodative_homomorphism_of_steps`](LTIntRelease/Chapter08/Section14.lean#L37)<br>[`Ch8.accommodation_finite_training`](LTIntRelease/Chapter08/Section14.lean#L201) | — |
+| <a name="statement-802"></a>Lemma 802. Stably positive saving | 8.14 | full | [`Ch8.stably_positive_saving`](LTIntRelease/Chapter08/Section14.lean#L227) | — |
+| <a name="statement-803"></a>Lemma 803. Sufficient criteria of consistency | 8.14 | full | [`Ch8.sufficient_criteria`](LTIntRelease/Chapter08/Section14.lean#L310) | — |
+| <a name="statement-804"></a>Lemma 804. Target concentrated on the stop symbol | 8.14 | full | [`Ch8.target_on_stop_symbol`](LTIntRelease/Chapter08/Section14.lean#L358) | — |
 
 #### Appendix A. Proofs of the Constructive Results of the Abstract Model
 
